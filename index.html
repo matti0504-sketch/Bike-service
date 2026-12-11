@@ -938,7 +938,7 @@
             <div>
               <label for="rideHours"><span class="ride-symbol">◷</span> Czas jazdy (h)</label>
               <input type="number" id="rideHours" step="0.1" min="0.1" max="48" placeholder="np. 2.5" required />
-              <div class="hint" id="speedHint">Wpisz rzeczywisty czas jazdy.</div>
+              <div class="hint" id="speedHint">Czas obliczany automatycznie.</div><button type="button" id="rideAutoTime" class="btn-sm" style="margin-top:8px;width:100%;font-size:11px;white-space:normal">Przelicz automatycznie</button>
             </div>
           </div>
 
@@ -1156,7 +1156,7 @@
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button><button type="button" id="editBikeBtn" class="btn-sm">Edytuj rower</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>90.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>91.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
@@ -2076,6 +2076,30 @@
 
       const rideKmInput = document.getElementById('rideKm');
       const rideHoursInput = document.getElementById('rideHours');
+      const rideTypeInput = document.getElementById('rideType');
+      const rideTimeHint = document.getElementById('speedHint');
+      let rideManualTime = false;
+      function updateRideEstimate() {
+        if (rideManualTime) return;
+        const speeds = {'Enduro / Trail':[12,16], 'Bike Park':[10,12], 'Błoto / Mokro':[10,13], 'Trening':[18,22]};
+        const speed = (speeds[rideTypeInput.value] || speeds['Enduro / Trail'])[activeBike()?.electric ? 1 : 0];
+        const km = Number(rideKmInput.value);
+        const hours = Math.max(0.1, Math.round(km / speed * 10) / 10);
+        rideHoursInput.value = km > 0 && hours <= 48 ? hours.toFixed(1) : '';
+        rideTimeHint.textContent = km > 0 && hours > 48 ? 'Wpisz czas ręcznie (maks. 48 h).' : `Szacunek: ${speed} km/h. Możesz zmienić czas.`;
+      }
+      rideKmInput.addEventListener('input', updateRideEstimate);
+      rideTypeInput.addEventListener('change', updateRideEstimate);
+      rideHoursInput.addEventListener('input', () => {
+        rideManualTime = true;
+        rideTimeHint.textContent = 'Czas wpisany ręcznie.';
+      });
+      document.getElementById('rideAutoTime').addEventListener('click', () => {
+        rideManualTime = false;
+        updateRideEstimate();
+      });
+      document.getElementById('rideForm').addEventListener('focusin', updateRideEstimate);
+
 
       document.getElementById('rideDate').value = today();
       for (const id of ['rideDate','editRideDate','extraCostDate','svcModalDate']) { const field = document.getElementById(id); field.max = today(); field.addEventListener('focus', () => field.max = today()); }
@@ -2107,6 +2131,8 @@
         saveState();
         rideKmInput.value = '';
         rideHoursInput.value = '';
+        rideManualTime = false;
+        updateRideEstimate();
         document.getElementById('rideNote').value = '';
         render();
         toast(`+${km} km (+${h.toFixed(1)} h)`);
