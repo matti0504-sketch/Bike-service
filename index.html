@@ -687,7 +687,13 @@
 
     .toast.show { opacity: 1; transform: translateY(0); }
   [hidden]{display:none!important}.header{display:flex;align-items:center;justify-content:space-between;gap:8px}.header .brand{min-width:0;flex:1;gap:8px}.header .title{font-size:clamp(18px,5.4vw,30px);white-space:nowrap;letter-spacing:0}.header-actions{flex-shrink:0}.header .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.header .bike-svg{flex-shrink:0;width:44px!important;height:44px!important}
-.drive-choice{border:0;padding:0;margin:16px 0;min-width:0}.drive-choice legend{font-weight:700;margin-bottom:8px}.drive-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.drive-options label{position:relative;display:flex;margin:0;cursor:pointer}.drive-options input{position:absolute;opacity:0;width:1px;height:1px}.drive-options span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;width:100%;padding:8px;border:1px solid #64748b;border-radius:12px;font-weight:700;font-size:13px}.drive-options input:checked+span{border:2px solid #ff932e;background:#ff932e22;color:#ffad5c}.drive-options input:focus-visible+span{outline:2px solid white;outline-offset:2px}</style>
+.drive-choice{border:0;padding:0;margin:16px 0;min-width:0}.drive-choice legend{font-weight:700;margin-bottom:8px}.drive-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.drive-options label{position:relative;display:flex;margin:0;cursor:pointer}.drive-options input{position:absolute;opacity:0;width:1px;height:1px}.drive-options span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;width:100%;padding:8px;border:1px solid #64748b;border-radius:12px;font-weight:700;font-size:13px}.drive-options input:checked+span{border:2px solid #ff932e;background:#ff932e22;color:#ffad5c}.drive-options input:focus-visible+span{outline:2px solid white;outline-offset:2px}
+    .svc-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .svc-actions button { min-height:44px; }
+    .btn-guide { color:#ff932e; border-color:#ff932e; background:transparent; }
+    .btn-guide:hover { background:rgba(255,147,46,.12); }
+    @media(max-width:600px) { .svc-actions { width:100%; } .svc-actions button { flex:1; } }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -1375,8 +1381,9 @@
               <p class="svc-hint">${categoryLabel} · ${esc(s.source||"Orientacyjny")} · ${esc(g.summary)}</p>
               <div class="bar" aria-label="Wykorzystanie interwału"><i class="${e.status}" style="width:${e.pct.toFixed(1)}%"></i></div>
               <div class="svc-bottom">
-                <span class="mono">${esc(e.meta)} · kliknij, aby zobaczyć instrukcję</span>
-                <span style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                <span class="mono">${esc(e.meta)}</span>
+                <span class="svc-actions">
+                  <button type="button" class="btn-guide btn-sm" data-instruction="${s.id}">Instrukcja</button>
                   <button type="button" class="btn-ok btn-sm" data-done="${s.id}">Wykonane</button>
                 </span>
               </div>
@@ -1386,8 +1393,15 @@
 
           svcListEl.querySelectorAll('[data-guide]').forEach((row) => {
             row.addEventListener('click', (ev) => {
-              if (ev.target && ev.target.closest('[data-done]')) return;
+              if (ev.target && ev.target.closest('[data-done], [data-instruction]')) return;
               openGuideModal(row.getAttribute('data-guide'));
+            });
+          });
+
+          svcListEl.querySelectorAll('[data-instruction]').forEach((btn) => {
+            btn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              openGuideModal(btn.getAttribute('data-instruction'));
             });
           });
 
