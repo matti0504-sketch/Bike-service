@@ -947,7 +947,7 @@
             <input type="text" id="editSpec" />
           </div>
         </div>
-        <div id="equipmentFields"><h3>Wyposażenie i harmonogram</h3><p class="hint">Terminy kontroli są orientacyjne. Ustaw własne interwały zgodnie z instrukcją producenta. Liczenie od aktualnego przebiegu i dnia konfiguracji.</p><div style="margin:12px 0" ><label>Widelec</label><select id="eq_fork" style="width:100%"><option>Amortyzowany</option></select><input id="model_fork" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Damper</label><select id="eq_shock" style="width:100%"><option>Brak</option><option>Powietrzny</option><option>Sprężynowy</option></select><input id="model_shock" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Napęd</label><select id="eq_drive" style="width:100%"><option>Łańcuch</option><option>Pasek</option></select><input id="model_drive" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Hamulce</label><select id="eq_brake" style="width:100%"><option>Hydrauliczne</option><option>Mechaniczne</option><option>Szczękowe</option></select><input id="model_brake" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Opony</label><select id="eq_tire" style="width:100%"><option>Dętki</option><option>Tubeless</option></select><input id="model_tire" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Sztyca</label><select id="eq_post" style="width:100%"><option>Klasyczna</option><option>Regulowana</option></select><input id="model_post" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Silnik</label><input id="model_motor" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Bateria</label><input id="model_battery" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div id="intervalFields"></div></div><div style="display:flex; justify-content:flex-end; gap:8px;">
+        <div id="equipmentFields"><h3>Wyposażenie i harmonogram</h3><p class="hint">Harmonogram dobierany automatycznie do wyposażenia. Terminy orientacyjne, nie zastępują instrukcji producenta. Liczenie od aktualnego przebiegu i dnia konfiguracji.</p><div style="margin:12px 0" ><label>Widelec</label><select id="eq_fork" style="width:100%"><option>Amortyzowany</option></select><input id="model_fork" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Damper</label><select id="eq_shock" style="width:100%"><option>Brak</option><option>Powietrzny</option><option>Sprężynowy</option></select><input id="model_shock" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Napęd</label><select id="eq_drive" style="width:100%"><option>Łańcuch</option><option>Pasek</option></select><input id="model_drive" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Hamulce</label><select id="eq_brake" style="width:100%"><option>Hydrauliczne</option><option>Mechaniczne</option><option>Szczękowe</option></select><input id="model_brake" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Opony</label><select id="eq_tire" style="width:100%"><option>Dętki</option><option>Tubeless</option></select><input id="model_tire" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Sztyca</label><select id="eq_post" style="width:100%"><option>Klasyczna</option><option>Regulowana</option></select><input id="model_post" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Silnik</label><input id="model_motor" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Bateria</label><input id="model_battery" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div id="intervalFields"></div></div><div style="display:flex; justify-content:flex-end; gap:8px;">
           <button type="button" id="cancelBikeModal">Anuluj</button>
           <button type="submit" class="btn-primary">Zapisz</button>
         </div>
@@ -1707,11 +1707,17 @@
         if(electric) list.push(['motor','Kontrola silnika','brakes',30],['battery','Kontrola baterii','brakes',30]);
         return list;
       }
-      function showIntervals(reset=false){
+      function automaticTemplates(){
+        const e=readEquipment();
+        const list=templates().map(([k,name,cat,days])=>({k,name,cat,days}));
+        const add=(k,name,hours)=>list.push({k,name,cat:'suspension',hours});
+        if(e.fork.type==='Amortyzowany'){add('fork-small','Mały serwis widelca (orientacyjny)',50);add('fork-full','Pełny serwis widelca (orientacyjny)',200);}
+        if(e.shock.type!=='Brak'){if(e.shock.type==='Powietrzny')add('shock-small','Kontrola komory powietrznej dampera (orientacyjna)',50);add('shock-full','Pełny serwis dampera (orientacyjny)',200);}
+        return list;
+      }
+      function showIntervals(){
         document.querySelectorAll('.electricEquipment').forEach(x=>x.hidden=!el('editElectric').checked);
-        const old=Object.fromEntries([...el('intervalFields').querySelectorAll('input')].map(x=>[x.id,x.value]));
-        const bike=draftBike||activeBike();
-        el('intervalFields').innerHTML='<h3>Interwały kontroli (dni)</h3>'+templates().map(([k,n,c,d])=>`<label for="int_${k}">${n}</label><input id="int_${k}" type="number" min="1" max="3650" step="1" value="${(!reset&&old['int_'+k])||bike?.services.find(s=>s.id==='cfg-'+k)?.days||d}">`).join('');
+        el('intervalFields').innerHTML='<details><summary>Automatyczny harmonogram – podgląd</summary><p class="hint">Interwały orientacyjne; sprawdź instrukcję konkretnego modelu.</p>'+automaticTemplates().map(t=>`<div style="padding:6px 0">${t.name} · co ${t.hours ? t.hours+' h' : t.days+' dni'}</div>`).join('')+'</details>';
       }
       function fillEquipment(bike){
         for(const o of [...el('eq_fork').options]) if(o.value!=='Amortyzowany') o.remove();
@@ -1856,7 +1862,7 @@
         bike.electric = document.getElementById("editElectric").checked;
         bike.equipment=readEquipment();
         const previous=bike.services;
-        bike.services=[...previous.filter(s=>!s.id.startsWith('cfg-')), ...templates().map(([k,name,cat])=>({... (previous.find(s=>s.id==='cfg-'+k)||{id:'cfg-'+k,name,cat,lastDate:today(),lastHours:bike.hours}),days:Number(el('int_'+k).value)}))];
+        bike.services=[...previous.filter(s=>!s.id.startsWith('cfg-')), ...automaticTemplates().map(({k,name,cat,days,hours})=>{const old=previous.find(s=>s.id==='cfg-'+k);return {...(old||{lastDate:today(),lastHours:bike.hours}),id:'cfg-'+k,name,cat,days,hours};})];
         if(draftBike){state.bikes[bike.id]=bike;state.activeBike=bike.id;}
 
         saveState();
