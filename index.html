@@ -1247,6 +1247,13 @@
         return state.bikes[state.activeBike] || null;
       }
 
+      function serviceComponent(bike, svc) {
+        const key = String(svc.id || '').replace(/^cfg-/, '').split('-')[0];
+        if (!['fork','shock','motor','battery','drive','brake','post','tire'].includes(key)) return '';
+        const item = bike.equipment?.[key];
+        return String(item?.model || item?.type || '').trim();
+      }
+
       function render() {
         const bike = activeBike();
         document.getElementById('emptyGarage').hidden = !!bike;
@@ -1352,6 +1359,7 @@
                 <h3 class="svc-name">${esc(s.name)}</h3>
                 <span class="svc-badge ${e.status}">${esc(e.badge)}</span>
               </div>
+              ${serviceComponent(bike, s) ? `<div style="color:#ff932e;font-size:13px;font-weight:600;margin-top:6px;overflow-wrap:anywhere">${esc(serviceComponent(bike, s))}</div>` : ""}
               <p class="svc-hint">${categoryLabel} · ${esc(s.source||"Orientacyjny")} · ${esc(g.summary)}</p>
               <div class="bar" aria-label="Wykorzystanie interwału"><i class="${e.status}" style="width:${e.pct.toFixed(1)}%"></i></div>
               <div class="svc-bottom">
@@ -1587,7 +1595,7 @@
         currentGuideServiceId = svc.id;
 
         document.getElementById('guideTitle').textContent = svc.name;
-        document.getElementById('guideMeta').innerHTML = `<strong>${esc(bike.name)}</strong> • ${esc(ev.badge)} (${esc(ev.meta)})<br/>${esc(g.summary)}${svc.manual===manufacturerManual?`<br/><a href="${manufacturerManual}" target="_blank" rel="noopener">Oficjalna instrukcja SRAM</a>`:""}`;
+        document.getElementById('guideMeta').innerHTML = `<strong>${esc(bike.name)}</strong>${serviceComponent(bike, svc) ? ` • ${esc(serviceComponent(bike, svc))}` : ""} • ${esc(ev.badge)} (${esc(ev.meta)})<br/>${esc(g.summary)}${svc.manual===manufacturerManual?`<br/><a href="${manufacturerManual}" target="_blank" rel="noopener">Oficjalna instrukcja SRAM</a>`:""}`;
         const detailBox = document.getElementById('guideDetails');
         const detailSection = (title, items) => items && items.length ? `<div class="guide-meta"><strong>${title}</strong><ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:5px;">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div>` : '';
         detailBox.innerHTML = detailSection('Materiały i środki smarne', g.materials) + detailSection('Narzędzia', g.tools) + (g.note ? `<div class="guide-meta" style="border-color:var(--warn-border);background:var(--warn-soft);"><strong>Ważne</strong><br/>${esc(g.note)}</div>` : '');
@@ -1631,7 +1639,7 @@
         const svc = bike.services.find((x) => x.id === id);
         if (!svc) return;
         document.getElementById('svcModalId').value = svc.id;
-        document.getElementById('svcModalName').textContent = `${svc.name} • ${bike.name}`;
+        document.getElementById('svcModalName').textContent = [svc.name, serviceComponent(bike, svc), bike.name].filter(Boolean).join(" • ");
         document.getElementById('svcModalDate').value = today();
         document.getElementById('svcModalHours').value = Number(bike.hours).toFixed(1);
         document.getElementById('svcModalNote').value = '';
