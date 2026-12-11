@@ -748,7 +748,8 @@
 #bikeModalForm .bike-hero-banner img, #bikeModalForm .auto-bike-art img {
  display:block; width:100%; height:auto; max-height:none; aspect-ratio:auto; object-fit:contain; box-sizing:border-box;
 }
-#bikeTabs .bike-tab-thumb { object-fit:contain; background:#101820; }
+#bikeTabs .bike-tab-thumb { width:43%; height:auto; aspect-ratio:1 / 1; flex-shrink:0; object-fit:contain; background:#101820; }
+@media(max-width:360px) { #bikeTabs .bike-tab-thumb { width:38%; height:auto; aspect-ratio:1 / 1; } }
 
 </style>
 </head>
