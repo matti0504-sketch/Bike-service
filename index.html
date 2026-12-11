@@ -1739,9 +1739,14 @@
         showIntervals(true);
       }
       eqKeys.forEach(k=>el('eq_'+k)?.addEventListener('change',()=>showIntervals()));
-      el('editElectric').addEventListener('change',()=>showIntervals());
-      el('editRegular').addEventListener('change',()=>showIntervals());
-      el('editBikeType').addEventListener('change',()=>{const t=el('editBikeType').value;if(t==='XC Hardtail')el('eq_shock').value='Brak';else if(['XC Full Suspension','Downcountry','All Mountain','Freeride','Downhill'].includes(t)&&el('eq_shock').value==='Brak')el('eq_shock').value='Powietrzny';showIntervals();});
+      function updateBikeBanner(){
+        el('editBikeBannerName').textContent=el('editBikeName').value.trim();
+        el('editBikeBannerSpec').textContent=(el('editElectric').checked?'E-':'')+el('editBikeType').value;
+      }
+      el('editBikeName').addEventListener('input',updateBikeBanner);
+      el('editElectric').addEventListener('change',()=>{updateBikeBanner();showIntervals();});
+      el('editRegular').addEventListener('change',()=>{updateBikeBanner();showIntervals();});
+      el('editBikeType').addEventListener('change',()=>{const t=el('editBikeType').value;if(t==='XC Hardtail')el('eq_shock').value='Brak';else if(['XC Full Suspension','Downcountry','All Mountain','Enduro','Freeride','Downhill'].includes(t)&&el('eq_shock').value==='Brak')el('eq_shock').value='Powietrzny';updateBikeBanner();showIntervals();});
       document.getElementById('addBikeBtn').addEventListener('click', () => {
         draftBike={id:'bike-'+Date.now(),name:'',theme:'vitus',type:'XC Hardtail',electric:false,spec:'',hours:0,km:0,speed:14,services:[],history:[]};
         el('editBikeBtn').click();
@@ -1765,7 +1770,9 @@
         document.getElementById('editRegular').checked = !bike.electric;
         fillEquipment(bike);
         if(draftBike){el('eq_fork').value='Amortyzowany';el('eq_shock').value='Brak';showIntervals(true);}
+        updateBikeBanner();
         el('saveBikeNameOnly').hidden=!!draftBike;
+        el('saveBikeNameOnly').nextElementSibling.hidden=!!draftBike;
         photoSession++; pendingPhoto = bike.photo; photoBusy = false;
         el('editBikePhoto').disabled=false;
         el('removeBikePhoto').hidden=!pendingPhoto;
@@ -1853,7 +1860,6 @@
         const bike = draftBike || activeBike();
         if (photoBusy) return toast('Poczekaj na wczytanie zdjęcia');
         if (!el('editBikeName').value.trim()) return toast('Wpisz nazwę roweru');
-        if (templates().some(([k])=>!el('int_'+k).checkValidity()||!el('int_'+k).value)) return toast('Sprawdź interwały kontroli');
         const readOptionalNumber = (id, label, min, max = Infinity) => {
           const raw = document.getElementById(id).value.trim();
           if (raw === '') return { skip: true };
