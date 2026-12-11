@@ -1115,6 +1115,7 @@
       }
       const usageIntervals = {drive:20,brake:10,tire:10,bearings:50,pivot:30,motor:50};
       function migrateState(data) {
+        for (const bike of Object.values(data.bikes)) for (const svc of bike.services) if (svc.id==='cfg-milk' && /^Kontrola uszczelniacza(?: \(własny interwał\))?$/.test(svc.name)) svc.name=svc.name.replace('Kontrola uszczelniacza','Kontrola i uzupełnianie uszczelniacza');
         for (const bike of Object.values(data.bikes)) for (const svc of bike.services) if (svc.id==='cfg-drive') { if (svc.name==='Kontrola napędu' || svc.name==='Kontrola napędu (własny interwał)') svc.name=svc.name.replace('Kontrola napędu','Serwis napędu'); if (svc.customInterval==null && svc.source!=='Własny' && Number(svc.days)===14) svc.days=30; }
         for (const bike of Object.values(data.bikes)) bike.services = bike.services.filter(s => !['cfg-fork','cfg-shock'].includes(s.id));
         for(const bike of Object.values(data.bikes)) for(const svc of bike.services) { if(svc.source==='Producent' && svc.manual==='https://www.sram.com/en/service/manuals--documents/service-manuals') svc.source='Orientacyjny'; if(svc.source==='Producent' && svc.customInterval==null && /^(cfg-fork-|cfg-shock-)/.test(svc.id)) { const component=svc.id.startsWith('cfg-fork-')?bike.equipment?.fork?.model||'':bike.equipment?.shock?.model||''; if(/^(?:Öhlins|Ohlins|DVO|Marzocchi|SR Suntour|Manitou|Formula) /i.test(component)) svc.source='Orientacyjny'; } applyOhlinsInterval(svc,bike.equipment?.fork?.model,svc.id.slice(4)); applyMoreIntervals(svc,bike.equipment,svc.id.slice(4)); }
@@ -1318,6 +1319,17 @@
           };
         }
 
+        if (/^(?:cfg-)?milk(?:-|$)/.test(id) || /uszczelniacza|mleko|tubeless/i.test(svc.name || '')) {
+          return {summary:'Tubeless — kontrola ilości i stanu uszczelniacza',
+            steps:['Sprawdź bieżnik, boki opony, wentyl i szczelność obu kół.', 'Ustaw wentyl u góry i całkowicie spuść powietrze przed wykręceniem wkładu.', 'Sprawdź ilość płynnego uszczelniacza odpowiednim miernikiem lub strzykawką; jeśli preparat nie nadaje się do aplikacji przez wentyl, odchyl stopkę opony po spuszczeniu powietrza.', 'Uzupełnij zgodny uszczelniacz w ilości zalecanej przez jego producenta dla rozmiaru opony. Nie mieszaj preparatów bez potwierdzenia zgodności.', 'Jeśli mleko wyschło, usuń luźne pozostałości i osad utrudniający szczelność. Sprawdź taśmę obręczy i wentyl, jeśli występuje nieszczelność.', 'Zamontuj wkład wentyla i prawidłowo osadź stopkę. Napompuj oponę, nie przekraczając niższego z limitów opony i obręczy.', 'Obróć i przechyl koło, aby rozprowadzić płyn. Sprawdź osadzenie stopki i szczelność; ponownie sprawdź ciśnienie przed jazdą.'],
+            tools:['Pompka z manometrem, klucz do wkładu wentyla, zgodna strzykawka lub miernik.'],
+            materials:['Uszczelniacz zgodny z oponą i obręczą, czyściwo.'],
+            note:'30 dni to orientacyjny termin kontroli, nie obowiązkowej wymiany mleka. Temperatura, rodzaj preparatu i opony wpływają na wysychanie. Niektóre preparaty wymagają wlania bezpośrednio do opony. Stosuj instrukcję konkretnego uszczelniacza.'};
+        }
+        if (/^(?:cfg-)?tire(?:-|$)/.test(id)) {
+          const tubeless=bike.equipment?.tire?.type==='Tubeless';
+          return {summary:tubeless?'Kontrola opon bezdętkowych':'Kontrola opon i ciśnienia',steps:['Sprawdź bieżnik, boki opon i widoczne uszkodzenia obu kół.', 'Sprawdź osadzenie stopki na obręczy oraz stan wentyli.', 'Zmierz ciśnienie i dostosuj je do warunków jazdy w granicach dopuszczonych przez producentów opony i obręczy.', tubeless?'Sprawdź utratę ciśnienia i ślady wycieku mleka. Ilość uszczelniacza sprawdź w osobnej czynności Tubeless.':'W razie utraty ciśnienia sprawdź dętkę i wentyl.'],note:'Ciśnienie i stan opon sprawdzaj przed każdą jazdą. Nie jeździj na uszkodzonej oponie.'};
+        }
         if(id.startsWith('cfg-') && !/^cfg-(drive|brake)(?:-|$)/.test(id)) return {summary:'Orientacyjna kontrola – sprawdź instrukcję producenta',steps:['Sprawdź stan i działanie podzespołu zgodnie z instrukcją producenta.','W razie uszkodzenia lub nieprawidłowego działania nie używaj roweru do czasu usunięcia usterki.','Zapisz wykonaną kontrolę.']};
         const name = (svc.name || '').toLowerCase();
 
@@ -1430,18 +1442,6 @@
             materials:belt?['Środki czyszczące dopuszczone przez producenta.']:['Środek do czyszczenia napędu, smar lub wosk zgodny z typem łańcucha.'],
             note:'Instrukcja orientacyjna. Limity zużycia, momenty dokręcania i kompatybilność części sprawdź w dokumentacji dokładnego modelu. Po regulacji sprawdź działanie napędu w bezpiecznych warunkach.',
             links:driveLinks};
-        }
-
-        if (name.includes('mleko') || name.includes('tubeless')) {
-          return {
-            summary: 'Kontrola i uzupełnienie mleka uszczelniającego Tubeless',
-            steps: [
-              'Odkręć rdzeń zaworu lub lekko odchyl rant opony, aby sprawdzić ilość i stan płynnego mleka.',
-              'Usuń zaschnięte resztki mleka przy stopce opony i obrzeżu obręczy, jeśli przeszkadzają w szczelności.',
-              'Dolej świeże mleko uszczelniające przez zawór lub bezpośrednio do opony.',
-              'Napompuj koło, obróć nim, aby rozprowadzić mleko, i sprawdź brak syczenia.'
-            ]
-          };
         }
 
         if (name.includes('opony i dętki')) {
@@ -1566,6 +1566,7 @@
       }
       function serviceComponent(bike, svc) {
         const key = String(svc.id || '').replace(/^cfg-/, '').split('-')[0];
+        if (key==='milk') return 'Tubeless';
         if (!['fork','shock','motor','battery','drive','brake','post','tire'].includes(key)) return '';
         const item = bike.equipment?.[key];
         return String(item?.model || item?.type || '').trim();
@@ -2146,7 +2147,7 @@
         const e=readEquipment(), electric=el('editElectric').checked;
         const list=[['drive','Serwis napędu','drivetrain',30],['brake','Kontrola hamulców','brakes',14],['tire','Kontrola opon','drivetrain',14],['bearings','Kontrola łożysk i sterów','drivetrain',30]];
         if(e.shock.type!=='Brak') {list.push(['pivot','Kontrola luzów zawieszenia','suspension',30]);}
-        if(e.tire.type==='Tubeless') list.push(['milk','Kontrola uszczelniacza','drivetrain',30]);
+        if(e.tire.type==='Tubeless') list.push(['milk','Kontrola i uzupełnianie uszczelniacza','tires',30]);
         if(e.post.type==='Regulowana') list.push(['post','Kontrola sztycy regulowanej','suspension',30]);
         if(electric) list.push(['motor','Kontrola silnika','brakes',30],['battery','Kontrola baterii','brakes',30]);
         return list;
