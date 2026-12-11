@@ -923,8 +923,8 @@
         </div>
         <div>
           <label for="editBikeType">Rodzaj roweru</label><select id="editBikeType" style="width:100%"><option>XC Hardtail</option><option>XC Full Suspension</option><option>Downcountry</option><option>Trail</option><option>All Mountain</option><option>Enduro</option><option>Freeride</option><option>Downhill</option><option>Inny MTB</option></select><fieldset class="drive-choice"><legend>Rodzaj napędu</legend><div class="drive-options"><label><input type="radio" name="bikeDrive" id="editRegular" checked><span>Rower tradycyjny</span></label><label><input type="radio" name="bikeDrive" id="editElectric"><span>⚡ Rower elektryczny</span></label></div></fieldset><label for="editBikePhoto">Zdjęcie roweru</label>
-          <input type="file" id="editBikePhoto" accept="image/*" />
-          <div class="hint">Wybierz zdjęcie z telefonu. Zostanie zapisane lokalnie w aplikacji.</div>
+          <input type="file" id="editBikePhoto" accept="image/*" style="width:100%;color:inherit" />
+          <div class="hint">Wybierz zdjęcie z telefonu, a następnie kliknij Zapisz.</div>
           <button type="button" id="removeBikePhoto" class="btn-sm" style="margin-top:7px;">Usuń własne zdjęcie</button>
         </div>
         <div class="row-2">
@@ -935,12 +935,6 @@
           <div>
             <label for="editKm">Kilometry (km)</label>
             <input type="number" id="editKm" step="0.5" min="0" inputmode="decimal" />
-          </div>
-        </div>
-        <div>
-          <div>
-            <label for="editSpec">Specyfikacja</label>
-            <input type="text" id="editSpec" />
           </div>
         </div>
         <div id="equipmentFields"><h3>Wyposażenie i harmonogram</h3><p class="hint">Harmonogram dobierany automatycznie do wyposażenia. Terminy orientacyjne, nie zastępują instrukcji producenta. Liczenie od aktualnego przebiegu i dnia konfiguracji.</p><div style="margin:12px 0" ><label>Widelec</label><select id="eq_fork" style="width:100%"><option>Amortyzowany</option></select><input id="model_fork" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Damper</label><select id="eq_shock" style="width:100%"><option>Brak</option><option>Powietrzny</option><option>Sprężynowy</option></select><input id="model_shock" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Napęd</label><select id="eq_drive" style="width:100%"><option>Łańcuch</option><option>Pasek</option></select><input id="model_drive" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Hamulce</label><select id="eq_brake" style="width:100%"><option>Hydrauliczne</option><option>Mechaniczne</option><option>Szczękowe</option></select><input id="model_brake" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Opony</label><select id="eq_tire" style="width:100%"><option>Dętki</option><option>Tubeless</option></select><input id="model_tire" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Sztyca</label><select id="eq_post" style="width:100%"><option>Klasyczna</option><option>Regulowana</option></select><input id="model_post" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Silnik</label><input id="model_motor" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Bateria</label><input id="model_battery" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div id="intervalFields"></div></div><div style="display:flex; justify-content:flex-end; gap:8px;">
@@ -1052,7 +1046,7 @@
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch {}
+        } catch { toast('Nie udało się zapisać danych – sprawdź wolne miejsce w pamięci przeglądarki'); }
       }
 
       function toast(msg) {
@@ -1260,7 +1254,7 @@
         document.getElementById('bikeContent').hidden = !bike;
         document.getElementById('editBikeBtn').hidden = !bike;
         if (!bike) { document.getElementById('activeSpecLine').textContent = 'Twój garaż'; document.getElementById('bikeTabs').innerHTML = ''; return; }
-        document.getElementById('activeSpecLine').textContent = (bike.electric ? 'E-' : '') + (bike.type || 'Inny') + ' • ' + bike.spec;
+        document.getElementById('activeSpecLine').textContent = (bike.electric ? 'E-' : '') + (bike.type || 'Inny');
         document.getElementById('serviceHeading').textContent = `Terminy • ${bike.name}`;
         document.getElementById('rideHeading').textContent = `Nowa jazda • ${bike.name}`;
 
@@ -1673,6 +1667,7 @@
 
       const bikeModal = document.getElementById('bikeModal');
       let draftBike = null;
+      let pendingPhoto, photoBusy = false, photoSession = 0;
       const eqKeys = ["fork", "shock", "drive", "brake", "tire", "post", "motor", "battery"];
       const el = id => document.getElementById(id);
       function readEquipment(){return Object.fromEntries(eqKeys.map(k=>[k,{type:el('eq_'+k)?.value||'',model:el('model_'+k).value.trim()}]));}
@@ -1720,24 +1715,24 @@
         document.getElementById('editBikeThumb').src = getBikeImage(bike);
         document.getElementById('editBikeThumb').alt = bike.name;
         document.getElementById('editBikeBannerName').textContent = bike.name;
-        document.getElementById('editBikeBannerSpec').textContent = bike.spec;
+        document.getElementById('editBikeBannerSpec').textContent = (bike.electric ? 'E-' : '') + (bike.type || 'MTB');
         document.getElementById('editBikeName').value = bike.name;
         document.getElementById('editBikePhoto').value = '';
         document.getElementById('editHours').value = Number(bike.hours).toFixed(1);
         document.getElementById('editKm').value = Number(bike.km).toFixed(1);
 
-        document.getElementById('editSpec').value = bike.spec;
         const typeSelect=el('editBikeType'); const oldType=bike.type||'Inny MTB'; if(![...typeSelect.options].some(o=>o.value===oldType)) typeSelect.add(new Option(oldType+' (dotychczasowy)',oldType)); typeSelect.value=oldType;
         document.getElementById('editElectric').checked = !!bike.electric;
         document.getElementById('editRegular').checked = !bike.electric;
         fillEquipment(bike);
         if(draftBike){el('eq_fork').value='Amortyzowany';el('eq_shock').value='Brak';showIntervals(true);}
         el('saveBikeNameOnly').hidden=!!draftBike;
-        el('editBikePhoto').disabled=!!draftBike;
-        el('removeBikePhoto').hidden=!!draftBike;
+        photoSession++; pendingPhoto = bike.photo; photoBusy = false;
+        el('editBikePhoto').disabled=false;
+        el('removeBikePhoto').hidden=!pendingPhoto;
         bikeModal.classList.add('open');
       });
-      function closeBikeModal() { draftBike=null; bikeModal.classList.remove('open'); }
+      function closeBikeModal() { photoSession++; photoBusy=false; pendingPhoto=undefined; draftBike=null; bikeModal.classList.remove('open'); }
       document.getElementById('closeBikeModal').addEventListener('click', closeBikeModal);
       document.getElementById('cancelBikeModal').addEventListener('click', closeBikeModal);
 
@@ -1749,6 +1744,7 @@
           document.getElementById('editBikeName').focus();
           return;
         }
+        if (photoBusy) return toast('Poczekaj na wczytanie zdjęcia');
         bike.name = name.slice(0, 40);
         saveState();
         closeBikeModal();
@@ -1772,14 +1768,14 @@
             const img = new Image();
             img.onerror = () => reject(new Error('Nie udało się otworzyć zdjęcia.'));
             img.onload = () => {
-              const maxSide = 1100;
+              const maxSide = 800;
               const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
               const canvas = document.createElement('canvas');
               canvas.width = Math.max(1, Math.round(img.width * scale));
               canvas.height = Math.max(1, Math.round(img.height * scale));
               const ctx = canvas.getContext('2d');
               ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-              resolve(canvas.toDataURL('image/jpeg', 0.82));
+              resolve(canvas.toDataURL('image/jpeg', 0.75));
             };
             img.src = reader.result;
           };
@@ -1790,30 +1786,33 @@
       document.getElementById('editBikePhoto').addEventListener('change', async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+        const session = ++photoSession;
+        photoBusy = true;
         try {
-          const bike = activeBike();
-          bike.photo = await resizeBikePhoto(file);
-          document.getElementById('editBikeThumb').src = bike.photo;
-          saveState();
-          render();
-          toast('Zapisano nowe zdjęcie roweru');
+          const photo = await resizeBikePhoto(file);
+          if (session !== photoSession) return;
+          pendingPhoto = photo;
+          el('editBikeThumb').src = photo;
+          el('removeBikePhoto').hidden = false;
+          toast('Zdjęcie gotowe – kliknij Zapisz');
         } catch (err) {
-          toast(err.message || 'Nie udało się zapisać zdjęcia');
+          if (session === photoSession) toast(err.message || 'Nie udało się odczytać zdjęcia');
+        } finally {
+          if (session === photoSession) photoBusy = false;
         }
       });
 
-      document.getElementById('removeBikePhoto').addEventListener('click', () => {
-        const bike = activeBike();
-        delete bike.photo;
-        document.getElementById('editBikeThumb').src = getBikeImage(bike);
-        saveState();
-        render();
-        toast('Przywrócono domyślne zdjęcie');
+      el('removeBikePhoto').addEventListener('click', () => {
+        photoSession++; photoBusy = false; pendingPhoto = undefined;
+        el('editBikePhoto').value = '';
+        el('editBikeThumb').src = getBikeImage({});
+        el('removeBikePhoto').hidden = true;
       });
 
       document.getElementById('bikeModalForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const bike = draftBike || activeBike();
+        if (photoBusy) return toast('Poczekaj na wczytanie zdjęcia');
         if (!el('editBikeName').value.trim()) return toast('Wpisz nazwę roweru');
         if (templates().some(([k])=>!el('int_'+k).checkValidity()||!el('int_'+k).value)) return toast('Sprawdź interwały kontroli');
         const readOptionalNumber = (id, label, min, max = Infinity) => {
@@ -1832,14 +1831,13 @@
 
         // Aktualizuj wyłącznie pola, które użytkownik wypełnił.
         const name = document.getElementById('editBikeName').value.trim();
-        const spec = document.getElementById('editSpec').value.trim();
         if (name) bike.name = name.slice(0, 40);
         if (!hours.skip) bike.hours = Number(hours.value.toFixed(1));
         if (!km.skip) bike.km = Number(km.value.toFixed(1));
 
-        if (spec) bike.spec = spec;
         bike.type = document.getElementById("editBikeType").value;
         bike.electric = document.getElementById("editElectric").checked;
+        if (pendingPhoto) bike.photo = pendingPhoto; else delete bike.photo;
         bike.equipment=readEquipment();
         const previous=bike.services;
         bike.services=[...previous.filter(s=>!s.id.startsWith('cfg-')), ...automaticTemplates().map(({k,name,cat,days,hours})=>{const old=previous.find(s=>s.id==='cfg-'+k);return {...(old||{lastDate:today(),lastHours:bike.hours}),id:'cfg-'+k,name,cat,days,hours};})];
