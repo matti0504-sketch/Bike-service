@@ -1352,7 +1352,7 @@
                 <h3 class="svc-name">${esc(s.name)}</h3>
                 <span class="svc-badge ${e.status}">${esc(e.badge)}</span>
               </div>
-              <p class="svc-hint">${categoryLabel} · ${esc(g.summary)}</p>
+              <p class="svc-hint">${categoryLabel} · ${esc(s.source||"Orientacyjny")} · ${esc(g.summary)}</p>
               <div class="bar" aria-label="Wykorzystanie interwału"><i class="${e.status}" style="width:${e.pct.toFixed(1)}%"></i></div>
               <div class="svc-bottom">
                 <span class="mono">${esc(e.meta)} · kliknij, aby zobaczyć instrukcję</span>
@@ -1587,7 +1587,7 @@
         currentGuideServiceId = svc.id;
 
         document.getElementById('guideTitle').textContent = svc.name;
-        document.getElementById('guideMeta').innerHTML = `<strong>${esc(bike.name)}</strong> • ${esc(ev.badge)} (${esc(ev.meta)})<br/>${esc(g.summary)}`;
+        document.getElementById('guideMeta').innerHTML = `<strong>${esc(bike.name)}</strong> • ${esc(ev.badge)} (${esc(ev.meta)})<br/>${esc(g.summary)}${svc.manual===manufacturerManual?`<br/><a href="${manufacturerManual}" target="_blank" rel="noopener">Oficjalna instrukcja SRAM</a>`:""}`;
         const detailBox = document.getElementById('guideDetails');
         const detailSection = (title, items) => items && items.length ? `<div class="guide-meta"><strong>${title}</strong><ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:5px;">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div>` : '';
         detailBox.innerHTML = detailSection('Materiały i środki smarne', g.materials) + detailSection('Narzędzia', g.tools) + (g.note ? `<div class="guide-meta" style="border-color:var(--warn-border);background:var(--warn-soft);"><strong>Ważne</strong><br/>${esc(g.note)}</div>` : '');
@@ -1717,20 +1717,34 @@
         if(electric) list.push(['motor','Kontrola silnika','brakes',30],['battery','Kontrola baterii','brakes',30]);
         return list;
       }
+      const manufacturerManual = 'https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/front-suspension/2023-zeb-lyrik-pike-service-manual.pdf';
+      function verifiedFork(model){
+        // Match only explicit model years covered by the reviewed generation.
+        return /^RockShox (ZEB|Lyrik|Pike)\s/i.test(model) && /\b(2023|2024|2025)\b/.test(model) && !/Flight Attendant|\b202[0127-9]\b/i.test(model);
+      }
       function automaticTemplates(){
         const e=readEquipment();
         const list=templates().map(([k,name,cat,days])=>({k,name,cat,days}));
         const add=(k,name,hours)=>list.push({k,name,cat:'suspension',hours});
         if(e.fork.type==='Amortyzowany'){add('fork-small','Mały serwis widelca (orientacyjny)',50);add('fork-full','Pełny serwis widelca (orientacyjny)',200);}
         if(e.shock.type!=='Brak'){if(e.shock.type==='Powietrzny')add('shock-small','Kontrola komory powietrznej dampera (orientacyjna)',50);add('shock-full','Pełny serwis dampera (orientacyjny)',200);}
+        if(verifiedFork(e.fork.model)) for(const t of list) if(['fork-small','fork-full'].includes(t.k)) {t.name=t.name.replace(' (orientacyjny)','');t.source='Producent';t.manual=manufacturerManual;}
         return list;
       }
-      function showIntervals(){
+      let intervalDraft = {};
+      function showIntervals(reset=false){
+        const box=el('intervalFields');
+        const opened=box.querySelector('details')?.open || false;
+        if(reset){intervalDraft={}; for(const svc of (draftBike||activeBike())?.services||[]) if(svc.customInterval!=null) intervalDraft[svc.id.slice(4)]=svc.customInterval;}
+        else box.querySelectorAll('[data-interval]').forEach(input=>{intervalDraft[input.dataset.interval]=input.value===input.dataset.default?'':input.value;});
         el('catalog_post').style.display=el('eq_post').value==='Regulowana'?'grid':'none';
         el('catalog_shock').style.display=el('eq_shock').value==='Brak'?'none':'';
         document.querySelectorAll('.electricEquipment').forEach(x=>x.hidden=!el('editElectric').checked);
-        el('intervalFields').innerHTML='<details><summary>Automatyczny harmonogram – podgląd</summary><p class="hint">Interwały orientacyjne; sprawdź instrukcję konkretnego modelu.</p>'+automaticTemplates().map(t=>`<div style="padding:6px 0">${t.name} · co ${t.hours ? t.hours+' h' : t.days+' dni'}</div>`).join('')+'</details>';
+        box.innerHTML='<details open><summary>Automatyczny harmonogram – edycja interwałów</summary><p class="hint">Zmień wartości bezpośrednio poniżej. Puste pole przywraca interwał automatyczny. Wpisz rocznik modelowy widelca, aby dopasować dokumentację.</p>'+automaticTemplates().map(t=>`<div style="padding:12px 0;border-bottom:1px solid #29333d"><label for="interval-${t.k}">${t.name}</label><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><input style="width:110px;min-width:0" id="interval-${t.k}" data-interval="${t.k}" data-default="${t.hours??t.days}" type="number" min="1" step="1" inputmode="numeric" /><span>${t.hours?'h':'dni'}</span><button type="button" class="btn" data-reset="${t.k}" style="margin-left:auto">Przywróć</button></div><div class="hint">${t.source||'Orientacyjnie'}: ${t.hours??t.days} ${t.hours?'h':'dni'}${t.manual?' · <a href="'+t.manual+'" target="_blank" rel="noopener">Instrukcja producenta</a>':''}</div></div>`).join('')+'</details>';
+        box.querySelectorAll('[data-interval]').forEach(input=>{input.value=intervalDraft[input.dataset.interval]||input.dataset.default;});
+        box.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',()=>{const input=el('interval-'+btn.dataset.reset);input.value=input.dataset.default;intervalDraft[btn.dataset.reset]=input.value;}));
       }
+      for(const k of ['fork','shock']) for(const prefix of ['brand_','family_','detail_','model_']) el(prefix+k).addEventListener(prefix==='detail_'||prefix==='model_'?'input':'change',()=>showIntervals());
       function fillEquipment(bike){
         for(const o of [...el('eq_fork').options]) if(o.value!=='Amortyzowany') o.remove();
         if(draftBike) for(const o of [...el('editBikeType').options]) if(o.text.includes('(dotychczasowy)')) o.remove();
@@ -1874,6 +1888,7 @@
         const km = readOptionalNumber('editKm', 'Kilometry', 0);
         if (hours.error || km.error) return;
 
+        for(const input of el('intervalFields').querySelectorAll('[data-interval]')) { if(input.value!=='' && (!Number.isInteger(Number(input.value)) || Number(input.value)<1)){ input.closest('details').open=true; input.focus(); return toast('Interwał musi być dodatnią liczbą całkowitą'); } }
         // Aktualizuj wyłącznie pola, które użytkownik wypełnił.
         const name = document.getElementById('editBikeName').value.trim();
         if (name) bike.name = name.slice(0, 40);
@@ -1885,7 +1900,7 @@
         if (pendingPhoto) bike.photo = pendingPhoto; else delete bike.photo;
         bike.equipment=readEquipment();
         const previous=bike.services;
-        bike.services=[...previous.filter(s=>!s.id.startsWith('cfg-')), ...automaticTemplates().map(({k,name,cat,days,hours})=>{const old=previous.find(s=>s.id==='cfg-'+k);return {...(old||{lastDate:today(),lastHours:bike.hours}),id:'cfg-'+k,name,cat,days,hours};})];
+        bike.services=[...previous.filter(s=>!s.id.startsWith('cfg-')), ...automaticTemplates().map(({k,name,cat,days,hours,source,manual})=>{const old=previous.find(s=>s.id==='cfg-'+k);const raw=el('interval-'+k).value;const customInterval=raw===''||Number(raw)===(hours??days)?null:Number(raw);if(customInterval!==null){if(hours!=null) hours=customInterval;else days=customInterval;name=name.replace(/ \(orientacyjn[ya]\)/g,'')+' (własny interwał)';}return {...(old||{lastDate:today(),lastHours:bike.hours}),id:'cfg-'+k,name,cat,days,hours,customInterval,source:customInterval!==null?'Własny':source||'Orientacyjny',manual:manual||null};})];
         if(draftBike){state.bikes[bike.id]=bike;state.activeBike=bike.id;}
 
         saveState();
