@@ -706,7 +706,13 @@
 #replacementCostFields fieldset textarea {display:block;min-height:84px;height:auto;resize:vertical;}
 #replacementCostFields fieldset input, #replacementCostFields fieldset select {min-height:44px;width:100%;}
 .replacement-mode .modal-box {overflow-y:auto;}
-</style>
+
+    .svc-tire-group { cursor:default; }
+    .svc-tire-group:hover { background:var(--surface-2); }
+    .svc-tire-group .svc-group-title { font-size:17px; margin-bottom:8px; }
+    .svc-tire-group > .svc-row { border:0; border-top:1px solid var(--border); border-radius:0; padding:12px 0; background:transparent; }
+    .svc-tire-group > .svc-row:last-child { padding-bottom:0; }
+    </style>
 </head>
 <body>
   <div class="wrap">
@@ -1157,7 +1163,7 @@
 
       function getServiceGuide(svc, bike) {
         const id = svc.id || '';
-        if (/^(?:cfg-)?battery(?:-|$)/.test(id) || /bateri/i.test(svc.name || '')) {
+        if (/^(?:cfg-)?battery(?:-|$)/.test(id) || (!id.startsWith('cfg-') && /bateri/i.test(svc.name || ''))) {
           const model = String(bike.equipment?.battery?.model || '');
           const brands = [
             [/^Shimano\b/i,'https://si.shimano.com/'],
@@ -1319,7 +1325,7 @@
           };
         }
 
-        if (/^(?:cfg-)?milk(?:-|$)/.test(id) || /uszczelniacza|mleko|tubeless/i.test(svc.name || '')) {
+        if (/^(?:cfg-)?milk(?:-|$)/.test(id) || (!id.startsWith('cfg-') && /uszczelniacza|mleko|tubeless/i.test(svc.name || ''))) {
           return {summary:'Tubeless — kontrola ilości i stanu uszczelniacza',
             steps:['Sprawdź bieżnik, boki opony, wentyl i szczelność obu kół.', 'Ustaw wentyl u góry i całkowicie spuść powietrze przed wykręceniem wkładu.', 'Sprawdź ilość płynnego uszczelniacza odpowiednim miernikiem lub strzykawką; jeśli preparat nie nadaje się do aplikacji przez wentyl, odchyl stopkę opony po spuszczeniu powietrza.', 'Uzupełnij zgodny uszczelniacz w ilości zalecanej przez jego producenta dla rozmiaru opony. Nie mieszaj preparatów bez potwierdzenia zgodności.', 'Jeśli mleko wyschło, usuń luźne pozostałości i osad utrudniający szczelność. Sprawdź taśmę obręczy i wentyl, jeśli występuje nieszczelność.', 'Zamontuj wkład wentyla i prawidłowo osadź stopkę. Napompuj oponę, nie przekraczając niższego z limitów opony i obręczy.', 'Obróć i przechyl koło, aby rozprowadzić płyn. Sprawdź osadzenie stopki i szczelność; ponownie sprawdź ciśnienie przed jazdą.'],
             tools:['Pompka z manometrem, klucz do wkładu wentyla, zgodna strzykawka lub miernik.'],
@@ -1329,6 +1335,18 @@
         if (/^(?:cfg-)?tire(?:-|$)/.test(id)) {
           const tubeless=bike.equipment?.tire?.type==='Tubeless';
           return {summary:tubeless?'Kontrola opon bezdętkowych':'Kontrola opon i ciśnienia',steps:['Sprawdź bieżnik, boki opon i widoczne uszkodzenia obu kół.', 'Sprawdź osadzenie stopki na obręczy oraz stan wentyli.', 'Zmierz ciśnienie i dostosuj je do warunków jazdy w granicach dopuszczonych przez producentów opony i obręczy.', tubeless?'Sprawdź utratę ciśnienia i ślady wycieku mleka. Ilość uszczelniacza sprawdź w osobnej czynności Tubeless.':'W razie utraty ciśnienia sprawdź dętkę i wentyl.'],note:'Ciśnienie i stan opon sprawdzaj przed każdą jazdą. Nie jeździj na uszkodzonej oponie.'};
+        }
+        if (/^(?:cfg-)?pivot(?:-|$)/.test(id)) {
+          return {summary:'Kontrola wahacza, punktów obrotu i mocowań dampera',
+            tools:['Miękkie czyściwo; pomoc drugiej osoby; klucz dynamometryczny tylko do mocowań z ustalonym momentem producenta ramy.'],
+            steps:['Oczyść okolice zawiasów i mocowań dampera. Obejrzyj ramę, wahacz i łączniki pod kątem pęknięć, odkształceń i śladów ocierania.', 'Ustabilizuj rower, sprawdź osadzenie osi tylnego koła. Chwyć wahacz blisko osi i delikatnie poruszaj nim na boki względem ramy. Odróżnij luz piasty od ruchu wahacza.', 'Przy odciążonym tylnym kole delikatnie unoś i opuszczaj wahacz. Obserwuj kolejno każdy punkt obrotu oraz oba mocowania dampera; szukaj stuków i ruchu poprzecznego.', 'Powoli ugnij zawieszenie, trzymając palce z dala od ruchomych połączeń. Sprawdź płynność pracy, nietypowe opory i odgłosy.', 'Sprawdź widoczne śruby i osie zawieszenia. Dokręcaj wyłącznie zgodnie z procedurą i momentem producenta ramy; nie kasuj luzu łożyska przez nadmierne dokręcanie.', 'W razie luzu ustal jego źródło: piasta, łożysko zawiasu, tuleja lub mocowanie dampera. Zleć naprawę, jeśli nie masz odpowiednich narzędzi.'],
+            note:'Nie demontuj dampera ani osi zawieszenia podczas zwykłej kontroli. Nie jedź z wyczuwalnym luzem konstrukcyjnym, pęknięciem lub poluzowanym mocowaniem. Dokumentację dobierz do modelu i rocznika ramy.'};
+        }
+        if (/^(?:cfg-)?bearings(?:-|$)/.test(id)) {
+          return {summary:'Kontrola sterów, piast i łożysk korb',
+            tools:['Stojak lub pomoc drugiej osoby; miękkie czyściwo.'],
+            steps:['Zaciśnij przedni hamulec i delikatnie kołysz rowerem przód–tył. Przyłóż palce do połączenia sterów z ramą, aby wykryć ruch; odróżnij luz sterów od ruchu klocków i widelca.', 'Unieś przednie koło i powoli obracaj kierownicą. Sprawdź opory, zacięcia i wyczuwalne przeskoki; uwzględnij opór przewodów.', 'Sprawdź prawidłowe osadzenie obu osi kół. Przy uniesionym kole poruszaj obręczą na boki względem widelca lub wahacza, a następnie obróć koło i nasłuchuj szorstkiej pracy.', 'Chwyć korby i delikatnie poruszaj nimi poprzecznie względem ramy. Sprawdź, czy luz pochodzi z pedału, mocowania korby, suportu lub osi silnika.', 'Powoli obróć korby i oceń płynność pracy; opór napędu może utrudniać ocenę. W e-bike wyłącz wspomaganie i nie otwieraj silnika.', 'Jeśli wykryjesz luz, zacięcia lub hałas, ustal źródło i usuń usterkę według dokumentacji danego podzespołu.'],
+            note:'Nie dokręcaj sterów, piast ani suportu na wyczucie. Nie wprowadzaj smaru do zamkniętych łożysk bez właściwej procedury. Przed jazdą usuń luzy i nieprawidłowości wpływające na bezpieczeństwo.'};
         }
         if(id.startsWith('cfg-') && !/^cfg-(drive|brake)(?:-|$)/.test(id)) return {summary:'Orientacyjna kontrola – sprawdź instrukcję producenta',steps:['Sprawdź stan i działanie podzespołu zgodnie z instrukcją producenta.','W razie uszkodzenia lub nieprawidłowego działania nie używaj roweru do czasu usunięcia usterki.','Zapisz wykonaną kontrolę.']};
         const name = (svc.name || '').toLowerCase();
@@ -1666,7 +1684,7 @@
         if (!filtered.length) {
           svcListEl.innerHTML = `<div class="empty">Brak pozycji dla wybranego filtra.</div>`;
         } else {
-          svcListEl.innerHTML = filtered.map(({ s, e }) => {
+          const renderServiceRow = ({ s, e }) => {
             const g = getServiceGuide(s, bike);
             const categoryLabel = servicePresentation(s, bike)[1];
             return `
@@ -1687,6 +1705,17 @@
               </div>
             </div>
           `;
+          };
+          const isTireService = ({s}) => /^(?:cfg-)?(?:tire|milk)(?:-|$)/.test(s.id);
+          const tireRows = filtered.filter(isTireService);
+          const hasTubeless = evals.some(({s}) => /^(?:cfg-)?milk(?:-|$)/.test(s.id));
+          let tiresRendered = false;
+          svcListEl.innerHTML = filtered.map(item => {
+            if (!isTireService(item)) return renderServiceRow(item);
+            if (tiresRendered) return '';
+            tiresRendered = true;
+            const status = tireRows.some(x=>x.e.status==='danger')?'danger':tireRows.some(x=>x.e.status==='warn')?'warn':'ok';
+            return `<div class="svc-row svc-tire-group ${status}"><h3 class="svc-name svc-group-title">${hasTubeless?'Opony i Tubeless':'Opony'}</h3>${tireRows.map(renderServiceRow).join('')}</div>`;
           }).join('');
 
           svcListEl.querySelectorAll('[data-guide]').forEach((row) => {
