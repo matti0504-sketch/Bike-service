@@ -783,6 +783,22 @@
  #bikeModal:not(.replacement-mode) #bikeModalForm > div:not(:last-child) { padding:10px; }
  #bikeModal:not(.replacement-mode) #bikeModalForm .bike-hero-banner { padding:8px; }
 }
+
+/* v84: compact service cards */
+.svc-row {padding:12px; border-left-width:4px; background:linear-gradient(125deg,#1b2532,var(--surface-2));}
+.svc-top {flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap;}
+.svc-heading {display:flex;align-items:center;gap:9px;flex:1 1 155px;min-width:0;}
+.svc-icon {display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:rgba(255,147,46,.10);color:#ff932e;}
+.svc-icon svg {width:23px;height:23px;}
+.svc-name {font-size:14px;line-height:1.3;}
+.svc-component {color:#ff932e;font-size:13px;font-weight:600;margin-top:5px;overflow-wrap:anywhere;}
+.svc-hint {font-size:12px;line-height:1.4;margin:5px 0 0;}
+.svc-row .bar {height:7px;margin:9px 0 6px;}
+.svc-bottom {display:flex;flex-wrap:wrap;gap:7px;}
+.svc-bottom .mono {width:100%;font-size:12px;}
+.svc-actions {display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px;}
+.svc-actions button {min-height:44px;width:100%;margin:0;}
+.svc-tire-group > .svc-row {background:transparent;padding:10px 0;}
 </style>
 </head>
 <body>
@@ -1067,7 +1083,7 @@
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button><button type="button" id="editBikeBtn" class="btn-sm">Edytuj rower</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>83.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>84.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
@@ -1624,6 +1640,11 @@
         return state.bikes[state.activeBike] || null;
       }
 
+      function serviceIcon(s) {
+        const key = String(s.id || '').replace(/^cfg-/, '').split('-')[0];
+        const paths = {"drive": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2\"/>", "brake": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 5v2m7 5h-2m-5 7v-2m-7-5h2\"/>", "tire": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><path d=\"M12 3v3m0 12v3M3 12h3m12 0h3\"/>", "milk": "<path d=\"M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z\"/>", "bearings": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 5v1m0 12v1M5 12h1m12 0h1\"/>", "pivot": "<circle cx=\"5\" cy=\"5\" r=\"3\"/><circle cx=\"19\" cy=\"19\" r=\"3\"/><path d=\"m7 7 10 10M5 8v11h11\"/>", "fork": "<path d=\"M8 2v8m8-8v8M6 10h4v12H6zM14 10h4v12h-4zM8 6h8\"/>", "shock": "<path d=\"M12 2v3m0 14v3M8 5h8v14H8zM8 8l8 3-8 3 8 3\"/>", "post": "<path d=\"M5 3h14M12 3v8M9 11h6v11H9z\"/>", "motor": "<path d=\"m13 2-9 12h7l-1 8 10-12h-8z\"/>", "battery": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 2h6m-3 6-3 5h5l-2 5\"/>"};
+        return `<span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths[key] || paths.drive}</svg></span>`;
+      }
       function servicePresentation(svc, bike) {
         const key = String(svc.id || '').replace(/^cfg-/, '').split('-')[0];
         const entries = {
@@ -1752,10 +1773,10 @@
             return `
             <div class="svc-row ${e.status}" data-guide="${s.id}">
               <div class="svc-top">
-                <h3 class="svc-name">${esc(s.name)}</h3>
+                <div class="svc-heading">${serviceIcon(s)}<h3 class="svc-name">${esc(s.name)}</h3></div>
                 <span class="svc-badge ${e.status}">${esc(e.badge)}</span>
               </div>
-              ${serviceComponent(bike, s) ? `<div style="color:#ff932e;font-size:13px;font-weight:600;margin-top:6px;overflow-wrap:anywhere">${esc(serviceComponent(bike, s))}</div>` : ""}
+              ${serviceComponent(bike, s) ? `<div class="svc-component">${esc(serviceComponent(bike, s))}</div>` : ""}
               <p class="svc-hint">${categoryLabel} · ${esc(s.source||"Orientacyjny")} · ${esc(g.summary)}</p>
               <div class="bar" aria-label="Wykorzystanie interwału"><i class="${e.status}" style="width:${e.pct.toFixed(1)}%"></i></div>
               <div class="svc-bottom">
