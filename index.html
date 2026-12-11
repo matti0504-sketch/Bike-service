@@ -880,6 +880,14 @@
 #bikeTabs .bike-tile-wrap .bike-tab-body {padding-bottom:68px;}
 #bikeTabs .tile-edit:not(.tile-monitor) {bottom:43px;}
 #bikeTabs .tile-monitor {bottom:8px;max-width:54%;white-space:normal;line-height:1.15;}
+
+.wrap {padding-bottom:calc(104px + env(safe-area-inset-bottom));}
+.view-nav {position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:min(100%,720px); box-sizing:border-box; z-index:30; margin:0; padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left)); border:1px solid #344150; border-radius:15px 15px 0 0; display:flex; gap:3px;}
+.view-nav .view-btn {flex:1 1 0; min-height:58px; white-space:normal; text-align:center; font-size:11px;}
+.screen-bike-name {color:#ff9b45; font-weight:700; padding:10px 12px; margin-bottom:12px; border:1px solid #394553; border-radius:12px; background:#192430; overflow-wrap:anywhere;}
+body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([data-screen="garage"]) #addBikeBtn, body[data-screen]:not([data-screen="garage"]) #statusStrip, body[data-screen]:not([data-screen="garage"]) #replaceComponentBtn {display:none!important;}
+[hidden].screen-bike-name {display:none!important;}
+@media(max-width:360px){.view-nav .view-btn{font-size:10px; padding:6px 1px;}}
 </style>
 </head>
 <body>
@@ -906,13 +914,15 @@
 
 
     <nav class="view-nav" aria-label="Widoki aplikacji">
-      <button type="button" class="view-btn active" data-view="service"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/></svg><span>Serwis</span></button>
+<button type="button" class="view-btn active" data-view="garage" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></svg><span>Garaż</span></button>
+      <button type="button" class="view-btn" data-view="service"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/></svg><span>Serwis</span></button>
       <button type="button" class="view-btn" data-view="ride"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="m5 17 5-9 5 9H5m10 0 4-9h-4M8 8h4"/></svg><span>Dodaj jazdę</span></button>
       <button type="button" class="view-btn" data-view="history"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 6.7M3 4v8h8M12 7v5l4 2"/></svg><span>Historia</span></button>
       <button type="button" class="view-btn" data-view="costs"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 8V6l14-3v2M21 11h-6a2 2 0 0 0 0 4h6"/></svg><span>Koszty</span></button>
     </nav>
 
-    <section class="view-section active" id="view-service">
+    <div id="screenBikeName" class="screen-bike-name" hidden></div>
+<section class="view-section" id="view-service">
       <div class="card">
         <div class="card-head">
           <h2 class="card-title display" id="serviceHeading">Terminy</h2>
@@ -1172,7 +1182,7 @@
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>97.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>98.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
@@ -1793,6 +1803,7 @@
         document.getElementById('bikeTabs').hidden = !bike;
         document.getElementById('bikeContent').hidden = !bike;
         document.getElementById('editBikeBtn').hidden = !bike;
+        navigateScreen(document.body.dataset.screen || 'garage',false);
         if (!bike) { document.getElementById('activeSpecLine').textContent = 'Twój garaż'; document.getElementById('bikeTabs').innerHTML = ''; return; }
         document.getElementById('activeSpecLine').textContent = (bike.electric ? 'E-' : '') + (bike.type || 'Inny');
         document.getElementById('serviceHeading').textContent = `Terminy • ${bike.name}`;
@@ -2087,15 +2098,23 @@
         toast('Usunięto przejazd i zaktualizowano liczniki');
       }
 
-      document.querySelectorAll('.view-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const v = btn.getAttribute('data-view');
-          document.querySelectorAll('.view-btn').forEach((b) => b.classList.toggle('active', b === btn));
-          document.querySelectorAll('.view-section').forEach((sec) => {
-            sec.classList.toggle('active', sec.id === `view-${v}`);
-          });
+      function navigateScreen(view, scroll = true) {
+        const bike = activeBike();
+        if (!bike || !['garage','service','ride','history','costs'].includes(view)) view = 'garage';
+        document.body.dataset.screen = view;
+        document.querySelectorAll('.view-btn').forEach(btn => {
+          const active = btn.dataset.view === view;
+          btn.classList.toggle('active', active);
+          if (active) btn.setAttribute('aria-current','page'); else btn.removeAttribute('aria-current');
         });
-      });
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.toggle('active',sec.id === 'view-' + view));
+        const label = document.getElementById('screenBikeName');
+        label.hidden = view === 'garage' || !bike;
+        label.textContent = bike ? 'Wybrany rower: ' + bike.name : '';
+        if (scroll) window.scrollTo(0,0);
+      }
+      document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => navigateScreen(btn.dataset.view)));
+      navigateScreen('garage',false);
 
       document.getElementById('serviceFilter').addEventListener('change', render);
       document.getElementById('historySearch').addEventListener('input', renderHistory);
@@ -2179,6 +2198,7 @@
         updateRideEstimate();
         document.getElementById('rideNote').value = '';
         render();
+        navigateScreen('garage');
         toast(`+${km} km (+${h.toFixed(1)} h)`);
       });
 
