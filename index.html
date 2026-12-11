@@ -901,6 +901,17 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
 .screen-bike-name {display:flex;align-items:center;gap:10px;}
 .screen-bike-name label {flex:0 0 auto;font-size:13px;margin:0;}
 .screen-bike-name select {flex:1;min-width:0;width:100%;margin:0;color:#ff9b45;font-weight:700;}
+
+/* v102: larger garage cards, without changing other screens */
+#bikeTabs .bike-tab {min-height:184px;padding:9px;gap:12px;}
+#bikeTabs .bike-tab-thumb {width:47%;height:auto;aspect-ratio:1/1;}
+#bikeTabs .bike-tab-name {font-size:clamp(19px,5.2vw,25px);}
+#bikeTabs .bike-tab-meta span {font-size:15px;padding:9px 3px;}
+#bikeTabs .bike-tile-wrap .bike-tab-body {padding-bottom:76px;}
+#bikeTabs .tile-edit {width:calc(53% - 23px);max-width:none;min-height:34px;padding:4px 5px;text-align:center;}
+#bikeTabs .tile-edit:not(.tile-monitor) {bottom:46px;}
+#bikeTabs .tile-monitor {bottom:8px;max-width:none;}
+@media(max-width:360px){#bikeTabs .bike-tab{gap:8px;padding:8px;}#bikeTabs .bike-tab-thumb{width:44%;}#bikeTabs .tile-edit{width:calc(56% - 20px);font-size:11px;}#bikeTabs .bike-tab-meta span{font-size:13px;}}
 </style>
 </head>
 <body>
@@ -1195,7 +1206,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>101.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>102.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
