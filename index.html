@@ -1206,7 +1206,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>103.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>108.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
@@ -1269,13 +1269,45 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         return Object.prototype.hasOwnProperty.call(candidate.bikes, candidate.activeBike);
       }
 
+      function validateBackup(candidate) {
+        const obj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+        const num = x => (typeof x === 'number' || (typeof x === 'string' && x.trim() !== '')) && Number.isFinite(Number(x)) && Number(x) >= 0;
+        const positive = x => num(x) && Number(x)>0;
+        const date = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().slice(0,10) === x;
+        const str = x => typeof x === 'string' && x.trim().length>0;
+        const fail = x => { throw new Error(x); };
+        if (!obj(candidate) || !obj(candidate.bikes) || !isValidState(candidate)) fail('Nieprawidłowa struktura garażu.');
+        for (const [id,b] of Object.entries(candidate.bikes)) {
+          if (['__proto__','constructor','prototype'].includes(id) || !obj(b) || !num(b.hours) || !num(b.km)) fail('Nieprawidłowe dane roweru.');
+          const label = String(b.name || id).slice(0,80);
+          const ids = new Set();
+          for (const v of b.services) {
+            if (!obj(v) || !str(v.id) || ids.has(v.id) || !str(v.name) || !date(v.lastDate) || !num(v.lastHours)) fail(label+': nieprawidłowy przegląd.');
+            ids.add(v.id);
+            if ((v.hours != null && !positive(v.hours)) || (v.days != null && !positive(v.days)) || (v.hours == null && v.days == null) || (v.customInterval != null && !positive(v.customInterval)) || (v.calendarMonths != null && !positive(v.calendarMonths))) fail(label+': nieprawidłowy interwał.');
+          }
+          ids.clear();
+          for (const v of b.history) {
+            if (!obj(v) || !str(v.id) || ids.has(v.id) || !date(v.date) || !str(v.title) || !['ride','service','replacement','cost'].includes(v.kind)) fail(label+': nieprawidłowy wpis historii.');
+            ids.add(v.id);
+            if (v.kind==='ride' && (!num(v.km) || !num(v.h))) fail(label+': nieprawidłowy przejazd.');
+            if (v.kind==='cost' && !num(v.amount)) fail(label+': nieprawidłowy koszt.');
+            if (['service','replacement'].includes(v.kind) && !num(v.atHours)) fail(label+': nieprawidłowy stan licznika.');
+            for (const k of ['partsCost','laborCost']) if (v[k]!=null && !num(v[k])) fail(label+': nieprawidłowa kwota.');
+          }
+        }
+        return true;
+      }
+      let storageReadError = false, recoveryRaw = null;
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return defaultState();
-          const parsed = JSON.parse(raw);
-          return isValidState(parsed) ? migrateState(parsed) : defaultState();
+          recoveryRaw = localStorage.getItem(STORAGE_KEY);
+          if (recoveryRaw === null) return defaultState();
+          const parsed = JSON.parse(recoveryRaw);
+          if (!isValidState(parsed)) throw new Error('Invalid state');
+          return migrateState(parsed);
         } catch {
+          storageReadError = true;
           return defaultState();
         }
       }
@@ -1337,10 +1369,20 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
       // Load state only after service templates are initialized.
       let state = migrateState(loadState());
 
+      let committedState = JSON.stringify(state);
       function saveState() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch { toast('Nie udało się zapisać danych – sprawdź wolne miejsce w pamięci przeglądarki'); }
+          if (storageReadError) throw new Error('Recovery required');
+          const next = JSON.stringify(state);
+          localStorage.setItem(STORAGE_KEY, next);
+          committedState = next;
+          return true;
+        } catch {
+          state = JSON.parse(committedState);
+          render();
+          alert(storageReadError ? 'Zapis zablokowany: nie udało się odczytać danych. Wyeksportuj dane odzyskiwania.' : 'Nie udało się zapisać danych. Zmiana została cofnięta. Sprawdź pamięć i uprawnienia przeglądarki.');
+          return false;
+        }
       }
 
       function toast(msg) {
@@ -1818,7 +1860,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         const bike=state.bikes[customBikeId]; if(!bike)return;
         const previous=bike.hiddenServiceIds;
         bike.hiddenServiceIds=[...customChoices.querySelectorAll('input:not(:checked)')].map(x=>bike.services[Number(x.dataset.monitorIndex)]?.id).filter(Boolean);
-        try {localStorage.setItem(STORAGE_KEY,JSON.stringify(state));} catch {if(previous===undefined)delete bike.hiddenServiceIds;else bike.hiddenServiceIds=previous;return toast('Nie udało się zapisać wyboru');}
+        if (!saveState()) return;
         customModal.classList.remove('open'); render(); toast('Zapisano wybór przeglądów');
       });
       function render() {
@@ -1868,12 +1910,12 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
           `;
         }).join('');
         tabsEl.querySelectorAll('[data-monitor-bike]').forEach(btn => btn.addEventListener('click', () => openCustomService(state.bikes[btn.dataset.monitorBike])));
-        tabsEl.querySelectorAll('[data-edit-bike]').forEach(btn => btn.addEventListener('click', () => { state.activeBike = btn.dataset.editBike; saveState(); render(); document.getElementById('editBikeBtn').click(); }));
+        tabsEl.querySelectorAll('[data-edit-bike]').forEach(btn => btn.addEventListener('click', () => { state.activeBike = btn.dataset.editBike; if (!saveState()) return; render(); document.getElementById('editBikeBtn').click(); }));
 
         tabsEl.querySelectorAll('[data-bike]').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.activeBike = btn.getAttribute('data-bike');
-            saveState();
+            if (!saveState()) return;
             render();
           });
         });
@@ -1986,8 +2028,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn-sm" data-entry-edit="${esc(item.id)}" data-cost-only="${costOnly}">${costOnly?'Edytuj koszt':'Edytuj wpis'}</button><button type="button" class="btn-sm" style="color:#ff8585;border-color:#805050" data-entry-delete="${esc(item.id)}" data-cost-only="${costOnly}">${costOnly?'Usuń koszt':'Usuń wpis'}</button></div>`;
       }
       function commitEntryChange(bike, backup) {
-        try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }
-        catch { Object.assign(bike,backup); toast('Nie udało się zapisać zmiany.'); return; }
+        if (!saveState()) return;
         render(); toast('Zapisano zmianę');
       }
       document.addEventListener('click', e=>{
@@ -2010,7 +2051,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
               if(prev) updates.push([svc,prev.date,prev.atHours,prev.id]);
               else {
                 const date=prompt('Brak wcześniejszego wpisu. Podaj datę poprzedniego serwisu (RRRR-MM-DD):',item.date); if(date===null)return;
-                if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||date>item.date){toast('Nieprawidłowa data');return;}
+                if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||date>item.date){toast('Nieprawidłowa data');return;}
                 const raw=prompt('Podaj stan licznika godzin przy poprzednim serwisie:', '0'); if(raw===null)return;
                 const h=Number(raw.replace(',','.'));if(!raw.trim()||!Number.isFinite(h)||h<0||h>Number(bike.hours)){toast('Nieprawidłowy stan licznika');return;}
                 updates.push([svc,date,h,undefined]);
@@ -2025,7 +2066,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
           const raw=prompt('Kwota (zł):',String(item.kind==='cost'?item.amount:(Number(item.partsCost)||0)+(Number(item.laborCost)||0)));if(raw===null)return;
           const amount=Number(raw.replace(',','.'));if(!raw.trim()||!Number.isFinite(amount)||amount<0){toast('Nieprawidłowa kwota');return;}
           item.title=title;item.note=note;
-          if(item.kind==='cost')item.amount=Number(amount.toFixed(2));else{item.partsCost=item.method==='W serwisie'?0:Number(amount.toFixed(2));item.laborCost=item.method==='W serwisie'?Number(amount.toFixed(2)):0;delete item.costRemoved;}
+          if(item.kind==='cost')item.amount=Number(amount.toFixed(2));else{const oldTotal=(Number(item.partsCost)||0)+(Number(item.laborCost)||0);const rounded=Number(amount.toFixed(2));const share=oldTotal>0?(Number(item.partsCost)||0)/oldTotal:(item.method==='W serwisie'?0:1);item.partsCost=Number((rounded*share).toFixed(2));item.laborCost=Number((rounded-item.partsCost).toFixed(2));delete item.costRemoved;}
         }
         commitEntryChange(bike,backup);
       });
@@ -2113,7 +2154,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
           if (kind !== 'all' && item.kind !== kind) return false;
           if (!q) return true;
           return `${item.title} ${item.note || ''} ${item.method || ''} ${item.date}`.toLowerCase().includes(q);
-        });
+        }).sort((a,b)=>String(b.date).localeCompare(String(a.date)) || Number(String(b.id).slice(2))-Number(String(a.id).slice(2)));
 
         if (!rows.length) {
           list.innerHTML = `<div class="empty">Brak wpisów w historii.</div>`;
@@ -2124,7 +2165,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
           const styles = {ride:['Jazda','ride','↗'],service:['Serwis','service','⚒'],replacement:['Wymiana','replacement','↻'],cost:['Wydatek','cost','＋']};
           const [label,style,symbol] = styles[item.kind] || styles.service;
           const meta = item.kind === 'ride'
-            ? `+${Number(item.km || 0).toFixed(0)} km (+${Number(item.h || 0).toFixed(1)} h)`
+            ? `+${Number(item.km || 0).toFixed(1)} km (+${Number(item.h || 0).toFixed(1)} h)`
             : item.kind === 'replacement' ? `Wymiana podzespołu${item.method ? ` • ${esc(item.method)}` : ''} • ${Number(item.atHours || 0).toFixed(1)} h • ${((Number(item.partsCost)||0)+(Number(item.laborCost)||0)).toFixed(2)} zł` : item.kind === 'cost' ? `Dodatkowy koszt • ${Number(item.amount || 0).toFixed(2)} zł` : `Serwis • ${Number(item.atHours ?? bike.hours).toFixed(1)} h${item.method ? ` • ${item.method}` : ''}`;
           return `
             <div class="hist-item hist-${style}">
@@ -2165,7 +2206,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         bike.hours = Math.max(0, Number((Number(bike.hours || 0) - Number(ride.h || 0)).toFixed(1)));
         adjustServiceBaselines(bike, ride, null);
         bike.history.splice(index, 1);
-        saveState();
+        if (!saveState()) return;
         render();
         toast('Usunięto przejazd i zaktualizowano liczniki');
       }
@@ -2194,8 +2235,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         if (!Object.prototype.hasOwnProperty.call(state.bikes,next) || next === state.activeBike) return;
         const previous = state.activeBike;
         state.activeBike = next;
-        try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }
-        catch { state.activeBike = previous; picker.value = previous; toast('Nie udało się zapisać wyboru roweru'); return; }
+        if (!saveState()) return;
         updateRideEstimate();
         render();
       });
@@ -2215,7 +2255,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         const note = document.getElementById('extraCostNote').value.trim();
         if (!title || !Number.isFinite(amount) || amount <= 0) { toast('Wpisz nazwę i prawidłową kwotę.'); return; }
         bike.history.unshift({id:'c-' + Date.now(), kind:'cost', date, title, amount:Number(amount.toFixed(2)), note});
-        saveState();
+        if (!saveState()) return;
         document.getElementById('extraCostForm').reset();
         document.getElementById('extraCostDate').value = today();
         render();
@@ -2252,7 +2292,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
       document.getElementById('rideForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const bike = activeBike();
-        const km = parseFloat(rideKmInput.value);
+        const km = Number(parseFloat(rideKmInput.value).toFixed(1));
         if (!Number.isFinite(km) || km < 0.1 || km > 500) {
           toast('Wpisz kilometry.');
           return;
@@ -2274,7 +2314,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         adjustServiceBaselines(bike, null, newRide);
         bike.history.unshift(newRide);
 
-        saveState();
+        if (!saveState()) return;
         rideKmInput.value = '';
         rideHoursInput.value = '';
         rideManualTime = false;
@@ -2306,8 +2346,8 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         const bike = activeBike();
         const ride = bike.history.find((item) => item.id === document.getElementById('editRideId').value && item.kind === 'ride');
         if (!ride) return;
-        const km = Number(document.getElementById('editRideKm').value);
-        const h = Number(document.getElementById('editRideHours').value);
+        const km = Number(Number(document.getElementById('editRideKm').value).toFixed(1));
+        const h = Number(Number(document.getElementById('editRideHours').value).toFixed(1));
         if (document.getElementById('editRideDate').value > today()) { toast('Data przejazdu nie może być przyszła'); return; }
         if (!Number.isFinite(km) || km <= 0 || km > 500 || !Number.isFinite(h) || h <= 0 || h > 48) { toast('Wpisz prawidłowy dystans i czas.'); return; }
         bike.km = Math.max(0, Number((Number(bike.km) - Number(ride.km || 0) + km).toFixed(1)));
@@ -2318,7 +2358,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         ride.date = document.getElementById('editRideDate').value || today();
         ride.note = document.getElementById('editRideNote').value.trim();
         adjustServiceBaselines(bike, oldRide, ride);
-        saveState(); closeEditRide(); render(); toast('Zapisano zmiany przejazdu');
+        if (!saveState()) return; closeEditRide(); render(); toast('Zapisano zmiany przejazdu');
       });
 
       const guideModal = document.getElementById('guideModal');
@@ -2335,6 +2375,11 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         if (/^cfg-(fork|shock)-(small|full)$/.test(svc.id)) {
           g.note = 'Parametry techniczne wymagają potwierdzenia w dokumentacji dokładnego modelu. Oznaczenie Producent dotyczy harmonogramu, nie wszystkich danych instrukcji. ' + (g.note || '');
         }
+        if (/^(?:cfg-)?(fork|shock|post|drive|brake)(?:-|$)/.test(svc.id)) {
+          g.note = (g.note || '') + ' Jazda w błocie, deszczu, dużym zapyleniu lub intensywna eksploatacja mogą wymagać częstszej kontroli i serwisu zgodnie z instrukcją producenta.';
+        }
+        const sourceNote = svc.customInterval != null ? 'Interwał własny użytkownika.' : svc.source === 'Producent' ? 'Harmonogram przypisany do producenta; potwierdź dokładny model i rocznik w dokumentacji.' : 'Interwał orientacyjny BikeService, nie obowiązkowy termin producenta.';
+        g.note = sourceNote + ' ' + (g.note || '');
         const ev = evalService(bike, svc);
         currentGuideServiceId = svc.id;
 
@@ -2370,7 +2415,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         const cleanName = updatedName.trim();
         if (!cleanName) { toast('Nazwa nie może być pusta'); return; }
         svc.name = cleanName.slice(0, 100);
-        saveState(); render();
+        if (!saveState()) return; render();
         document.getElementById('guideTitle').innerHTML = serviceIcon(svc) + `<span>${esc(svc.name)}</span>`;
         toast('Zmieniono nazwę kafelka');
       });
@@ -2440,7 +2485,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         }
 
         bike.history.unshift({ id: eventId, serviceId: svc.id, kind: 'service', date, atHours, title: svc.name, component: serviceComponent(bike,svc), note, partsCost, laborCost, method });
-        saveState();
+        if (!saveState()) return;
         closeSvcModal();
         render();
         toast('Zapisano serwis');
@@ -2715,7 +2760,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         }
         if (photoBusy) return toast('Poczekaj na wczytanie zdjęcia');
         bike.name = name.slice(0, 40);
-        saveState();
+        if (!saveState()) return;
         closeBikeModal();
         render();
         toast('Zapisano nazwę roweru');
@@ -2830,7 +2875,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         resetReplacedServices(bike,replacements,oldEquipment,replacementCosts);
         if(draftBike){state.bikes[bike.id]=bike;state.activeBike=bike.id;}
 
-        saveState();
+        if (!saveState()) return;
         closeBikeModal();
         render();
         toast('Zapisano zmiany');
@@ -2854,22 +2899,22 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
       document.getElementById('resetDataBtn').addEventListener('click', () => {
         if (!confirm('Przywrócić dane startowe?')) return;
         state = migrateState(defaultState());
-        saveState();
+        if (!saveState()) return;
         moreModal.classList.remove('open');
         render();
         toast('Zresetowano dane');
       });
 
       document.getElementById('exportBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const blob = new Blob([(storageReadError && recoveryRaw !== null ? recoveryRaw : JSON.stringify(state, null, 2))], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `bikeservice-${today()}.json`;
+        a.download = `bikeservice-${storageReadError ? "odzyskiwanie-" : ""}${today()}.json`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         moreModal.classList.remove('open');
-        toast('Wyeksportowano JSON');
+        toast(storageReadError ? 'Wyeksportowano dane odzyskiwania' : 'Wyeksportowano JSON');
       });
 
       const impFile = document.getElementById('importFile');
@@ -2881,22 +2926,28 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         r.onload = () => {
           try {
             const p = JSON.parse(String(r.result || ''));
-            if (isValidState(p)) {
+            if (validateBackup(p)) {
               const imported = migrateState(p);
+              validateBackup(imported);
               if (!window.confirm("Import zastąpi cały aktualny garaż, historię i koszty. Kontynuować?")) { impFile.value = ""; return; }
+              const wasLocked = storageReadError;
+              storageReadError = false;
               state = imported;
-              saveState();
+              if (!saveState()) { storageReadError = wasLocked; impFile.value = ""; return; }
+              recoveryRaw = null;
+              document.getElementById("storageRecoveryWarning")?.remove();
               moreModal.classList.remove('open');
               render();
               toast('Zaimportowano kopię JSON');
             } else {
               toast('Plik nie zawiera prawidłowych danych garażu');
             }
-          } catch {
-            toast('Błąd pliku JSON');
+          } catch (error) {
+            toast('Import odrzucony: ' + (error instanceof SyntaxError ? 'Błąd pliku JSON' : String(error.message || 'Nieprawidłowe dane')));
           }
           impFile.value = '';
         };
+        r.onerror = () => { toast("Nie udało się odczytać kopii zapasowej"); impFile.value = ""; };
         r.readAsText(f);
       });
 
@@ -3045,6 +3096,15 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
       document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
       setInterval(() => { if (!document.hidden) checkServiceReminders(); }, 60000);
       render();
+      if (storageReadError) {
+        const warning = document.createElement('div');
+        warning.id = 'storageRecoveryWarning';
+        warning.setAttribute('role','alert');
+        warning.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:1000;background:#552323;color:white;padding:12px;text-align:center';
+        warning.textContent = 'Błąd odczytu danych. Zapis zablokowany. W ustawieniach wyeksportuj dane odzyskiwania lub zaimportuj sprawną kopię.';
+        const close = document.createElement('button'); close.textContent = 'Rozumiem'; close.style.marginLeft = '8px'; close.onclick = () => warning.remove(); warning.append(close);
+        document.body.append(warning);
+      }
     })();
   </script>
 </body>
