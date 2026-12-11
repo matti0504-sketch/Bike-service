@@ -712,7 +712,26 @@
     .svc-tire-group .svc-group-title { font-size:17px; margin-bottom:8px; }
     .svc-tire-group > .svc-row { border:0; border-top:1px solid var(--border); border-radius:0; padding:12px 0; background:transparent; }
     .svc-tire-group > .svc-row:last-child { padding-bottom:0; }
-    </style>
+    
+/* 72: garage presentation only */
+#bikeTabs { grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:10px; }
+#bikeTabs .bike-tab { position:relative; overflow:hidden; min-height:112px; padding:8px; gap:12px; border-radius:16px; background:linear-gradient(125deg,#202c3b,#141b25); }
+#bikeTabs .bike-tab.active { border-color:#ff932e; box-shadow:inset 3px 0 #ff932e; background:linear-gradient(125deg,#283341,#171e29); }
+#bikeTabs .bike-tab-thumb { width:43%; height:108px; object-fit:cover; border-radius:10px; border:0; }
+#bikeTabs .bike-tab-top { flex-wrap:wrap; gap:5px; }
+#bikeTabs .bike-tab-name { font-size:clamp(16px,4.6vw,22px); overflow-wrap:anywhere; }
+#bikeTabs .bike-tab-meta { gap:6px; margin-top:5px; }
+#bikeTabs .bike-tab-meta span { flex:1; min-width:0; padding:7px 4px; background:#101720; border:1px solid #344050; border-radius:8px; text-align:center; color:#e7edf5; font-size:13px; overflow-wrap:anywhere; }
+#bikeTabs .bike-tab-meta span::before { display:block; font-family:system-ui,sans-serif; font-size:9px; font-weight:600; letter-spacing:.06em; color:#aab8ca; margin-bottom:3px; }
+#bikeTabs .bike-tab-meta span:first-child::before { content:'CZAS JAZDY'; }
+#bikeTabs .bike-tab-meta span:last-child::before { content:'DYSTANS'; }
+#bikeTabs .pill-dot:not(.alert):not(.overdue) { color:#a7e8c1; background:#17372b; }
+#statusStrip { border-radius:12px; padding:12px 14px; margin-bottom:4px; flex-wrap:wrap; }
+#addBikeBtn { border-style:dashed; border-radius:12px; min-height:44px; }
+#replaceComponentBtn { border-radius:12px; }
+#emptyGarage { border-radius:16px; background:linear-gradient(145deg,#202c3b,#141b25); }
+@media(max-width:360px) { #bikeTabs .bike-tab-thumb { width:38%; height:100px; } #bikeTabs .bike-tab { gap:8px; } }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -1233,8 +1252,8 @@
             materials: ['Maxima PLUSH Dynamic Suspension Lube Light — objętość dolnych goleni sprawdź w tabeli SRAM dla dokładnego modelu i skoku; nie zakładaj jednakowej ilości dla ZEB, Lyrik i Pike.','SRAM Butter — smar do wewnętrznych powierzchni uszczelek kurzowych.', 'Środek do czyszczenia zawieszenia, bezpyłowe czyściwo.', 'Uszczelki, pianki i elementy jednorazowe dobierz według kodu modelu i katalogu części.', ...(full ? ['Płyn tłumika dobierz według tabeli SRAM dla faktycznie zamontowanego tłumika, również po modernizacji. Nie stosuj objętości dolnych goleni do tłumika.'] : [])],
             torque: ['Momenty dokręcania sprawdź w tabeli SRAM dla dokładnego kodu modelu i wersji tłumika.'],
             parts: ['Numer zestawu niezweryfikowany — dobierz po kodzie modelu i numerze seryjnym w katalogu SRAM.'],
-            tools: ['Stojak, okulary ochronne, rękawice i pojemnik na olej.', 'Klucz dynamometryczny, dozownik oleju, narzędzia do demontażu według tabeli producenta (str. 8).'],
-            steps: ['Potwierdź kod modelu i wersję tłumika w dokumentacji. Zapisz ustawienia zawieszenia.', 'Przygotuj widelec i usuń ciśnienie zgodnie z procedurą bezpieczeństwa producenta.', 'Zdemontuj dolne golenie według procedury od str. 32.', ...(full ? ['Wymień uszczelki dolnych goleni według rozdziału od str. 41.', 'Wykonaj serwis właściwego typu sprężyny i tłumika według odpowiednich rozdziałów instrukcji.'] : ['Oczyść pianki, uszczelki i dolne golenie według rozdziału od str. 39; wymień zużyte pianki.']), 'Zmontuj dolne golenie według rozdziału od str. 179, stosując właściwy olej i momenty z tabeli na str. 10.', 'Przywróć ustawienia i sprawdź działanie oraz szczelność przed jazdą.'],
+            tools: ['Stojak, okulary ochronne, rękawice i pojemnik na olej.', 'Klucz dynamometryczny, dozownik oleju, narzędzia do demontażu według tabeli producenta.'],
+            steps: ['Potwierdź kod modelu i wersję tłumika w dokumentacji. Zapisz ustawienia zawieszenia.', 'Przygotuj widelec i usuń ciśnienie zgodnie z procedurą bezpieczeństwa producenta.', 'Zdemontuj dolne golenie według procedury właściwej dla modelu.', ...(full ? ['Wymień uszczelki dolnych goleni według właściwego rozdziału.', 'Wykonaj serwis właściwego typu sprężyny i tłumika według odpowiednich rozdziałów instrukcji.'] : ['Oczyść pianki, uszczelki i dolne golenie według właściwego rozdziału; wymień zużyte pianki.']), 'Zmontuj dolne golenie według właściwego rozdziału, stosując właściwy olej i momenty z tabeli dla modelu.', 'Przywróć ustawienia i sprawdź działanie oraz szczelność przed jazdą.'],
             note: 'To skrót zakresu prac, nie samodzielna instrukcja demontażu. Potwierdź zgodność modelu z dokumentacją SRAM Rev F (2025), szczególnie po modyfikacjach tłumika. Momenty i zestawy dobierz według dokładnej wersji. Pełny serwis wymaga specjalistycznych narzędzi i doświadczenia.',
             manual: manufacturerManual, links: [['Identyfikacja po numerze seryjnym','https://trailhead.rockshox.com/']]
           };
@@ -1242,11 +1261,11 @@
 
         const fox2024 = forkModel.match(/^FOX (34|36|38)(?:\s|$)/i);
         if (/^cfg-fork-(small|full)$/.test(id) && fox2024 && (forkModel.match(/\b20\d{2}\b/g)||[]).join() === '2024' && !/Live Valve|Neo|Step.Cast|\bSC\b|AWL|TALAS|E.Bike/i.test(forkModel)) {
-          return {summary:forkModel+' — dane smarowania dolnych goleni (2024)',materials:['Ilość i rodzaj oleju po stronie sprężyny dobierz według tabeli FOX 2024, skoku i wersji sprężyny.', 'Ilość i typ oleju po stronie tłumika oraz w komorze powietrznej sprawdź w tabeli FOX 2024 dla dokładnej wersji.'],parts:['Zestaw uszczelek dobierz po identyfikatorze FOX w katalogu producenta.'],tools:['Przyrząd do montażu uszczelek odpowiedniej średnicy, dozownik, klucz dynamometryczny, okulary i rękawice.'],steps:['Potwierdź skok, typ sprężyny i tłumika w tabeli FOX 2024.','Wykonaj serwis dolnych goleni zgodnie z procedurą producenta.','Przy pełnym serwisie zastosuj odrębną procedurę sprężyny i tłumika.','Sprawdź szczelność i działanie przed jazdą.'],note:'Link prowadzi do tabeli FOX 2024, nie do pełnej instrukcji rozbiórki. Potwierdź rocznik modelowy po kodzie ID; rok produkcji nie musi być rocznikiem modelowym. Nie stosuj ich do Live Valve ani innych roczników. Momenty dokręcania sprawdź w procedurze konkretnej wersji.',manual:'https://tech.ridefox.com/bike/service-procedures/2961/2024-bath-oil-volume-chart',links:[['Wymiana uszczelek kurzowych','https://tech.ridefox.com/bike/service-procedures/2973/32mm-or-34mm-or-36mm-or-38mm-or-40mm-dust-wiper-replacement']]};
+          return {summary:forkModel+' — '+(id.endsWith('-full')?'pełny serwis':'serwis dolnych goleni'),materials:['Ilość i rodzaj oleju po stronie sprężyny dobierz według tabeli FOX 2024, skoku i wersji sprężyny.', 'Ilość i typ oleju po stronie tłumika oraz w komorze powietrznej sprawdź w tabeli FOX 2024 dla dokładnej wersji.'],parts:['Zestaw uszczelek dobierz po identyfikatorze FOX w katalogu producenta.'],tools:['Przyrząd do montażu uszczelek odpowiedniej średnicy, dozownik, klucz dynamometryczny, okulary i rękawice.'],steps:['Potwierdź skok, typ sprężyny i tłumika w tabeli FOX 2024.','Wykonaj serwis dolnych goleni zgodnie z procedurą producenta.',...(id.endsWith('-full')?['Serwis sprężyny i tłumika zleć specjaliście, jeśli nie masz odpowiednich narzędzi i doświadczenia.']:[]),'Sprawdź szczelność i działanie przed jazdą.'],note:'Link prowadzi do tabeli FOX 2024, nie do pełnej instrukcji rozbiórki. Potwierdź rocznik modelowy po kodzie ID; rok produkcji nie musi być rocznikiem modelowym. Nie stosuj ich do Live Valve ani innych roczników. Momenty dokręcania sprawdź w procedurze konkretnej wersji.',manual:'https://tech.ridefox.com/bike/service-procedures/2961/2024-bath-oil-volume-chart',links:[['Wymiana uszczelek kurzowych','https://tech.ridefox.com/bike/service-procedures/2973/32mm-or-34mm-or-36mm-or-38mm-or-40mm-dust-wiper-replacement']]};
         }
         const shockModel = String(bike.equipment?.shock?.model || '');
         if (/^cfg-shock-(small|full)$/.test(id) && /^RockShox Super Deluxe(?:\s|$)/i.test(shockModel) && (shockModel.match(/\b20\d{2}\b/g)||[]).join()==='2023' && bike.equipment?.shock?.type==='Powietrzny' && !/Coil|Flight Attendant|ThruShaft|NUDE/i.test(shockModel)) {
-          return {summary:shockModel+' — smarowanie komory powietrznej',materials:['Ilość i rodzaj oleju w komorze głównej i ujemnej potwierdź w instrukcji dla dokładnego kodu modelu.','RockShox Dynamic Seal Grease do uszczelnień tłoka powietrznego.'],steps:['Potwierdź kod modelu w instrukcji SRAM.','Zastosuj procedurę bezpiecznego rozładowania ciśnienia i serwisu komory.','Odmierz olej zgodnie z rozdziałem montażu komory, str. 84–85.','Przy pełnym serwisie zastosuj osobną procedurę tłumika.'],note:'Dane dotyczą komory powietrznej, nie oleju tłumika. Nie otwieraj elementów pod ciśnieniem. Zestaw i momenty dobierz według kodu modelu.',manual:'https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/rear-suspension/2023-super-deluxe-service-manual.pdf'};
+          return {summary:shockModel+' — smarowanie komory powietrznej',materials:['Ilość i rodzaj oleju w komorze głównej i ujemnej potwierdź w instrukcji dla dokładnego kodu modelu.','RockShox Dynamic Seal Grease do uszczelnień tłoka powietrznego.'],steps:['Potwierdź kod modelu w instrukcji SRAM.','Zastosuj procedurę bezpiecznego rozładowania ciśnienia i serwisu komory.','Odmierz olej zgodnie z rozdziałem montażu komory dla modelu.','Przy pełnym serwisie zastosuj osobną procedurę tłumika.'],note:'Dane dotyczą komory powietrznej, nie oleju tłumika. Nie otwieraj elementów pod ciśnieniem. Zestaw i momenty dobierz według kodu modelu.',manual:'https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/rear-suspension/2023-super-deluxe-service-manual.pdf'};
         }
         if (/^cfg-(fork|shock)-(small|full)$/.test(id)) {
           const fork=id.includes('-fork-'), small=id.endsWith('-small'), model=fork?forkModel:shockModel;
@@ -1278,7 +1297,7 @@
           if(mz) return {summary:model+' — '+(small?'serwis podstawowy (interwał orientacyjny)':'pełny serwis 125 h'+(fork?'':' lub rok')),manual:'https://tech.ridefox.com/bike/parts-drawings/'+mz[0],parts:['Dobierz zestaw uszczelek według rysunku części dla numeru seryjnego.'],materials:[fork?'Tabela ilości i rodzajów oleju: https://tech.ridefox.com/bike/service-procedures/2912/marzocchi-fork-oil-volume-chart':'Rodzaj i ilość oleju dobierz według instrukcji konkretnej generacji.'],tools:['Okulary, rękawice, narzędzia dedykowane i klucz dynamometryczny.'],steps:['Potwierdź rocznik, kod i typ tłumika.', 'Zapisz ustawienia i postępuj według procedury bezpiecznego rozładowania ciśnienia producenta.',small?'Wykonaj konserwację uszczelnień i smarowania zgodnie z instrukcją modelu.':'Pełny serwis obejmuje także tłumik i sprężynę zgodnie z dokumentacją; zleć specjaliście, jeśli nie masz wyposażenia.', 'Sprawdź działanie i szczelność.'],note:'Nie stosuj ilości oleju z innej generacji. Oficjalna baza procedur: https://tech.ridefox.com/bike/list/service-procedures. Momenty dokręcania wymagają sprawdzenia.'};
           if(fork && rxf38Air(model)) {
             const older=!/m[. ]?3(?:\s|$)/i.test(model);
-            return {summary:model+' — '+(small?'serwis sprężyny powietrznej 50 h':'serwis goleni i sprężyny powietrznej 100 h'),manual:small||!older?'https://www.ohlins.com/en-us/mountain-bike/front-forks/am-rxf38-m-2-air-ttx18-29-44-180':'https://www.ohlins.com/storage/B520F9197FD0384CBE0CA0699FAF40DCF66AC023ABE30C4A7A6618A72F262564/57fba43603fb4502bc89ff06c53e70ee/pdf/media/3dba5c9cb0ff443aa79fafb1bbaccea9/Workshop%20Manual%20RXF38m.2%20100h%20Chassis%20and%20Air%20Spring%20Service.pdf',materials:['Środki smarne i uszczelnienia według instrukcji danej generacji.'],tools:['Narzędzia Öhlins i klucz dynamometryczny według instrukcji.'],steps:['Zapisz ustawienia i ciśnienia.','Przed demontażem usuń ciśnienie ze wszystkich komór zgodnie z instrukcją producenta.',small?'Wykonaj serwis sprężyny powietrznej według instrukcji 50 h.':'Wykonaj serwis goleni i sprężyny powietrznej według instrukcji 100 h.','Sprawdź szczelność i działanie.'],parts:['Dobierz zestaw do numeru seryjnego według instrukcji m.2.'],torque:[],note:'Zakres 100 h nie oznacza serwisu hydraulicznego tłumika. Dobierz osobną procedurę producenta.'};
+            return {summary:model+' — '+(small?'serwis sprężyny powietrznej 50 h':'serwis goleni i sprężyny powietrznej 100 h'),manual:'https://www.ohlins.com/',materials:['Środki smarne i uszczelnienia według instrukcji danej generacji.'],tools:['Narzędzia Öhlins i klucz dynamometryczny według instrukcji.'],steps:['Zapisz ustawienia i ciśnienia.','Przed demontażem usuń ciśnienie ze wszystkich komór zgodnie z instrukcją producenta.',small?'Wykonaj serwis sprężyny powietrznej według instrukcji 50 h.':'Wykonaj serwis goleni i sprężyny powietrznej według instrukcji 100 h.','Sprawdź szczelność i działanie.'],parts:['Dobierz zestaw do numeru seryjnego i generacji widelca.'],torque:[],note:'Zakres 100 h nie oznacza serwisu hydraulicznego tłumika. Dobierz osobną procedurę producenta.'};
           }
           if(fork && /^Manitou (Mezzer|Mattoc)(?:\s|$)/i.test(model)) {
             const mezzer=/^Manitou Mezzer/i.test(model);
@@ -1316,10 +1335,10 @@
           const model = fork ? forkModel : shockModel;
           const coil = !fork && bike.equipment?.shock?.type === 'Sprężynowy';
           return {
-            summary: model + ' — ' + (small ? 'serwis komory powietrznej' : 'zakres pełnego serwisu'),
+            summary: model + ' — ' + (small ? (coil?'obsługa podstawowa':'serwis komory powietrznej') : 'zakres pełnego serwisu'),
             materials: ['Zestaw uszczelnień i środki smarne dobierz według dokładnego kodu modelu i dokumentacji producenta. Ilości oleju nie zostały jeszcze zweryfikowane.'],
             tools: ['Bezpyłowe czyściwo, okulary ochronne, narzędzia i klucz dynamometryczny zgodne z dokumentacją modelu.'],
-            steps: ['Zidentyfikuj dokładny model, rocznik i wersję tłumika. Zapisz ustawienia zawieszenia.', 'Sprawdź stan powierzchni roboczych, uszczelnień i mocowań.', ...(coil ? ['Uwzględnij napięcie wstępne sprężyny oraz ciśnienie wewnętrzne tłumika.'] : ['Uwzględnij ciśnienie w komorach powietrznych; stosuj procedurę bezpieczeństwa producenta.']), small ? 'Zakres prac obejmuje komorę powietrzną i jej uszczelnienia zgodnie z dokumentacją.' : 'Pełny serwis obejmuje odpowiednie elementy sprężyny i tłumika; zleć go wyspecjalizowanemu serwisowi, jeśli nie masz wymaganych narzędzi i doświadczenia.', 'Po prawidłowym wykonaniu serwisu sprawdź działanie i szczelność zgodnie z dokumentacją, a następnie zapisz serwis.'],
+            steps: ['Zidentyfikuj dokładny model, rocznik i wersję tłumika. Zapisz ustawienia zawieszenia.', 'Sprawdź stan powierzchni roboczych, uszczelnień i mocowań.', ...(coil ? ['Uwzględnij napięcie wstępne sprężyny oraz ciśnienie wewnętrzne tłumika.'] : ['Uwzględnij ciśnienie w komorach powietrznych; stosuj procedurę bezpieczeństwa producenta.']), small ? (coil?'Sprawdź mocowania i stan sprężyny zgodnie z dokumentacją.':'Zakres prac obejmuje komorę powietrzną i jej uszczelnienia zgodnie z dokumentacją.') : 'Pełny serwis obejmuje odpowiednie elementy sprężyny i tłumika; zleć go wyspecjalizowanemu serwisowi, jeśli nie masz wymaganych narzędzi i doświadczenia.', 'Po prawidłowym wykonaniu serwisu sprawdź działanie i szczelność zgodnie z dokumentacją, a następnie zapisz serwis.'],
             note: 'Skrócony zakres prac, nie procedura demontażu. Nie otwieraj elementów pod ciśnieniem. Momenty dokręcania, ilości oleju i numery zestawów wymagają potwierdzenia dla konkretnej wersji.',
             manual: svc.manual
           };
@@ -1330,7 +1349,7 @@
             steps:['Sprawdź bieżnik, boki opony, wentyl i szczelność obu kół.', 'Ustaw wentyl u góry i całkowicie spuść powietrze przed wykręceniem wkładu.', 'Sprawdź ilość płynnego uszczelniacza odpowiednim miernikiem lub strzykawką; jeśli preparat nie nadaje się do aplikacji przez wentyl, odchyl stopkę opony po spuszczeniu powietrza.', 'Uzupełnij zgodny uszczelniacz w ilości zalecanej przez jego producenta dla rozmiaru opony. Nie mieszaj preparatów bez potwierdzenia zgodności.', 'Jeśli mleko wyschło, usuń luźne pozostałości i osad utrudniający szczelność. Sprawdź taśmę obręczy i wentyl, jeśli występuje nieszczelność.', 'Zamontuj wkład wentyla i prawidłowo osadź stopkę. Napompuj oponę, nie przekraczając niższego z limitów opony i obręczy.', 'Obróć i przechyl koło, aby rozprowadzić płyn. Sprawdź osadzenie stopki i szczelność; ponownie sprawdź ciśnienie przed jazdą.'],
             tools:['Pompka z manometrem, klucz do wkładu wentyla, zgodna strzykawka lub miernik.'],
             materials:['Uszczelniacz zgodny z oponą i obręczą, czyściwo.'],
-            note:'30 dni to orientacyjny termin kontroli, nie obowiązkowej wymiany mleka. Temperatura, rodzaj preparatu i opony wpływają na wysychanie. Niektóre preparaty wymagają wlania bezpośrednio do opony. Stosuj instrukcję konkretnego uszczelniacza.'};
+            note:'Ustawiony interwał dotyczy kontroli, nie obowiązkowej wymiany mleka. Temperatura, rodzaj preparatu i opony wpływają na wysychanie. Niektóre preparaty wymagają wlania bezpośrednio do opony. Stosuj instrukcję konkretnego uszczelniacza.'};
         }
         if (/^(?:cfg-)?tire(?:-|$)/.test(id)) {
           const tubeless=bike.equipment?.tire?.type==='Tubeless';
@@ -1519,7 +1538,7 @@
           summary: 'Przegląd i obsługa okresowa podzespołu',
           steps: [
             'Oczyść podzespół z błota i brudu oraz sprawdź mocowania i luzy.',
-            'Wykonaj obsługę zgodnie z zaleceniami producenta i nasmaruj ruchome elementy.',
+            'Wykonaj obsługę zgodnie z zaleceniami producenta. Smaruj tylko elementy wskazane w dokumentacji; nie dopuść do zabrudzenia powierzchni hamujących.',
             'Zapisz wykonany serwis, aby wyzerować licznik interwału.'
           ]
         };
@@ -1992,6 +2011,9 @@
         const svc = bike.services.find((x) => x.id === id);
         if (!svc) return;
         const g = getServiceGuide(svc, bike);
+        if (/^cfg-(fork|shock|post)-(small|medium|full)$/.test(svc.id)) {
+          g.note = 'Instrukcja skrócona opisuje zakres prac. Przed rozbiórką potwierdź kod modelu, rocznik i procedurę bezpieczeństwa. Pełny serwis najlepiej zlecić wyspecjalizowanemu serwisowi. ' + (g.note || '');
+        }
         if (/^cfg-(fork|shock)-(small|full)$/.test(svc.id)) {
           g.note = 'Parametry techniczne wymagają potwierdzenia w dokumentacji dokładnego modelu. Oznaczenie Producent dotyczy harmonogramu, nie wszystkich danych instrukcji. ' + (g.note || '');
         }
@@ -2002,7 +2024,7 @@
         document.getElementById('guideMeta').innerHTML = `<strong>${esc(bike.name)}</strong>${serviceComponent(bike, svc) ? ` • ${esc(serviceComponent(bike, svc))}` : ""} • ${esc(ev.badge)} (${esc(ev.meta)})<br/>${esc(g.summary)}`;
         const manualBox = document.getElementById('guideManual');
         const manualUrl = g.manual || svc.manual;
-        manualBox.innerHTML = '<strong>Instrukcja producenta</strong><br/>' + (manualUrl && /^https:\/\//i.test(manualUrl) ? `<a class="btn-guide" style="display:block;padding:12px 0;font-weight:600" href="${esc(manualUrl)}" target="_blank" rel="noopener noreferrer">Otwórz oficjalną dokumentację ↗</a><span class="hint">Odnośnik może prowadzić do bazy producenta, tabeli technicznej lub instrukcji. Potwierdź dokładny model i generację podzespołu przed serwisem.</span>` : (g.links?.length ? '<span class="hint">Dokumentacja producenta – wybierz instrukcję odpowiednią dla dokładnego modelu.</span>' : '<span class="hint">Brak przypisanej instrukcji producenta dla tej czynności i modelu.</span>'));
+        manualBox.innerHTML = '<strong>Dokumentacja producenta</strong><br/>' + (manualUrl && /^https:\/\//i.test(manualUrl) ? `<a class="btn-guide" style="display:block;padding:12px 0;font-weight:600" href="${esc(manualUrl)}" target="_blank" rel="noopener noreferrer">Otwórz oficjalną dokumentację ↗</a><span class="hint">Odnośnik może prowadzić do bazy producenta, tabeli technicznej lub instrukcji. Potwierdź dokładny model i generację podzespołu przed serwisem.</span>` : (g.links?.length ? '<span class="hint">Dokumentacja producenta – wybierz instrukcję odpowiednią dla dokładnego modelu.</span>' : '<span class="hint">Brak przypisanej instrukcji producenta dla tej czynności i modelu.</span>'));
         for (const [label,url] of (g.links || [])) manualBox.innerHTML += `<a class="btn-guide" style="display:block;padding:10px 0" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
         const detailBox = document.getElementById('guideDetails');
         const detailSection = (title, items) => items && items.length ? `<div class="guide-meta"><strong>${title}</strong><ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:5px;">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div>` : '';
