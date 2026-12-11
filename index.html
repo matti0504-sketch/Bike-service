@@ -1182,7 +1182,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>98.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>99.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
@@ -1958,15 +1958,63 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         checkServiceReminders();
       }
 
+      function entryActions(item,costOnly) {
+        return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn-sm" data-entry-edit="${esc(item.id)}" data-cost-only="${costOnly}">${costOnly?'Edytuj koszt':'Edytuj wpis'}</button><button type="button" class="btn-sm" style="color:#ff8585;border-color:#805050" data-entry-delete="${esc(item.id)}" data-cost-only="${costOnly}">${costOnly?'Usuń koszt':'Usuń wpis'}</button></div>`;
+      }
+      function commitEntryChange(bike, backup) {
+        try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }
+        catch { Object.assign(bike,backup); toast('Nie udało się zapisać zmiany.'); return; }
+        render(); toast('Zapisano zmianę');
+      }
+      document.addEventListener('click', e=>{
+        const btn=e.target.closest('[data-entry-edit],[data-entry-delete]'); if(!btn)return;
+        const bike=activeBike(), id=btn.dataset.entryEdit||btn.dataset.entryDelete;
+        const item=bike?.history.find(x=>x.id===id); if(!item||item.kind==='ride')return;
+        const costOnly=btn.dataset.costOnly==='true', backup=JSON.parse(JSON.stringify(bike));
+        if(btn.hasAttribute('data-entry-delete')){
+          if(costOnly && item.kind!=='cost'){
+            if(!confirm('Usunąć koszt? Zdarzenie serwisowe pozostanie w historii.'))return;
+            item.partsCost=0;item.laborCost=0;item.costRemoved=true;
+          } else {
+            const affected=bike.services.filter(x=>x.lastEventId===id);
+            if(!confirm('Usunąć cały wpis i jego koszt?'+(affected.length?' Termin serwisowy zostanie przywrócony do wcześniejszego zdarzenia, jeśli jest dostępne.':'')+(item.kind==='replacement'?' Aktualne wyposażenie roweru nie zmieni się.':'')))return;
+            const remaining=bike.history.filter(x=>x.id!==id);
+            const updates=[];
+            for(const svc of affected){
+              const key=svc.id.replace(/^cfg-/,'').split('-')[0];
+              const prev=remaining.filter(x=>x.kind==='service'&&x.serviceId===svc.id || x.kind==='replacement'&&Object.keys(replacementLabels).some(k=>replacementKeys(k).includes(key)&&x.title==='Wymiana: '+replacementLabels[k])).sort((a,b)=>String(b.date).localeCompare(String(a.date))||Number(String(b.id).slice(2))-Number(String(a.id).slice(2)))[0];
+              if(prev) updates.push([svc,prev.date,prev.atHours,prev.id]);
+              else {
+                const date=prompt('Brak wcześniejszego wpisu. Podaj datę poprzedniego serwisu (RRRR-MM-DD):',item.date); if(date===null)return;
+                if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||date>item.date){toast('Nieprawidłowa data');return;}
+                const raw=prompt('Podaj stan licznika godzin przy poprzednim serwisie:', '0'); if(raw===null)return;
+                const h=Number(raw.replace(',','.'));if(!raw.trim()||!Number.isFinite(h)||h<0||h>Number(bike.hours)){toast('Nieprawidłowy stan licznika');return;}
+                updates.push([svc,date,h,undefined]);
+              }
+            }
+            for(const [svc,date,h,eventId] of updates){svc.lastDate=date;svc.lastHours=Number(h)||0;svc.lastEventId=eventId;}
+            bike.history=remaining;
+          }
+        }else{
+          let title=item.title,note=item.note||'';
+          if(!costOnly){if(item.kind==='cost'){title=prompt('Nazwa wydatku:',title);if(title===null||!title.trim())return;}note=prompt('Notatka:',note);if(note===null)return;}
+          const raw=prompt('Kwota (zł):',String(item.kind==='cost'?item.amount:(Number(item.partsCost)||0)+(Number(item.laborCost)||0)));if(raw===null)return;
+          const amount=Number(raw.replace(',','.'));if(!raw.trim()||!Number.isFinite(amount)||amount<0){toast('Nieprawidłowa kwota');return;}
+          item.title=title;item.note=note;
+          if(item.kind==='cost')item.amount=Number(amount.toFixed(2));else{item.partsCost=item.method==='W serwisie'?0:Number(amount.toFixed(2));item.laborCost=item.method==='W serwisie'?Number(amount.toFixed(2)):0;delete item.costRemoved;}
+        }
+        commitEntryChange(bike,backup);
+      });
+
       function renderCosts() {
         const bike = activeBike();
-        const records = bike.history.filter((item) => item.kind === 'service');
+        const records = bike.history.filter((item) => item.kind === 'service' && !item.costRemoved);
         const extras = bike.history.filter((item) => item.kind === 'cost');
         const parts = records.filter(item => item.method === 'Samodzielnie').reduce((sum, item) => sum + (Number(item.partsCost)||0) + (Number(item.laborCost)||0), 0);
         const labor = records.filter(item => item.method === 'W serwisie').reduce((sum, item) => sum + (Number(item.partsCost)||0) + (Number(item.laborCost)||0), 0);
         const legacy = records.filter(item => !['Samodzielnie','W serwisie'].includes(item.method)).reduce((sum,item) => sum + (Number(item.partsCost)||0) + (Number(item.laborCost)||0),0);
         const extraTotal = extras.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-        const replacements=bike.history.filter(item=>item.kind==='replacement');
+        const replacements=bike.history.filter(item=>item.kind==='replacement' && !item.costRemoved);
         const replacementTotal=replacements.reduce((sum,item)=>sum+(Number(item.partsCost)||0)+(Number(item.laborCost)||0),0);
         const total = parts + labor + legacy + extraTotal + replacementTotal;
         const categories = [
@@ -1986,9 +2034,9 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         const all = [...records.map((item) => ({...item, costType:'service'})), ...extras.map((item) => ({...item, costType:'extra'})), ...replacements.map(item=>({...item,costType:'replacement'}))]
           .sort((a,b) => String(b.date).localeCompare(String(a.date)));
         list.innerHTML = all.length ? all.map((item) => {
-          if (item.costType === 'extra') return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}${item.component ? ` • ${esc(item.component)}` : ''}</span><strong>${(Number(item.amount)||0).toFixed(2)} zł</strong></div><div class="hist-meta">${esc(item.date)} • Dodatkowy koszt</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
+          if (item.costType === 'extra') return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}${item.component ? ` • ${esc(item.component)}` : ''}</span><strong>${(Number(item.amount)||0).toFixed(2)} zł</strong></div><div class="hist-meta">${esc(item.date)} • Dodatkowy koszt</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}${entryActions(item,true)}</div>`;
           const sum = (Number(item.partsCost)||0) + (Number(item.laborCost)||0);
-          return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}</span><span>${sum.toFixed(2)} zł</span></div><div class="hist-meta">${esc(item.date)}${item.costType==='replacement'&&!item.method?` • Podzespół: ${(Number(item.partsCost)||0).toFixed(2)} zł • Montaż: ${(Number(item.laborCost)||0).toFixed(2)} zł`:''}${item.method ? ` • ${esc(item.method)}` : ''}</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
+          return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}</span><span>${sum.toFixed(2)} zł</span></div><div class="hist-meta">${esc(item.date)}${item.costType==='replacement'&&!item.method?` • Podzespół: ${(Number(item.partsCost)||0).toFixed(2)} zł • Montaż: ${(Number(item.laborCost)||0).toFixed(2)} zł`:''}${item.method ? ` • ${esc(item.method)}` : ''}</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}${entryActions(item,true)}</div>`;
         }).join('') : '<div class="empty">Nie zapisano jeszcze kosztów.</div>';
       }
 
@@ -2063,7 +2111,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
               </div>
               <div class="hist-meta mono">${esc(meta)}</div>
               ${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}
-              ${item.kind === 'ride' ? `<div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn-sm" data-edit-ride="${esc(item.id)}">Edytuj przejazd</button><button type="button" class="btn-sm" data-delete-ride="${esc(item.id)}" style="border-color:rgba(255,90,90,.45);color:#ff8585;">Usuń przejazd</button></div>` : ''}
+              ${item.kind === 'ride' ? `<div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn-sm" data-edit-ride="${esc(item.id)}">Edytuj przejazd</button><button type="button" class="btn-sm" data-delete-ride="${esc(item.id)}" style="border-color:rgba(255,90,90,.45);color:#ff8585;">Usuń przejazd</button></div>` : entryActions(item,false)}
             </div>
           `;
         }).join('');
