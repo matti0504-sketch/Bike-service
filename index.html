@@ -937,7 +937,7 @@
             <input type="number" id="editKm" step="0.5" min="0" inputmode="decimal" />
           </div>
         </div>
-        <div id="equipmentFields"><h3>Wyposażenie i harmonogram</h3><p class="hint">Harmonogram dobierany automatycznie do wyposażenia. Terminy orientacyjne, nie zastępują instrukcji producenta. Liczenie od aktualnego przebiegu i dnia konfiguracji.</p><div style="margin:12px 0" ><label>Widelec</label><select id="eq_fork" style="width:100%"><option>Amortyzowany</option></select><input id="model_fork" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Damper</label><select id="eq_shock" style="width:100%"><option>Brak</option><option>Powietrzny</option><option>Sprężynowy</option></select><input id="model_shock" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Napęd</label><select id="eq_drive" style="width:100%"><option>Łańcuch</option><option>Pasek</option></select><input id="model_drive" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Hamulce</label><select id="eq_brake" style="width:100%"><option>Hydrauliczne</option><option>Mechaniczne</option><option>Szczękowe</option></select><input id="model_brake" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Opony</label><select id="eq_tire" style="width:100%"><option>Dętki</option><option>Tubeless</option></select><input id="model_tire" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Sztyca</label><select id="eq_post" style="width:100%"><option>Klasyczna</option><option>Regulowana</option></select><input id="model_post" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Silnik</label><input id="model_motor" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Bateria</label><input id="model_battery" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div id="intervalFields"></div></div><div style="display:flex; justify-content:flex-end; gap:8px;">
+        <div id="equipmentFields"><h3>Wyposażenie i harmonogram</h3><p class="hint">Harmonogram dobierany automatycznie do wyposażenia. Terminy orientacyjne, nie zastępują instrukcji producenta. Liczenie od aktualnego przebiegu i dnia konfiguracji.</p><div style="margin:12px 0" ><label>Widelec</label><select id="eq_fork" style="width:100%"><option>Amortyzowany</option></select><div id="catalog_fork" style="display:grid;gap:7px;margin-top:8px"><label for="brand_fork">Producent</label><select id="brand_fork"></select><label for="family_fork">Model</label><select id="family_fork"></select><label for="detail_fork">Wersja / rocznik (opcjonalnie)</label><input id="detail_fork" maxlength="100" placeholder="np. Select, 2023"><input id="model_fork" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" ><label>Damper</label><select id="eq_shock" style="width:100%"><option>Brak</option><option>Powietrzny</option><option>Sprężynowy</option></select><div id="catalog_shock" style="display:grid;gap:7px;margin-top:8px"><label for="brand_shock">Producent</label><select id="brand_shock"></select><label for="family_shock">Model</label><select id="family_shock"></select><label for="detail_shock">Wersja / rocznik (opcjonalnie)</label><input id="detail_shock" maxlength="100" placeholder="np. Select, 2023"><input id="model_shock" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" ><label>Napęd</label><select id="eq_drive" style="width:100%"><option>Łańcuch</option><option>Pasek</option></select><input id="model_drive" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Hamulce</label><select id="eq_brake" style="width:100%"><option>Hydrauliczne</option><option>Mechaniczne</option><option>Szczękowe</option></select><input id="model_brake" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Opony</label><select id="eq_tire" style="width:100%"><option>Dętki</option><option>Tubeless</option></select><input id="model_tire" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Sztyca</label><select id="eq_post" style="width:100%"><option>Klasyczna</option><option>Regulowana</option></select><input id="model_post" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Silnik</label><div id="catalog_motor" style="display:grid;gap:7px;margin-top:8px"><label for="brand_motor">Producent</label><select id="brand_motor"></select><label for="family_motor">Model</label><select id="family_motor"></select><label for="detail_motor">Wersja / rocznik (opcjonalnie)</label><input id="detail_motor" maxlength="100" placeholder="np. Select, 2023"><input id="model_motor" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" class="electricEquipment"><label>Bateria</label><input id="model_battery" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div id="intervalFields"></div></div><div style="display:flex; justify-content:flex-end; gap:8px;">
           <button type="button" id="cancelBikeModal">Anuluj</button>
           <button type="submit" class="btn-primary">Zapisz</button>
         </div>
@@ -1670,6 +1670,42 @@
       let pendingPhoto, photoBusy = false, photoSession = 0;
       const eqKeys = ["fork", "shock", "drive", "brake", "tire", "post", "motor", "battery"];
       const el = id => document.getElementById(id);
+      const componentCatalog = {"fork": {"RockShox": "Judy|Recon|Reba|SID|SID SL|35|Pike|Lyrik|ZEB|Domain|BoXXer", "FOX": "32|34|34 Step-Cast|36|38|40", "Marzocchi": "Bomber Z1|Bomber Z2|Bomber 58", "Öhlins": "RXF34|RXF36|RXF38|DH38", "SR Suntour": "XCR|Raidon|Epixon|Axon|Aion|Auron|Durolux|Rux", "DVO": "Diamond|Onyx|Sapphire", "Manitou": "Markhor|Machete|R7|Mattoc|Mezzer|Dorado"}, "shock": {"RockShox": "Deluxe|Super Deluxe|Super Deluxe Coil|Vivid|Vivid Coil|SIDLuxe|Monarch|Monarch Plus", "FOX": "FLOAT|FLOAT SL|FLOAT DPS|FLOAT X|FLOAT X2|DHX|DHX2", "Marzocchi": "Bomber Air|Bomber CR", "Öhlins": "TTX Air|TTX1 Air|TTX2 Air|TTX22M", "DVO": "Topaz|Jade|Jade X", "Manitou": "Mara|Mara Pro|McLeod", "SR Suntour": "Edge|TriAir"}, "motor": {"Bosch": "Active Line|Active Line Plus|Performance Line|Performance Line CX|Performance Line CX Race|Performance Line SX", "Shimano": "E6000|E6100|E7000|E8000|EP6 (DU-EP600)|EP8 (DU-EP800)|EP8 (DU-EP801)", "Yamaha": "PW-ST|PW-X2|PW-X3|PW-S2|PW-XM", "Giant": "SyncDrive Sport|SyncDrive Core|SyncDrive Pro", "Bafang": "M400|M420|M500|M510|M560|M600|M620|M820", "Brose": "Drive S|Drive S Mag|Drive T", "Specialized": "1.2|1.3|2.1|2.2|SL 1.1|SL 1.2", "Avinox": "M1", "Fazua": "Ride 50|Ride 60", "TQ": "HPR50|HPR60"}};
+
+      function catalogModels(k, selected='') {
+        const b=el('brand_'+k).value, f=el('family_'+k);
+        f.replaceChildren(new Option('Wybierz model',''));
+        for(const m of (componentCatalog[k][b]||'').split('|').filter(Boolean)) f.add(new Option(m,m));
+        f.add(new Option('Inny model','__other')); f.value=selected;
+      }
+      function catalogSync(k){
+        const b=el('brand_'+k).value,f=el('family_'+k).value,d=el('detail_'+k),m=el('model_'+k);
+        const custom=b==='__other'||f==='__other';
+        m.hidden=!custom; m.style.display=custom?'':'none';
+        el('family_'+k).disabled=!b||b==='__other'; d.disabled=!b||custom;
+        if(!custom)m.value=b&&f?[b,f,d.value.trim()].filter(Boolean).join(' '):'';
+      }
+      function catalogFill(k,value){
+        const b=el('brand_'+k),d=el('detail_'+k),m=el('model_'+k);
+        b.value='';d.value='';catalogModels(k);
+        for(const brand of Object.keys(componentCatalog[k])){
+          for(const family of componentCatalog[k][brand].split('|').sort((a,b)=>b.length-a.length)){
+            const prefix=brand+' '+family;
+            if(value===prefix||value.startsWith(prefix+' ')){b.value=brand;catalogModels(k,family);d.value=value.slice(prefix.length).trim();catalogSync(k);return;}
+          }
+        }
+        if(value){b.value='__other';catalogModels(k);m.value=value;}
+        catalogSync(k);
+      }
+      for(const k of Object.keys(componentCatalog)){
+        const b=el('brand_'+k);b.add(new Option('Wybierz producenta',''));
+        for(const brand of Object.keys(componentCatalog[k]))b.add(new Option(brand,brand));
+        b.add(new Option('Inny producent','__other'));catalogModels(k);
+        b.addEventListener('change',()=>{el('model_'+k).value='';el('detail_'+k).value='';catalogModels(k);catalogSync(k);});
+        el('family_'+k).addEventListener('change',()=>{el('model_'+k).value='';catalogSync(k);});
+        el('detail_'+k).addEventListener('input',()=>catalogSync(k));
+      }
+
       function readEquipment(){return Object.fromEntries(eqKeys.map(k=>[k,{type:el('eq_'+k)?.value||'',model:el('model_'+k).value.trim()}]));}
       function templates(){
         const e=readEquipment(), electric=el('editElectric').checked;
@@ -1690,6 +1726,7 @@
         return list;
       }
       function showIntervals(){
+        el('catalog_shock').style.display=el('eq_shock').value==='Brak'?'none':'';
         document.querySelectorAll('.electricEquipment').forEach(x=>x.hidden=!el('editElectric').checked);
         el('intervalFields').innerHTML='<details><summary>Automatyczny harmonogram – podgląd</summary><p class="hint">Interwały orientacyjne; sprawdź instrukcję konkretnego modelu.</p>'+automaticTemplates().map(t=>`<div style="padding:6px 0">${t.name} · co ${t.hours ? t.hours+' h' : t.days+' dni'}</div>`).join('')+'</details>';
       }
@@ -1697,6 +1734,7 @@
         for(const o of [...el('eq_fork').options]) if(o.value!=='Amortyzowany') o.remove();
         if(draftBike) for(const o of [...el('editBikeType').options]) if(o.text.includes('(dotychczasowy)')) o.remove();
         for(const k of eqKeys){if(el('eq_'+k)) el('eq_'+k).selectedIndex=0; if(el('eq_'+k)&&bike.equipment?.[k]?.type) {const field=el('eq_'+k); const value=bike.equipment[k].type; if(![...field.options].some(o=>o.value===value)) field.add(new Option(value+' (dotychczasowy)',value)); field.value=value;} el('model_'+k).value=bike.equipment?.[k]?.model||'';}
+        for(const k of Object.keys(componentCatalog)) catalogFill(k, bike.equipment?.[k]?.model||'');
         showIntervals(true);
       }
       eqKeys.forEach(k=>el('eq_'+k)?.addEventListener('change',()=>showIntervals()));
