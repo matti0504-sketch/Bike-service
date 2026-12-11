@@ -693,6 +693,8 @@
     .btn-guide { color:#ff932e; border-color:#ff932e; background:transparent; }
     .btn-guide:hover { background:rgba(255,147,46,.12); }
     @media(max-width:600px) { .svc-actions { width:100%; } .svc-actions button { flex:1; } }
+.svc-method { min-height:48px; }
+.svc-method[aria-pressed="true"] { border:2px solid #ff932e; color:#ff932e; background:rgba(255,147,46,.10); }
 </style>
 </head>
 <body>
@@ -863,6 +865,14 @@
             <label for="svcModalHours">Licznik (h)</label>
             <input type="number" id="svcModalHours" step="0.1" min="0" required />
           </div>
+        </div>
+        <div>
+          <label>Sposób wykonania serwisu</label>
+          <div class="row-2" role="group" aria-label="Sposób wykonania serwisu">
+            <button type="button" class="svc-method" data-method="Samodzielnie" aria-pressed="false">Samodzielnie</button>
+            <button type="button" class="svc-method" data-method="W serwisie" aria-pressed="false">W serwisie</button>
+          </div>
+          <input type="hidden" id="svcMethod" value="" />
         </div>
         <div class="row-2">
           <div>
@@ -1474,7 +1484,7 @@
         list.innerHTML = all.length ? all.map((item) => {
           if (item.costType === 'extra') return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}</span><strong>${(Number(item.amount)||0).toFixed(2)} zł</strong></div><div class="hist-meta">${esc(item.date)} • Dodatkowy koszt</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
           const sum = (Number(item.partsCost)||0) + (Number(item.laborCost)||0);
-          return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}</span><span>${sum.toFixed(2)} zł</span></div><div class="hist-meta">${esc(item.date)} • części ${(Number(item.partsCost)||0).toFixed(2)} zł • robocizna ${(Number(item.laborCost)||0).toFixed(2)} zł</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
+          return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}</span><span>${sum.toFixed(2)} zł</span></div><div class="hist-meta">${esc(item.date)}${item.method ? ` • ${esc(item.method)}` : ''} • części ${(Number(item.partsCost)||0).toFixed(2)} zł • robocizna ${(Number(item.laborCost)||0).toFixed(2)} zł</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
         }).join('') : '<div class="empty">Nie zapisano jeszcze kosztów.</div>';
       }
 
@@ -1503,7 +1513,7 @@
         const rows = bike.history.filter((item) => {
           if (kind !== 'all' && item.kind !== kind) return false;
           if (!q) return true;
-          return `${item.title} ${item.note || ''} ${item.date}`.toLowerCase().includes(q);
+          return `${item.title} ${item.note || ''} ${item.method || ''} ${item.date}`.toLowerCase().includes(q);
         });
 
         if (!rows.length) {
@@ -1514,7 +1524,7 @@
         list.innerHTML = rows.map((item) => {
           const meta = item.kind === 'ride'
             ? `+${Number(item.km || 0).toFixed(0)} km (+${Number(item.h || 0).toFixed(1)} h)`
-            : `Serwis • ${Number(item.atHours ?? bike.hours).toFixed(1)} h`;
+            : `Serwis • ${Number(item.atHours ?? bike.hours).toFixed(1)} h${item.method ? ` • ${item.method}` : ''}`;
           return `
             <div class="hist-item">
               <div class="hist-head">
@@ -1697,6 +1707,11 @@
       });
 
       const svcModal = document.getElementById('serviceModal');
+      function selectServiceMethod(method) {
+        document.getElementById('svcMethod').value = method;
+        svcModal.querySelectorAll('[data-method]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.method === method)));
+      }
+      svcModal.querySelectorAll('[data-method]').forEach(btn => btn.addEventListener('click', () => selectServiceMethod(btn.dataset.method)));
       function openServiceModal(id) {
         const bike = activeBike();
         const svc = bike.services.find((x) => x.id === id);
@@ -1706,6 +1721,7 @@
         document.getElementById('svcModalDate').value = today();
         document.getElementById('svcModalHours').value = Number(bike.hours).toFixed(1);
         document.getElementById('svcModalNote').value = '';
+        selectServiceMethod('');
         document.getElementById('svcPartsCost').value = '0';
         document.getElementById('svcLaborCost').value = '0';
         svcModal.classList.add('open');
@@ -1725,11 +1741,13 @@
         const partsCost = Math.max(0, Number(document.getElementById('svcPartsCost').value) || 0);
         const laborCost = Math.max(0, Number(document.getElementById('svcLaborCost').value) || 0);
 
+        const method = document.getElementById('svcMethod').value;
+        if (!method) { toast('Wybierz sposób wykonania serwisu'); return; }
         svc.lastDate = date;
         svc.lastHours = atHours;
         if (atHours > Number(bike.hours)) bike.hours = Number(atHours.toFixed(1));
 
-        bike.history.unshift({ id: 's-' + Date.now(), kind: 'service', date, atHours, title: svc.name, note, partsCost, laborCost });
+        bike.history.unshift({ id: 's-' + Date.now(), kind: 'service', date, atHours, title: svc.name, note, partsCost, laborCost, method });
         saveState();
         closeSvcModal();
         render();
