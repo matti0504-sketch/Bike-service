@@ -814,6 +814,64 @@
 .equipment-heading img {width:64px;height:64px;flex:0 0 64px;object-fit:cover;border-radius:10px;border:1px solid #49515b;}
 #equipmentFields > div:has(> .equipment-heading) select,#equipmentFields > div:has(> .equipment-heading) input {max-width:100%;min-width:0;box-sizing:border-box;}
 @media(max-width:380px){#equipmentFields > div:has(> .equipment-heading){padding:9px}.equipment-heading img{width:56px;height:56px;flex-basis:56px}}
+
+/* 87.0: ride entry */
+#view-ride .card {padding:12px;}
+#rideForm {gap:14px;}
+#rideForm .ride-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;}
+#rideForm .ride-metrics > div {min-width:0;padding:12px 10px;border:1px solid #394553;border-radius:16px;background:linear-gradient(145deg,#202c39,#151d27);}
+#rideForm .ride-metrics label {color:#ff9b40;font-weight:700;display:flex;align-items:center;gap:5px;font-size:13px;}
+#rideForm .ride-symbol {font-size:21px;line-height:1;}
+#rideForm .ride-metrics input {font-size:25px;font-weight:700;min-height:56px;width:100%;box-sizing:border-box;}
+#rideForm .ride-details {display:grid;grid-template-columns:1fr;gap:12px;}
+#rideForm .ride-details,#rideForm .ride-note {padding:12px;border:1px solid #303b48;border-radius:16px;background:#171f2a;}
+#rideForm .ride-details input,#rideForm .ride-details select,#rideForm .ride-note input {width:100%;min-height:48px;box-sizing:border-box;min-width:0;}
+#rideForm .hint {font-size:12px;line-height:1.4;}
+#rideForm button[type=submit] {min-height:54px;font-size:17px;font-weight:750;border-radius:14px;}
+@media(max-width:350px){#rideForm .ride-metrics {grid-template-columns:1fr;}}
+
+/* 88.0: history */
+#view-history .history-filters {grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:14px;}
+#view-history .history-filters input,#view-history .history-filters select {min-width:0;width:100%;min-height:44px;}
+#historyList {gap:10px;}
+#historyList .hist-item {--event:#ff932e;border-left:3px solid var(--event);padding:12px;background:linear-gradient(135deg,#1b2632,#171e29);}
+#historyList .hist-ride {--event:#69c7f5;}
+#historyList .hist-service {--event:#55d68a;}
+#historyList .hist-replacement {--event:#ff932e;}
+#historyList .hist-cost {--event:#c4a4fa;}
+#historyList .hist-category {display:flex;align-items:center;gap:8px;color:var(--event);font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:8px;}
+#historyList .hist-symbol {display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#101820;font-size:19px;}
+#historyList .hist-head {font-size:15px;align-items:baseline;flex-wrap:wrap;}
+#historyList .hist-head .mono {font-size:12px;white-space:nowrap;}
+#historyList .hist-meta {font-size:13px;margin-top:8px;line-height:1.5;overflow-wrap:anywhere;}
+#historyList .hist-note {padding:8px 10px;background:#111922;border-radius:8px;overflow-wrap:anywhere;}
+#historyList .btn-sm {min-height:44px;flex:1;}
+@media(max-width:360px){#view-history .history-filters{grid-template-columns:1fr;}}
+
+/* 89.0: costs */
+#view-costs .cost-hero{padding:20px 14px;border:1px solid #79502f;border-radius:16px;background:linear-gradient(145deg,#29303b,#151c25);min-width:0}
+#view-costs .cost-kicker{font-size:11px;letter-spacing:1px;color:#ffad65;font-weight:700;overflow-wrap:anywhere}
+#view-costs .cost-total{font-size:clamp(25px,7vw,38px);font-weight:800;line-height:1.35;color:#f5f7fa;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#view-costs .cost-total small{font-size:16px;color:#ffad65}
+#view-costs .cost-breakdown{padding:14px 12px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(145deg,#1c2632,#121a24)}
+#view-costs .cost-breakdown h3,#view-costs .cost-list-title{font-size:14px;margin:0 0 12px;color:#f0f3f8}
+#view-costs .cost-bar{display:flex;height:12px;border-radius:8px;overflow:hidden;background:#303b49;margin-bottom:12px}
+#view-costs .cost-bar span{height:100%;display:block}
+#view-costs .cost-category{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #ffffff0d;font-size:12px}
+#view-costs .cost-category:last-child{border:0}
+#view-costs .cost-category i{width:9px;height:9px;border-radius:50%}
+#view-costs .cost-category strong{font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+#view-costs #extraCostForm{background:linear-gradient(145deg,#1c2632,#121a24);padding:12px!important}
+#view-costs #costList .hist-item{border-left:3px solid #ff932e;background:linear-gradient(145deg,#1c2632,#121a24)}
+#view-costs #costList .hist-head strong,#view-costs #costList .hist-head>span:last-child{color:#ffad65;font-variant-numeric:tabular-nums}
+@media(max-width:420px){#view-costs #extraCostForm .row-2{grid-template-columns:minmax(0,1fr)}#view-costs .cost-category{font-size:12px}}
+
+.view-nav{gap:4px;padding:5px;background:linear-gradient(145deg,#192430,#111923);border-radius:15px;}
+.view-nav .view-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:64px;padding:8px 2px;font-size:11px;font-weight:600;line-height:1.15;border:1px solid transparent;border-radius:11px;color:#a4afbd;}
+.view-nav .view-btn svg{width:24px;height:24px;flex-shrink:0;pointer-events:none;}
+.view-nav .view-btn.active{color:#ff9b45;background:linear-gradient(160deg,#493324,#2b2524);border-color:#79502f;}
+.view-nav .view-btn:focus-visible{outline:2px solid #ff9b45;outline-offset:1px;}
+@media(max-width:360px){.view-nav .view-btn{font-size:10px;gap:4px;}.view-nav .view-btn svg{width:22px;height:22px;}}
 </style>
 </head>
 <body>
@@ -839,10 +897,10 @@
 
 
     <nav class="view-nav" aria-label="Widoki aplikacji">
-      <button type="button" class="view-btn active" data-view="service">Serwis</button>
-      <button type="button" class="view-btn" data-view="ride">Dodaj jazdę</button>
-      <button type="button" class="view-btn" data-view="history">Historia</button>
-      <button type="button" class="view-btn" data-view="costs">Koszty</button>
+      <button type="button" class="view-btn active" data-view="service"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/></svg><span>Serwis</span></button>
+      <button type="button" class="view-btn" data-view="ride"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="m5 17 5-9 5 9H5m10 0 4-9h-4M8 8h4"/></svg><span>Dodaj jazdę</span></button>
+      <button type="button" class="view-btn" data-view="history"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 6.7M3 4v8h8M12 7v5l4 2"/></svg><span>Historia</span></button>
+      <button type="button" class="view-btn" data-view="costs"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 8V6l14-3v2M21 11h-6a2 2 0 0 0 0 4h6"/></svg><span>Koszty</span></button>
     </nav>
 
     <section class="view-section active" id="view-service">
@@ -872,19 +930,19 @@
           <h2 class="card-title display" id="rideHeading">Nowa jazda</h2>
         </div>
         <form id="rideForm" class="form-stack">
-          <div class="row-2">
+          <div class="row-2 ride-metrics">
             <div>
-              <label for="rideKm">Kilometry (km)</label>
+              <label for="rideKm"><span class="ride-symbol">↔</span> Dystans (km)</label>
               <input type="number" id="rideKm" step="0.1" min="0.1" max="500" placeholder="np. 35" required />
             </div>
             <div>
-              <label for="rideHours">Czas jazdy (h)</label>
+              <label for="rideHours"><span class="ride-symbol">◷</span> Czas jazdy (h)</label>
               <input type="number" id="rideHours" step="0.1" min="0.1" max="48" placeholder="np. 2.5" required />
               <div class="hint" id="speedHint">Wpisz rzeczywisty czas jazdy.</div>
             </div>
           </div>
 
-          <div class="row-2">
+          <div class="row-2 ride-details">
             <div>
               <label for="rideType">Typ jazdy</label>
               <select id="rideType">
@@ -900,12 +958,12 @@
             </div>
           </div>
 
-          <div>
+          <div class="ride-note">
             <label for="rideNote">Notatka (opcjonalnie)</label>
             <input type="text" id="rideNote" placeholder="np. Warunki jazdy, uwagi o rowerze…" />
           </div>
 
-          <button type="submit" class="btn-primary" style="width:100%;">Zapisz jazdę</button>
+          <button type="submit" class="btn-primary" style="width:100%;">✓ Zapisz jazdę</button>
         </form>
       </div>
     </section>
@@ -945,7 +1003,7 @@
           </div>
           <button type="submit" class="btn-primary" style="width:100%;">Dodaj koszt</button>
         </form>
-        <div class="history-list" id="costList"></div>
+        <h3 class="cost-list-title">Historia wydatków</h3><div class="history-list" id="costList"></div>
       </div>
     </section>
   </div>
@@ -1098,7 +1156,7 @@
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button><button type="button" id="editBikeBtn" class="btn-sm">Edytuj rower</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>86.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>90.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
@@ -1856,14 +1914,19 @@
         const replacements=bike.history.filter(item=>item.kind==='replacement');
         const replacementTotal=replacements.reduce((sum,item)=>sum+(Number(item.partsCost)||0)+(Number(item.laborCost)||0),0);
         const total = parts + labor + legacy + extraTotal + replacementTotal;
+        const categories = [
+          ['Serwis samodzielny', parts, '#56c99a'],
+          ['Usługi serwisowe', labor, '#69b8f5'],
+          ['Wymiany podzespołów', replacementTotal, '#ff932e'],
+          ['Dodatkowe wydatki', extraTotal, '#b8a0ed'],
+          ...(legacy ? [['Starsze wpisy', legacy, '#9ca9b9']] : [])
+        ];
         document.getElementById('costSummary').innerHTML = `
-          <div class="status-strip ok"><strong>${esc(bike.name)} • Łącznie: ${total.toFixed(2)} zł</strong></div>
-          <div class="row-2">
-            <div class="hist-item"><div class="hist-meta">Samodzielnie</div><strong>${parts.toFixed(2)} zł</strong></div>
-            <div class="hist-item"><div class="hist-meta">W serwisie</div><strong>${labor.toFixed(2)} zł</strong></div>
-          </div>
-          ${legacy ? `<div class="hist-item"><div class="hist-meta">Starsze wpisy bez sposobu wykonania</div><strong>${legacy.toFixed(2)} zł</strong></div>` : ''}
-          <div class="hist-item"><div class="hist-meta">Dodatkowe wydatki</div><strong>${extraTotal.toFixed(2)} zł</strong></div><div class="hist-item"><div class="hist-meta">Wymiany podzespołów</div><strong>${replacementTotal.toFixed(2)} zł</strong></div>`;
+          <div class="cost-hero"><div class="cost-kicker">ŁĄCZNE KOSZTY • ${esc(bike.name)}</div><div class="cost-total">${total.toFixed(2)} <small>zł</small></div><div class="hist-meta">Wszystkie zapisane wydatki tego roweru</div></div>
+          <div class="cost-breakdown"><h3>Struktura wydatków</h3>
+          <div class="cost-bar" role="img" aria-label="Udział kategorii w całkowitych kosztach">${total>0 ? categories.filter(c=>c[1]>0).map(c=>`<span style="width:${100*c[1]/total}%;background:${c[2]}"></span>`).join('') : ''}</div>
+          ${categories.map(([label,amount,color])=>`<div class="cost-category"><i style="background:${color}"></i><span>${label}</span><strong>${amount.toFixed(2)} zł</strong></div>`).join('')}
+          </div>`;
         const list = document.getElementById('costList');
         const all = [...records.map((item) => ({...item, costType:'service'})), ...extras.map((item) => ({...item, costType:'extra'})), ...replacements.map(item=>({...item,costType:'replacement'}))]
           .sort((a,b) => String(b.date).localeCompare(String(a.date)));
@@ -1931,14 +1994,17 @@
         }
 
         list.innerHTML = rows.map((item) => {
+          const styles = {ride:['Jazda','ride','↗'],service:['Serwis','service','⚒'],replacement:['Wymiana','replacement','↻'],cost:['Wydatek','cost','＋']};
+          const [label,style,symbol] = styles[item.kind] || styles.service;
           const meta = item.kind === 'ride'
             ? `+${Number(item.km || 0).toFixed(0)} km (+${Number(item.h || 0).toFixed(1)} h)`
             : item.kind === 'replacement' ? `Wymiana podzespołu${item.method ? ` • ${esc(item.method)}` : ''} • ${Number(item.atHours || 0).toFixed(1)} h • ${((Number(item.partsCost)||0)+(Number(item.laborCost)||0)).toFixed(2)} zł` : item.kind === 'cost' ? `Dodatkowy koszt • ${Number(item.amount || 0).toFixed(2)} zł` : `Serwis • ${Number(item.atHours ?? bike.hours).toFixed(1)} h${item.method ? ` • ${item.method}` : ''}`;
           return `
-            <div class="hist-item">
+            <div class="hist-item hist-${style}">
+              <div class="hist-category"><span class="hist-symbol" aria-hidden="true">${symbol}</span>${label}</div>
               <div class="hist-head">
                 <span>${esc(item.title)}</span>
-                <span class="mono" style="font-size:11px; color:var(--text-dim);">${esc(item.date)}</span>
+                <span class="mono" style="color:var(--text-muted);">${esc(item.date)}</span>
               </div>
               <div class="hist-meta mono">${esc(meta)}</div>
               ${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}
