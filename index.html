@@ -922,7 +922,7 @@
           <div class="hint">Ta opcja zapisuje samą nazwę, bez zmieniania pozostałych danych roweru.</div>
         </div>
         <div>
-          <label for="editBikeType">Rodzaj roweru</label><select id="editBikeType" style="width:100%"><option>Szosa</option><option>Gravel</option><option>MTB</option><option>Trail</option><option>Enduro</option><option>Downhill</option><option>Trekking</option><option>Miejski</option><option>Inny</option></select><label style="display:block;margin:8px 0"><input type="checkbox" id="editElectric" /> Rower elektryczny</label><label for="editBikePhoto">Zdjęcie roweru</label>
+          <label for="editBikeType">Rodzaj roweru</label><select id="editBikeType" style="width:100%"><option>XC Hardtail</option><option>XC Full Suspension</option><option>Downcountry</option><option>Trail</option><option>All Mountain</option><option>Enduro</option><option>Freeride</option><option>Downhill</option><option>Inny MTB</option></select><label style="display:block;margin:8px 0"><input type="checkbox" id="editElectric" /> Rower elektryczny</label><label for="editBikePhoto">Zdjęcie roweru</label>
           <input type="file" id="editBikePhoto" accept="image/*" />
           <div class="hint">Wybierz zdjęcie z telefonu. Zostanie zapisane lokalnie w aplikacji.</div>
           <button type="button" id="removeBikePhoto" class="btn-sm" style="margin-top:7px;">Usuń własne zdjęcie</button>
@@ -947,7 +947,7 @@
             <input type="text" id="editSpec" />
           </div>
         </div>
-        <div id="equipmentFields"><h3>Wyposażenie i harmonogram</h3><p class="hint">Terminy kontroli są orientacyjne. Ustaw własne interwały zgodnie z instrukcją producenta. Liczenie od aktualnego przebiegu i dnia konfiguracji.</p><div style="margin:12px 0" ><label>Widelec</label><select id="eq_fork" style="width:100%"><option>Sztywny</option><option>Amortyzowany</option></select><input id="model_fork" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Damper</label><select id="eq_shock" style="width:100%"><option>Brak</option><option>Powietrzny</option><option>Sprężynowy</option></select><input id="model_shock" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Napęd</label><select id="eq_drive" style="width:100%"><option>Łańcuch</option><option>Pasek</option></select><input id="model_drive" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Hamulce</label><select id="eq_brake" style="width:100%"><option>Hydrauliczne</option><option>Mechaniczne</option><option>Szczękowe</option></select><input id="model_brake" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Opony</label><select id="eq_tire" style="width:100%"><option>Dętki</option><option>Tubeless</option></select><input id="model_tire" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Sztyca</label><select id="eq_post" style="width:100%"><option>Klasyczna</option><option>Regulowana</option></select><input id="model_post" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Silnik</label><input id="model_motor" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Bateria</label><input id="model_battery" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div id="intervalFields"></div></div><div style="display:flex; justify-content:flex-end; gap:8px;">
+        <div id="equipmentFields"><h3>Wyposażenie i harmonogram</h3><p class="hint">Terminy kontroli są orientacyjne. Ustaw własne interwały zgodnie z instrukcją producenta. Liczenie od aktualnego przebiegu i dnia konfiguracji.</p><div style="margin:12px 0" ><label>Widelec</label><select id="eq_fork" style="width:100%"><option>Amortyzowany</option></select><input id="model_fork" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Damper</label><select id="eq_shock" style="width:100%"><option>Brak</option><option>Powietrzny</option><option>Sprężynowy</option></select><input id="model_shock" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Napęd</label><select id="eq_drive" style="width:100%"><option>Łańcuch</option><option>Pasek</option></select><input id="model_drive" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Hamulce</label><select id="eq_brake" style="width:100%"><option>Hydrauliczne</option><option>Mechaniczne</option><option>Szczękowe</option></select><input id="model_brake" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Opony</label><select id="eq_tire" style="width:100%"><option>Dętki</option><option>Tubeless</option></select><input id="model_tire" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Sztyca</label><select id="eq_post" style="width:100%"><option>Klasyczna</option><option>Regulowana</option></select><input id="model_post" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Silnik</label><input id="model_motor" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" class="electricEquipment"><label>Bateria</label><input id="model_battery" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div id="intervalFields"></div></div><div style="display:flex; justify-content:flex-end; gap:8px;">
           <button type="button" id="cancelBikeModal">Anuluj</button>
           <button type="submit" class="btn-primary">Zapisz</button>
         </div>
@@ -1701,7 +1701,7 @@
         const e=readEquipment(), electric=el('editElectric').checked;
         const list=[['drive','Kontrola napędu','drivetrain',14],['brake','Kontrola hamulców','brakes',14],['tire','Kontrola opon','drivetrain',14],['bearings','Kontrola łożysk i sterów','drivetrain',30]];
         if(e.fork.type==='Amortyzowany') list.push(['fork','Kontrola widelca','suspension',30]);
-        if(e.shock.type!=='Brak') list.push(['shock','Kontrola dampera','suspension',30]);
+        if(e.shock.type!=='Brak') {list.push(['shock','Kontrola dampera','suspension',30]);list.push(['pivot','Kontrola luzów zawieszenia','suspension',30]);}
         if(e.tire.type==='Tubeless') list.push(['milk','Kontrola uszczelniacza','drivetrain',30]);
         if(e.post.type==='Regulowana') list.push(['post','Kontrola sztycy regulowanej','suspension',30]);
         if(electric) list.push(['motor','Kontrola silnika','brakes',30],['battery','Kontrola baterii','brakes',30]);
@@ -1714,13 +1714,16 @@
         el('intervalFields').innerHTML='<h3>Interwały kontroli (dni)</h3>'+templates().map(([k,n,c,d])=>`<label for="int_${k}">${n}</label><input id="int_${k}" type="number" min="1" max="3650" step="1" value="${(!reset&&old['int_'+k])||bike?.services.find(s=>s.id==='cfg-'+k)?.days||d}">`).join('');
       }
       function fillEquipment(bike){
-        for(const k of eqKeys){if(el('eq_'+k)) el('eq_'+k).selectedIndex=0; if(el('eq_'+k)&&bike.equipment?.[k]?.type) el('eq_'+k).value=bike.equipment[k].type; el('model_'+k).value=bike.equipment?.[k]?.model||'';}
+        for(const o of [...el('eq_fork').options]) if(o.value!=='Amortyzowany') o.remove();
+        if(draftBike) for(const o of [...el('editBikeType').options]) if(o.text.includes('(dotychczasowy)')) o.remove();
+        for(const k of eqKeys){if(el('eq_'+k)) el('eq_'+k).selectedIndex=0; if(el('eq_'+k)&&bike.equipment?.[k]?.type) {const field=el('eq_'+k); const value=bike.equipment[k].type; if(![...field.options].some(o=>o.value===value)) field.add(new Option(value+' (dotychczasowy)',value)); field.value=value;} el('model_'+k).value=bike.equipment?.[k]?.model||'';}
         showIntervals(true);
       }
       eqKeys.forEach(k=>el('eq_'+k)?.addEventListener('change',()=>showIntervals()));
       el('editElectric').addEventListener('change',()=>showIntervals());
+      el('editBikeType').addEventListener('change',()=>{const t=el('editBikeType').value;if(t==='XC Hardtail')el('eq_shock').value='Brak';else if(['XC Full Suspension','Downcountry','All Mountain','Freeride','Downhill'].includes(t)&&el('eq_shock').value==='Brak')el('eq_shock').value='Powietrzny';showIntervals();});
       document.getElementById('addBikeBtn').addEventListener('click', () => {
-        draftBike={id:'bike-'+Date.now(),name:'',theme:'vitus',type:'Inny',electric:false,spec:'',hours:0,km:0,speed:14,services:[],history:[]};
+        draftBike={id:'bike-'+Date.now(),name:'',theme:'vitus',type:'XC Hardtail',electric:false,spec:'',hours:0,km:0,speed:14,services:[],history:[]};
         el('editBikeBtn').click();
       });
       document.getElementById('editBikeBtn').addEventListener('click', () => {
@@ -1738,9 +1741,10 @@
         document.getElementById('editKm').value = Number(bike.km).toFixed(1);
         document.getElementById('editSpeed').value = Number(bike.speed || 14).toFixed(1);
         document.getElementById('editSpec').value = bike.spec;
-        document.getElementById('editBikeType').value = bike.type || 'Inny';
+        const typeSelect=el('editBikeType'); const oldType=bike.type||'Inny MTB'; if(![...typeSelect.options].some(o=>o.value===oldType)) typeSelect.add(new Option(oldType+' (dotychczasowy)',oldType)); typeSelect.value=oldType;
         document.getElementById('editElectric').checked = !!bike.electric;
         fillEquipment(bike);
+        if(draftBike){el('eq_fork').value='Amortyzowany';el('eq_shock').value='Brak';showIntervals(true);}
         el('saveBikeNameOnly').hidden=!!draftBike;
         el('editBikePhoto').disabled=!!draftBike;
         el('removeBikePhoto').hidden=!!draftBike;
