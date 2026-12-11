@@ -912,6 +912,9 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
 #bikeTabs .tile-edit:not(.tile-monitor) {bottom:46px;}
 #bikeTabs .tile-monitor {bottom:8px;max-width:none;}
 @media(max-width:360px){#bikeTabs .bike-tab{gap:8px;padding:8px;}#bikeTabs .bike-tab-thumb{width:44%;}#bikeTabs .tile-edit{width:calc(56% - 20px);font-size:11px;}#bikeTabs .bike-tab-meta span{font-size:13px;}}
+
+#bikeDialog {width:min(440px,calc(100% - 32px));max-height:85dvh;overflow:auto;box-sizing:border-box;background:#1b2530;color:#edf3fa;border:1px solid #49515b;border-radius:20px;padding:22px;box-shadow:0 20px 70px #0009;}
+#bikeDialog::backdrop{background:#000b;} #bikeDialog h2{margin:0 0 14px;font-size:21px;} #bikeDialog p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;color:#bac5d1;} #bikeDialog input{width:100%;box-sizing:border-box;margin:8px 0 16px;} #bikeDialog .dialogActions{display:flex;gap:10px;margin-top:20px;} #bikeDialog button{flex:1;min-width:0;padding:13px 8px;border-radius:10px;} #bikeDialog .dialogAccept{background:#ff932e;color:#101820;border:0;font-weight:700;} #bikeDialog .dialogAccept.danger{background:#b83d43;color:white;} #bikeDialog .dialogCancel{background:#19232e;color:#edf3fa;border:1px solid #536171;}
 </style>
 </head>
 <body>
@@ -1206,7 +1209,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>110.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>111.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
@@ -1382,10 +1385,33 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         } catch {
           state = JSON.parse(committedState);
           render();
-          alert(storageReadError ? 'Zapis zablokowany: nie udało się odczytać danych. Wyeksportuj dane odzyskiwania.' : 'Nie udało się zapisać danych. Zmiana została cofnięta. Sprawdź pamięć i uprawnienia przeglądarki.');
+          bikeAlert(storageReadError ? 'Zapis zablokowany: nie udało się odczytać danych. Wyeksportuj dane odzyskiwania.' : 'Nie udało się zapisać danych. Zmiana została cofnięta. Sprawdź pamięć i uprawnienia przeglądarki.');
           return false;
         }
       }
+
+
+      let dialogQueue = Promise.resolve();
+      function bikeDialog(kind,message,initial='') {
+        const task=()=>new Promise(resolve=>{
+          const d=document.createElement('dialog'); d.id='bikeDialog';
+          const destructive=kind==='confirm' && /usun|przywrócić dane|zastąpi/i.test(message);
+          const heading=document.createElement('h2'); heading.textContent=kind==='prompt'?'Wprowadź dane':kind==='alert'?'Informacja':destructive?'Potwierdź operację':'Potwierdzenie';
+          const p=document.createElement('p'); p.textContent=message;
+          d.append(heading,p); let field;
+          if(kind==='prompt'){field=document.createElement('input');field.type='text';field.value=initial;field.setAttribute('aria-label',message);d.append(field);}
+          const actions=document.createElement('div');actions.className='dialogActions';
+          const previous=document.activeElement;let finished=false;
+          const finish=ok=>{if(finished)return;finished=true;const result=kind==='prompt'?(ok?field.value:null):ok;d.close();d.remove();if(previous?.isConnected)previous.focus({preventScroll:true});resolve(result);};
+          if(kind!=='alert'){const cancel=document.createElement('button');cancel.type='button';cancel.className='dialogCancel';cancel.textContent='Anuluj';cancel.onclick=()=>finish(false);actions.append(cancel);}
+          const accept=document.createElement('button');accept.type='button';accept.className='dialogAccept'+(destructive?' danger':'');accept.textContent=kind==='prompt'?'Zatwierdź':/usun/i.test(message)&&destructive?'Usuń':kind==='alert'?'OK':'Potwierdź';accept.onclick=()=>finish(true);actions.append(accept);d.append(actions);
+          d.setAttribute('aria-label',heading.textContent);d.addEventListener('cancel',e=>{e.preventDefault();finish(false);});d.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===field){e.preventDefault();finish(true);}});document.body.append(d);d.showModal();if(field){field.focus();field.select();}else (actions.querySelector('.dialogCancel')||accept).focus();
+        });
+        const result=dialogQueue.then(task);dialogQueue=result.catch(()=>{});return result;
+      }
+      function bikeConfirm(message){return bikeDialog('confirm',message);}
+      function bikePrompt(message,initial){return bikeDialog('prompt',message,initial);}
+      function bikeAlert(message){return bikeDialog('alert',message);}
 
       function toast(msg) {
         const el = document.getElementById('toast');
@@ -2033,18 +2059,18 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         if (!saveState()) return;
         render(); toast('Zapisano zmianę');
       }
-      document.addEventListener('click', e=>{
+      document.addEventListener('click', async e=>{
         const btn=e.target.closest('[data-entry-edit],[data-entry-delete]'); if(!btn)return;
         const bike=activeBike(), id=btn.dataset.entryEdit||btn.dataset.entryDelete;
         const item=bike?.history.find(x=>x.id===id); if(!item||item.kind==='ride')return;
         const costOnly=btn.dataset.costOnly==='true', backup=JSON.parse(JSON.stringify(bike));
         if(btn.hasAttribute('data-entry-delete')){
           if(costOnly && item.kind!=='cost'){
-            if(!confirm('Usunąć koszt? Zdarzenie serwisowe pozostanie w historii.'))return;
+            if(!await bikeConfirm('Usunąć koszt? Zdarzenie serwisowe pozostanie w historii.'))return;
             item.partsCost=0;item.laborCost=0;item.costRemoved=true;
           } else {
             const affected=bike.services.filter(x=>x.lastEventId===id);
-            if(!confirm('Usunąć cały wpis i jego koszt?'+(affected.length?' Termin serwisowy zostanie przywrócony do wcześniejszego zdarzenia, jeśli jest dostępne.':'')+(item.kind==='replacement'?' Aktualne wyposażenie roweru nie zmieni się.':'')))return;
+            if(!await bikeConfirm('Usunąć cały wpis i jego koszt?'+(affected.length?' Termin serwisowy zostanie przywrócony do wcześniejszego zdarzenia, jeśli jest dostępne.':'')+(item.kind==='replacement'?' Aktualne wyposażenie roweru nie zmieni się.':'')))return;
             const remaining=bike.history.filter(x=>x.id!==id);
             const updates=[];
             for(const svc of affected){
@@ -2052,9 +2078,9 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
               const prev=remaining.filter(x=>x.kind==='service'&&x.serviceId===svc.id || x.kind==='replacement'&&Object.keys(replacementLabels).some(k=>replacementKeys(k).includes(key)&&x.title==='Wymiana: '+replacementLabels[k])).sort((a,b)=>String(b.date).localeCompare(String(a.date))||Number(String(b.id).slice(2))-Number(String(a.id).slice(2)))[0];
               if(prev) updates.push([svc,prev.date,prev.atHours,prev.id]);
               else {
-                const date=prompt('Brak wcześniejszego wpisu. Podaj datę poprzedniego serwisu (RRRR-MM-DD):',item.date); if(date===null)return;
+                const date=await bikePrompt('Brak wcześniejszego wpisu. Podaj datę poprzedniego serwisu (RRRR-MM-DD):',item.date); if(date===null)return;
                 if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||date>item.date){toast('Nieprawidłowa data');return;}
-                const raw=prompt('Podaj stan licznika godzin przy poprzednim serwisie:', '0'); if(raw===null)return;
+                const raw=await bikePrompt('Podaj stan licznika godzin przy poprzednim serwisie:', '0'); if(raw===null)return;
                 const h=Number(raw.replace(',','.'));if(!raw.trim()||!Number.isFinite(h)||h<0||h>Number(bike.hours)){toast('Nieprawidłowy stan licznika');return;}
                 updates.push([svc,date,h,undefined]);
               }
@@ -2064,8 +2090,8 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
           }
         }else{
           let title=item.title,note=item.note||'';
-          if(!costOnly){if(item.kind==='cost'){title=prompt('Nazwa wydatku:',title);if(title===null||!title.trim())return;}note=prompt('Notatka:',note);if(note===null)return;}
-          const raw=prompt('Kwota (zł):',String(item.kind==='cost'?item.amount:(Number(item.partsCost)||0)+(Number(item.laborCost)||0)));if(raw===null)return;
+          if(!costOnly){if(item.kind==='cost'){title=await bikePrompt('Nazwa wydatku:',title);if(title===null||!title.trim())return;}note=await bikePrompt('Notatka:',note);if(note===null)return;}
+          const raw=await bikePrompt('Kwota (zł):',String(item.kind==='cost'?item.amount:(Number(item.partsCost)||0)+(Number(item.laborCost)||0)));if(raw===null)return;
           const amount=Number(raw.replace(',','.'));if(!raw.trim()||!Number.isFinite(amount)||amount<0){toast('Nieprawidłowa kwota');return;}
           item.title=title;item.note=note;
           if(item.kind==='cost')item.amount=Number(amount.toFixed(2));else{const oldTotal=(Number(item.partsCost)||0)+(Number(item.laborCost)||0);const rounded=Number(amount.toFixed(2));const share=oldTotal>0?(Number(item.partsCost)||0)/oldTotal:(item.method==='W serwisie'?0:1);item.partsCost=Number((rounded*share).toFixed(2));item.laborCost=Number((rounded-item.partsCost).toFixed(2));delete item.costRemoved;}
@@ -2198,12 +2224,12 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
           entry.atHours = Math.max(0, Number((Number(entry.atHours || 0) + delta).toFixed(1)));
         }
       }
-      function deleteRide(id) {
+      async function deleteRide(id) {
         const bike = activeBike();
         const index = bike.history.findIndex((item) => item.id === id && item.kind === 'ride');
         if (index < 0) return;
         const ride = bike.history[index];
-        if (!window.confirm(`Usunąć przejazd „${ride.title || 'Przejazd'}” z dnia ${ride.date || ''}? Dystans i czas zostaną odjęte od liczników roweru.`)) return;
+        if (!await bikeConfirm(`Usunąć przejazd „${ride.title || 'Przejazd'}” z dnia ${ride.date || ''}? Dystans i czas zostaną odjęte od liczników roweru.`)) return;
         bike.km = Math.max(0, Number((Number(bike.km || 0) - Number(ride.km || 0)).toFixed(1)));
         bike.hours = Math.max(0, Number((Number(bike.hours || 0) - Number(ride.h || 0)).toFixed(1)));
         adjustServiceBaselines(bike, ride, null);
@@ -2415,11 +2441,11 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         if (ev.target === guideModal) closeGuideModal();
       });
 
-      document.getElementById('renameGuideServiceBtn').addEventListener('click', () => {
+      document.getElementById('renameGuideServiceBtn').addEventListener('click', async () => {
         if (!currentGuideServiceId) return;
         const svc = activeBike().services.find((item) => item.id === currentGuideServiceId);
         if (!svc) return;
-        const updatedName = prompt('Wpisz nową nazwę kafelka serwisowego:', svc.name);
+        const updatedName = await bikePrompt('Wpisz nową nazwę kafelka serwisowego:', svc.name);
         if (updatedName === null) return;
         const cleanName = updatedName.trim();
         if (!cleanName) { toast('Nazwa nie może być pusta'); return; }
@@ -2841,7 +2867,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         el('removeBikePhoto').hidden = true;
       });
 
-      document.getElementById('bikeModalForm').addEventListener('submit', (e) => {
+      document.getElementById('bikeModalForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const bike = draftBike || activeBike();
         if (photoBusy) return toast('Poczekaj na wczytanie zdjęcia');
@@ -2867,7 +2893,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         const oldEquipment=bike.equipment;
         const available=new Set(automaticTemplates().map(t=>t.k.split('-')[0]));
         if(replacements.some(k=>!available.has(k))) return toast('Wybrany podzespół nie występuje w nowym wyposażeniu');
-        if(replacements.length && !window.confirm('Rozpocząć od nowa terminy dla: '+replacements.map(k=>replacementLabels[k]).join(', ')+'? Historia pozostanie zachowana.')) return;
+        if(replacements.length && !await bikeConfirm('Rozpocząć od nowa terminy dla: '+replacements.map(k=>replacementLabels[k]).join(', ')+'? Historia pozostanie zachowana.')) return;
         // Aktualizuj wyłącznie pola, które użytkownik wypełnił.
         const name = document.getElementById('editBikeName').value.trim();
         if (name) bike.name = name.slice(0, 40);
@@ -2906,8 +2932,8 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         if (permission === 'granted') checkServiceReminders(true);
       });
 
-      document.getElementById('resetDataBtn').addEventListener('click', () => {
-        if (!confirm('Przywrócić dane startowe?')) return;
+      document.getElementById('resetDataBtn').addEventListener('click', async () => {
+        if (!await bikeConfirm('Przywrócić dane startowe?')) return;
         state = migrateState(defaultState());
         if (!saveState()) return;
         moreModal.classList.remove('open');
@@ -2933,13 +2959,13 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         const r = new FileReader();
-        r.onload = () => {
+        r.onload = async () => {
           try {
             const p = JSON.parse(String(r.result || ''));
             if (validateBackup(p)) {
               const imported = migrateState(p);
               validateBackup(imported);
-              if (!window.confirm("Import zastąpi cały aktualny garaż, historię i koszty. Kontynuować?")) { impFile.value = ""; return; }
+              if (!await bikeConfirm("Import zastąpi cały aktualny garaż, historię i koszty. Kontynuować?")) { impFile.value = ""; return; }
               const wasLocked = storageReadError;
               storageReadError = false;
               state = imported;
