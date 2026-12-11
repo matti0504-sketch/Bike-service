@@ -1127,25 +1127,67 @@
 
       function getServiceGuide(svc, bike) {
         const id = svc.id || '';
+        if (/^(?:cfg-)?battery(?:-|$)/.test(id) || /bateri/i.test(svc.name || '')) {
+          const model = String(bike.equipment?.battery?.model || '');
+          const brands = [
+            [/^Shimano\b/i,'https://si.shimano.com/'],
+            [/^Bosch\b/i,'https://www.bosch-ebike.com/'],
+            [/^Yamaha\b/i,'https://global.yamaha-motor.com/business/e-bike/'],
+            [/^Giant\b/i,'https://www.giant-bicycles.com/'],
+            [/^Bafang\b/i,'https://www.bafang-e.com/'],
+            [/^Brose\b/i,'https://www.brose-ebike.com/'],
+            [/^Specialized\b/i,'https://www.specialized.com/'],
+            [/^Avinox\b/i,'https://www.avinox-ebike.com/'],
+            [/^Fazua\b/i,'https://fazua.com/'],
+            [/^TQ\b/i,'https://www.tq-ebike.com/']
+          ];
+          const brand = brands.find(b => b[0].test(model));
+          return {summary:'Podstawowa konserwacja baterii — '+(model || 'e-MTB'),
+            steps:['Wyłącz rower i odłącz ładowarkę. Wyjmij baterię tylko wtedy, gdy przewiduje to instrukcja producenta.', 'Sprawdź obudowę, mocowanie, blokadę i dostępne styki. Czyść miękką ściereczką; nie używaj myjki ciśnieniowej ani metalowych narzędzi przy stykach.', 'Ładuj wyłącznie zgodną ładowarką, w suchym miejscu, na niepalnym podłożu, pod nadzorem i w zakresie temperatur określonym przez producenta.', 'Na zimę przechowuj baterię w suchym miejscu, z dala od mrozu i źródeł ciepła. Ustaw poziom naładowania według instrukcji producenta i okresowo go sprawdzaj.', 'Obserwuj zasięg, komunikaty błędów i nietypowe nagrzewanie. Diagnostykę pojemności zleć serwisowi.'],
+            note:'Nie otwieraj baterii. Nie używaj ani nie ładuj baterii uszkodzonej, spuchniętej lub nietypowo nagrzewającej się. Skontaktuj się z serwisem. W razie dymu lub pożaru oddal się i zadzwoń pod 112. Odnośnik prowadzi do strony producenta, nie do instrukcji konkretnej baterii.',
+            manual:brand?.[1]};
+        }
+
+        if (/^(?:cfg-)?motor(?:-|$)/.test(id)) {
+          const model = String(bike.equipment?.motor?.model || '');
+          const brands = [
+            [/^Shimano\b/i,'https://si.shimano.com/'],
+            [/^Bosch\b/i,'https://www.bosch-ebike.com/'],
+            [/^Yamaha\b/i,'https://global.yamaha-motor.com/business/e-bike/'],
+            [/^Giant\b/i,'https://www.giant-bicycles.com/'],
+            [/^Bafang\b/i,'https://www.bafang-e.com/'],
+            [/^Brose\b/i,'https://www.brose-ebike.com/'],
+            [/^Specialized\b/i,'https://www.specialized.com/'],
+            [/^Avinox\b/i,'https://www.avinox-ebike.com/'],
+            [/^Fazua\b/i,'https://fazua.com/'],
+            [/^TQ\b/i,'https://www.tq-ebike.com/']
+          ];
+          const brand = brands.find(b => b[0].test(model));
+          return {summary:'Podstawowa konserwacja silnika — '+(model || 'e-MTB'),
+            steps:['Wyłącz wspomaganie. Jeśli producent przewiduje łatwe wyjęcie baterii, wyjmij ją zgodnie z instrukcją.', 'Oczyść obudowę miękką wilgotną ściereczką. Nie używaj myjki ciśnieniowej.', 'Obejrzyj dostępne przewody, osłony i złącza bez ich rozpinania.', 'Sprawdź, czy korby nie mają wyczuwalnych luzów. Zwróć uwagę na nietypowe dźwięki, drgania i komunikaty błędów.', 'Sprawdź dostępność aktualizacji w oficjalnej aplikacji, jeśli dany system ją obsługuje. W pozostałych przypadkach skontaktuj się z serwisem.'],
+            note:'Nie otwieraj silnika. Przy uszkodzeniu przewodów, luzach, przegrzewaniu, nietypowych odgłosach lub powtarzających się błędach przerwij jazdę i skontaktuj się z autoryzowanym serwisem. Odnośnik, jeśli dostępny, prowadzi do strony producenta, gdzie należy wybrać instrukcję modelu.',
+            manual:brand?.[1]};
+        }
+
         if (/^(?:cfg-)?post(?:-|$)/.test(id)) {
           const model=String(bike.equipment?.post?.model || '');
           const brands=[
-            [/^RockShox.*AXS/i,'RockShox Reverb AXS','https://www.sram.com/en/service',['Sprawdź naładowanie i mocowanie akumulatora oraz działanie manetki.','Przed pracami zdejmij akumulator zgodnie z instrukcją. Nie otwieraj modułu elektronicznego.']],
+            [/^RockShox.*AXS/i,'RockShox Reverb AXS','https://www.sram.com/en/service',['Sprawdź naładowanie i mocowanie akumulatora oraz działanie manetki.','Przed pracami zdejmij akumulator zgodnie z instrukcją. Nie otwieraj modułu elektronicznego.','Rozróżnij Reverb AXS i AXS B1; sprawdź kod modelu w TrailHead. Nie stosuj procedury odpowietrzania manetki hydraulicznej Reverb.','Sprawdź styki akumulatora i stan mocowania; nie stosuj rozpuszczalników na stykach.']],
             [/^RockShox/i,'RockShox Reverb','https://www.sram.com/en/service',['Sprawdź szczelność przewodu hydraulicznego i działanie manetki.','Odpowietrzanie i serwis wewnętrzny wykonuj wyłącznie według instrukcji danej generacji.']],
             [/^FOX Transfer Neo(?:\s|$)/i,'FOX Transfer Neo','https://tech.ridefox.com/bike/owners-manuals/3029/2025-2026-transfer-neo-seatpost-owner%27s-guide',['Sprawdź akumulator i sterowanie. Przed serwisem odłącz akumulator zgodnie z instrukcją.','Dla standardowego Neo 2025–2027 sprawdzaj także licznik uruchomień w FOX BIKE APP: smarowanie po 1000, pełny serwis fabryczny po 8000. BikeService odlicza tylko godziny. Wersja E-Optimized wymaga osobnej dokumentacji.']],
             [/^FOX Transfer SL(?:\s|$)/i,'FOX Transfer SL','https://tech.ridefox.com/bike/owners-manuals/1149/2022-2027-transfer-sl-seatpost-owner%27s-guide',['Sprawdź blokowanie w obu pozycjach oraz linkę. Dobierz procedurę według średnicy i rocznika. Nie stosuj procedury hydraulicznej zwykłego Transfer.']],
             [/^FOX/i,'FOX Transfer / Transfer SL','https://tech.ridefox.com/bike',['Rozróżnij Transfer i Transfer SL oraz wersje elektroniczne Neo.','Dobierz procedurę do kodu ID; nie stosuj procedury hydraulicznej do Transfer SL.']],
             [/^OneUp/i,'OneUp V2 / V3','https://www.oneupcomponents.com/',['Rozróżnij V2 i V3; zestawy i procedury nie są uniwersalne.','Sprawdź prowadzenie linki, luz i płynność powrotu.']],
             [/^BikeYoke/i,'BikeYoke Revive / Divine','https://bikeyoke.com/',['Rozróżnij Revive i Divine; procedurę resetowania hydrauliki stosuj tylko w modelu, który ją przewiduje.']],
-            [/^KS(?:\s|$)/i,'KS','https://kssuspension.com/',['Sprawdź linkę, pancerz i mechanizm uruchamiający; dobierz instrukcję do wersji LEV, Rage-i lub ETEN.']],
-            [/^Brand-X/i,'Brand-X Ascend',null,['Rozróżnij Ascend i Ascend II oraz prowadzenie linki.','Potwierdź dostępność właściwego zestawu przed rozbiórką.']]
+            [/^KS(?:\s|$)/i,'KS','https://kssuspension.com/',['Sprawdź linkę, pancerz i mechanizm uruchamiający; dobierz instrukcję do wersji LEV, Rage-i lub ETEN.','Sprawdź, czy linka wraca swobodnie i czy pancerz nie jest załamany.','Dobierz części według średnicy, skoku i wersji sztycy; nie otwieraj zamkniętego kartridża.']],
+            [/^Brand-X/i,'Brand-X Ascend',null,['Rozróżnij Ascend i Ascend II oraz prowadzenie linki.','Potwierdź dostępność właściwego zestawu przed rozbiórką.','Sprawdź stan linki, pancerza i mechanizmu przy podstawie sztycy.','W razie opadania pod obciążeniem lub braku blokowania zleć diagnostykę kartridża; nie rozbieraj go bez dokumentacji.']]
           ];
           const b=brands.find(x=>x[0].test(model));
           return {summary:(b?b[1]:model||'Sztyca regulowana')+' — '+svc.name,
             materials:['Miękkie czyściwo i środek czyszczący dopuszczony przez producenta.','Smar, płyn i uszczelnienia wyłącznie według dokumentacji konkretnej wersji.'],
             tools:['Klucz dynamometryczny do mocowań; narzędzia serwisowe zgodne z instrukcją modelu.'],
             steps:['Oczyść powierzchnię ślizgową i okolice uszczelki bez myjki ciśnieniowej.','Sprawdź rysy, luzy, mocowanie siodła i płynność pracy.',...(b?b[3]:['Sprawdź mechanizm sterowania odpowiedni dla modelu.']),...(/-(small|medium|full)$/.test(id)?['Wykonaj zakres serwisu przewidziany dla tej generacji według instrukcji producenta.',...(/^BikeYoke (Revive|Divine)(?:\s|$)/i.test(model)?['Zestaw dolnej tulei dobierz według numeru seryjnego; zestawy nie są zamienne.']:[])]:[]),'Sprawdź blokowanie i powrót sztycy przed jazdą.'],
-            note:'Orientacyjny zakres prac. Nie rozbieraj elementów pod ciśnieniem ani zamkniętego kartridża bez właściwej procedury. Nie zmieniaj ciśnienia ani momentów dokręcania na podstawie innego modelu. '+(b?.[2]?'Odnośnik prowadzi do strony lub bazy producenta.':'Brak zweryfikowanego odnośnika dla tego modelu.'),manual:svc.manual||b?.[2]||undefined};
+            note:'Orientacyjny zakres prac. Nie rozbieraj elementów pod ciśnieniem ani zamkniętego kartridża bez właściwej procedury. Nie zmieniaj ciśnienia ani momentów dokręcania na podstawie innego modelu. '+(b?.[2]?'Odnośnik prowadzi do strony lub bazy producenta.':'Brak zweryfikowanego odnośnika dla tego modelu.'),manual:svc.manual||b?.[2]||undefined, links:/^RockShox.*AXS/i.test(model)?[['Identyfikacja modelu RockShox','https://trailhead.rockshox.com/']]:[]};
         }
         const forkModel = String(bike.equipment?.fork?.model || '');
         if (/^cfg-fork-(small|full)$/.test(id) && verifiedFork(forkModel) && (forkModel.match(/\b20\d{2}\b/g)||[]).length===1) {
@@ -1339,6 +1381,17 @@
           if(transmission) steps.push('Sprawdź tabelę serwisową Transmission przed wymianą kasety i blatu. Dobierz łańcuch i spinkę T-Type według tabeli kompatybilności.');
           if(eagle) steps.push('Nie stosuj łańcucha Road Flattop ani łańcucha 11-rzędowego zamiast klasycznego Eagle. PowerLock Eagle jest jednorazowy.');
           if(shimano) steps.push('Użyj przymiaru Shimano TL-CN42 (Y12160000). Wymień łańcuch, gdy przymiar wskazuje zużycie; nie przyjmuj uniwersalnego progu procentowego.');
+          if(!belt) {
+            steps.push('Regulacja mechaniczna (nie dotyczy Transmission; tylko jeśli występuje linka): sprawdź prostoliniowość haka, stan linki i pancerza. Ustaw ograniczniki H/L, odstęp górnego kółka od kasety oraz indeksację zgodnie z instrukcją modelu.');
+            steps.push('Wymiana łańcucha (w razie zużycia): dobierz zgodny łańcuch i spinkę. Długość ustal według instrukcji producenta, uwzględniając zmianę długości tylnego trójkąta w rowerze z pełnym zawieszeniem. Nie kopiuj długości starego łańcucha bez sprawdzenia.');
+            steps.push('Wymiana kasety (w razie zużycia): ustal standard bębenka, np. HG, Micro Spline lub XD. Zdejmij koło i użyj właściwego klucza oraz narzędzia do przytrzymania kasety. Zamontuj zgodne części i dokręć według instrukcji modelu.');
+            steps.push('Wymiana blatu (w razie zużycia): sprawdź mocowanie, linię łańcucha, offset i zgodność z napędem. W e-MTB stosuj procedurę producenta silnika i odpowiednie narzędzia.');
+            if(shimano) steps.push('Shimano Shadow RD+: sprawdź działanie sprzęgła, jeśli występuje. Czyszczenie, smarowanie i regulację sprzęgła wykonuj wyłącznie według instrukcji dokładnego modelu przerzutki.');
+            if(shimano && /Di2/i.test(model)) steps.push('Di2: sprawdź akumulator, połączenia i diagnostykę w E-TUBE PROJECT. Wykonaj elektroniczną korektę ustawienia zgodnie z instrukcją modelu.');
+            if(sram && /AXS/i.test(model)) steps.push('AXS: sprawdź akumulator, parowanie i mikroregulację zgodnie z instrukcją systemu.');
+            if(transmission) steps.push('Transmission: nie stosuj procedury regulacji klasycznego Eagle. Ustal długość łańcucha, zębatkę ustawczą i pozycję montażową według danych ramy oraz instrukcji SRAM; wykonaj mikroregulację zgodnie z wersją systemu.');
+            steps.push('Po pracach sprawdź mocowanie koła, prawidłowe zamknięcie spinki i zmianę wszystkich przełożeń bez obciążenia, a następnie podczas ostrożnej jazdy próbnej.');
+          }
           const driveLinks=shimano?[['Shimano — oficjalna baza instrukcji','https://si.shimano.com/'],['Shimano — katalog narzędzi i wskazówki serwisowe','https://si.shimano.com/en/pdfs/sm/CY25_GENUINE_PARTS/CY25_GENUINE_PARTS_O.pdf']]:sram?[['SRAM — oficjalna dokumentacja','https://www.sram.com/en/service']]:[];
           if(transmission) driveLinks.unshift(['SRAM — instrukcja Transmission (PL)','https://docs.sram.com/pl-PL/publications/5jblJ4SRpeHwjcuWG1vPy4']);
           if(eagle) driveLinks.unshift(['SRAM — wymiana łańcucha Eagle','https://support.sram.com/hc/en-us/articles/5928711817755-When-should-I-replace-my-SRAM-Eagle-chain']);
@@ -1826,7 +1879,7 @@
         document.getElementById('guideMeta').innerHTML = `<strong>${esc(bike.name)}</strong>${serviceComponent(bike, svc) ? ` • ${esc(serviceComponent(bike, svc))}` : ""} • ${esc(ev.badge)} (${esc(ev.meta)})<br/>${esc(g.summary)}`;
         const manualBox = document.getElementById('guideManual');
         const manualUrl = g.manual || svc.manual;
-        manualBox.innerHTML = '<strong>Instrukcja producenta</strong><br/>' + (manualUrl && /^https:\/\//i.test(manualUrl) ? `<a class="btn-guide" style="display:block;padding:12px 0;font-weight:600" href="${esc(manualUrl)}" target="_blank" rel="noopener noreferrer">Otwórz oficjalną dokumentację ↗</a><span class="hint">Odnośnik może prowadzić do bazy producenta, tabeli technicznej lub instrukcji. Potwierdź kod modelu, generację i wersję tłumika przed serwisem.</span>` : (g.links?.length ? '<span class="hint">Dokumentacja producenta – wybierz instrukcję odpowiednią dla dokładnego modelu.</span>' : '<span class="hint">Brak przypisanej instrukcji producenta dla tej czynności i modelu.</span>'));
+        manualBox.innerHTML = '<strong>Instrukcja producenta</strong><br/>' + (manualUrl && /^https:\/\//i.test(manualUrl) ? `<a class="btn-guide" style="display:block;padding:12px 0;font-weight:600" href="${esc(manualUrl)}" target="_blank" rel="noopener noreferrer">Otwórz oficjalną dokumentację ↗</a><span class="hint">Odnośnik może prowadzić do bazy producenta, tabeli technicznej lub instrukcji. Potwierdź dokładny model i generację podzespołu przed serwisem.</span>` : (g.links?.length ? '<span class="hint">Dokumentacja producenta – wybierz instrukcję odpowiednią dla dokładnego modelu.</span>' : '<span class="hint">Brak przypisanej instrukcji producenta dla tej czynności i modelu.</span>'));
         for (const [label,url] of (g.links || [])) manualBox.innerHTML += `<a class="btn-guide" style="display:block;padding:10px 0" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
         const detailBox = document.getElementById('guideDetails');
         const detailSection = (title, items) => items && items.length ? `<div class="guide-meta"><strong>${title}</strong><ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:5px;">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div>` : '';
