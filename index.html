@@ -731,6 +731,17 @@
 #replaceComponentBtn { border-radius:12px; }
 #emptyGarage { border-radius:16px; background:linear-gradient(145deg,#202c3b,#141b25); }
 @media(max-width:360px) { #bikeTabs .bike-tab-thumb { width:38%; height:100px; } #bikeTabs .bike-tab { gap:8px; } }
+
+#bikeModalForm .bike-hero-banner{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:12px;background:linear-gradient(145deg,#243544,#141d27);border-radius:16px;}
+#bikeModalForm .bike-hero-banner img{width:100%;height:auto;aspect-ratio: 16/9;object-fit:contain;background:#101820;border-radius:12px;}
+#editBikeBannerName{font-size:20px!important} #editBikeBannerSpec{font-size:14px!important}
+#bikeModalForm>div:not(.bike-hero-banner):not(:last-child){padding:12px;border:1px solid #293644;border-radius:12px;background:#151e28;}
+.bike-art-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0;}
+.bike-art-choices button{min-width:0;padding:5px;border:1px solid #344454;border-radius:10px;background:#101820;display:flex;flex-direction:column;gap:5px;align-items:center;font-size:11px;}
+.bike-art-choices button[aria-pressed=true]{border:2px solid #ff932e;color:#ffb36b;background:#30271f;}
+.bike-art-choices img{width:100%;height:auto;display:block;border-radius:6px;}
+#editBikePhoto::file-selector-button{background:#263746;color:#eef3f8;border:0;border-radius:7px;padding:9px;margin-right:8px;}
+#bikeModalForm label{margin-bottom:6px;} #bikeModalForm input,#bikeModalForm select{min-height:44px;} #bikeModalForm input[type=radio],#bikeModalForm input[type=checkbox]{min-height:0;}
 </style>
 </head>
 <body>
@@ -977,8 +988,8 @@
         </div>
         <div>
           <label for="editBikeType">Rodzaj roweru</label><select id="editBikeType" style="width:100%"><option>XC Hardtail</option><option>XC Full Suspension</option><option>Downcountry</option><option>Trail</option><option>All Mountain</option><option>Enduro</option><option>Freeride</option><option>Downhill</option><option>Inny MTB</option></select><fieldset class="drive-choice"><legend>Rodzaj napędu</legend><div class="drive-options"><label><input type="radio" name="bikeDrive" id="editRegular" checked><span>Rower tradycyjny</span></label><label><input type="radio" name="bikeDrive" id="editElectric"><span>⚡ Rower elektryczny</span></label></div></fieldset><label for="editBikePhoto">Zdjęcie roweru</label>
-          <input type="file" id="editBikePhoto" accept="image/*" style="width:100%;color:inherit" />
-          <div class="hint">Wybierz zdjęcie z telefonu, a następnie kliknij Zapisz.</div>
+          <div id="bikeArtChoices" class="bike-art-choices" role="group" aria-label="Grafiki roweru"></div><input type="file" id="editBikePhoto" accept="image/*" style="width:100%;color:inherit" />
+          <div class="hint">Wybierz grafikę lub własne zdjęcie. Zatwierdź przyciskiem Zapisz.</div>
           <button type="button" id="removeBikePhoto" class="btn-sm" style="margin-top:7px;">Usuń własne zdjęcie</button>
         </div>
         <div class="row-2">
@@ -1069,9 +1080,15 @@
       }
 
       function defaultState() { return {activeBike:null,bikes:{}}; }
+      const bikeArtLabels={hardtail:'MTB Hardtail',full:'MTB Full',electric:'E-MTB'};
+      function bikeArt(kind){
+        const full=kind!=='hardtail', electric=kind==='electric', color= electric?'#aab8c5':full?'#679e91':'#df904b';
+        const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#263746"/><stop offset="1" stop-color="#101820"/></linearGradient></defs><rect width="320" height="200" rx="12" fill="url(#bg)"/><ellipse cx="160" cy="174" rx="140" ry="8" fill="#080e15" opacity=".7"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">${[65,255].map(x=>`<circle cx="${x}" cy="128" r="43" stroke="#0a0e13" stroke-width="10"/><circle cx="${x}" cy="128" r="38" stroke="#8b9ba8" stroke-width="2"/>${Array.from({length:12},(_,i)=>`<path d="M${x} 128L${x+37*Math.cos(i*Math.PI/6)} ${128+37*Math.sin(i*Math.PI/6)}" stroke="#657582" stroke-width=".7"/>`).join('')}<circle cx="${x}" cy="128" r="7" stroke="#b6c4ce" stroke-width="2"/>`).join('')}<path d="M65 128L119 66L143 137L65 128" stroke="${color}" stroke-width="${full?6:5}"/><path d="M119 66L220 59L143 137L119 66" stroke="${color}" stroke-width="${electric?12:7}"/><path d="M220 59L255 128" stroke="#b8c5cf" stroke-width="7"/><path d="M230 79L255 128" stroke="#455563" stroke-width="9"/><path d="M119 66L112 42M220 59L213 35L235 31" stroke="#c5d0da" stroke-width="4"/><path d="M95 41L125 41M225 31L245 31" stroke="#080e15" stroke-width="7"/>${full?'<path d="M113 82L171 85" stroke="#d7b26a" stroke-width="7"/><path d="M118 82L146 84" stroke="#e4e9ef" stroke-width="3"/>':''}${electric?'<path d="M205 72L154 124" stroke="#35434e" stroke-width="13"/><circle cx="143" cy="137" r="13" fill="#303d49" stroke="#aab8c5" stroke-width="2"/>':''}<circle cx="143" cy="137" r="10" stroke="#d0dae2" stroke-width="2"/><path d="M143 137L155 151L165 151M65 128L143 137" stroke="#aebbc5" stroke-width="2"/></g></svg>`;
+        return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      }
       function getBikeImage(bike) {
         if (bike?.photo && bike.photo.startsWith('data:image/')) return bike.photo;
-        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110"><rect width="160" height="110" rx="12" fill="#18232d"/><g fill="none" stroke="#9aaaba" stroke-width="4" stroke-linejoin="round"><circle cx="35" cy="75" r="23"/><circle cx="125" cy="75" r="23"/><path d="M35 75L60 37 85 75H35L62 43H108L125 75 105 27H117M52 37H70"/></g></svg>');
+        return bikeArt(bikeArtLabels[bike?.art]?bike.art:bike?.electric?'electric':bike?.type==='XC Hardtail'?'hardtail':'full');
       }
 
       function isValidState(candidate) {
@@ -2131,7 +2148,7 @@
       const bikeModal = document.getElementById('bikeModal');
       let draftBike = null;
       let replacementMode = false;
-      let pendingPhoto, photoBusy = false, photoSession = 0;
+      let pendingArt, pendingPhoto, photoBusy = false, photoSession = 0;
       const replacementLabels={fork:'Widelec',shock:'Damper',drive:'Napęd (kompletny)',brake:'Hamulce (komplet)',tire:'Opony',post:'Sztyca regulowana',motor:'Silnik',battery:'Bateria'};
       function replacementKeys(k){return k==='tire'?['tire','milk']:[k];}
       function resetReplacedServices(bike, keys, oldEquipment, costs={}){
@@ -2355,7 +2372,7 @@
         updateBikeBanner();
         el('saveBikeNameOnly').hidden=!!draftBike;
         el('saveBikeNameOnly').nextElementSibling.hidden=!!draftBike;
-        photoSession++; pendingPhoto = bike.photo; photoBusy = false;
+        photoSession++; pendingPhoto = bike.photo; pendingArt = bike.art; photoBusy = false; renderBikeArtChoices();
         el('editBikePhoto').disabled=false;
         el('removeBikePhoto').hidden=!pendingPhoto;
         bikeModal.classList.toggle('replacement-mode',replacementMode);
@@ -2430,6 +2447,12 @@
         });
       }
 
+      function renderBikeArtChoices(){
+        const selected=pendingArt || (el('editElectric').checked?'electric':el('editBikeType').value==='XC Hardtail'?'hardtail':'full');
+        el('bikeArtChoices').innerHTML=Object.entries(bikeArtLabels).map(([key,label])=>`<button type="button" data-art="${key}" aria-pressed="${!pendingPhoto&&selected===key}"><img src="${bikeArt(key)}" alt=""><span>${label}</span></button>`).join('');
+        el('editBikeThumb').src=pendingPhoto||bikeArt(selected);
+      }
+      el('bikeArtChoices').addEventListener('click',e=>{const btn=e.target.closest('[data-art]');if(!btn)return;photoSession++;photoBusy=false;pendingPhoto=undefined;pendingArt=btn.dataset.art;el('editBikePhoto').value='';el('removeBikePhoto').hidden=true;renderBikeArtChoices();});
       document.getElementById('editBikePhoto').addEventListener('change', async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -2438,7 +2461,7 @@
         try {
           const photo = await resizeBikePhoto(file);
           if (session !== photoSession) return;
-          pendingPhoto = photo;
+          pendingPhoto = photo; renderBikeArtChoices();
           el('editBikeThumb').src = photo;
           el('removeBikePhoto').hidden = false;
           toast('Zdjęcie gotowe – kliknij Zapisz');
@@ -2452,7 +2475,7 @@
       el('removeBikePhoto').addEventListener('click', () => {
         photoSession++; photoBusy = false; pendingPhoto = undefined;
         el('editBikePhoto').value = '';
-        el('editBikeThumb').src = getBikeImage({});
+        renderBikeArtChoices();
         el('removeBikePhoto').hidden = true;
       });
 
@@ -2492,6 +2515,7 @@
         bike.type = document.getElementById("editBikeType").value;
         bike.electric = document.getElementById("editElectric").checked;
         if (pendingPhoto) bike.photo = pendingPhoto; else delete bike.photo;
+        if(pendingArt) bike.art=pendingArt; else delete bike.art;
         bike.equipment=readEquipment();
         if(replacementMode) for(const k of eqKeys) if(!replacements.includes(k)&&oldEquipment?.[k]) bike.equipment[k]=oldEquipment[k];
         const previous=bike.services;
