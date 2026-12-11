@@ -1051,7 +1051,7 @@
       }
 
       function verifiedOhlinsFork(model) {
-        return /^(?:Öhlins|Ohlins)\s+RXF36\s+m[. ]?2(?:\s|$)/i.test(model||'') && !/coil|spring|sprężyn/i.test(model||'');
+        return /^(?:Öhlins|Ohlins)\s+RXF36\s+m[. ]?2(?:\s|$)/i.test(model||'') && /\bAir\b|powietrz/i.test(model||'') && !/coil|sprężynow/i.test(model||'');
       }
       function applyOhlinsInterval(t, model, key) {
         if(!verifiedOhlinsFork(model)||!['fork-small','fork-full'].includes(key)||t.customInterval!=null||t.source==='Własny') return;
@@ -1060,7 +1060,7 @@
         t.source='Producent'; t.manual='https://www.ohlins.com/storage/39443507FC6079E5E050F40B38A094188A7E2C5CED0B0996DF1E3359BC5EE38F/4def7de90bca493cb2a999f99d34bdbf/pdf/media/fe3f1b241587489f98caf3f73ccd9139/Owners%20manual%20RXF36%20m.2.pdf#page=16';
       }
       function rxf38Air(model) {
-        return /^(?:Öhlins|Ohlins)\s+RXF38\s+m[. ]?[123](?:\s|$)/i.test(model||'') && /\bAir\b|powietrz/i.test(model||'') && !/coil|sprężyn/i.test(model||'');
+        return /^(?:Öhlins|Ohlins)\s+RXF38\s+m[. ]?2(?:\s|$)/i.test(model||'') && /\bAir\b|powietrz/i.test(model||'') && !/coil|sprężyn/i.test(model||'');
       }
       function marzData(model) {
         const m=String(model||'').match(/^Marzocchi (Bomber Z1|Bomber Z2|Bomber 58|Super Z|Bomber Air)(?:\s|$)/i);
@@ -1071,9 +1071,9 @@
         if(t.customInterval!=null || t.source==='Własny') return;
         const fork=equipment?.fork?.model||'', shock=equipment?.shock?.model||'';
         const set=(hours,manual,annual=false)=>{t.hours=hours;t.source='Producent';t.manual=manual;t.name=t.name.replace(/ \(orientacyjn[ya]\)/g,'');if(annual)t.annual=true;};
-        if(/^DVO Diamond(?:\s|$)/i.test(fork) && !/D1|D2|D3|Onyx|202[4-9]/i.test(fork) && ['fork-small','fork-full'].includes(key)) set(key==='fork-small'?50:100,'https://tech.dvosuspension.com/service-guides/diamond/service-intervals/');
+        if(/^DVO Diamond(?:\s|$)/i.test(fork) && /\b20(?:1[5-9]|2[0-3])\b/.test(fork) && !/D1|D2|D3|Onyx|202[4-9]/i.test(fork) && ['fork-small','fork-full'].includes(key)) set(key==='fork-small'?50:100,'https://tech.dvosuspension.com/service-guides/diamond/service-intervals/');
         if(/^SR Suntour\s/i.test(fork) && /\b2026\b/.test(fork) && ['fork-small','fork-full'].includes(key)) set(key==='fork-small'?50:100,'https://www.srsuntour.com/fileadmin/user_upload/Downloads/Consumer/Bike/Owners%20manuals/MY_26_Suspension_Fork_Manuals/MY26_General_Fork_Manual_English_20250930.pdf#page=17',key==='fork-full');
-        if(/^DVO Topaz(?:\s|$)/i.test(shock) && !/T2|T3|Gen|202[4-9]/i.test(shock) && ['shock-small','shock-full'].includes(key)) {set(150,'https://tech.dvosuspension.com/service-guides/topaz-service/service-intervals/',true);if(key==='shock-small')t.name='Serwis komory powietrznej dampera';}
+        if(/^DVO Topaz(?:\s|$)/i.test(shock) && /\b20(?:1[6-9]|2[0-3])\b/.test(shock) && !/T2|T3|Gen|202[4-9]/i.test(shock) && ['shock-small','shock-full'].includes(key)) {set(150,'https://tech.dvosuspension.com/service-guides/topaz-service/service-intervals/',true);if(key==='shock-small')t.name='Serwis komory powietrznej dampera';}
         if(rxf38Air(fork) && ['fork-small','fork-full'].includes(key)) {
           set(key==='fork-small'?50:100,key==='fork-small'||/m[. ]?3(?:\s|$)/i.test(fork)?'https://www.ohlins.com/en-us/mountain-bike/front-forks/am-rxf38-m-2-air-ttx18-29-44-180':'https://www.ohlins.com/storage/B520F9197FD0384CBE0CA0699FAF40DCF66AC023ABE30C4A7A6618A72F262564/57fba43603fb4502bc89ff06c53e70ee/pdf/media/3dba5c9cb0ff443aa79fafb1bbaccea9/Workshop%20Manual%20RXF38m.2%20100h%20Chassis%20and%20Air%20Spring%20Service.pdf');
           t.name=key==='fork-small'?'Serwis sprężyny powietrznej widelca':'Serwis goleni i sprężyny powietrznej';
@@ -1092,7 +1092,7 @@
       }
       function migrateState(data) {
         for (const bike of Object.values(data.bikes)) bike.services = bike.services.filter(s => !['cfg-fork','cfg-shock'].includes(s.id));
-        for(const bike of Object.values(data.bikes)) for(const svc of bike.services) { if(svc.source==='Producent' && svc.manual==='https://www.sram.com/en/service/manuals--documents/service-manuals') svc.source='Orientacyjny'; applyOhlinsInterval(svc,bike.equipment?.fork?.model,svc.id.slice(4)); applyMoreIntervals(svc,bike.equipment,svc.id.slice(4)); }
+        for(const bike of Object.values(data.bikes)) for(const svc of bike.services) { if(svc.source==='Producent' && svc.manual==='https://www.sram.com/en/service/manuals--documents/service-manuals') svc.source='Orientacyjny'; if(svc.source==='Producent' && svc.customInterval==null && /^(cfg-fork-|cfg-shock-)/.test(svc.id)) { const component=svc.id.startsWith('cfg-fork-')?bike.equipment?.fork?.model||'':bike.equipment?.shock?.model||''; if(/^(?:Öhlins|Ohlins|DVO|Marzocchi|SR Suntour|Manitou|Formula) /i.test(component)) svc.source='Orientacyjny'; } applyOhlinsInterval(svc,bike.equipment?.fork?.model,svc.id.slice(4)); applyMoreIntervals(svc,bike.equipment,svc.id.slice(4)); }
         return data;
       }
 
@@ -1121,35 +1121,53 @@
         if (!iso) return 999;
         const a = new Date(iso + 'T00:00:00');
         const b = new Date(today() + 'T00:00:00');
-        return Math.max(0, Math.floor((b - a) / 86400000));
+        return Math.max(0, Math.round((b - a) / 86400000));
       }
 
       function getServiceGuide(svc, bike) {
         const id = svc.id || '';
+        if (/^(?:cfg-)?post(?:-|$)/.test(id)) {
+          const model=String(bike.equipment?.post?.model || '');
+          const brands=[
+            [/^RockShox.*AXS/i,'RockShox Reverb AXS','https://www.sram.com/en/service',['Sprawdź naładowanie i mocowanie akumulatora oraz działanie manetki.','Przed pracami zdejmij akumulator zgodnie z instrukcją. Nie otwieraj modułu elektronicznego.']],
+            [/^RockShox/i,'RockShox Reverb','https://www.sram.com/en/service',['Sprawdź szczelność przewodu hydraulicznego i działanie manetki.','Odpowietrzanie i serwis wewnętrzny wykonuj wyłącznie według instrukcji danej generacji.']],
+            [/^FOX Transfer Neo(?:\s|$)/i,'FOX Transfer Neo','https://tech.ridefox.com/bike/owners-manuals/3029/2025-2026-transfer-neo-seatpost-owner%27s-guide',['Sprawdź akumulator i sterowanie. Przed serwisem odłącz akumulator zgodnie z instrukcją.','Dla standardowego Neo 2025–2027 sprawdzaj także licznik uruchomień w FOX BIKE APP: smarowanie po 1000, pełny serwis fabryczny po 8000. BikeService odlicza tylko godziny. Wersja E-Optimized wymaga osobnej dokumentacji.']],
+            [/^FOX Transfer SL(?:\s|$)/i,'FOX Transfer SL','https://tech.ridefox.com/bike/owners-manuals/1149/2022-2027-transfer-sl-seatpost-owner%27s-guide',['Sprawdź blokowanie w obu pozycjach oraz linkę. Dobierz procedurę według średnicy i rocznika. Nie stosuj procedury hydraulicznej zwykłego Transfer.']],
+            [/^FOX/i,'FOX Transfer / Transfer SL','https://tech.ridefox.com/bike',['Rozróżnij Transfer i Transfer SL oraz wersje elektroniczne Neo.','Dobierz procedurę do kodu ID; nie stosuj procedury hydraulicznej do Transfer SL.']],
+            [/^OneUp/i,'OneUp V2 / V3','https://www.oneupcomponents.com/',['Rozróżnij V2 i V3; zestawy i procedury nie są uniwersalne.','Sprawdź prowadzenie linki, luz i płynność powrotu.']],
+            [/^BikeYoke/i,'BikeYoke Revive / Divine','https://bikeyoke.com/',['Rozróżnij Revive i Divine; procedurę resetowania hydrauliki stosuj tylko w modelu, który ją przewiduje.']],
+            [/^KS(?:\s|$)/i,'KS','https://kssuspension.com/',['Sprawdź linkę, pancerz i mechanizm uruchamiający; dobierz instrukcję do wersji LEV, Rage-i lub ETEN.']],
+            [/^Brand-X/i,'Brand-X Ascend',null,['Rozróżnij Ascend i Ascend II oraz prowadzenie linki.','Potwierdź dostępność właściwego zestawu przed rozbiórką.']]
+          ];
+          const b=brands.find(x=>x[0].test(model));
+          return {summary:(b?b[1]:model||'Sztyca regulowana')+' — '+svc.name,
+            materials:['Miękkie czyściwo i środek czyszczący dopuszczony przez producenta.','Smar, płyn i uszczelnienia wyłącznie według dokumentacji konkretnej wersji.'],
+            tools:['Klucz dynamometryczny do mocowań; narzędzia serwisowe zgodne z instrukcją modelu.'],
+            steps:['Oczyść powierzchnię ślizgową i okolice uszczelki bez myjki ciśnieniowej.','Sprawdź rysy, luzy, mocowanie siodła i płynność pracy.',...(b?b[3]:['Sprawdź mechanizm sterowania odpowiedni dla modelu.']),...(/-(small|medium|full)$/.test(id)?['Wykonaj zakres serwisu przewidziany dla tej generacji według instrukcji producenta.',...(/^BikeYoke (Revive|Divine)(?:\s|$)/i.test(model)?['Zestaw dolnej tulei dobierz według numeru seryjnego; zestawy nie są zamienne.']:[])]:[]),'Sprawdź blokowanie i powrót sztycy przed jazdą.'],
+            note:'Orientacyjny zakres prac. Nie rozbieraj elementów pod ciśnieniem ani zamkniętego kartridża bez właściwej procedury. Nie zmieniaj ciśnienia ani momentów dokręcania na podstawie innego modelu. '+(b?.[2]?'Odnośnik prowadzi do strony lub bazy producenta.':'Brak zweryfikowanego odnośnika dla tego modelu.'),manual:svc.manual||b?.[2]||undefined};
+        }
         const forkModel = String(bike.equipment?.fork?.model || '');
         if (/^cfg-fork-(small|full)$/.test(id) && verifiedFork(forkModel) && (forkModel.match(/\b20\d{2}\b/g)||[]).length===1) {
           const full = id.endsWith('-full');
           return {
             summary: full ? 'RockShox ZEB / Lyrik / Pike — zakres pełnego serwisu 200 h' : 'RockShox ZEB / Lyrik / Pike — serwis dolnych goleni 50 h',
-            materials: ['Maxima PLUSH Dynamic Suspension Lube Light — objętość dolnych goleni sprawdź w tabeli SRAM dla dokładnego modelu i skoku; nie zakładaj jednakowej ilości dla ZEB, Lyrik i Pike.','SRAM Butter — smar do wewnętrznych powierzchni uszczelek kurzowych.', 'Środek do czyszczenia zawieszenia, bezpyłowe czyściwo.', 'Uszczelki, pianki i elementy jednorazowe dobierz według kodu modelu i katalogu części.', ...(full ? ['Płyn tłumika: Charger 3 RC2 / 3.1 RC2 — Maxima PLUSH 7wt; Charger RC / Rush RC — Maxima PLUSH 3wt. Potwierdź faktyczny typ tłumika, także po modernizacji. Nie stosuj objętości dolnych goleni do tłumika. Źródło: SRAM Rev F, str. 11.'] : [])],
-            torque: ['Dolne śruby sprężyny i tłumika: 7,3 N·m (imbus 5 mm).', 'Śruba pokrętła powrotu: 0,84 N·m (imbus 2,5 mm).', ...(full ? ['Korek górny DebonAir+: 28,2 N·m.', 'Korek górny tłumika kompresji: 28,2 N·m.', 'Bottomless Token: 3,9 N·m (imbus 8 mm).'] : []), 'Źródło: SRAM Rev F, str. 10.'],
+            materials: ['Maxima PLUSH Dynamic Suspension Lube Light — objętość dolnych goleni sprawdź w tabeli SRAM dla dokładnego modelu i skoku; nie zakładaj jednakowej ilości dla ZEB, Lyrik i Pike.','SRAM Butter — smar do wewnętrznych powierzchni uszczelek kurzowych.', 'Środek do czyszczenia zawieszenia, bezpyłowe czyściwo.', 'Uszczelki, pianki i elementy jednorazowe dobierz według kodu modelu i katalogu części.', ...(full ? ['Płyn tłumika dobierz według tabeli SRAM dla faktycznie zamontowanego tłumika, również po modernizacji. Nie stosuj objętości dolnych goleni do tłumika.'] : [])],
+            torque: ['Momenty dokręcania sprawdź w tabeli SRAM dla dokładnego kodu modelu i wersji tłumika.'],
             parts: ['Numer zestawu niezweryfikowany — dobierz po kodzie modelu i numerze seryjnym w katalogu SRAM.'],
             tools: ['Stojak, okulary ochronne, rękawice i pojemnik na olej.', 'Klucz dynamometryczny, dozownik oleju, narzędzia do demontażu według tabeli producenta (str. 8).'],
             steps: ['Potwierdź kod modelu i wersję tłumika w dokumentacji. Zapisz ustawienia zawieszenia.', 'Przygotuj widelec i usuń ciśnienie zgodnie z procedurą bezpieczeństwa producenta.', 'Zdemontuj dolne golenie według procedury od str. 32.', ...(full ? ['Wymień uszczelki dolnych goleni według rozdziału od str. 41.', 'Wykonaj serwis właściwego typu sprężyny i tłumika według odpowiednich rozdziałów instrukcji.'] : ['Oczyść pianki, uszczelki i dolne golenie według rozdziału od str. 39; wymień zużyte pianki.']), 'Zmontuj dolne golenie według rozdziału od str. 179, stosując właściwy olej i momenty z tabeli na str. 10.', 'Przywróć ustawienia i sprawdź działanie oraz szczelność przed jazdą.'],
-            note: 'To skrót zakresu prac, nie samodzielna instrukcja demontażu. Potwierdź zgodność modelu z dokumentacją SRAM Rev F (2025), szczególnie po modyfikacjach tłumika. Podane momenty dotyczą wyłącznie wymienionych połączeń; pozostałe momenty i zestawy dobierz według dokładnej wersji. Pełny serwis wymaga specjalistycznych narzędzi i doświadczenia.',
-            manual: manufacturerManual
+            note: 'To skrót zakresu prac, nie samodzielna instrukcja demontażu. Potwierdź zgodność modelu z dokumentacją SRAM Rev F (2025), szczególnie po modyfikacjach tłumika. Momenty i zestawy dobierz według dokładnej wersji. Pełny serwis wymaga specjalistycznych narzędzi i doświadczenia.',
+            manual: manufacturerManual, links: [['Identyfikacja po numerze seryjnym','https://trailhead.rockshox.com/']]
           };
         }
 
         const fox2024 = forkModel.match(/^FOX (34|36|38)(?:\s|$)/i);
-        if (/^cfg-fork-(small|full)$/.test(id) && fox2024 && (forkModel.match(/\b20\d{2}\b/g)||[]).join() === '2024' && !/Live Valve|Neo/i.test(forkModel)) {
-          const size=fox2024[1];
-          const air = size==='34' ? 'Strona sprężyny: FLOAT NA2 / E-Bike+ 100–120 mm: 25 ml; 130–160 mm: 10 ml; SC, AWL i Rhythm: 10 ml.' : `Strona sprężyny FLOAT NA2 / Rhythm: ${size==='36'?10:20} ml.`;
-          return {summary:forkModel+' — dane smarowania dolnych goleni (2024)',materials:[air+' Olej FOX 20wt Gold.', 'Strona tłumika FIT4: 15 ml FOX 20wt Gold.', 'GRIP / GRIP2: 40 ml FOX 5wt Teflon Infused; wyjątek 34 SC GRIP: 30 ml. Dla 34 AWL Rail: 10 ml FOX 20wt Gold.', 'Komora powietrzna FLOAT NA2 / Rhythm: 3 ml FOX 20wt Gold (nie jest to objętość dolnych goleni).'],parts:['Uszczelki kurzowe: '+({'34':'803-00-945','36':'803-00-933','38':'803-01-493'}[size])+'. Potwierdź zgodność po identyfikatorze FOX.'],tools:['Przyrząd do montażu uszczelek odpowiedniej średnicy, dozownik, klucz dynamometryczny, okulary i rękawice.'],steps:['Potwierdź skok, typ sprężyny i tłumika w tabeli FOX 2024.','Wykonaj serwis dolnych goleni zgodnie z procedurą producenta.','Przy pełnym serwisie zastosuj odrębną procedurę sprężyny i tłumika.','Sprawdź szczelność i działanie przed jazdą.'],note:'Wartości dotyczą tabeli FOX 2024, nie wnętrza tłumika. Nie stosuj ich do Live Valve ani innych roczników. Momenty dokręcania sprawdź w procedurze konkretnej wersji.',manual:'https://tech.ridefox.com/bike/service-procedures/2961/2024-bath-oil-volume-chart',links:[['Wymiana uszczelek kurzowych','https://tech.ridefox.com/bike/service-procedures/2973/32mm-or-34mm-or-36mm-or-38mm-or-40mm-dust-wiper-replacement']]};
+        if (/^cfg-fork-(small|full)$/.test(id) && fox2024 && (forkModel.match(/\b20\d{2}\b/g)||[]).join() === '2024' && !/Live Valve|Neo|Step.Cast|\bSC\b|AWL|TALAS|E.Bike/i.test(forkModel)) {
+          return {summary:forkModel+' — dane smarowania dolnych goleni (2024)',materials:['Ilość i rodzaj oleju po stronie sprężyny dobierz według tabeli FOX 2024, skoku i wersji sprężyny.', 'Ilość i typ oleju po stronie tłumika oraz w komorze powietrznej sprawdź w tabeli FOX 2024 dla dokładnej wersji.'],parts:['Zestaw uszczelek dobierz po identyfikatorze FOX w katalogu producenta.'],tools:['Przyrząd do montażu uszczelek odpowiedniej średnicy, dozownik, klucz dynamometryczny, okulary i rękawice.'],steps:['Potwierdź skok, typ sprężyny i tłumika w tabeli FOX 2024.','Wykonaj serwis dolnych goleni zgodnie z procedurą producenta.','Przy pełnym serwisie zastosuj odrębną procedurę sprężyny i tłumika.','Sprawdź szczelność i działanie przed jazdą.'],note:'Link prowadzi do tabeli FOX 2024, nie do pełnej instrukcji rozbiórki. Potwierdź rocznik modelowy po kodzie ID; rok produkcji nie musi być rocznikiem modelowym. Nie stosuj ich do Live Valve ani innych roczników. Momenty dokręcania sprawdź w procedurze konkretnej wersji.',manual:'https://tech.ridefox.com/bike/service-procedures/2961/2024-bath-oil-volume-chart',links:[['Wymiana uszczelek kurzowych','https://tech.ridefox.com/bike/service-procedures/2973/32mm-or-34mm-or-36mm-or-38mm-or-40mm-dust-wiper-replacement']]};
         }
         const shockModel = String(bike.equipment?.shock?.model || '');
         if (/^cfg-shock-(small|full)$/.test(id) && /^RockShox Super Deluxe(?:\s|$)/i.test(shockModel) && (shockModel.match(/\b20\d{2}\b/g)||[]).join()==='2023' && bike.equipment?.shock?.type==='Powietrzny' && !/Coil|Flight Attendant|ThruShaft|NUDE/i.test(shockModel)) {
-          return {summary:shockModel+' — smarowanie komory powietrznej',materials:['Komora ujemna: 1 ml; komora główna: 1 ml. Maxima Extra 15w50 lub Maxima PLUSH Dynamic Suspension Lube Light.','RockShox Dynamic Seal Grease do uszczelnień tłoka powietrznego.'],steps:['Potwierdź kod modelu w instrukcji SRAM.','Zastosuj procedurę bezpiecznego rozładowania ciśnienia i serwisu komory.','Odmierz olej zgodnie z rozdziałem montażu komory, str. 84–85.','Przy pełnym serwisie zastosuj osobną procedurę tłumika.'],note:'Dane dotyczą komory powietrznej, nie oleju tłumika. Nie otwieraj elementów pod ciśnieniem. Zestaw i momenty dobierz według kodu modelu.',manual:'https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/rear-suspension/2023-super-deluxe-service-manual.pdf'};
+          return {summary:shockModel+' — smarowanie komory powietrznej',materials:['Ilość i rodzaj oleju w komorze głównej i ujemnej potwierdź w instrukcji dla dokładnego kodu modelu.','RockShox Dynamic Seal Grease do uszczelnień tłoka powietrznego.'],steps:['Potwierdź kod modelu w instrukcji SRAM.','Zastosuj procedurę bezpiecznego rozładowania ciśnienia i serwisu komory.','Odmierz olej zgodnie z rozdziałem montażu komory, str. 84–85.','Przy pełnym serwisie zastosuj osobną procedurę tłumika.'],note:'Dane dotyczą komory powietrznej, nie oleju tłumika. Nie otwieraj elementów pod ciśnieniem. Zestaw i momenty dobierz według kodu modelu.',manual:'https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/rear-suspension/2023-super-deluxe-service-manual.pdf'};
         }
         if (/^cfg-(fork|shock)-(small|full)$/.test(id)) {
           const fork=id.includes('-fork-'), small=id.endsWith('-small'), model=fork?forkModel:shockModel;
@@ -1178,10 +1196,10 @@
             return {summary:model+' — '+(small?(springCoil?'obsługa podstawowa':'serwis komory powietrznej'):'pełny serwis'),manual:'https://www.sram.com/en/service/manuals--documents/service-manuals',links:[['Identyfikacja po numerze seryjnym','https://trailhead.rockshox.com/']],materials:['Olej, smar i uszczelnienia dobierz wyłącznie według instrukcji konkretnej generacji.'],parts:['Zestaw serwisowy dobierz po kodzie modelu i numerze seryjnym.'],tools:['Okulary ochronne, narzędzia i klucz dynamometryczny zgodne z instrukcją producenta.'],steps:[details[family],'Zapisz ustawienia i potwierdź zgodność dokumentacji.',springCoil?'Sprawdź stan sprężyny, mocowań i elementów zewnętrznych zgodnie z instrukcją.':'Obsługę komory powietrznej wykonaj według procedury producenta, po bezpiecznym rozładowaniu ciśnienia.',...(small?[]:['Serwis hydrauliki i zbiornika ciśnieniowego zleć wykwalifikowanemu serwisowi, jeśli nie dysponujesz wymaganym wyposażeniem i doświadczeniem.']),'Sprawdź szczelność, mocowania i działanie przed jazdą.'],note:'Zakres orientacyjny, nie pełna procedura demontażu. Odnośnik prowadzi do oficjalnej bazy SRAM. Nie otwieraj elementów pod ciśnieniem. Interwały, ilości oleju, momenty i zestawy wymagają potwierdzenia dla konkretnej wersji.'};
           }
           const mz=marzData(model);
-          if(mz) return {summary:model+' — '+(small?'serwis podstawowy (interwał orientacyjny)':'pełny serwis 125 h'+(fork?'':' lub rok')),manual:'https://tech.ridefox.com/bike/parts-drawings/'+mz[0],parts:['Zestaw uszczelek: '+mz[1]+'. Potwierdź zgodność z numerem seryjnym.',mz[2]],materials:[fork?'Tabela ilości i rodzajów oleju: https://tech.ridefox.com/bike/service-procedures/2912/marzocchi-fork-oil-volume-chart':'Olej komory FOX 20wt Gold; tłumik FOX 4wt. Ilości dobierz według instrukcji.'],tools:['Okulary, rękawice, narzędzia dedykowane i klucz dynamometryczny.'],steps:['Potwierdź rocznik, kod i typ tłumika.', 'Zapisz ustawienia i postępuj według procedury bezpiecznego rozładowania ciśnienia producenta.',small?'Wykonaj konserwację uszczelnień i smarowania zgodnie z instrukcją modelu.':'Pełny serwis obejmuje także tłumik i sprężynę zgodnie z dokumentacją; zleć specjaliście, jeśli nie masz wyposażenia.', 'Sprawdź działanie i szczelność.'],note:'Nie stosuj ilości oleju z innej generacji. Oficjalna baza procedur: https://tech.ridefox.com/bike/list/service-procedures. Momenty dokręcania wymagają sprawdzenia.'};
+          if(mz) return {summary:model+' — '+(small?'serwis podstawowy (interwał orientacyjny)':'pełny serwis 125 h'+(fork?'':' lub rok')),manual:'https://tech.ridefox.com/bike/parts-drawings/'+mz[0],parts:['Dobierz zestaw uszczelek według rysunku części dla numeru seryjnego.'],materials:[fork?'Tabela ilości i rodzajów oleju: https://tech.ridefox.com/bike/service-procedures/2912/marzocchi-fork-oil-volume-chart':'Rodzaj i ilość oleju dobierz według instrukcji konkretnej generacji.'],tools:['Okulary, rękawice, narzędzia dedykowane i klucz dynamometryczny.'],steps:['Potwierdź rocznik, kod i typ tłumika.', 'Zapisz ustawienia i postępuj według procedury bezpiecznego rozładowania ciśnienia producenta.',small?'Wykonaj konserwację uszczelnień i smarowania zgodnie z instrukcją modelu.':'Pełny serwis obejmuje także tłumik i sprężynę zgodnie z dokumentacją; zleć specjaliście, jeśli nie masz wyposażenia.', 'Sprawdź działanie i szczelność.'],note:'Nie stosuj ilości oleju z innej generacji. Oficjalna baza procedur: https://tech.ridefox.com/bike/list/service-procedures. Momenty dokręcania wymagają sprawdzenia.'};
           if(fork && rxf38Air(model)) {
             const older=!/m[. ]?3(?:\s|$)/i.test(model);
-            return {summary:model+' — '+(small?'serwis sprężyny powietrznej 50 h':'serwis goleni i sprężyny powietrznej 100 h'),manual:small||!older?'https://www.ohlins.com/en-us/mountain-bike/front-forks/am-rxf38-m-2-air-ttx18-29-44-180':'https://www.ohlins.com/storage/B520F9197FD0384CBE0CA0699FAF40DCF66AC023ABE30C4A7A6618A72F262564/57fba43603fb4502bc89ff06c53e70ee/pdf/media/3dba5c9cb0ff443aa79fafb1bbaccea9/Workshop%20Manual%20RXF38m.2%20100h%20Chassis%20and%20Air%20Spring%20Service.pdf',materials:['Środki smarne i uszczelnienia według instrukcji danej generacji.'],tools:['Narzędzia Öhlins i klucz dynamometryczny według instrukcji.'],steps:['Zapisz ustawienia i ciśnienia.','Przed demontażem usuń ciśnienie ze wszystkich komór zgodnie z instrukcją producenta.',small?'Wykonaj serwis sprężyny powietrznej według instrukcji 50 h.':'Wykonaj serwis goleni i sprężyny powietrznej według instrukcji 100 h.','Sprawdź szczelność i działanie.'],parts:!small&&older?['18850-12 — zestaw sprężyny powietrznej 100 h.','19237-01 — zestaw goleni RXF38/DH38.']:[],torque:!small&&older?['Korek górny sprężyny: 32 Nm (instrukcja 100 h, str. 11).']:[],note:'Zakres 100 h nie oznacza serwisu hydraulicznego tłumika. Dobierz osobną procedurę producenta.'};
+            return {summary:model+' — '+(small?'serwis sprężyny powietrznej 50 h':'serwis goleni i sprężyny powietrznej 100 h'),manual:small||!older?'https://www.ohlins.com/en-us/mountain-bike/front-forks/am-rxf38-m-2-air-ttx18-29-44-180':'https://www.ohlins.com/storage/B520F9197FD0384CBE0CA0699FAF40DCF66AC023ABE30C4A7A6618A72F262564/57fba43603fb4502bc89ff06c53e70ee/pdf/media/3dba5c9cb0ff443aa79fafb1bbaccea9/Workshop%20Manual%20RXF38m.2%20100h%20Chassis%20and%20Air%20Spring%20Service.pdf',materials:['Środki smarne i uszczelnienia według instrukcji danej generacji.'],tools:['Narzędzia Öhlins i klucz dynamometryczny według instrukcji.'],steps:['Zapisz ustawienia i ciśnienia.','Przed demontażem usuń ciśnienie ze wszystkich komór zgodnie z instrukcją producenta.',small?'Wykonaj serwis sprężyny powietrznej według instrukcji 50 h.':'Wykonaj serwis goleni i sprężyny powietrznej według instrukcji 100 h.','Sprawdź szczelność i działanie.'],parts:['Dobierz zestaw do numeru seryjnego według instrukcji m.2.'],torque:[],note:'Zakres 100 h nie oznacza serwisu hydraulicznego tłumika. Dobierz osobną procedurę producenta.'};
           }
           if(fork && /^Manitou (Mezzer|Mattoc)(?:\s|$)/i.test(model)) {
             const mezzer=/^Manitou Mezzer/i.test(model);
@@ -1195,6 +1213,19 @@
             ['Formula','https://www.rideformula.com/','Dobierz dokumentację rowerową, nie motocyklową, do konkretnego modelu.']
           ].find(([brand])=>model.toLowerCase().startsWith(brand.toLowerCase()+' '));
           if(extra) return {summary:model+' — '+(fork?(small?'serwis podstawowy widelca':'pełny serwis widelca'):(small?'serwis komory powietrznej':'pełny serwis dampera')),manual:extra[1],materials:['Uszczelnienia i środki smarne według dokumentacji konkretnego modelu.'],tools:['Okulary ochronne, czyściwo i narzędzia wskazane przez producenta.'],steps:['Zidentyfikuj dokładny model, rocznik i wersję. Zapisz ustawienia.',extra[2],fork?'Zakres podstawowy: czyszczenie, ocena uszczelnień i smarowanie zgodnie z konstrukcją.':coil?'Sprawdzenie sprężyny, mocowań i tłoczyska.':'Zakres podstawowy: obsługa komory powietrznej zgodnie z instrukcją.',...(!small?['Pełny serwis: przegląd sprężyny i tłumika przez odpowiednio wyposażony serwis.']:[]),'Po serwisie sprawdź szczelność i działanie.'],note:'Orientacyjny zakres prac. Nie otwieraj elementów pod ciśnieniem. Link prowadzi do strony producenta lub bazy dokumentacji, nie do potwierdzonej instrukcji danego modelu. Interwały, oleje, momenty i zestawy wymagają potwierdzenia.'};
+          const foxLegacy=model.match(/^FOX (34 Step-Cast|32 Step-Cast|32|34|36|38|40)(?:\s|$)/i);
+          if(fork && foxLegacy) {
+            const family=foxLegacy[1].toLowerCase();
+            const details={'32':'Rozróżnij standardowy 32, Step-Cast, FLOAT i starsze konstrukcje F-Series.','32 step-cast':'Dobierz dokumentację Step-Cast i właściwy skok; nie używaj automatycznie tabeli standardowego 32.','34':'Rozróżnij FLOAT, Rhythm, AWL i Step-Cast oraz typ tłumika.','34 step-cast':'Dobierz tabelę Step-Cast dla konkretnego rocznika i tłumika.','36':'Rozróżnij FLOAT, Rhythm, starsze TALAS oraz wersje tłumika.','38':'Potwierdź generację sprężyny, wersję tłumika i skok.','40':'Widelec dwupółkowy: dobierz instrukcję konkretnej generacji, sprężyny i tłumika oraz ustawienia półek.'};
+            return {summary:model+' — '+(small?'serwis dolnych goleni':'pełny serwis'),manual:'https://tech.ridefox.com/bike/list/service-procedures',links:[['Identyfikacja modelu FOX','https://tech.ridefox.com/bike']],materials:['Olej kąpielowy, smar, pianki i uszczelki dobierz z tabeli konkretnego rocznika, sprężyny i tłumika. Nie przenoś wartości z tabeli 2024 na starsze modele.'],parts:['Zestaw dobierz po kodzie ID lub numerze seryjnym; sama średnica goleni nie wystarcza.'],tools:['Okulary ochronne, klucz dynamometryczny, dozownik i narzędzia wskazane w instrukcji modelu.'],steps:[details[family],'Zidentyfikuj tłumik (np. FIT4, GRIP, GRIP2 lub starszy) i zapisz ustawienia.','Przygotuj widelec według procedury bezpieczeństwa producenta.',small?'Wykonaj obsługę dolnych goleni, pianek i uszczelnień według właściwej instrukcji.':'Obsługa dolnych goleni, sprężyny i tłumika wymaga odpowiednich procedur; pełny serwis zleć specjaliście, jeśli nie masz wyposażenia.','Sprawdź szczelność i działanie przed jazdą.'],note:'Zakres orientacyjny dla rodziny modelu. Link prowadzi do oficjalnej bazy FOX, nie do instrukcji konkretnego rocznika. Interwały, objętości, momenty i zestawy wymagają potwierdzenia.'};
+          }
+          const foxDamper=model.match(/^FOX (FLOAT DPS|FLOAT DPX2|DPX2|FLOAT X2|FLOAT X|FLOAT|DHX2|DHX)(?:\s|$)/i);
+          if(!fork && foxDamper) {
+            const family=foxDamper[1].toUpperCase();
+            const springCoil=family==='DHX'||family==='DHX2';
+            const details={'FLOAT DPS':'Ustal rocznik, wersję komory EVOL i sterowania DPS.','FLOAT DPX2':'Potwierdź generację DPX2 i komorę powietrzną.','DPX2':'Potwierdź generację DPX2 i komorę powietrzną.','FLOAT X':'Rozróżnij starszą i nowszą generację FLOAT X.','FLOAT X2':'Dobierz instrukcję X2 dla dokładnego rocznika; nie stosuj procedury FLOAT X.','FLOAT':'Ustal dokładną odmianę FLOAT, w tym ewentualne wersje OEM.','DHX':'Potwierdź generację DHX oraz rodzaj mocowania sprężyny.','DHX2':'Dobierz instrukcję DHX2 do rocznika i wersji regulacji tłumienia.'};
+            return {summary:model+' — '+(small?(springCoil?'obsługa podstawowa':'serwis komory powietrznej'):'pełny serwis'),manual:'https://tech.ridefox.com/bike/list/service-procedures',links:[['Identyfikacja modelu FOX','https://tech.ridefox.com/bike']],materials:[springCoil?'Materiały do obsługi mocowań i sprężyny według dokumentacji.':'Uszczelnienia komory i środki smarne dobierz do kodu ID oraz rocznika.'],parts:['Zestaw dobierz po kodzie ID lub numerze seryjnym; nie zamieniaj zestawów FLOAT X i X2.'],tools:['Okulary ochronne, narzędzia i klucz dynamometryczny wskazane w instrukcji konkretnej wersji.'],steps:[details[family],'Zapisz ustawienia i potwierdź zgodność dokumentacji.',springCoil?'Sprawdź sprężynę, mocowania i stan tłoczyska.':'Serwis komory wykonaj wyłącznie według właściwej procedury bezpiecznego rozładowania ciśnienia.',...(small?[]:['Serwis hydrauliki i zbiornika ciśnieniowego zleć odpowiednio wyposażonemu serwisowi.']),'Sprawdź szczelność, mocowania i działanie przed jazdą.'],note:'Zakres orientacyjny, nie instrukcja rozbiórki. Link prowadzi do bazy FOX. Nie otwieraj elementów pod ciśnieniem. Interwały, oleje, momenty i zestawy potwierdź dla konkretnej generacji. Wersje elektroniczne i OEM wymagają osobnej dokumentacji.'};
+          }
           const docs=[['RockShox','https://www.sram.com/en/service/manuals--documents/service-manuals'],['FOX','https://tech.ridefox.com/bike/list/service-procedures'],['Marzocchi','https://bike.marzocchi.com/pages/product-service-manuals']];
           const doc=docs.find(([brand])=>model.toLowerCase().startsWith(brand.toLowerCase()+' '));
           if(doc) return {summary:model+' — '+(fork?(small?'serwis dolnych goleni':'pełny serwis widelca'):(small?'serwis komory powietrznej':'pełny serwis dampera')),manual:doc[1],materials:['Uszczelnienia, olej i smar zgodne z kodem modelu, rocznikiem i wersją tłumika.'],tools:['Okulary ochronne, czyściwo, klucz dynamometryczny i narzędzia wymienione w instrukcji konkretnej generacji.'],steps:['Zidentyfikuj model po numerze seryjnym i wybierz właściwą procedurę w bazie producenta. Zapisz ustawienia.',fork?'Zakres małego serwisu: czyszczenie dolnych goleni, kontrola pianek i uszczelek oraz wymiana oleju kąpielowego.':coil?'Sprawdź sprężynę, mocowania i stan tłoczyska; uwzględnij napięcie sprężyny oraz ciśnienie tłumika.':'Zakres serwisu komory: czyszczenie, kontrola powierzchni i wymiana odpowiednich uszczelnień oraz smarowanie.',...(!small?['Pełny serwis obejmuje również tłumik i właściwy typ sprężyny. Wymaga procedury konkretnego modelu oraz specjalistycznego wyposażenia.']:[]),'Po wykonaniu procedury producenta sprawdź szczelność i działanie przed jazdą.'],note:'Instrukcja skrócona opisuje zakres prac, nie procedurę rozbiórki. Link prowadzi do oficjalnej bazy dokumentacji, nie do zweryfikowanego PDF konkretnej generacji. Nie otwieraj elementów pod ciśnieniem. Ilości oleju, momenty i zestawy dobierz z właściwej instrukcji.'};
@@ -1286,16 +1317,35 @@
           };
         }
 
-        if (name.includes('napęd') || name.includes('łańcuch')) {
-          return {
-            summary: 'Czyszczenie, kontrola wyciągnięcia łańcucha i smarowanie',
-            steps: [
-              'Umyj łańcuch, kasetę, blat i kółka przerzutki z błota oraz starego smaru.',
-              'Sprawdź wyciągnięcie łańcucha przymiarem (oraz stan zębów kasety/LINKGLIDE).',
-              'Dokładnie osusz napęd i nałóż świeży smar na każde ogniwo, a po kilku minutach wytrzyj nadmiar.',
-              'Sprawdź precyzję zmiany biegów i naciąg linki.'
-            ]
-          };
+        if (id.startsWith('cfg-drive-') || (name.includes('napęd') && !name.includes('elektrycz')) || name.includes('łańcuch')) {
+          const model=String(bike.equipment?.drive?.model || '');
+          const shimano=/^Shimano\b/i.test(model), sram=/^SRAM\b/i.test(model);
+          const electronic=/AXS|Transmission|Di2/i.test(model);
+          const belt=/Gates|Pinion/i.test(model);
+          const steps=belt?['Sprawdź typ przekładni i paska. Stosuj procedurę producenta, nie smaruj paska jak łańcucha.','Sprawdź stan zębów, napięcie i ustawienie paska według instrukcji.']:[
+            'Wyłącz wspomaganie, jeśli rower jest elektryczny. Czyść napęd bez myjki ciśnieniowej i bez obracania napędu silnikiem.',
+            'Oczyść łańcuch, kasetę, blat i kółka przerzutki środkiem odpowiednim dla napędu.',
+            'Zmierz zużycie łańcucha kompatybilnym przymiarem; limit wymiany sprawdź dla dokładnego typu łańcucha.',
+            'Sprawdź zęby kasety, blatu i kółek oraz stan ogniw. Smaruj zgodnie z typem łańcucha i wytrzyj nadmiar.',
+            electronic?'Sprawdź stan naładowania, mocowania i komunikaty systemu. Regulację wykonuj według instrukcji konkretnej generacji.':'Sprawdź zmianę biegów, linkę i pancerz, jeśli występują. Regulację wykonuj według instrukcji modelu.'
+          ];
+          if(shimano)steps.push('Ustal standard HG, HG+ lub LINKGLIDE i zgodność łańcucha, kasety oraz spinki. Nie dobieraj części wyłącznie po liczbie przełożeń.');
+          if(sram)steps.push('Rozróżnij klasyczny Eagle i Eagle Transmission (T-Type). Dobierz łańcuch, spinkę i procedurę ustawienia do konkretnego systemu.');
+          const transmission=sram && /Transmission|T-Type/i.test(model);
+          const eagle=sram && /Eagle/i.test(model) && !transmission;
+          if(transmission || eagle) steps.push('Zalecenie SRAM: wymień łańcuch przy wydłużeniu 0,8%, zmierzonym zatwierdzonym przymiarem, np. Park Tool CC-4.');
+          if(transmission) steps.push('Sprawdź tabelę serwisową Transmission przed wymianą kasety i blatu. Dobierz łańcuch i spinkę T-Type według tabeli kompatybilności.');
+          if(eagle) steps.push('Nie stosuj łańcucha Road Flattop ani łańcucha 11-rzędowego zamiast klasycznego Eagle. PowerLock Eagle jest jednorazowy.');
+          if(shimano) steps.push('Użyj przymiaru Shimano TL-CN42 (Y12160000). Wymień łańcuch, gdy przymiar wskazuje zużycie; nie przyjmuj uniwersalnego progu procentowego.');
+          const driveLinks=shimano?[['Shimano — oficjalna baza instrukcji','https://si.shimano.com/'],['Shimano — katalog narzędzi i wskazówki serwisowe','https://si.shimano.com/en/pdfs/sm/CY25_GENUINE_PARTS/CY25_GENUINE_PARTS_O.pdf']]:sram?[['SRAM — oficjalna dokumentacja','https://www.sram.com/en/service']]:[];
+          if(transmission) driveLinks.unshift(['SRAM — instrukcja Transmission (PL)','https://docs.sram.com/pl-PL/publications/5jblJ4SRpeHwjcuWG1vPy4']);
+          if(eagle) driveLinks.unshift(['SRAM — wymiana łańcucha Eagle','https://support.sram.com/hc/en-us/articles/5928711817755-When-should-I-replace-my-SRAM-Eagle-chain']);
+          if(eagle || transmission) driveLinks.push(['SRAM — zatwierdzone narzędzia do łańcuchów','https://support.sram.com/hc/en-us/article_attachments/18235672631579']);
+          return {summary:'Kontrola napędu — '+(model||'model nieokreślony'),steps,
+            tools:belt?['Narzędzia i miernik napięcia zalecane przez producenta.']:['Kompatybilny przymiar łańcucha, szczotka, czyściwo; narzędzia zgodne z modelem.'],
+            materials:belt?['Środki czyszczące dopuszczone przez producenta.']:['Środek do czyszczenia napędu, smar lub wosk zgodny z typem łańcucha.'],
+            note:'Instrukcja orientacyjna. Limity zużycia, momenty dokręcania i kompatybilność części sprawdź w dokumentacji dokładnego modelu. Po regulacji sprawdź działanie napędu w bezpiecznych warunkach.',
+            links:driveLinks};
         }
 
         if (name.includes('mleko') || name.includes('tubeless')) {
@@ -1381,7 +1431,7 @@
           let status = 'ok';
           if (left <= 0) status = 'danger';
           else if (left <= Math.max(5, svc.hours * 0.15)) status = 'warn';
-          let badge = left <= 0 ? `Po terminie (${Math.abs(left).toFixed(1)} h)` : `Za ${left.toFixed(1)} h`;
+          let badge = left === 0 ? `Serwis wymagany` : left < 0 ? `Po terminie (${Math.abs(left).toFixed(1)} h)` : `Za ${left.toFixed(1)} h`;
           let meta = `${used.toFixed(1)} / ${svc.hours} h`;
           if((svc.annual || svc.calendarMonths) && svc.customInterval==null && svc.lastDate){
             const months=svc.calendarMonths || 12;
@@ -1390,7 +1440,7 @@
             const duration=Math.max(1,Math.round((due-new Date(svc.lastDate+'T00:00:00'))/86400000));
             if(remaining<=0)status='danger';else if(remaining<=30 && status==='ok')status='warn';
             pct=Math.max(pct,Math.min(100,Math.max(0,100*(1-remaining/duration))));
-            badge += remaining<=0 ? ` • Termin kalendarzowy minął (${Math.abs(remaining)} d)` : ` • Za ${remaining} d`;
+            badge += remaining===0 ? ` • Termin dzisiaj` : remaining<0 ? ` • Termin kalendarzowy minął (${Math.abs(remaining)} d)` : ` • Za ${remaining} d`;
             meta += ` lub ${months} mies.`;
           }
           return { status, badge, pct, meta };
@@ -1402,7 +1452,7 @@
         let status = 'ok';
         if (leftDays <= 0) status = 'danger';
         else if (leftDays <= Math.max(5, Math.round(days * 0.15))) status = 'warn';
-        const badge = leftDays <= 0 ? `Po terminie (${Math.abs(leftDays)} d)` : `Za ${leftDays} d`;
+        const badge = leftDays === 0 ? `Termin dzisiaj` : leftDays < 0 ? `Po terminie (${Math.abs(leftDays)} d)` : `Za ${leftDays} d`;
         return { status, badge, pct, meta: `${usedDays} / ${days} dni` };
       }
 
@@ -1764,14 +1814,17 @@
         const svc = bike.services.find((x) => x.id === id);
         if (!svc) return;
         const g = getServiceGuide(svc, bike);
+        if (/^cfg-(fork|shock)-(small|full)$/.test(svc.id)) {
+          g.note = 'Parametry techniczne wymagają potwierdzenia w dokumentacji dokładnego modelu. Oznaczenie Producent dotyczy harmonogramu, nie wszystkich danych instrukcji. ' + (g.note || '');
+        }
         const ev = evalService(bike, svc);
         currentGuideServiceId = svc.id;
 
         document.getElementById('guideTitle').textContent = svc.name;
         document.getElementById('guideMeta').innerHTML = `<strong>${esc(bike.name)}</strong>${serviceComponent(bike, svc) ? ` • ${esc(serviceComponent(bike, svc))}` : ""} • ${esc(ev.badge)} (${esc(ev.meta)})<br/>${esc(g.summary)}`;
         const manualBox = document.getElementById('guideManual');
-        const manualUrl = svc.source === 'Producent' && svc.manual ? svc.manual : (g.manual || svc.manual);
-        manualBox.innerHTML = '<strong>Instrukcja producenta</strong><br/>' + (manualUrl && /^https:\/\//i.test(manualUrl) ? `<a class="btn-guide" style="display:block;padding:12px 0;font-weight:600" href="${esc(manualUrl)}" target="_blank" rel="noopener noreferrer">Otwórz oficjalną dokumentację ↗</a><span class="hint">Sprawdź zgodność modelu i wersji przed serwisem.</span>` : '<span class="hint">Brak przypisanej instrukcji producenta dla tej czynności i modelu.</span>');
+        const manualUrl = g.manual || svc.manual;
+        manualBox.innerHTML = '<strong>Instrukcja producenta</strong><br/>' + (manualUrl && /^https:\/\//i.test(manualUrl) ? `<a class="btn-guide" style="display:block;padding:12px 0;font-weight:600" href="${esc(manualUrl)}" target="_blank" rel="noopener noreferrer">Otwórz oficjalną dokumentację ↗</a><span class="hint">Odnośnik może prowadzić do bazy producenta, tabeli technicznej lub instrukcji. Potwierdź kod modelu, generację i wersję tłumika przed serwisem.</span>` : '<span class="hint">Brak przypisanej instrukcji producenta dla tej czynności i modelu.</span>');
         for (const [label,url] of (g.links || [])) manualBox.innerHTML += `<a class="btn-guide" style="display:block;padding:10px 0" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
         const detailBox = document.getElementById('guideDetails');
         const detailSection = (title, items) => items && items.length ? `<div class="guide-meta"><strong>${title}</strong><ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:5px;">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div>` : '';
@@ -1841,7 +1894,9 @@
         const svc = bike.services.find((x) => x.id === document.getElementById('svcModalId').value);
         if (!svc) return;
         const date = document.getElementById('svcModalDate').value || today();
-        const atHours = Math.max(0, parseFloat(document.getElementById('svcModalHours').value) || Number(bike.hours));
+        const rawHours = document.getElementById('svcModalHours').value;
+        const atHours = rawHours === '' ? Number(bike.hours) : Number(rawHours);
+        if (!Number.isFinite(atHours) || atHours < 0 || date > today()) { toast('Sprawdź datę i godziny serwisu'); return; }
         const note = document.getElementById('svcModalNote').value.trim();
         const enteredCost = Math.max(0, Number(document.getElementById('svcPartsCost').value) || 0);
         
@@ -1866,7 +1921,7 @@
       let pendingPhoto, photoBusy = false, photoSession = 0;
       const eqKeys = ["fork", "shock", "drive", "brake", "tire", "post", "motor", "battery"];
       const el = id => document.getElementById(id);
-      const componentCatalog = {"fork": {"RockShox": "Judy|Recon|Reba|SID|SID SL|35|Pike|Lyrik|ZEB|Domain|BoXXer|Yari|Revelation|Sektor|Bluto", "FOX": "32|34|34 Step-Cast|36|38|40", "Marzocchi": "Bomber Z1|Bomber Z1 Coil|Bomber Z2|Bomber 58|Bomber DJ|Super Z|Bomber Z", "Öhlins": "RXF34|RXF36|RXF38|DH38", "SR Suntour": "XCR|Raidon|Epixon|Axon|Aion|Auron|Durolux|Rux", "DVO": "Diamond|Onyx|Sapphire", "Manitou": "Markhor|Machete|R7|Mattoc|Mezzer|Dorado", "Formula": "Selva|Selva R|Selva S|Selva C|Nero|ThirtyFive"}, "shock": {"RockShox": "Deluxe|Super Deluxe|Super Deluxe Coil|Vivid|Vivid Coil|SIDLuxe|Monarch|Monarch Plus", "FOX": "FLOAT|FLOAT SL|FLOAT DPS|FLOAT X|FLOAT X2|FLOAT DPX2|DHX|DHX2", "Marzocchi": "Bomber Air|Bomber CR|Bomber Inline", "Öhlins": "TTX Air|TTX1 Air|TTX2 Air|TTX22M", "DVO": "Topaz|Jade|Jade X", "Manitou": "Mara|Mara Pro|McLeod", "SR Suntour": "Edge|TriAir", "Formula": "MOD|Nebbia"}, "motor": {"Bosch": "Active Line|Active Line Plus|Performance Line|Performance Line CX|Performance Line CX Race|Performance Line SX", "Shimano": "E6000|E6100|E7000|E8000|EP6 (DU-EP600)|EP8 (DU-EP800)|EP8 (DU-EP801)", "Yamaha": "PW-ST|PW-X2|PW-X3|PW-S2|PW-XM", "Giant": "SyncDrive Sport|SyncDrive Core|SyncDrive Pro", "Bafang": "M400|M420|M500|M510|M560|M600|M620|M820", "Brose": "Drive S|Drive S Mag|Drive T", "Specialized": "1.2|1.3|2.1|2.2|SL 1.1|SL 1.2", "Avinox": "M1", "Fazua": "Ride 50|Ride 60", "TQ": "HPR50|HPR60"}, "brake": {"Shimano": "MT200|MT400|MT420|Deore|SLX|XT|XTR|Saint|Zee", "SRAM": "Level|Guide|G2|Code|Maven|DB8", "Magura": "MT4|MT5|MT7|MT8|MT Trail", "Hope": "Tech 3 E4|Tech 3 V4|Tech 4 E4|Tech 4 V4|Tech 4 X2", "TRP": "Slate|Trail EVO|DH-R EVO", "Tektro": "HD-M275|HD-M285|Orion"}, "drive": {"Shimano": "Altus|Acera|Alivio|CUES|Deore|SLX|XT|XTR|Saint|Zee", "SRAM": "SX Eagle|NX Eagle|GX Eagle|X01 Eagle|XX1 Eagle|GX Eagle Transmission|X0 Eagle Transmission|XX Eagle Transmission|XX SL Eagle Transmission", "microSHIFT": "ADVENT|ADVENT X|Acolyte", "Gates": "CDX|CDC|CDN", "Pinion": "C-Line|P-Line|M-Line"}, "post": {"RockShox": "Reverb|Reverb AXS", "FOX": "Transfer|Transfer SL", "OneUp": "V2|V3", "BikeYoke": "Revive|Divine", "KS": "LEV|Rage-i|ETEN", "PNW": "Loam|Rainier|Bachelor", "TranzX": "JD-YSP|Kitsuma", "PRO": "Koryak", "X-Fusion": "Manic"}};
+      const componentCatalog = {"fork": {"RockShox": "Judy|Recon|Reba|SID|SID SL|35|Pike|Lyrik|ZEB|Domain|BoXXer|Yari|Revelation|Sektor|Bluto", "FOX": "32|34|34 Step-Cast|36|38|40", "Marzocchi": "Bomber Z1|Bomber Z1 Coil|Bomber Z2|Bomber 58|Bomber DJ|Super Z|Bomber Z", "Öhlins": "RXF34|RXF36|RXF38|DH38", "SR Suntour": "XCR|Raidon|Epixon|Axon|Aion|Auron|Durolux|Rux", "DVO": "Diamond|Onyx|Sapphire", "Manitou": "Markhor|Machete|R7|Mattoc|Mezzer|Dorado", "Formula": "Selva|Selva R|Selva S|Selva C|Nero|ThirtyFive"}, "shock": {"RockShox": "Deluxe|Super Deluxe|Super Deluxe Coil|Vivid|Vivid Coil|SIDLuxe|Monarch|Monarch Plus", "FOX": "FLOAT|FLOAT SL|FLOAT DPS|FLOAT X|FLOAT X2|FLOAT DPX2|DHX|DHX2", "Marzocchi": "Bomber Air|Bomber CR|Bomber Inline", "Öhlins": "TTX Air|TTX1 Air|TTX2 Air|TTX22M", "DVO": "Topaz|Jade|Jade X", "Manitou": "Mara|Mara Pro|McLeod", "SR Suntour": "Edge|TriAir", "Formula": "MOD|Nebbia"}, "motor": {"Bosch": "Active Line|Active Line Plus|Performance Line|Performance Line CX|Performance Line CX Race|Performance Line SX", "Shimano": "E6000|E6100|E7000|E8000|EP6 (DU-EP600)|EP8 (DU-EP800)|EP8 (DU-EP801)", "Yamaha": "PW-ST|PW-X2|PW-X3|PW-S2|PW-XM", "Giant": "SyncDrive Sport|SyncDrive Core|SyncDrive Pro", "Bafang": "M400|M420|M500|M510|M560|M600|M620|M820", "Brose": "Drive S|Drive S Mag|Drive T", "Specialized": "1.2|1.3|2.1|2.2|SL 1.1|SL 1.2", "Avinox": "M1", "Fazua": "Ride 50|Ride 60", "TQ": "HPR50|HPR60"}, "brake": {"Shimano": "MT200|MT400|MT420|Deore|SLX|XT|XTR|Saint|Zee", "SRAM": "Level|Guide|G2|Code|Maven|DB8", "Magura": "MT4|MT5|MT7|MT8|MT Trail", "Hope": "Tech 3 E4|Tech 3 V4|Tech 4 E4|Tech 4 V4|Tech 4 X2", "TRP": "Slate|Trail EVO|DH-R EVO", "Tektro": "HD-M275|HD-M285|Orion"}, "drive": {"Shimano": "Altus|Acera|Alivio|CUES|Deore|SLX|XT|XTR|Saint|Zee|XT Di2|XTR Di2|CUES Di2", "SRAM": "SX Eagle|NX Eagle|GX Eagle|X01 Eagle|XX1 Eagle|GX Eagle Transmission|X0 Eagle Transmission|XX Eagle Transmission|XX SL Eagle Transmission|GX Eagle AXS|X01 Eagle AXS|XX1 Eagle AXS", "microSHIFT": "ADVENT|ADVENT X|Acolyte", "Gates": "CDX|CDC|CDN", "Pinion": "C-Line|P-Line|M-Line"}, "post": {"RockShox": "Reverb|Reverb Stealth|Reverb AXS", "FOX": "Transfer|Transfer SL|Transfer Neo", "OneUp": "V2|V3", "BikeYoke": "Revive|Divine", "Brand-X": "Ascend|Ascend II", "KS": "LEV|Rage-i|ETEN", "PNW": "Loam|Rainier|Bachelor", "TranzX": "JD-YSP|Kitsuma", "PRO": "Koryak", "X-Fusion": "Manic"}};
 
       function catalogModels(k, selected='') {
         const b=el('brand_'+k).value, f=el('family_'+k);
@@ -1927,7 +1982,7 @@
       const manufacturerManual = 'https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/front-suspension/2023-zeb-lyrik-pike-service-manual.pdf';
       function verifiedFork(model){
         // Match only explicit model years covered by the reviewed generation.
-        return /^RockShox (ZEB|Lyrik|Pike)\s/i.test(model) && /\b(2023|2024|2025)\b/.test(model) && !/Flight[ -]?Attendant|\bFA\b|\b202[0127-9]\b/i.test(model);
+        return (model.match(/\b20\d{2}\b/g)||[]).length===1 && /^RockShox (ZEB|Lyrik|Pike)\s/i.test(model) && /\b(2023|2024|2025)\b/.test(model) && !/Flight[ -]?Attendant|\bFA\b|\b202[0127-9]\b/i.test(model);
       }
       function automaticTemplates(){
         const e=readEquipment();
@@ -1936,7 +1991,7 @@
         if(e.fork.type==='Amortyzowany'){add('fork-small','Mały serwis widelca (orientacyjny)',50);add('fork-full','Pełny serwis widelca (orientacyjny)',200);}
         if(e.shock.type!=='Brak'){if(e.shock.type==='Powietrzny')add('shock-small','Kontrola komory powietrznej dampera (orientacyjna)',50);add('shock-full','Pełny serwis dampera (orientacyjny)',200);}
         if(verifiedFork(e.fork.model)) for(const t of list) if(['fork-small','fork-full'].includes(t.k)) {t.name=t.name.replace(' (orientacyjny)','');t.source='Producent';t.manual=manufacturerManual;}
-        const year = model => /\b(2023|2024|2025)\b/.test(model) && !/\b(20(?:0\d|1\d|2[0126-9]))\b/.test(model);
+        const year = model => (model.match(/\b20\d{2}\b/g)||[]).length===1 && /\b(2023|2024|2025)\b/.test(model) && !/\b(20(?:0\d|1\d|2[0126-9]))\b/.test(model);
         const shockMatch = e.shock.model.match(/^RockShox (Super Deluxe|Deluxe)(?:\s|$)/i);
         if(e.shock.type==='Powietrzny' && shockMatch && year(e.shock.model) && !/Coil|Flight Attendant|ThruShaft|NUDE/i.test(e.shock.model)) {
           for(const t of list) if(['shock-small','shock-full'].includes(t.k)) {
@@ -1945,14 +2000,14 @@
           }
         }
         const fox=e.fork.model.match(/^FOX (34|36|38)(?:\s|$)/i);
-        if(e.fork.type==='Amortyzowany' && fox && /\b2024\b/.test(e.fork.model) && !/Step.Cast|\bSC\b|E.Bike/i.test(e.fork.model)) {
+        if(e.fork.type==='Amortyzowany' && fox && (e.fork.model.match(/\b20\d{2}\b/g)||[]).join()==='2024' && !/Step.Cast|\bSC\b|E.Bike|AWL|TALAS|Live Valve|Neo/i.test(e.fork.model)) {
           const urls={'34':'2885/34mm-part-information','36':'2888/36mm-part-information','38':'2889/38mm-or-38mm-e-bike-part-information'};
           const t=list.find(t=>t.k==='fork-full'); t.hours=125; t.name='Pełny serwis widelca'; t.source='Producent'; t.manual='https://tech.ridefox.com/bike/parts-drawings/'+urls[fox[1]];
         }
         const foxShock = e.shock.model.match(/^FOX (FLOAT X|FLOAT|DHX2|DHX)(?:\s|$)/i);
         const years = e.shock.model.match(/\b20\d{2}\b/g) || [];
         const foxDocs = {'FLOAT':{'2024':'2860'},'FLOAT X':{'2022':'1132','2023':'2813','2025':'2958'},'DHX':{'2024':'2865','2025':'2954'},'DHX2':{'2024':'2864'}};
-        if(foxShock && years.length===1 && !/Live Valve|Neo|NUDE|\bX2\b|\bDPS\b|\bSL\b|\bDPX2\b/i.test(e.shock.model)) {
+        if(foxShock && years.length===1 && !/Live Valve|Neo|NUDE|\bX2\b|\bDPS\b|\bSL\b|\bDPX2\b|CTD|Brain|TALAS/i.test(e.shock.model)) {
           const family=foxShock[1].toUpperCase(), doc=foxDocs[family]?.[years[0]];
           const correctType=family.startsWith('DHX')?e.shock.type==='Sprężynowy':e.shock.type==='Powietrzny';
           const t=list.find(t=>t.k==='shock-full');
@@ -1974,6 +2029,37 @@
         }
         for(const t of list) {applyOhlinsInterval(t,e.fork.model,t.k);applyMoreIntervals(t,e,t.k);}
         const post=e.post.model;
+        const oneup=post.match(/^OneUp V([23])(?:\s|$)/i);
+        if(e.post.type==='Regulowana' && oneup){
+          const v=oneup[1];
+          const addPost=(k,name,hours,manual)=>list.push({k,name,cat:'suspension',hours,source:'Producent',manual});
+          if(v==='3') addPost('post-medium','Smarowanie górnej tulei sztycy',25,'https://can.oneupcomponents.com/blogs/v3-dropper-post-service-install/v3-dropper-quick-grease-instructions');
+          addPost('post-small','Czyszczenie i smarowanie sztycy',v==='2'?50:75,v==='2'?'https://uk.oneupcomponents.com/pages/dropper-post-v2-service-clean':'https://int.oneupcomponents.com/products/dropper-post-v3');
+          addPost('post-full','Pełny serwis sztycy',250,v==='2'?'https://www.oneupcomponents.com/pages/dropper-post-v2-service-rebuild':'https://www.oneupcomponents.com/blogs/v3-dropper-post-service-install/v3-dropper-full-rebuild-instructions');
+        }
+        if(e.post.type==='Regulowana'){
+          const add=(k,name,hours,manual,annual=false)=>list.push({k,name,cat:'suspension',hours,source:'Producent',manual,annual});
+          const fox=post.match(/^FOX Transfer (?:.*\s)?(2025|2026|2027)$/i);
+          if(fox && !/\b(SL|Neo)\b/i.test(post) && (post.match(/\b20\d{2}\b/g)||[]).length===1){
+            add('post-medium','Smarowanie sztycy',25,'https://www.ridefox.com/fox17/help.php?m=bike&id=2992');
+            add('post-small','Serwis pośredni sztycy',125,'https://www.ridefox.com/fox17/help.php?m=bike&id=2991');
+            add('post-full','Pełny serwis sztycy',300,'https://tech.ridefox.com/bike/list/service-procedures',true);
+          }
+          const oldFox=post.match(/^FOX Transfer (?:.*\s)?(201[7-9]|202[0-4])$/i);
+          const slFox=post.match(/^FOX Transfer SL (?:.*\s)?(202[2-7])$/i);
+          const neoFox=post.match(/^FOX Transfer Neo (?:.*\s)?(202[5-7])$/i);
+          if((post.match(/\b20\d{2}\b/g)||[]).length===1 && !/E[- ]?Opt/i.test(post)){
+            if(oldFox && !/\b(SL|Neo)\b/i.test(post)) add('post-full','Pełny serwis sztycy',125,Number(oldFox[1])<=2020?'https://tech.ridefox.com/bike/owners-manuals/687/2017-2020-transfer-seatpost-owner%27s-guide':'https://tech.ridefox.com/bike/service-procedures/2859/2021-2024-transfer-seatpost-rebuild',true);
+            if(slFox) add('post-full','Pełny serwis sztycy SL',125,'https://tech.ridefox.com/bike/owners-manuals/1149/2022-2027-transfer-sl-seatpost-owner%27s-guide',true);
+            if(neoFox){
+              add('post-medium','Smarowanie sztycy Neo',25,'https://tech.ridefox.com/bike/owners-manuals/3029/2025-2026-transfer-neo-seatpost-owner%27s-guide');
+              add('post-full','Pełny serwis sztycy Neo',200,'https://tech.ridefox.com/bike/owners-manuals/3029/2025-2026-transfer-neo-seatpost-owner%27s-guide');
+            }
+          }
+          if(/^BikeYoke (Revive|Divine)(?:\s|$)/i.test(post) && !/\b(SL|Max|3\.0)\b/i.test(post)){
+            add('post-small','Serwis dolnej części sztycy',100,'https://bikeyoke.com/en/service-revive-small-service',true);
+          }
+        }
         const rev=post.match(/^RockShox Reverb (Stealth )?(A1|A2|B1|C1)(?:\s|$)/i);
         if(e.post.type==='Regulowana' && rev && !/AXS/i.test(post) && (rev[2].toUpperCase()!=='C1'||rev[1])){
           const gen=rev[2].toUpperCase(), manual='https://www.sram.com/globalassets/document-hierarchy/user-manuals/rockshox/seatposts/95.4218.001.100-rev-g-user-manual-reverb-eeu.pdf';
