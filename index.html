@@ -1258,7 +1258,7 @@
         document.getElementById('serviceHeading').textContent = `Terminy • ${bike.name}`;
         document.getElementById('rideHeading').textContent = `Nowa jazda • ${bike.name}`;
 
-        syncRideHoursFromKm();
+        // Czas jazdy jest wprowadzany ręcznie.
 
         const tabsEl = document.getElementById('bikeTabs');
         tabsEl.innerHTML = Object.values(state.bikes).map((b) => {
