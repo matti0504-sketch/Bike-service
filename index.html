@@ -874,15 +874,9 @@
           </div>
           <input type="hidden" id="svcMethod" value="" />
         </div>
-        <div class="row-2">
-          <div>
-            <label for="svcPartsCost">Koszt części (zł)</label>
-            <input type="number" id="svcPartsCost" min="0" step="0.01" value="0" />
-          </div>
-          <div>
-            <label for="svcLaborCost">Robocizna (zł)</label>
-            <input type="number" id="svcLaborCost" min="0" step="0.01" value="0" />
-          </div>
+        <div id="svcCostGroup" style="display:none">
+          <label for="svcPartsCost" id="svcCostLabel">Koszt części i materiałów (zł)</label>
+          <input type="number" id="svcPartsCost" min="0" step="0.01" value="0" />
         </div>
         <div>
           <label for="svcModalNote">Uwagi (opcjonalnie)</label>
@@ -1056,8 +1050,18 @@
         }
       }
 
+      function verifiedOhlinsFork(model) {
+        return /^(?:Öhlins|Ohlins)\s+RXF36\s+m[. ]?2(?:\s|$)/i.test(model||'') && !/coil|spring|sprężyn/i.test(model||'');
+      }
+      function applyOhlinsInterval(t, model, key) {
+        if(!verifiedOhlinsFork(model)||!['fork-small','fork-full'].includes(key)||t.customInterval!=null||t.source==='Własny') return;
+        t.hours=key==='fork-small'?50:100;
+        t.name=key==='fork-small'?'Mały serwis widelca':'Pełny serwis widelca';
+        t.source='Producent'; t.manual='https://www.ohlins.com/storage/39443507FC6079E5E050F40B38A094188A7E2C5CED0B0996DF1E3359BC5EE38F/4def7de90bca493cb2a999f99d34bdbf/pdf/media/fe3f1b241587489f98caf3f73ccd9139/Owners%20manual%20RXF36%20m.2.pdf#page=16';
+      }
       function migrateState(data) {
         for (const bike of Object.values(data.bikes)) bike.services = bike.services.filter(s => !['cfg-fork','cfg-shock'].includes(s.id));
+        for(const bike of Object.values(data.bikes)) for(const svc of bike.services) { if(svc.source==='Producent' && svc.manual==='https://www.sram.com/en/service/manuals--documents/service-manuals') svc.source='Orientacyjny'; applyOhlinsInterval(svc,bike.equipment?.fork?.model,svc.id.slice(4)); }
         return data;
       }
 
@@ -1115,6 +1119,21 @@
         const shockModel = String(bike.equipment?.shock?.model || '');
         if (/^cfg-shock-(small|full)$/.test(id) && /^RockShox Super Deluxe(?:\s|$)/i.test(shockModel) && (shockModel.match(/\b20\d{2}\b/g)||[]).join()==='2023' && bike.equipment?.shock?.type==='Powietrzny' && !/Coil|Flight Attendant|ThruShaft|NUDE/i.test(shockModel)) {
           return {summary:shockModel+' — smarowanie komory powietrznej',materials:['Komora ujemna: 1 ml; komora główna: 1 ml. Maxima Extra 15w50 lub Maxima PLUSH Dynamic Suspension Lube Light.','RockShox Dynamic Seal Grease do uszczelnień tłoka powietrznego.'],steps:['Potwierdź kod modelu w instrukcji SRAM.','Zastosuj procedurę bezpiecznego rozładowania ciśnienia i serwisu komory.','Odmierz olej zgodnie z rozdziałem montażu komory, str. 84–85.','Przy pełnym serwisie zastosuj osobną procedurę tłumika.'],note:'Dane dotyczą komory powietrznej, nie oleju tłumika. Nie otwieraj elementów pod ciśnieniem. Zestaw i momenty dobierz według kodu modelu.',manual:'https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/rear-suspension/2023-super-deluxe-service-manual.pdf'};
+        }
+        if (/^cfg-(fork|shock)-(small|full)$/.test(id)) {
+          const fork=id.includes('-fork-'), small=id.endsWith('-small'), model=fork?forkModel:shockModel;
+          const coil=!fork && bike.equipment?.shock?.type==='Sprężynowy';
+          const extra = [
+            ['Öhlins','https://www.ohlins.com/en-it/bicycle','Dobierz generację m.1/m.2/m.3 oraz rodzaj sprężyny. Serwis hydrauliczny zleć autoryzowanemu serwisowi.'],
+            ['SR Suntour','https://www.srsuntour.com/support/service-guide/service-manuals/','Sprawdź, czy konstrukcja wymaga smaru czy oleju. Nie otwieraj nierozbieralnego kartridża.'],
+            ['DVO','https://tech.dvosuspension.com/service-guides/','Dobierz procedurę do generacji, rodzaju sprężyny i tłumika; nie zmieniaj ustawień wewnętrznych bez dokumentacji.'],
+            ['Manitou','https://hayesbicycle.com/','Dobierz dokumentację Manitou do konkretnej sprężyny i tłumika.'],
+            ['Formula','https://www.rideformula.com/','Dobierz dokumentację rowerową, nie motocyklową, do konkretnego modelu.']
+          ].find(([brand])=>model.toLowerCase().startsWith(brand.toLowerCase()+' '));
+          if(extra) return {summary:model+' — '+(fork?(small?'serwis podstawowy widelca':'pełny serwis widelca'):(small?'serwis komory powietrznej':'pełny serwis dampera')),manual:extra[1],materials:['Uszczelnienia i środki smarne według dokumentacji konkretnego modelu.'],tools:['Okulary ochronne, czyściwo i narzędzia wskazane przez producenta.'],steps:['Zidentyfikuj dokładny model, rocznik i wersję. Zapisz ustawienia.',extra[2],fork?'Zakres podstawowy: czyszczenie, ocena uszczelnień i smarowanie zgodnie z konstrukcją.':coil?'Sprawdzenie sprężyny, mocowań i tłoczyska.':'Zakres podstawowy: obsługa komory powietrznej zgodnie z instrukcją.',...(!small?['Pełny serwis: przegląd sprężyny i tłumika przez odpowiednio wyposażony serwis.']:[]),'Po serwisie sprawdź szczelność i działanie.'],note:'Orientacyjny zakres prac. Nie otwieraj elementów pod ciśnieniem. Link prowadzi do strony producenta lub bazy dokumentacji, nie do potwierdzonej instrukcji danego modelu. Interwały, oleje, momenty i zestawy wymagają potwierdzenia.'};
+          const docs=[['RockShox','https://www.sram.com/en/service/manuals--documents/service-manuals'],['FOX','https://tech.ridefox.com/bike/list/service-procedures'],['Marzocchi','https://bike.marzocchi.com/pages/product-service-manuals']];
+          const doc=docs.find(([brand])=>model.toLowerCase().startsWith(brand.toLowerCase()+' '));
+          if(doc) return {summary:model+' — '+(fork?(small?'serwis dolnych goleni':'pełny serwis widelca'):(small?'serwis komory powietrznej':'pełny serwis dampera')),manual:doc[1],materials:['Uszczelnienia, olej i smar zgodne z kodem modelu, rocznikiem i wersją tłumika.'],tools:['Okulary ochronne, czyściwo, klucz dynamometryczny i narzędzia wymienione w instrukcji konkretnej generacji.'],steps:['Zidentyfikuj model po numerze seryjnym i wybierz właściwą procedurę w bazie producenta. Zapisz ustawienia.',fork?'Zakres małego serwisu: czyszczenie dolnych goleni, kontrola pianek i uszczelek oraz wymiana oleju kąpielowego.':coil?'Sprawdź sprężynę, mocowania i stan tłoczyska; uwzględnij napięcie sprężyny oraz ciśnienie tłumika.':'Zakres serwisu komory: czyszczenie, kontrola powierzchni i wymiana odpowiednich uszczelnień oraz smarowanie.',...(!small?['Pełny serwis obejmuje również tłumik i właściwy typ sprężyny. Wymaga procedury konkretnego modelu oraz specjalistycznego wyposażenia.']:[]),'Po wykonaniu procedury producenta sprawdź szczelność i działanie przed jazdą.'],note:'Instrukcja skrócona opisuje zakres prac, nie procedurę rozbiórki. Link prowadzi do oficjalnej bazy dokumentacji, nie do zweryfikowanego PDF konkretnej generacji. Nie otwieraj elementów pod ciśnieniem. Ilości oleju, momenty i zestawy dobierz z właściwej instrukcji.'};
         }
         const verified = svc.source === 'Producent' && /^https:\/\//i.test(svc.manual || '');
         if (verified && (/^cfg-shock-(small|full)$/.test(id) || id === 'cfg-fork-full')) {
@@ -1250,14 +1269,22 @@
           };
         }
 
-        if (name.includes('hamulce')) {
+        if (id.startsWith('cfg-brake-') || name.includes('hamulce') || name.includes('hamulców')) {
+          const model = String(bike.equipment?.brake?.model || '');
+          const brands = [
+            [/^Shimano\b/i, 'Shimano', 'Stosuj wyłącznie płyn wskazany dla dokładnego modelu Shimano; nie mieszaj różnych olejów ani płynu DOT.', 'https://si.shimano.com/'],
+            [/^SRAM\b/i, 'SRAM', 'Level, Guide, G2 i Code: sprawdź generację i wymagany płyn DOT. Maven i DB8: olej mineralny wskazany przez SRAM. Nigdy nie mieszaj DOT i oleju mineralnego.', 'https://www.sram.com/en/service'],
+            [/^Magura\b/i, 'Magura', 'Dla hydraulicznych hamulców MT stosuj MAGURA Royal Blood zgodnie z instrukcją modelu; nie stosuj DOT.', 'https://magura.com/'],
+            [/^TRP\b/i, 'TRP', 'Dla Slate, Trail EVO i DH-R EVO sprawdź wymagany olej mineralny TRP w instrukcji konkretnej wersji; nie stosuj DOT.', 'https://trpcycling.com/']
+          ];
+          const brand = brands.find(x => x[0].test(model));
           return {
-            summary: 'Kontrola grubości klocków, tarcz i pracy zacisków',
-            steps: [
-              'Sprawdź grubość okładzin klocków hamulcowych i stan tarcz (czy nie są przegrzane, krzywe lub zatłuszczone).',
-              'Oczyść zaciski i tłoczki, sprawdź ich równomierne cofanie oraz twardość klamki.',
-              'Wymień klocki, jeśli okładzina jest cienka lub zabrudzona olejem, a w razie gąbczastej klamki odpowietrz układ.'
-            ]
+            summary: 'Kontrola hamulców — '+(model || 'model nieokreślony'),
+            materials: ['Czyste bezpyłowe czyściwo; środek do czyszczenia tarcz dopuszczony przez producenta.', brand ? brand[2] : 'Przed odpowietrzaniem ustal dokładny model i wymagany płyn. Nie mieszaj płynów.'],
+            tools: ['Suwmiarka do kontroli okładzin, mikrometr do tarcz, właściwe narzędzia i klucz dynamometryczny.', 'Do odpowietrzania: zestaw zgodny z modelem i płynem, blok odpowietrzający, rękawice i okulary.'],
+            steps: ['Sprawdź szczelność przewodów, zacisków i klamek oraz stabilność mocowania.', 'Zmierz grubość klocków i tarcz. Porównaj z minimum dla dokładnego modelu; uwzględnij, czy producent podaje samą okładzinę czy klocek z płytką.', 'Sprawdź pracę klamki i brak ocierania. Wymień zużyte lub zatłuszczone klocki zgodnie z instrukcją.', 'Jeśli konieczne jest odpowietrzanie, użyj procedury producenta dla dokładnego modelu i właściwego płynu. Nie naciskaj klamki bez tarczy lub odpowiedniego bloku.', 'Po pracach sprawdź szczelność i skuteczność obu hamulców w bezpiecznych warunkach; nowe klocki dotrzyj zgodnie z instrukcją.'],
+            note: 'Nie jedź z wyciekiem, nieskutecznym hamulcem ani elementami poniżej limitu zużycia. Konkretne limity, momenty i procedury wymagają identyfikacji zacisku, klamki i tarczy. '+(brand ? 'Poniższy odnośnik prowadzi do serwisu producenta, nie do zweryfikowanej instrukcji konkretnego modelu.' : ''),
+            links: brand ? [[brand[1]+' — oficjalny serwis / dokumentacja',brand[3]]] : []
           };
         }
 
@@ -1467,16 +1494,18 @@
         const bike = activeBike();
         const records = bike.history.filter((item) => item.kind === 'service');
         const extras = bike.history.filter((item) => item.kind === 'cost');
-        const parts = records.reduce((sum, item) => sum + (Number(item.partsCost) || 0), 0);
-        const labor = records.reduce((sum, item) => sum + (Number(item.laborCost) || 0), 0);
+        const parts = records.filter(item => item.method === 'Samodzielnie').reduce((sum, item) => sum + (Number(item.partsCost)||0) + (Number(item.laborCost)||0), 0);
+        const labor = records.filter(item => item.method === 'W serwisie').reduce((sum, item) => sum + (Number(item.partsCost)||0) + (Number(item.laborCost)||0), 0);
+        const legacy = records.filter(item => !['Samodzielnie','W serwisie'].includes(item.method)).reduce((sum,item) => sum + (Number(item.partsCost)||0) + (Number(item.laborCost)||0),0);
         const extraTotal = extras.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-        const total = parts + labor + extraTotal;
+        const total = parts + labor + legacy + extraTotal;
         document.getElementById('costSummary').innerHTML = `
           <div class="status-strip ok"><strong>${esc(bike.name)} • Łącznie: ${total.toFixed(2)} zł</strong></div>
           <div class="row-2">
-            <div class="hist-item"><div class="hist-meta">Części</div><strong>${parts.toFixed(2)} zł</strong></div>
-            <div class="hist-item"><div class="hist-meta">Robocizna</div><strong>${labor.toFixed(2)} zł</strong></div>
+            <div class="hist-item"><div class="hist-meta">Samodzielnie</div><strong>${parts.toFixed(2)} zł</strong></div>
+            <div class="hist-item"><div class="hist-meta">W serwisie</div><strong>${labor.toFixed(2)} zł</strong></div>
           </div>
+          ${legacy ? `<div class="hist-item"><div class="hist-meta">Starsze wpisy bez sposobu wykonania</div><strong>${legacy.toFixed(2)} zł</strong></div>` : ''}
           <div class="hist-item"><div class="hist-meta">Dodatkowe wydatki</div><strong>${extraTotal.toFixed(2)} zł</strong></div>`;
         const list = document.getElementById('costList');
         const all = [...records.map((item) => ({...item, costType:'service'})), ...extras.map((item) => ({...item, costType:'extra'}))]
@@ -1484,7 +1513,7 @@
         list.innerHTML = all.length ? all.map((item) => {
           if (item.costType === 'extra') return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}</span><strong>${(Number(item.amount)||0).toFixed(2)} zł</strong></div><div class="hist-meta">${esc(item.date)} • Dodatkowy koszt</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
           const sum = (Number(item.partsCost)||0) + (Number(item.laborCost)||0);
-          return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}</span><span>${sum.toFixed(2)} zł</span></div><div class="hist-meta">${esc(item.date)}${item.method ? ` • ${esc(item.method)}` : ''} • części ${(Number(item.partsCost)||0).toFixed(2)} zł • robocizna ${(Number(item.laborCost)||0).toFixed(2)} zł</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
+          return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}</span><span>${sum.toFixed(2)} zł</span></div><div class="hist-meta">${esc(item.date)}${item.method ? ` • ${esc(item.method)}` : ''}</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
         }).join('') : '<div class="empty">Nie zapisano jeszcze kosztów.</div>';
       }
 
@@ -1666,7 +1695,7 @@
         document.getElementById('guideTitle').textContent = svc.name;
         document.getElementById('guideMeta').innerHTML = `<strong>${esc(bike.name)}</strong>${serviceComponent(bike, svc) ? ` • ${esc(serviceComponent(bike, svc))}` : ""} • ${esc(ev.badge)} (${esc(ev.meta)})<br/>${esc(g.summary)}`;
         const manualBox = document.getElementById('guideManual');
-        const manualUrl = g.manual || svc.manual;
+        const manualUrl = svc.source === 'Producent' && svc.manual ? svc.manual : (g.manual || svc.manual);
         manualBox.innerHTML = '<strong>Instrukcja producenta</strong><br/>' + (manualUrl && /^https:\/\//i.test(manualUrl) ? `<a class="btn-guide" style="display:block;padding:12px 0;font-weight:600" href="${esc(manualUrl)}" target="_blank" rel="noopener noreferrer">Otwórz oficjalną dokumentację ↗</a><span class="hint">Sprawdź zgodność modelu i wersji przed serwisem.</span>` : '<span class="hint">Brak przypisanej instrukcji producenta dla tej czynności i modelu.</span>');
         for (const [label,url] of (g.links || [])) manualBox.innerHTML += `<a class="btn-guide" style="display:block;padding:10px 0" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
         const detailBox = document.getElementById('guideDetails');
@@ -1709,6 +1738,8 @@
       const svcModal = document.getElementById('serviceModal');
       function selectServiceMethod(method) {
         document.getElementById('svcMethod').value = method;
+        document.getElementById('svcCostGroup').style.display = method ? '' : 'none';
+        document.getElementById('svcCostLabel').textContent = method === 'W serwisie' ? 'Całkowity koszt serwisu (zł)' : 'Koszt części i materiałów (zł)';
         svcModal.querySelectorAll('[data-method]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.method === method)));
       }
       svcModal.querySelectorAll('[data-method]').forEach(btn => btn.addEventListener('click', () => selectServiceMethod(btn.dataset.method)));
@@ -1723,7 +1754,6 @@
         document.getElementById('svcModalNote').value = '';
         selectServiceMethod('');
         document.getElementById('svcPartsCost').value = '0';
-        document.getElementById('svcLaborCost').value = '0';
         svcModal.classList.add('open');
       }
       function closeSvcModal() { svcModal.classList.remove('open'); }
@@ -1738,11 +1768,13 @@
         const date = document.getElementById('svcModalDate').value || today();
         const atHours = Math.max(0, parseFloat(document.getElementById('svcModalHours').value) || Number(bike.hours));
         const note = document.getElementById('svcModalNote').value.trim();
-        const partsCost = Math.max(0, Number(document.getElementById('svcPartsCost').value) || 0);
-        const laborCost = Math.max(0, Number(document.getElementById('svcLaborCost').value) || 0);
+        const enteredCost = Math.max(0, Number(document.getElementById('svcPartsCost').value) || 0);
+        
 
         const method = document.getElementById('svcMethod').value;
         if (!method) { toast('Wybierz sposób wykonania serwisu'); return; }
+        const partsCost = method === 'Samodzielnie' ? enteredCost : 0;
+        const laborCost = method === 'W serwisie' ? enteredCost : 0;
         svc.lastDate = date;
         svc.lastHours = atHours;
         if (atHours > Number(bike.hours)) bike.hours = Number(atHours.toFixed(1));
@@ -1759,7 +1791,7 @@
       let pendingPhoto, photoBusy = false, photoSession = 0;
       const eqKeys = ["fork", "shock", "drive", "brake", "tire", "post", "motor", "battery"];
       const el = id => document.getElementById(id);
-      const componentCatalog = {"fork": {"RockShox": "Judy|Recon|Reba|SID|SID SL|35|Pike|Lyrik|ZEB|Domain|BoXXer", "FOX": "32|34|34 Step-Cast|36|38|40", "Marzocchi": "Bomber Z1|Bomber Z2|Bomber 58", "Öhlins": "RXF34|RXF36|RXF38|DH38", "SR Suntour": "XCR|Raidon|Epixon|Axon|Aion|Auron|Durolux|Rux", "DVO": "Diamond|Onyx|Sapphire", "Manitou": "Markhor|Machete|R7|Mattoc|Mezzer|Dorado"}, "shock": {"RockShox": "Deluxe|Super Deluxe|Super Deluxe Coil|Vivid|Vivid Coil|SIDLuxe|Monarch|Monarch Plus", "FOX": "FLOAT|FLOAT SL|FLOAT DPS|FLOAT X|FLOAT X2|DHX|DHX2", "Marzocchi": "Bomber Air|Bomber CR", "Öhlins": "TTX Air|TTX1 Air|TTX2 Air|TTX22M", "DVO": "Topaz|Jade|Jade X", "Manitou": "Mara|Mara Pro|McLeod", "SR Suntour": "Edge|TriAir"}, "motor": {"Bosch": "Active Line|Active Line Plus|Performance Line|Performance Line CX|Performance Line CX Race|Performance Line SX", "Shimano": "E6000|E6100|E7000|E8000|EP6 (DU-EP600)|EP8 (DU-EP800)|EP8 (DU-EP801)", "Yamaha": "PW-ST|PW-X2|PW-X3|PW-S2|PW-XM", "Giant": "SyncDrive Sport|SyncDrive Core|SyncDrive Pro", "Bafang": "M400|M420|M500|M510|M560|M600|M620|M820", "Brose": "Drive S|Drive S Mag|Drive T", "Specialized": "1.2|1.3|2.1|2.2|SL 1.1|SL 1.2", "Avinox": "M1", "Fazua": "Ride 50|Ride 60", "TQ": "HPR50|HPR60"}, "brake": {"Shimano": "MT200|MT400|MT420|Deore|SLX|XT|XTR|Saint|Zee", "SRAM": "Level|Guide|G2|Code|Maven|DB8", "Magura": "MT4|MT5|MT7|MT8|MT Trail", "Hope": "Tech 3 E4|Tech 3 V4|Tech 4 E4|Tech 4 V4|Tech 4 X2", "TRP": "Slate|Trail EVO|DH-R EVO", "Tektro": "HD-M275|HD-M285|Orion"}, "drive": {"Shimano": "Altus|Acera|Alivio|CUES|Deore|SLX|XT|XTR|Saint|Zee", "SRAM": "SX Eagle|NX Eagle|GX Eagle|X01 Eagle|XX1 Eagle|GX Eagle Transmission|X0 Eagle Transmission|XX Eagle Transmission|XX SL Eagle Transmission", "microSHIFT": "ADVENT|ADVENT X|Acolyte", "Gates": "CDX|CDC|CDN", "Pinion": "C-Line|P-Line|M-Line"}, "post": {"RockShox": "Reverb|Reverb AXS", "FOX": "Transfer|Transfer SL", "OneUp": "V2|V3", "BikeYoke": "Revive|Divine", "KS": "LEV|Rage-i|ETEN", "PNW": "Loam|Rainier|Bachelor", "TranzX": "JD-YSP|Kitsuma", "PRO": "Koryak", "X-Fusion": "Manic"}};
+      const componentCatalog = {"fork": {"RockShox": "Judy|Recon|Reba|SID|SID SL|35|Pike|Lyrik|ZEB|Domain|BoXXer|Yari|Revelation|Sektor|Bluto", "FOX": "32|34|34 Step-Cast|36|38|40", "Marzocchi": "Bomber Z1|Bomber Z1 Coil|Bomber Z2|Bomber 58|Bomber DJ|Super Z|Bomber Z", "Öhlins": "RXF34|RXF36|RXF38|DH38", "SR Suntour": "XCR|Raidon|Epixon|Axon|Aion|Auron|Durolux|Rux", "DVO": "Diamond|Onyx|Sapphire", "Manitou": "Markhor|Machete|R7|Mattoc|Mezzer|Dorado", "Formula": "Selva|Selva R|Selva S|Selva C|Nero|ThirtyFive"}, "shock": {"RockShox": "Deluxe|Super Deluxe|Super Deluxe Coil|Vivid|Vivid Coil|SIDLuxe|Monarch|Monarch Plus", "FOX": "FLOAT|FLOAT SL|FLOAT DPS|FLOAT X|FLOAT X2|FLOAT DPX2|DHX|DHX2", "Marzocchi": "Bomber Air|Bomber CR|Bomber Inline", "Öhlins": "TTX Air|TTX1 Air|TTX2 Air|TTX22M", "DVO": "Topaz|Jade|Jade X", "Manitou": "Mara|Mara Pro|McLeod", "SR Suntour": "Edge|TriAir", "Formula": "MOD|Nebbia"}, "motor": {"Bosch": "Active Line|Active Line Plus|Performance Line|Performance Line CX|Performance Line CX Race|Performance Line SX", "Shimano": "E6000|E6100|E7000|E8000|EP6 (DU-EP600)|EP8 (DU-EP800)|EP8 (DU-EP801)", "Yamaha": "PW-ST|PW-X2|PW-X3|PW-S2|PW-XM", "Giant": "SyncDrive Sport|SyncDrive Core|SyncDrive Pro", "Bafang": "M400|M420|M500|M510|M560|M600|M620|M820", "Brose": "Drive S|Drive S Mag|Drive T", "Specialized": "1.2|1.3|2.1|2.2|SL 1.1|SL 1.2", "Avinox": "M1", "Fazua": "Ride 50|Ride 60", "TQ": "HPR50|HPR60"}, "brake": {"Shimano": "MT200|MT400|MT420|Deore|SLX|XT|XTR|Saint|Zee", "SRAM": "Level|Guide|G2|Code|Maven|DB8", "Magura": "MT4|MT5|MT7|MT8|MT Trail", "Hope": "Tech 3 E4|Tech 3 V4|Tech 4 E4|Tech 4 V4|Tech 4 X2", "TRP": "Slate|Trail EVO|DH-R EVO", "Tektro": "HD-M275|HD-M285|Orion"}, "drive": {"Shimano": "Altus|Acera|Alivio|CUES|Deore|SLX|XT|XTR|Saint|Zee", "SRAM": "SX Eagle|NX Eagle|GX Eagle|X01 Eagle|XX1 Eagle|GX Eagle Transmission|X0 Eagle Transmission|XX Eagle Transmission|XX SL Eagle Transmission", "microSHIFT": "ADVENT|ADVENT X|Acolyte", "Gates": "CDX|CDC|CDN", "Pinion": "C-Line|P-Line|M-Line"}, "post": {"RockShox": "Reverb|Reverb AXS", "FOX": "Transfer|Transfer SL", "OneUp": "V2|V3", "BikeYoke": "Revive|Divine", "KS": "LEV|Rage-i|ETEN", "PNW": "Loam|Rainier|Bachelor", "TranzX": "JD-YSP|Kitsuma", "PRO": "Koryak", "X-Fusion": "Manic"}};
 
       function catalogModels(k, selected='') {
         const b=el('brand_'+k).value, f=el('family_'+k);
@@ -1839,6 +1871,21 @@
           const t=list.find(t=>t.k==='shock-full');
           if(doc && correctType && t){t.hours=125;t.name='Pełny serwis dampera';t.source='Producent';t.manual='https://tech.ridefox.com/bike/parts-drawings/'+doc+'/'+family.toLowerCase().replace(' ','-')+'-part-information';}
         }
+        const rsYear = model => {const y=model.match(/\b20\d{2}\b/g)||[];return y.length===1?Number(y[0]):0;};
+        const rsFork=e.fork.model.match(/^RockShox (Judy|Recon|Reba|SID SL|SID|35|Pike|Lyrik|ZEB|Domain|BoXXer|Yari|Revelation|Sektor|Bluto)(?:\s|$)/i);
+        const fy=rsYear(e.fork.model), rsDoc='https://www.sram.com/en/service/manuals--documents/service-manuals';
+        const thresholds={'judy':2018,'recon':2016,'reba':2017,'sid':2017,'sid sl':2021,'35':2020,'pike':2014,'lyrik':2016,'zeb':2022,'domain':2022,'boxxer':2019,'yari':2016,'revelation':2018,'sektor':2016,'bluto':2017};
+        if(rsFork && fy>=2014 && fy<=2026 && !/Flight[ -]?Attendant|\bFA\b/i.test(e.fork.model)) {
+          const family=rsFork[1].toLowerCase(), threshold=thresholds[family];
+          const full=fy>=threshold?200: ['recon','reba','sid','boxxer','revelation','sektor','bluto'].includes(family)?100:0;
+          for(const t of list) if(t.k==='fork-small'||(t.k==='fork-full'&&full)) {if(t.source==='Producent')continue;t.hours=t.k==='fork-small'?50:full;t.name=t.k==='fork-small'?'Mały serwis widelca':'Pełny serwis widelca';t.source='Orientacyjny';t.manual=rsDoc;}
+        }
+        const rsShock=e.shock.model.match(/^RockShox (Monarch Plus|Monarch|Vivid Air|Vivid Coil|Vivid|SIDLuxe|Super Deluxe Coil|Super Deluxe|Deluxe)(?:\s|$)/i), sy=rsYear(e.shock.model);
+        if(rsShock && sy>=2014 && sy<=2026 && !/Flight Attendant|ThruShaft|NUDE/i.test(e.shock.model)) {
+          const f=rsShock[1].toLowerCase(), old=f.startsWith('monarch')||((f==='vivid air'||f==='vivid coil')&&sy<=2022), modern=['deluxe','super deluxe','super deluxe coil','sidluxe'].includes(f)&&sy>=2020 || f==='vivid'&&sy>=2024 || f==='vivid coil'&&sy>=2025;
+          if(old||modern) for(const t of list) if(t.k==='shock-full'||t.k==='shock-small') {if(t.source==='Producent')continue;t.hours=t.k==='shock-full'?(old?100:200):(f==='vivid'?100:50);t.name=t.k==='shock-full'?'Pełny serwis dampera':'Serwis komory powietrznej dampera';t.source='Orientacyjny';t.manual=rsDoc;}
+        }
+        for(const t of list) applyOhlinsInterval(t,e.fork.model,t.k);
         const post=e.post.model;
         const rev=post.match(/^RockShox Reverb (Stealth )?(A1|A2|B1|C1)(?:\s|$)/i);
         if(e.post.type==='Regulowana' && rev && !/AXS/i.test(post) && (rev[2].toUpperCase()!=='C1'||rev[1])){
