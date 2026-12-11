@@ -873,6 +873,10 @@
 .view-nav .view-btn:focus-visible{outline:2px solid #ff9b45;outline-offset:1px;}
 @media(max-width:360px){.view-nav .view-btn{font-size:10px;gap:4px;}.view-nav .view-btn svg{width:22px;height:22px;}}
 .monitor-choice{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;border:1px solid #394653;border-radius:12px;background:#19232e;cursor:pointer}.monitor-choice>span:not(.svc-icon){flex:1;min-width:0}.monitor-choice input[type=checkbox]{width:24px;height:24px;flex:0 0 24px;accent-color:#ff932e;margin:0}.monitor-choice .svc-icon{width:44px;height:44px;flex-basis:44px}
+#bikeTabs .bike-tile-wrap {position:relative;min-width:0;}
+#bikeTabs .bike-tile-wrap .bike-tab {width:100%;}
+#bikeTabs .bike-tile-wrap .bike-tab-body {padding-bottom:32px;}
+#bikeTabs .tile-edit {position:absolute;right:10px;bottom:8px;width:auto;min-height:32px;padding:4px 12px;margin:0;font-size:12px;color:#ff9b40;background:#18212b;border:1px solid #79502f;border-radius:8px;box-shadow:none;}
 </style>
 </head>
 <body>
@@ -893,7 +897,7 @@
     </header>
 
     <div class="bike-tabs" id="bikeTabs"></div>
-<button type="button" id="editBikeBtn" class="btn-guide" style="width:100%;margin:8px 0 0;min-height:44px">✎ Edytuj rower</button>
+<button type="button" id="editBikeBtn" hidden style="display:none">Edytuj rower</button>
 <button type="button" id="addBikeBtn" style="margin:8px 0;width:100%">+ Dodaj rower</button>
     <div id="emptyGarage" class="card" style="text-align:center;padding:24px"><h2>Witaj w BikeService!</h2><p>Twój garaż jest pusty. Dodaj pierwszy rower, aby rozpocząć.</p></div><div id="bikeContent"><div class="status-strip" id="statusStrip"></div><button type="button" id="replaceComponentBtn" class="btn-guide" style="width:100%;margin:8px 0;min-height:44px">↻ Wymień podzespół</button>
 
@@ -1165,7 +1169,7 @@
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>95.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>96.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
@@ -1809,7 +1813,7 @@
             pillText = `${warn} wkrótce`;
           }
           return `
-            <button type="button" class="bike-tab ${b.theme} ${isAct ? 'active' : ''}" data-bike="${b.id}">
+            <div class="bike-tile-wrap"><button type="button" class="bike-tab ${b.theme} ${isAct ? 'active' : ''}" data-bike="${b.id}">
               <img class="bike-tab-thumb" src="${getBikeImage(b)}" alt="${esc(b.name)}" />
               <div class="bike-tab-body">
                 <div class="bike-tab-top">
@@ -1822,8 +1826,10 @@
                 </div>
               </div>
             </button>
+            <button type="button" class="tile-edit" data-edit-bike="${esc(b.id)}" aria-label="Edytuj rower ${esc(b.name)}">✎ Edytuj</button></div>
           `;
         }).join('');
+        tabsEl.querySelectorAll('[data-edit-bike]').forEach(btn => btn.addEventListener('click', () => { state.activeBike = btn.dataset.editBike; saveState(); render(); document.getElementById('editBikeBtn').click(); }));
 
         tabsEl.querySelectorAll('[data-bike]').forEach((btn) => {
           btn.addEventListener('click', () => {
