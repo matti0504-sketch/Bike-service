@@ -877,6 +877,9 @@
 #bikeTabs .bike-tile-wrap .bike-tab {width:100%;}
 #bikeTabs .bike-tile-wrap .bike-tab-body {padding-bottom:32px;}
 #bikeTabs .tile-edit {position:absolute;right:10px;bottom:8px;width:auto;min-height:32px;padding:4px 12px;margin:0;font-size:12px;color:#ff9b40;background:#18212b;border:1px solid #79502f;border-radius:8px;box-shadow:none;}
+#bikeTabs .bike-tile-wrap .bike-tab-body {padding-bottom:68px;}
+#bikeTabs .tile-edit:not(.tile-monitor) {bottom:43px;}
+#bikeTabs .tile-monitor {bottom:8px;max-width:54%;white-space:normal;line-height:1.15;}
 </style>
 </head>
 <body>
@@ -925,7 +928,7 @@
             <option value="electric">Układ elektryczny</option>
           </select>
         </div>
-        <button type="button" class="btn-guide" id="customServiceBtn" style="width:100%;margin:0 0 12px">⚙ Dostosuj przeglądy</button>
+        
         <div class="service-overview" id="serviceOverview" aria-live="polite"></div>
         <div class="service-list" id="serviceList"></div>
       </div>
@@ -1169,7 +1172,7 @@
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>96.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>97.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
@@ -1766,13 +1769,13 @@
       const customModal = document.getElementById('customServiceModal');
       const customChoices = document.getElementById('customServiceChoices');
       let customBikeId = null;
-      document.getElementById('customServiceBtn').addEventListener('click', () => {
-        const bike = activeBike(); if (!bike) return;
+      function openCustomService(bike) {
+        if (!bike) return;
         customBikeId = bike.id;
         const hidden = Array.isArray(bike.hiddenServiceIds) ? bike.hiddenServiceIds : [];
         customChoices.innerHTML = bike.services.map((svc,i) => `<label class="monitor-choice">${serviceIcon(svc)}<span>${esc(svc.name)}</span><input type="checkbox" data-monitor-index="${i}" ${hidden.includes(svc.id)?'':'checked'}></label>`).join('');
         customModal.classList.add('open');
-      });
+      }
       document.getElementById('customServiceClose').addEventListener('click',()=>customModal.classList.remove('open'));
       customModal.addEventListener('click',e=>{if(e.target===customModal)customModal.classList.remove('open');});
       document.getElementById('customServiceAll').addEventListener('click',()=>customChoices.querySelectorAll('input').forEach(x=>x.checked=true));
@@ -1826,9 +1829,10 @@
                 </div>
               </div>
             </button>
-            <button type="button" class="tile-edit" data-edit-bike="${esc(b.id)}" aria-label="Edytuj rower ${esc(b.name)}">✎ Edytuj</button></div>
+            <button type="button" class="tile-edit" data-edit-bike="${esc(b.id)}" aria-label="Edytuj rower ${esc(b.name)}">✎ Edytuj</button><button type="button" class="tile-edit tile-monitor" data-monitor-bike="${esc(b.id)}">⚙ Dostosuj przeglądy</button></div>
           `;
         }).join('');
+        tabsEl.querySelectorAll('[data-monitor-bike]').forEach(btn => btn.addEventListener('click', () => openCustomService(state.bikes[btn.dataset.monitorBike])));
         tabsEl.querySelectorAll('[data-edit-bike]').forEach(btn => btn.addEventListener('click', () => { state.activeBike = btn.dataset.editBike; saveState(); render(); document.getElementById('editBikeBtn').click(); }));
 
         tabsEl.querySelectorAll('[data-bike]').forEach((btn) => {
