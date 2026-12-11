@@ -872,6 +872,7 @@
 .view-nav .view-btn.active{color:#ff9b45;background:linear-gradient(160deg,#493324,#2b2524);border-color:#79502f;}
 .view-nav .view-btn:focus-visible{outline:2px solid #ff9b45;outline-offset:1px;}
 @media(max-width:360px){.view-nav .view-btn{font-size:10px;gap:4px;}.view-nav .view-btn svg{width:22px;height:22px;}}
+.monitor-choice{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;border:1px solid #394653;border-radius:12px;background:#19232e;cursor:pointer}.monitor-choice>span:not(.svc-icon){flex:1;min-width:0}.monitor-choice input[type=checkbox]{width:24px;height:24px;flex:0 0 24px;accent-color:#ff932e;margin:0}.monitor-choice .svc-icon{width:44px;height:44px;flex-basis:44px}
 </style>
 </head>
 <body>
@@ -919,6 +920,7 @@
             <option value="electric">Układ elektryczny</option>
           </select>
         </div>
+        <button type="button" class="btn-guide" id="customServiceBtn" style="width:100%;margin:0 0 12px">⚙ Dostosuj przeglądy</button>
         <div class="service-overview" id="serviceOverview" aria-live="polite"></div>
         <div class="service-list" id="serviceList"></div>
       </div>
@@ -1010,6 +1012,12 @@
 </div>
 
   <!-- Edit Ride Modal -->
+  <div class="modal-bg" id="customServiceModal" role="dialog" aria-modal="true" aria-labelledby="customServiceTitle">
+    <div class="modal-box"><div class="modal-top"><h2 id="customServiceTitle">Dostosuj przeglądy</h2><button type="button" id="customServiceClose" aria-label="Zamknij">×</button></div>
+    <p class="hint">Wybierz monitorowane czynności dla tego roweru. Ukryte przeglądy nie generują przypomnień. Historia i liczniki pozostają zachowane.</p>
+    <div style="display:flex;gap:8px;margin:12px 0"><button type="button" class="btn-guide" id="customServiceAll">Zaznacz wszystkie</button><button type="button" class="btn-guide" id="customServiceNone">Odznacz wszystkie</button></div>
+    <div id="customServiceChoices"></div><button type="button" class="btn-ok" id="customServiceSave" style="width:100%;margin-top:16px">Zapisz wybór</button></div>
+  </div>
   <div class="modal-bg" id="editRideModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-top"><h3 class="display">Edytuj przejazd</h3><button type="button" class="btn-sm" id="closeEditRideModal">&times;</button></div>
@@ -1156,7 +1164,7 @@
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button><button type="button" id="editBikeBtn" class="btn-sm">Edytuj rower</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>91.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>92.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
@@ -1746,6 +1754,31 @@
         return String(item?.model || item?.type || '').trim();
       }
 
+      function monitoredServices(bike) {
+        const hidden = Array.isArray(bike.hiddenServiceIds) ? bike.hiddenServiceIds : [];
+        return bike.services.filter(s => !hidden.includes(s.id));
+      }
+      const customModal = document.getElementById('customServiceModal');
+      const customChoices = document.getElementById('customServiceChoices');
+      let customBikeId = null;
+      document.getElementById('customServiceBtn').addEventListener('click', () => {
+        const bike = activeBike(); if (!bike) return;
+        customBikeId = bike.id;
+        const hidden = Array.isArray(bike.hiddenServiceIds) ? bike.hiddenServiceIds : [];
+        customChoices.innerHTML = bike.services.map((svc,i) => `<label class="monitor-choice">${serviceIcon(svc)}<span>${esc(svc.name)}</span><input type="checkbox" data-monitor-index="${i}" ${hidden.includes(svc.id)?'':'checked'}></label>`).join('');
+        customModal.classList.add('open');
+      });
+      document.getElementById('customServiceClose').addEventListener('click',()=>customModal.classList.remove('open'));
+      customModal.addEventListener('click',e=>{if(e.target===customModal)customModal.classList.remove('open');});
+      document.getElementById('customServiceAll').addEventListener('click',()=>customChoices.querySelectorAll('input').forEach(x=>x.checked=true));
+      document.getElementById('customServiceNone').addEventListener('click',()=>customChoices.querySelectorAll('input').forEach(x=>x.checked=false));
+      document.getElementById('customServiceSave').addEventListener('click',()=>{
+        const bike=state.bikes[customBikeId]; if(!bike)return;
+        const previous=bike.hiddenServiceIds;
+        bike.hiddenServiceIds=[...customChoices.querySelectorAll('input:not(:checked)')].map(x=>bike.services[Number(x.dataset.monitorIndex)]?.id).filter(Boolean);
+        try {localStorage.setItem(STORAGE_KEY,JSON.stringify(state));} catch {if(previous===undefined)delete bike.hiddenServiceIds;else bike.hiddenServiceIds=previous;return toast('Nie udało się zapisać wyboru');}
+        customModal.classList.remove('open'); render(); toast('Zapisano wybór przeglądów');
+      });
       function render() {
         const bike = activeBike();
         document.getElementById('emptyGarage').hidden = !!bike;
@@ -1761,12 +1794,12 @@
 
         const tabsEl = document.getElementById('bikeTabs');
         tabsEl.innerHTML = Object.values(state.bikes).map((b) => {
-          const evals = b.services.map((s) => evalService(b, s));
+          const evals = monitoredServices(b).map((s) => evalService(b, s));
           const overdue = evals.filter((e) => e.status === 'danger').length;
           const warn = evals.filter((e) => e.status === 'warn').length;
           const isAct = b.id === bike.id;
           let pillClass = '';
-          let pillText = 'OK';
+          let pillText = evals.length ? 'OK' : 'Brak monitorowania';
           if (overdue > 0) {
             pillClass = 'overdue';
             pillText = `${overdue} po terminie`;
@@ -1800,7 +1833,7 @@
         });
 
 
-        const evals = bike.services.map((s) => ({ s, e: evalService(bike, s) }));
+        const evals = monitoredServices(bike).map((s) => ({ s, e: evalService(bike, s) }));
         const overdueList = evals.filter((x) => x.e.status === 'danger');
         const warnList = evals.filter((x) => x.e.status === 'warn');
         const okList = evals.filter((x) => x.e.status === 'ok');
@@ -1822,7 +1855,7 @@
           ? `Do zrobienia: ${overdueList.map((x) => x.s.name.split('—')[0].trim()).join(', ')}`
           : warnList.length
             ? `Zbliża się: ${warnList.map((x) => x.s.name.split('—')[0].trim()).join(', ')}`
-            : 'Wszystko aktualne';
+            : evals.length ? 'Wszystko aktualne' : 'Brak monitorowanych przeglądów';
 
         strip.innerHTML = `
           <span><strong>${esc(summary)}</strong></span>
@@ -1838,7 +1871,7 @@
 
         const svcListEl = document.getElementById('serviceList');
         if (!filtered.length) {
-          svcListEl.innerHTML = `<div class="empty">Brak pozycji dla wybranego filtra.</div>`;
+          svcListEl.innerHTML = `<div class="empty">${evals.length ? "Brak pozycji dla wybranego filtra." : "Nie wybrano przeglądów. Użyj przycisku Dostosuj przeglądy."}</div>`;
         } else {
           const renderServiceRow = ({ s, e }) => {
             const g = getServiceGuide(s, bike);
@@ -1952,7 +1985,7 @@
       function checkServiceReminders(forceSystem = false) {
         const messages = [];
         for (const bike of Object.values(state.bikes)) {
-          const urgent = bike.services.map(svc => ({svc, status: evalService(bike, svc).status}))
+          const urgent = monitoredServices(bike).map(svc => ({svc, status: evalService(bike, svc).status}))
             .filter(x => (x.status === 'danger' || x.status === 'warn') && noticePrefs[x.status])
             .sort((a,b) => Number(b.status === 'danger') - Number(a.status === 'danger'));
           const fresh = urgent.filter(x => {
