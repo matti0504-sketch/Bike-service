@@ -696,7 +696,7 @@
 .svc-method { min-height:48px; }
 .svc-method[aria-pressed="true"] { border:2px solid #ff932e; color:#ff932e; background:rgba(255,147,46,.10); }
 
-    #replacementPanel[hidden], #replacementChoices label[hidden] {display:none!important;}
+    #replacementCosts[hidden], #replacementCostFields fieldset[hidden], #replacementPanel[hidden], #replacementChoices label[hidden] {display:none!important;}
     .replacement-mode #bikeModalForm > div:not(.bike-hero-banner):not(#equipmentFields):not(:last-child) {display:none!important;}
     .replacement-mode #equipmentFields > div:not(.replacement-selected), .replacement-mode #equipmentFields > h3, .replacement-mode #equipmentFields > p {display:none!important;}
     .replacement-mode #equipmentFields > .replacement-selected {display:block!important;}
@@ -961,7 +961,7 @@
             <input type="number" id="editKm" step="0.5" min="0" inputmode="decimal" />
           </div>
         </div>
-        <details id="replacementPanel" style="margin:12px 0"><summary>Wymiana podzespołu na nowy</summary><p class="hint">Zaznacz tylko faktycznie wymienione części. Zapis rozpocznie ich harmonogram od dzisiaj i aktualnego licznika. Sama korekta nazwy modelu nie zeruje terminów.</p><div id="replacementChoices" style="display:grid;gap:8px"></div></details><div id="equipmentFields"><h3>Wyposażenie i harmonogram</h3><p class="hint">Harmonogram dobierany automatycznie do wyposażenia. Terminy orientacyjne, nie zastępują instrukcji producenta. Liczenie od aktualnego przebiegu i dnia konfiguracji.</p><div style="margin:12px 0" ><label>Widelec</label><select id="eq_fork" style="width:100%"><option>Amortyzowany</option></select><div id="catalog_fork" style="display:grid;gap:7px;margin-top:8px"><label for="brand_fork">Producent</label><select id="brand_fork"></select><label for="serial_fork">Numer seryjny / kod ID (opcjonalnie)</label><input id="serial_fork" maxlength="80" autocomplete="off" placeholder="Numer seryjny lub kod ID"><button type="button" class="btn-sm" id="lookup_fork">Sprawdź w bazie producenta ↗</button><div class="hint" id="serial_hint_fork">Po sprawdzeniu wpisz potwierdzony model i rocznik poniżej.</div><label for="family_fork">Model</label><select id="family_fork"></select><label for="detail_fork">Wersja / rocznik (opcjonalnie)</label><input id="detail_fork" maxlength="100" placeholder="np. Select, 2023"><input id="model_fork" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" ><label>Damper</label><select id="eq_shock" style="width:100%"><option>Brak</option><option>Powietrzny</option><option>Sprężynowy</option></select><div id="catalog_shock" style="display:grid;gap:7px;margin-top:8px"><label for="brand_shock">Producent</label><select id="brand_shock"></select><label for="serial_shock">Numer seryjny / kod ID (opcjonalnie)</label><input id="serial_shock" maxlength="80" autocomplete="off" placeholder="Numer seryjny lub kod ID"><button type="button" class="btn-sm" id="lookup_shock">Sprawdź w bazie producenta ↗</button><div class="hint" id="serial_hint_shock">Po sprawdzeniu wpisz potwierdzony model i rocznik poniżej.</div><label for="family_shock">Model</label><select id="family_shock"></select><label for="detail_shock">Wersja / rocznik (opcjonalnie)</label><input id="detail_shock" maxlength="100" placeholder="np. Select, 2023"><input id="model_shock" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" ><label>Napęd</label><select id="eq_drive" style="width:100%"><option>Łańcuch</option><option>Pasek</option></select><div id="catalog_drive" style="display:grid;gap:7px;margin-top:8px"><label for="brand_drive">Producent</label><select id="brand_drive"></select><label for="family_drive">Model</label><select id="family_drive"></select><label for="detail_drive">Wersja (opcjonalnie)</label><input id="detail_drive" maxlength="100" placeholder="Dokładny model / oznaczenie"><input id="model_drive" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" ><label>Hamulce</label><select id="eq_brake" style="width:100%"><option>Hydrauliczne</option><option>Mechaniczne</option><option>Szczękowe</option></select><div id="catalog_brake" style="display:grid;gap:7px;margin-top:8px"><label for="brand_brake">Producent</label><select id="brand_brake"></select><label for="family_brake">Model</label><select id="family_brake"></select><label for="detail_brake">Wersja (opcjonalnie)</label><input id="detail_brake" maxlength="100" placeholder="Dokładny model / oznaczenie"><input id="model_brake" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" ><label>Opony</label><select id="eq_tire" style="width:100%"><option>Dętki</option><option>Tubeless</option></select><input id="model_tire" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Sztyca</label><select id="eq_post" style="width:100%"><option>Klasyczna</option><option>Regulowana</option></select><div id="catalog_post" style="display:grid;gap:7px;margin-top:8px"><label for="brand_post">Producent</label><select id="brand_post"></select><label for="family_post">Model</label><select id="family_post"></select><label for="detail_post">Wersja (opcjonalnie)</label><input id="detail_post" maxlength="100" placeholder="Dokładny model / oznaczenie"><input id="model_post" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" class="electricEquipment"><label>Silnik</label><div id="catalog_motor" style="display:grid;gap:7px;margin-top:8px"><label for="brand_motor">Producent</label><select id="brand_motor"></select><label for="family_motor">Model</label><select id="family_motor"></select><label for="detail_motor">Wersja / rocznik (opcjonalnie)</label><input id="detail_motor" maxlength="100" placeholder="np. Select, 2023"><input id="model_motor" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" class="electricEquipment"><label>Bateria</label><input id="model_battery" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div id="intervalFields"></div></div><div style="display:flex; justify-content:flex-end; gap:8px;">
+        <details id="replacementPanel" style="margin:12px 0"><summary>Wymiana podzespołu na nowy</summary><p class="hint">Zaznacz tylko faktycznie wymienione części. Zapis rozpocznie ich harmonogram od dzisiaj i aktualnego licznika. Sama korekta nazwy modelu nie zeruje terminów.</p><div id="replacementChoices" style="display:grid;gap:8px"></div></details><section id="replacementCosts" hidden style="margin:12px 0"><h3>Koszty wymiany</h3><div id="replacementCostFields"></div><p>Łączny koszt: <strong id="replacementTotal">0.00 zł</strong></p></section><div id="equipmentFields"><h3>Wyposażenie i harmonogram</h3><p class="hint">Harmonogram dobierany automatycznie do wyposażenia. Terminy orientacyjne, nie zastępują instrukcji producenta. Liczenie od aktualnego przebiegu i dnia konfiguracji.</p><div style="margin:12px 0" ><label>Widelec</label><select id="eq_fork" style="width:100%"><option>Amortyzowany</option></select><div id="catalog_fork" style="display:grid;gap:7px;margin-top:8px"><label for="brand_fork">Producent</label><select id="brand_fork"></select><label for="serial_fork">Numer seryjny / kod ID (opcjonalnie)</label><input id="serial_fork" maxlength="80" autocomplete="off" placeholder="Numer seryjny lub kod ID"><button type="button" class="btn-sm" id="lookup_fork">Sprawdź w bazie producenta ↗</button><div class="hint" id="serial_hint_fork">Po sprawdzeniu wpisz potwierdzony model i rocznik poniżej.</div><label for="family_fork">Model</label><select id="family_fork"></select><label for="detail_fork">Wersja / rocznik (opcjonalnie)</label><input id="detail_fork" maxlength="100" placeholder="np. Select, 2023"><input id="model_fork" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" ><label>Damper</label><select id="eq_shock" style="width:100%"><option>Brak</option><option>Powietrzny</option><option>Sprężynowy</option></select><div id="catalog_shock" style="display:grid;gap:7px;margin-top:8px"><label for="brand_shock">Producent</label><select id="brand_shock"></select><label for="serial_shock">Numer seryjny / kod ID (opcjonalnie)</label><input id="serial_shock" maxlength="80" autocomplete="off" placeholder="Numer seryjny lub kod ID"><button type="button" class="btn-sm" id="lookup_shock">Sprawdź w bazie producenta ↗</button><div class="hint" id="serial_hint_shock">Po sprawdzeniu wpisz potwierdzony model i rocznik poniżej.</div><label for="family_shock">Model</label><select id="family_shock"></select><label for="detail_shock">Wersja / rocznik (opcjonalnie)</label><input id="detail_shock" maxlength="100" placeholder="np. Select, 2023"><input id="model_shock" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" ><label>Napęd</label><select id="eq_drive" style="width:100%"><option>Łańcuch</option><option>Pasek</option></select><div id="catalog_drive" style="display:grid;gap:7px;margin-top:8px"><label for="brand_drive">Producent</label><select id="brand_drive"></select><label for="family_drive">Model</label><select id="family_drive"></select><label for="detail_drive">Wersja (opcjonalnie)</label><input id="detail_drive" maxlength="100" placeholder="Dokładny model / oznaczenie"><input id="model_drive" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" ><label>Hamulce</label><select id="eq_brake" style="width:100%"><option>Hydrauliczne</option><option>Mechaniczne</option><option>Szczękowe</option></select><div id="catalog_brake" style="display:grid;gap:7px;margin-top:8px"><label for="brand_brake">Producent</label><select id="brand_brake"></select><label for="family_brake">Model</label><select id="family_brake"></select><label for="detail_brake">Wersja (opcjonalnie)</label><input id="detail_brake" maxlength="100" placeholder="Dokładny model / oznaczenie"><input id="model_brake" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" ><label>Opony</label><select id="eq_tire" style="width:100%"><option>Dętki</option><option>Tubeless</option></select><input id="model_tire" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div style="margin:12px 0" ><label>Sztyca</label><select id="eq_post" style="width:100%"><option>Klasyczna</option><option>Regulowana</option></select><div id="catalog_post" style="display:grid;gap:7px;margin-top:8px"><label for="brand_post">Producent</label><select id="brand_post"></select><label for="family_post">Model</label><select id="family_post"></select><label for="detail_post">Wersja (opcjonalnie)</label><input id="detail_post" maxlength="100" placeholder="Dokładny model / oznaczenie"><input id="model_post" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" class="electricEquipment"><label>Silnik</label><div id="catalog_motor" style="display:grid;gap:7px;margin-top:8px"><label for="brand_motor">Producent</label><select id="brand_motor"></select><label for="family_motor">Model</label><select id="family_motor"></select><label for="detail_motor">Wersja / rocznik (opcjonalnie)</label><input id="detail_motor" maxlength="100" placeholder="np. Select, 2023"><input id="model_motor" maxlength="100" placeholder="Wpisz własny model" style="margin-top:5px;width:100%"></div></div><div style="margin:12px 0" class="electricEquipment"><label>Bateria</label><input id="model_battery" maxlength="100" placeholder="Producent i model (opcjonalnie)" style="margin-top:5px;width:100%"></div><div id="intervalFields"></div></div><div style="display:flex; justify-content:flex-end; gap:8px;">
           <button type="button" id="cancelBikeModal">Anuluj</button>
           <button type="submit" class="btn-primary">Zapisz</button>
         </div>
@@ -981,8 +981,14 @@
         <button type="button" id="editBikeBtn" class="btn-sm">Edytuj</button>
         <button type="button" id="exportBtn">Eksportuj kopię JSON</button>
         <button type="button" id="importBtn">Importuj kopię JSON</button>
-        <button type="button" id="enableNotificationsBtn">Włącz przypomnienia</button>
-        <div class="hint" id="notificationStatus">Przypomnienia pokażą się podczas korzystania z aplikacji. Powiadomienia systemowe wymagają zgody.</div>
+        <div style="padding:12px;border:1px solid var(--border);border-radius:10px;display:grid;gap:12px;">
+          <strong>Ustawienia przypomnień</strong>
+          <label style="display:flex;align-items:center;gap:10px;"><input style="width:auto;min-height:0;" type="checkbox" id="noticeWarn" checked> Zbliżające się terminy</label>
+          <label style="display:flex;align-items:center;gap:10px;"><input style="width:auto;min-height:0;" type="checkbox" id="noticeDanger" checked> Pilne / przekroczone terminy</label>
+          <label style="display:flex;align-items:center;gap:10px;"><input style="width:auto;min-height:0;" type="checkbox" id="noticeSystem" checked> Powiadomienia systemowe (jeśli dostępne)</label>
+          <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button>
+        </div>
+        <div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div>
         <div class="hint" style="padding:10px;border:1px solid var(--border);border-radius:10px;">
           <strong>Synchronizacja Google / Firebase</strong><br>
           Przygotujemy ją po dodaniu konfiguracji aplikacji Firebase (klucze Web App). Dane lokalne pozostają bezpieczne.
@@ -1497,7 +1503,7 @@
           let pct = Math.min(100, Math.max(0, (used / svc.hours) * 100));
           let status = 'ok';
           if (left <= 0) status = 'danger';
-          else if (left <= Math.max(5, svc.hours * 0.15)) status = 'warn';
+          else if (left <= Math.min(svc.hours / 2, Math.max(5, svc.hours * 0.15))) status = 'warn';
           let badge = left === 0 ? `Serwis wymagany` : left < 0 ? `Po terminie (${Math.abs(left).toFixed(1)} h)` : `Za ${left.toFixed(1)} h`;
           let meta = `${used.toFixed(1)} / ${svc.hours} h`;
           if((svc.annual || svc.calendarMonths) && svc.customInterval==null && svc.lastDate){
@@ -1518,7 +1524,7 @@
         const pct = Math.min(100, Math.max(0, (usedDays / days) * 100));
         let status = 'ok';
         if (leftDays <= 0) status = 'danger';
-        else if (leftDays <= Math.max(5, Math.round(days * 0.15))) status = 'warn';
+        else if (leftDays <= Math.min(days / 2, Math.max(5, Math.round(days * 0.15)))) status = 'warn';
         const badge = leftDays === 0 ? `Termin dzisiaj` : leftDays < 0 ? `Po terminie (${Math.abs(leftDays)} d)` : `Za ${leftDays} d`;
         return { status, badge, pct, meta: `${usedDays} / ${days} dni` };
       }
@@ -1708,7 +1714,9 @@
         const labor = records.filter(item => item.method === 'W serwisie').reduce((sum, item) => sum + (Number(item.partsCost)||0) + (Number(item.laborCost)||0), 0);
         const legacy = records.filter(item => !['Samodzielnie','W serwisie'].includes(item.method)).reduce((sum,item) => sum + (Number(item.partsCost)||0) + (Number(item.laborCost)||0),0);
         const extraTotal = extras.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-        const total = parts + labor + legacy + extraTotal;
+        const replacements=bike.history.filter(item=>item.kind==='replacement');
+        const replacementTotal=replacements.reduce((sum,item)=>sum+(Number(item.partsCost)||0)+(Number(item.laborCost)||0),0);
+        const total = parts + labor + legacy + extraTotal + replacementTotal;
         document.getElementById('costSummary').innerHTML = `
           <div class="status-strip ok"><strong>${esc(bike.name)} • Łącznie: ${total.toFixed(2)} zł</strong></div>
           <div class="row-2">
@@ -1716,31 +1724,54 @@
             <div class="hist-item"><div class="hist-meta">W serwisie</div><strong>${labor.toFixed(2)} zł</strong></div>
           </div>
           ${legacy ? `<div class="hist-item"><div class="hist-meta">Starsze wpisy bez sposobu wykonania</div><strong>${legacy.toFixed(2)} zł</strong></div>` : ''}
-          <div class="hist-item"><div class="hist-meta">Dodatkowe wydatki</div><strong>${extraTotal.toFixed(2)} zł</strong></div>`;
+          <div class="hist-item"><div class="hist-meta">Dodatkowe wydatki</div><strong>${extraTotal.toFixed(2)} zł</strong></div><div class="hist-item"><div class="hist-meta">Wymiany podzespołów</div><strong>${replacementTotal.toFixed(2)} zł</strong></div>`;
         const list = document.getElementById('costList');
-        const all = [...records.map((item) => ({...item, costType:'service'})), ...extras.map((item) => ({...item, costType:'extra'}))]
+        const all = [...records.map((item) => ({...item, costType:'service'})), ...extras.map((item) => ({...item, costType:'extra'})), ...replacements.map(item=>({...item,costType:'replacement'}))]
           .sort((a,b) => String(b.date).localeCompare(String(a.date)));
         list.innerHTML = all.length ? all.map((item) => {
           if (item.costType === 'extra') return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}${item.component ? ` • ${esc(item.component)}` : ''}</span><strong>${(Number(item.amount)||0).toFixed(2)} zł</strong></div><div class="hist-meta">${esc(item.date)} • Dodatkowy koszt</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
           const sum = (Number(item.partsCost)||0) + (Number(item.laborCost)||0);
-          return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}</span><span>${sum.toFixed(2)} zł</span></div><div class="hist-meta">${esc(item.date)}${item.method ? ` • ${esc(item.method)}` : ''}</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
+          return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}</span><span>${sum.toFixed(2)} zł</span></div><div class="hist-meta">${esc(item.date)}${item.costType==='replacement'?` • Podzespół: ${(Number(item.partsCost)||0).toFixed(2)} zł • Montaż: ${(Number(item.laborCost)||0).toFixed(2)} zł`:''}${item.method ? ` • ${esc(item.method)}` : ''}</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
         }).join('') : '<div class="empty">Nie zapisano jeszcze kosztów.</div>';
       }
 
-      function checkServiceReminders() {
-        const bike = activeBike();
-        if (!bike) return;
-        const urgent = bike.services.map((svc) => ({ svc, eval: evalService(bike, svc) }))
-          .filter((x) => x.eval.status === 'danger' || x.eval.status === 'warn');
-        if (!urgent.length) return;
-        const key = `e_enduro_reminder_${bike.id}_${today()}`;
-        if (localStorage.getItem(key)) return;
-        localStorage.setItem(key, '1');
-        const names = urgent.slice(0, 3).map((x) => x.svc.name).join(', ');
-        toast(`Przypomnienie: ${names}`);
-        if ('Notification' in window && Notification.permission === 'granted') {
-          try { new Notification(`Serwis: ${bike.name}`, { body: names }); } catch {}
+      const reminderSession = new Set();
+      const noticePrefs = {warn:true,danger:true,system:true};
+      try { const saved = JSON.parse(localStorage.getItem('bikeservice_notice_preferences') || '{}'); for (const k of Object.keys(noticePrefs)) if (typeof saved?.[k] === 'boolean') noticePrefs[k] = saved[k]; } catch {}
+      for (const [key,id] of Object.entries({warn:'noticeWarn',danger:'noticeDanger',system:'noticeSystem'})) {
+        const field = document.getElementById(id);
+        field.checked = noticePrefs[key];
+        field.addEventListener('change', () => {
+          noticePrefs[key] = field.checked;
+          try { localStorage.setItem('bikeservice_notice_preferences', JSON.stringify(noticePrefs)); } catch { toast('Nie udało się zapisać ustawień przypomnień.'); }
+          checkServiceReminders();
+        });
+      }
+      function checkServiceReminders(forceSystem = false) {
+        const messages = [];
+        for (const bike of Object.values(state.bikes)) {
+          const urgent = bike.services.map(svc => ({svc, status: evalService(bike, svc).status}))
+            .filter(x => (x.status === 'danger' || x.status === 'warn') && noticePrefs[x.status])
+            .sort((a,b) => Number(b.status === 'danger') - Number(a.status === 'danger'));
+          const fresh = urgent.filter(x => {
+            const key = `bikeservice_notice_${today()}_${bike.id}_${x.svc.id}_${x.status}`;
+            if (reminderSession.has(key)) return false;
+            reminderSession.add(key); return true;
+          });
+          const describe = items => items.map(x => `${x.status === 'danger' ? 'Pilne' : 'Wkrótce'}: ${x.svc.name}`).join('; ');
+          if (fresh.length) messages.push(`${bike.name}: ${describe(fresh)}`);
+          if (noticePrefs.system && 'Notification' in window && Notification.permission === 'granted' && urgent.length) {
+            const key = `bikeservice_system_${today()}_${bike.id}`;
+            const signature = JSON.stringify(urgent.map(x => [x.svc.id,x.status]));
+            try {
+              if (forceSystem || localStorage.getItem(key) !== signature) {
+                new Notification(`BikeService • ${bike.name}`, {body: describe(urgent), tag: key});
+                localStorage.setItem(key, signature);
+              }
+            } catch { /* Android may require a service worker. In-app alerts remain available. */ }
+          }
         }
+        if (messages.length) toast(messages.join(' | '));
       }
 
       function renderHistory() {
@@ -1763,7 +1794,7 @@
         list.innerHTML = rows.map((item) => {
           const meta = item.kind === 'ride'
             ? `+${Number(item.km || 0).toFixed(0)} km (+${Number(item.h || 0).toFixed(1)} h)`
-            : item.kind === 'replacement' ? `Wymiana podzespołu • ${Number(item.atHours || 0).toFixed(1)} h` : item.kind === 'cost' ? `Dodatkowy koszt • ${Number(item.amount || 0).toFixed(2)} zł` : `Serwis • ${Number(item.atHours ?? bike.hours).toFixed(1)} h${item.method ? ` • ${item.method}` : ''}`;
+            : item.kind === 'replacement' ? `Wymiana podzespołu • ${Number(item.atHours || 0).toFixed(1)} h • ${((Number(item.partsCost)||0)+(Number(item.laborCost)||0)).toFixed(2)} zł` : item.kind === 'cost' ? `Dodatkowy koszt • ${Number(item.amount || 0).toFixed(2)} zł` : `Serwis • ${Number(item.atHours ?? bike.hours).toFixed(1)} h${item.method ? ` • ${item.method}` : ''}`;
           return `
             <div class="hist-item">
               <div class="hist-head">
@@ -2040,13 +2071,13 @@
       let pendingPhoto, photoBusy = false, photoSession = 0;
       const replacementLabels={fork:'Widelec',shock:'Damper',drive:'Napęd (kompletny)',brake:'Hamulce (komplet)',tire:'Opony',post:'Sztyca regulowana',motor:'Silnik',battery:'Bateria'};
       function replacementKeys(k){return k==='tire'?['tire','milk']:[k];}
-      function resetReplacedServices(bike, keys, oldEquipment){
+      function resetReplacedServices(bike, keys, oldEquipment, costs={}){
         const stamp=Date.now();
         keys.forEach((k,i)=>{
           const id='s-'+(stamp+i);
           const affected=bike.services.filter(s=>replacementKeys(k).includes(s.id.replace(/^cfg-/,'').split('-')[0]));
           for(const svc of affected){svc.lastDate=today();svc.lastHours=bike.hours;svc.lastEventId=id;}
-          bike.history.unshift({id,kind:'replacement',date:today(),atHours:bike.hours,title:'Wymiana: '+replacementLabels[k],note:(oldEquipment?.[k]?.model||'Nieokreślony model')+' → '+(bike.equipment?.[k]?.model||'Nieokreślony model')});
+          bike.history.unshift({id,kind:'replacement',date:today(),atHours:bike.hours,title:'Wymiana: '+replacementLabels[k],partsCost:costs[k]?.parts||0,laborCost:costs[k]?.labor||0,note:(oldEquipment?.[k]?.model||'Nieokreślony model')+' → '+(bike.equipment?.[k]?.model||'Nieokreślony model')+(costs[k]?.note?' • '+costs[k].note:'')});
         });
       }
       const eqKeys = ["fork", "shock", "drive", "brake", "tire", "post", "motor", "battery"];
@@ -2205,13 +2236,13 @@
         const box=el('intervalFields');
         const opened=box.querySelector('details')?.open || false;
         if(reset){intervalDraft={}; for(const svc of (draftBike||activeBike())?.services||[]) if(svc.customInterval!=null) intervalDraft[svc.id.slice(4)]=svc.customInterval;}
-        else box.querySelectorAll('[data-interval]').forEach(input=>{intervalDraft[input.dataset.interval]=input.value===input.dataset.default?'':input.value;});
+        else box.querySelectorAll('[data-interval]').forEach(input=>{intervalDraft[input.dataset.interval]=input.dataset.custom==='1'?input.value:'';});
         el('catalog_post').style.display=el('eq_post').value==='Regulowana'?'grid':'none';
         el('catalog_shock').style.display=el('eq_shock').value==='Brak'?'none':'';
         document.querySelectorAll('.electricEquipment').forEach(x=>x.hidden=!el('editElectric').checked);
         box.innerHTML='<details open><summary>Automatyczny harmonogram – edycja interwałów</summary><p class="hint">Zmień wartości bezpośrednio poniżej. Puste pole przywraca interwał automatyczny. Wpisz rocznik modelowy widelca lub dampera albo generację Reverb (np. B1, Stealth C1), aby dopasować dokumentację.</p>'+automaticTemplates().map(t=>`<div style="padding:12px 0;border-bottom:1px solid #29333d"><label for="interval-${t.k}">${t.name}</label><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><input style="width:110px;min-width:0" id="interval-${t.k}" data-interval="${t.k}" data-default="${t.hours??t.days}" type="number" min="1" step="1" inputmode="numeric" /><span>${t.hours?'h':'dni'}</span><button type="button" class="btn" data-reset="${t.k}" style="margin-left:auto">Przywróć</button></div><div class="hint">${t.source||'Orientacyjnie'}: ${t.hours??t.days} ${t.hours?'h':'dni'}${t.annual||t.calendarMonths?' lub '+(t.calendarMonths||12)+' mies. (dla interwału automatycznego)':''}</div></div>`).join('')+'</details>';
-        box.querySelectorAll('[data-interval]').forEach(input=>{input.value=intervalDraft[input.dataset.interval]||input.dataset.default;});
-        box.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',()=>{const input=el('interval-'+btn.dataset.reset);input.value=input.dataset.default;intervalDraft[btn.dataset.reset]=input.value;}));
+        box.querySelectorAll('[data-interval]').forEach(input=>{const custom=intervalDraft[input.dataset.interval];input.dataset.custom=custom!=null&&custom!==''?'1':'0';input.value=custom||input.dataset.default;input.addEventListener('input',()=>{input.dataset.custom=input.value===''?'0':'1';});});
+        box.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',()=>{const input=el('interval-'+btn.dataset.reset);input.value=input.dataset.default;input.dataset.custom='0';intervalDraft[btn.dataset.reset]='';}));
       }
       for(const k of ['fork','shock','post']) for(const prefix of ['brand_','family_','detail_','model_']) el(prefix+k).addEventListener(prefix==='detail_'||prefix==='model_'?'input':'change',()=>showIntervals());
       function fillEquipment(bike){
@@ -2254,6 +2285,7 @@
         document.getElementById('editRegular').checked = !bike.electric;
         fillEquipment(bike);
         el('replacementPanel').hidden=!replacementMode;
+        el('replacementCosts').hidden=!replacementMode; el('replacementCostFields').innerHTML='';
         el('replacementPanel').open=replacementMode;
         el('replacementChoices').innerHTML=Object.entries(replacementLabels).map(([k,label])=>`<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-replace="${k}" style="width:auto">${label}</label>`).join('');
         if(draftBike){el('eq_fork').value='Amortyzowany';el('eq_shock').value='Brak';showIntervals(true);}
@@ -2274,8 +2306,13 @@
       });
       function refreshReplacementFields(){
         const selected=new Set([...el('replacementChoices').querySelectorAll('input:checked')].map(x=>x.dataset.replace));
+        const container=el('replacementCostFields');
+        for(const k of eqKeys){let group=el('replace-cost-'+k); if(selected.has(k)&&!group){group=document.createElement('fieldset');group.id='replace-cost-'+k;group.style.cssText='margin:10px 0;padding:10px;border:1px solid var(--border);border-radius:8px';group.innerHTML=`<legend>${replacementLabels[k]}</legend><label>Koszt podzespołu (zł)</label><input id="replace-parts-${k}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"><label>Koszt montażu (zł)</label><input id="replace-labor-${k}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"><label>Uwagi (opcjonalnie)</label><textarea id="replace-note-${k}" placeholder="np. wymiana gwarancyjna"></textarea>`;container.appendChild(group);} if(group){group.hidden=!selected.has(k);group.disabled=!selected.has(k);}}
+        updateReplacementTotal();
         for(const k of eqKeys){const wrapper=(el('eq_'+k)||el('model_'+k)).closest('div[style="margin:12px 0"]') || el('model_'+k).closest('.electricEquipment');if(wrapper) wrapper.classList.toggle('replacement-selected',selected.has(k));}
       }
+      function updateReplacementTotal(){const total=[...el('replacementCostFields').querySelectorAll('fieldset:not([hidden]) input')].reduce((a,x)=>a+(Number(x.value)||0),0);el('replacementTotal').textContent=total.toFixed(2)+' zł';}
+      el('replacementCostFields').addEventListener('input',updateReplacementTotal);
       el('replacementChoices').addEventListener('change',refreshReplacementFields);
       el('replaceComponentBtn').addEventListener('click',()=>{if(!activeBike())return;replacementMode=true;el('editBikeBtn').click();});
       function closeBikeModal() { replacementMode=false; bikeModal.classList.remove('replacement-mode'); photoSession++; photoBusy=false; pendingPhoto=undefined; draftBike=null; bikeModal.classList.remove('open'); }
@@ -2377,6 +2414,7 @@
         for(const input of el('intervalFields').querySelectorAll('[data-interval]')) { if(input.value!=='' && (!Number.isInteger(Number(input.value)) || Number(input.value)<1)){ input.closest('details').open=true; input.focus(); return toast('Interwał musi być dodatnią liczbą całkowitą'); } }
         const replacements=!replacementMode?[]:[...el('replacementChoices').querySelectorAll('input:checked')].map(x=>x.dataset.replace);
         if(replacementMode&&!replacements.length) return toast('Wybierz wymieniony podzespół');
+        const replacementCosts={}; for(const k of replacements){const p=el('replace-parts-'+k),l=el('replace-labor-'+k); if(!p.validity.valid||!l.validity.valid||![p,l].every(x=>Number.isFinite(Number(x.value))&&Number(x.value)>=0))return toast('Wpisz prawidłowe koszty wymiany'); replacementCosts[k]={parts:Number(p.value||0),labor:Number(l.value||0),note:el('replace-note-'+k).value.trim()};}
         const oldEquipment=bike.equipment;
         const available=new Set(automaticTemplates().map(t=>t.k.split('-')[0]));
         if(replacements.some(k=>!available.has(k))) return toast('Wybrany podzespół nie występuje w nowym wyposażeniu');
@@ -2393,8 +2431,8 @@
         bike.equipment=readEquipment();
         if(replacementMode) for(const k of eqKeys) if(!replacements.includes(k)&&oldEquipment?.[k]) bike.equipment[k]=oldEquipment[k];
         const previous=bike.services;
-        bike.services=[...previous.filter(s=>!s.id.startsWith('cfg-')), ...automaticTemplates().map(({k,name,cat,days,hours,source,manual,annual,calendarMonths})=>{const old=previous.find(s=>s.id==='cfg-'+k);const raw=el('interval-'+k).value;const customInterval=raw===''||Number(raw)===(hours??days)?null:Number(raw);if(customInterval!==null){if(hours!=null) hours=customInterval;else days=customInterval;name=name.replace(/ \(orientacyjn[ya]\)/g,'')+' (własny interwał)';}return {...(old||{lastDate:today(),lastHours:bike.hours}),id:'cfg-'+k,name,cat,days,hours,customInterval,source:customInterval!==null?'Własny':source||'Orientacyjny',manual:manual||null,annual:customInterval===null&&!!annual,calendarMonths:customInterval===null?calendarMonths:null};})];
-        resetReplacedServices(bike,replacements,oldEquipment);
+        bike.services=[...previous.filter(s=>!s.id.startsWith('cfg-')), ...automaticTemplates().map(({k,name,cat,days,hours,source,manual,annual,calendarMonths})=>{const old=previous.find(s=>s.id==='cfg-'+k);const raw=el('interval-'+k).value;const customInterval=raw===''||el('interval-'+k).dataset.custom!=='1'?null:Number(raw);if(customInterval!==null){if(hours!=null) hours=customInterval;else days=customInterval;name=name.replace(/ \(orientacyjn[ya]\)/g,'')+' (własny interwał)';}return {...(old||{lastDate:today(),lastHours:bike.hours}),id:'cfg-'+k,name,cat,days,hours,customInterval,source:customInterval!==null?'Własny':source||'Orientacyjny',manual:manual||null,annual:customInterval===null&&!!annual,calendarMonths:customInterval===null?calendarMonths:null};})];
+        resetReplacedServices(bike,replacements,oldEquipment,replacementCosts);
         if(draftBike){state.bikes[bike.id]=bike;state.activeBike=bike.id;}
 
         saveState();
@@ -2411,10 +2449,11 @@
           document.getElementById('notificationStatus').textContent = 'Ta przeglądarka nie obsługuje powiadomień.';
           return;
         }
-        const permission = await Notification.requestPermission();
+        let permission;
+        try { permission = await Notification.requestPermission(); } catch { document.getElementById('notificationStatus').textContent = 'Nie można uzyskać zgody w tej przeglądarce.'; return; }
         document.getElementById('notificationStatus').textContent =
-          permission === 'granted' ? 'Powiadomienia włączone.' : 'Brak zgody na powiadomienia.';
-        if (permission === 'granted') checkServiceReminders();
+          permission === 'granted' ? 'Zgoda udzielona. Powiadomienia systemowe zależą od przeglądarki; przypomnienia w aplikacji działają niezależnie.' : 'Brak zgody na powiadomienia.';
+        if (permission === 'granted') checkServiceReminders(true);
       });
 
       document.getElementById('resetDataBtn').addEventListener('click', () => {
@@ -2608,6 +2647,8 @@
       // registered as a Service Worker, so this single-file build does not claim
       // to provide offline support.
 
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+      setInterval(() => { if (!document.hidden) checkServiceReminders(); }, 60000);
       render();
     })();
   </script>
