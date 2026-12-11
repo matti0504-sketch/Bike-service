@@ -701,6 +701,11 @@
     .replacement-mode #equipmentFields > div:not(.replacement-selected), .replacement-mode #equipmentFields > h3, .replacement-mode #equipmentFields > p {display:none!important;}
     .replacement-mode #equipmentFields > .replacement-selected {display:block!important;}
     .replacement-mode #replacementPanel summary {color:#ff932e;}
+#replacementCostFields fieldset {min-width:0;display:block;flex-shrink:0;}
+#replacementCostFields fieldset label {display:block;margin:12px 0 6px;}
+#replacementCostFields fieldset textarea {display:block;min-height:84px;height:auto;resize:vertical;}
+#replacementCostFields fieldset input, #replacementCostFields fieldset select {min-height:44px;width:100%;}
+.replacement-mode .modal-box {overflow-y:auto;}
 </style>
 </head>
 <body>
@@ -1731,7 +1736,7 @@
         list.innerHTML = all.length ? all.map((item) => {
           if (item.costType === 'extra') return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}${item.component ? ` • ${esc(item.component)}` : ''}</span><strong>${(Number(item.amount)||0).toFixed(2)} zł</strong></div><div class="hist-meta">${esc(item.date)} • Dodatkowy koszt</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
           const sum = (Number(item.partsCost)||0) + (Number(item.laborCost)||0);
-          return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}</span><span>${sum.toFixed(2)} zł</span></div><div class="hist-meta">${esc(item.date)}${item.costType==='replacement'?` • Podzespół: ${(Number(item.partsCost)||0).toFixed(2)} zł • Montaż: ${(Number(item.laborCost)||0).toFixed(2)} zł`:''}${item.method ? ` • ${esc(item.method)}` : ''}</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
+          return `<div class="hist-item"><div class="hist-head"><span>${esc(item.title)}</span><span>${sum.toFixed(2)} zł</span></div><div class="hist-meta">${esc(item.date)}${item.costType==='replacement'&&!item.method?` • Podzespół: ${(Number(item.partsCost)||0).toFixed(2)} zł • Montaż: ${(Number(item.laborCost)||0).toFixed(2)} zł`:''}${item.method ? ` • ${esc(item.method)}` : ''}</div>${item.note ? `<p class="hist-note">${esc(item.note)}</p>` : ''}</div>`;
         }).join('') : '<div class="empty">Nie zapisano jeszcze kosztów.</div>';
       }
 
@@ -1794,7 +1799,7 @@
         list.innerHTML = rows.map((item) => {
           const meta = item.kind === 'ride'
             ? `+${Number(item.km || 0).toFixed(0)} km (+${Number(item.h || 0).toFixed(1)} h)`
-            : item.kind === 'replacement' ? `Wymiana podzespołu • ${Number(item.atHours || 0).toFixed(1)} h • ${((Number(item.partsCost)||0)+(Number(item.laborCost)||0)).toFixed(2)} zł` : item.kind === 'cost' ? `Dodatkowy koszt • ${Number(item.amount || 0).toFixed(2)} zł` : `Serwis • ${Number(item.atHours ?? bike.hours).toFixed(1)} h${item.method ? ` • ${item.method}` : ''}`;
+            : item.kind === 'replacement' ? `Wymiana podzespołu${item.method ? ` • ${esc(item.method)}` : ''} • ${Number(item.atHours || 0).toFixed(1)} h • ${((Number(item.partsCost)||0)+(Number(item.laborCost)||0)).toFixed(2)} zł` : item.kind === 'cost' ? `Dodatkowy koszt • ${Number(item.amount || 0).toFixed(2)} zł` : `Serwis • ${Number(item.atHours ?? bike.hours).toFixed(1)} h${item.method ? ` • ${item.method}` : ''}`;
           return `
             <div class="hist-item">
               <div class="hist-head">
@@ -2077,7 +2082,7 @@
           const id='s-'+(stamp+i);
           const affected=bike.services.filter(s=>replacementKeys(k).includes(s.id.replace(/^cfg-/,'').split('-')[0]));
           for(const svc of affected){svc.lastDate=today();svc.lastHours=bike.hours;svc.lastEventId=id;}
-          bike.history.unshift({id,kind:'replacement',date:today(),atHours:bike.hours,title:'Wymiana: '+replacementLabels[k],partsCost:costs[k]?.parts||0,laborCost:costs[k]?.labor||0,note:(oldEquipment?.[k]?.model||'Nieokreślony model')+' → '+(bike.equipment?.[k]?.model||'Nieokreślony model')+(costs[k]?.note?' • '+costs[k].note:'')});
+          bike.history.unshift({id,kind:'replacement',date:today(),atHours:bike.hours,title:'Wymiana: '+replacementLabels[k],partsCost:costs[k]?.parts||0,laborCost:costs[k]?.labor||0,method:costs[k]?.method||undefined,note:(oldEquipment?.[k]?.model||'Nieokreślony model')+' → '+(bike.equipment?.[k]?.model||'Nieokreślony model')+(costs[k]?.note?' • '+costs[k].note:'')});
         });
       }
       const eqKeys = ["fork", "shock", "drive", "brake", "tire", "post", "motor", "battery"];
@@ -2307,12 +2312,13 @@
       function refreshReplacementFields(){
         const selected=new Set([...el('replacementChoices').querySelectorAll('input:checked')].map(x=>x.dataset.replace));
         const container=el('replacementCostFields');
-        for(const k of eqKeys){let group=el('replace-cost-'+k); if(selected.has(k)&&!group){group=document.createElement('fieldset');group.id='replace-cost-'+k;group.style.cssText='margin:10px 0;padding:10px;border:1px solid var(--border);border-radius:8px';group.innerHTML=`<legend>${replacementLabels[k]}</legend><label>Koszt podzespołu (zł)</label><input id="replace-parts-${k}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"><label>Koszt montażu (zł)</label><input id="replace-labor-${k}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"><label>Uwagi (opcjonalnie)</label><textarea id="replace-note-${k}" placeholder="np. wymiana gwarancyjna"></textarea>`;container.appendChild(group);} if(group){group.hidden=!selected.has(k);group.disabled=!selected.has(k);}}
+        for(const k of eqKeys){let group=el('replace-cost-'+k); if(selected.has(k)&&!group){group=document.createElement('fieldset');group.id='replace-cost-'+k;group.style.cssText='margin:10px 0;padding:10px;border:1px solid var(--border);border-radius:8px';group.innerHTML=`<legend>${replacementLabels[k]}</legend><label>Sposób wykonania wymiany</label><select id="replace-method-${k}" data-replace-method="${k}"><option value="">Wybierz sposób</option><option>Samodzielnie</option><option>W serwisie</option></select><label id="replace-label-${k}">Koszt wymiany (zł)</label><input id="replace-parts-${k}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"><label>Uwagi (opcjonalnie)</label><textarea id="replace-note-${k}" placeholder="np. wymiana gwarancyjna"></textarea>`;container.appendChild(group);} if(group){group.hidden=!selected.has(k);group.disabled=!selected.has(k);}}
         updateReplacementTotal();
         for(const k of eqKeys){const wrapper=(el('eq_'+k)||el('model_'+k)).closest('div[style="margin:12px 0"]') || el('model_'+k).closest('.electricEquipment');if(wrapper) wrapper.classList.toggle('replacement-selected',selected.has(k));}
       }
-      function updateReplacementTotal(){const total=[...el('replacementCostFields').querySelectorAll('fieldset:not([hidden]) input')].reduce((a,x)=>a+(Number(x.value)||0),0);el('replacementTotal').textContent=total.toFixed(2)+' zł';}
+      function updateReplacementTotal(){const total=[...el('replacementCostFields').querySelectorAll('fieldset:not([hidden]) input[type=number]')].reduce((a,x)=>a+(Number(x.value)||0),0);el('replacementTotal').textContent=total.toFixed(2)+' zł';}
       el('replacementCostFields').addEventListener('input',updateReplacementTotal);
+      el('replacementCostFields').addEventListener('change',e=>{const k=e.target.dataset.replaceMethod;if(!k)return;el('replace-label-'+k).textContent=e.target.value==='Samodzielnie'?'Koszt podzespołu i materiałów (zł)':e.target.value==='W serwisie'?'Całkowity koszt wymiany (zł)':'Koszt wymiany (zł)';});
       el('replacementChoices').addEventListener('change',refreshReplacementFields);
       el('replaceComponentBtn').addEventListener('click',()=>{if(!activeBike())return;replacementMode=true;el('editBikeBtn').click();});
       function closeBikeModal() { replacementMode=false; bikeModal.classList.remove('replacement-mode'); photoSession++; photoBusy=false; pendingPhoto=undefined; draftBike=null; bikeModal.classList.remove('open'); }
@@ -2414,7 +2420,7 @@
         for(const input of el('intervalFields').querySelectorAll('[data-interval]')) { if(input.value!=='' && (!Number.isInteger(Number(input.value)) || Number(input.value)<1)){ input.closest('details').open=true; input.focus(); return toast('Interwał musi być dodatnią liczbą całkowitą'); } }
         const replacements=!replacementMode?[]:[...el('replacementChoices').querySelectorAll('input:checked')].map(x=>x.dataset.replace);
         if(replacementMode&&!replacements.length) return toast('Wybierz wymieniony podzespół');
-        const replacementCosts={}; for(const k of replacements){const p=el('replace-parts-'+k),l=el('replace-labor-'+k); if(!p.validity.valid||!l.validity.valid||![p,l].every(x=>Number.isFinite(Number(x.value))&&Number(x.value)>=0))return toast('Wpisz prawidłowe koszty wymiany'); replacementCosts[k]={parts:Number(p.value||0),labor:Number(l.value||0),note:el('replace-note-'+k).value.trim()};}
+        const replacementCosts={}; for(const k of replacements){const p=el('replace-parts-'+k),method=el('replace-method-'+k).value;if(!['Samodzielnie','W serwisie'].includes(method))return toast('Wybierz sposób wymiany: '+replacementLabels[k]);if(!p.validity.valid||!Number.isFinite(Number(p.value))||Number(p.value)<0)return toast('Wpisz prawidłowe koszty wymiany');replacementCosts[k]={parts:method==='Samodzielnie'?Number(p.value||0):0,labor:method==='W serwisie'?Number(p.value||0):0,method,note:el('replace-note-'+k).value.trim()};}
         const oldEquipment=bike.equipment;
         const available=new Set(automaticTemplates().map(t=>t.k.split('-')[0]));
         if(replacements.some(k=>!available.has(k))) return toast('Wybrany podzespół nie występuje w nowym wyposażeniu');
