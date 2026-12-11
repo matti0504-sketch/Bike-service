@@ -1091,6 +1091,7 @@
 
       }
       function migrateState(data) {
+        for (const bike of Object.values(data.bikes)) for (const svc of bike.services) if (svc.id==='cfg-drive') { if (svc.name==='Kontrola napędu' || svc.name==='Kontrola napędu (własny interwał)') svc.name=svc.name.replace('Kontrola napędu','Serwis napędu'); if (svc.customInterval==null && svc.source!=='Własny' && Number(svc.days)===14) svc.days=30; }
         for (const bike of Object.values(data.bikes)) bike.services = bike.services.filter(s => !['cfg-fork','cfg-shock'].includes(s.id));
         for(const bike of Object.values(data.bikes)) for(const svc of bike.services) { if(svc.source==='Producent' && svc.manual==='https://www.sram.com/en/service/manuals--documents/service-manuals') svc.source='Orientacyjny'; if(svc.source==='Producent' && svc.customInterval==null && /^(cfg-fork-|cfg-shock-)/.test(svc.id)) { const component=svc.id.startsWith('cfg-fork-')?bike.equipment?.fork?.model||'':bike.equipment?.shock?.model||''; if(/^(?:Öhlins|Ohlins|DVO|Marzocchi|SR Suntour|Manitou|Formula) /i.test(component)) svc.source='Orientacyjny'; } applyOhlinsInterval(svc,bike.equipment?.fork?.model,svc.id.slice(4)); applyMoreIntervals(svc,bike.equipment,svc.id.slice(4)); }
         return data;
@@ -1245,7 +1246,8 @@
             manual: svc.manual
           };
         }
-        if(id.startsWith('cfg-')) return {summary:'Orientacyjna kontrola – sprawdź instrukcję producenta',steps:['Sprawdź stan i działanie podzespołu zgodnie z instrukcją producenta.','W razie uszkodzenia lub nieprawidłowego działania nie używaj roweru do czasu usunięcia usterki.','Zapisz wykonaną kontrolę.']};
+
+        if(id.startsWith('cfg-') && !/^cfg-(drive|brake)(?:-|$)/.test(id)) return {summary:'Orientacyjna kontrola – sprawdź instrukcję producenta',steps:['Sprawdź stan i działanie podzespołu zgodnie z instrukcją producenta.','W razie uszkodzenia lub nieprawidłowego działania nie używaj roweru do czasu usunięcia usterki.','Zapisz wykonaną kontrolę.']};
         const name = (svc.name || '').toLowerCase();
 
         if (id === 'c-zeb-50') {
@@ -1317,7 +1319,7 @@
           };
         }
 
-        if (id.startsWith('cfg-drive-') || (name.includes('napęd') && !name.includes('elektrycz')) || name.includes('łańcuch')) {
+        if ( /^cfg-drive(?:-|$)/.test(id) || (name.includes('napęd') && !name.includes('elektrycz')) || name.includes('łańcuch')) {
           const model=String(bike.equipment?.drive?.model || '');
           const shimano=/^Shimano\b/i.test(model), sram=/^SRAM\b/i.test(model);
           const electronic=/AXS|Transmission|Di2/i.test(model);
@@ -1341,7 +1343,7 @@
           if(transmission) driveLinks.unshift(['SRAM — instrukcja Transmission (PL)','https://docs.sram.com/pl-PL/publications/5jblJ4SRpeHwjcuWG1vPy4']);
           if(eagle) driveLinks.unshift(['SRAM — wymiana łańcucha Eagle','https://support.sram.com/hc/en-us/articles/5928711817755-When-should-I-replace-my-SRAM-Eagle-chain']);
           if(eagle || transmission) driveLinks.push(['SRAM — zatwierdzone narzędzia do łańcuchów','https://support.sram.com/hc/en-us/article_attachments/18235672631579']);
-          return {summary:'Kontrola napędu — '+(model||'model nieokreślony'),steps,
+          return {summary:'Serwis napędu — '+(model||'model nieokreślony'),steps,
             tools:belt?['Narzędzia i miernik napięcia zalecane przez producenta.']:['Kompatybilny przymiar łańcucha, szczotka, czyściwo; narzędzia zgodne z modelem.'],
             materials:belt?['Środki czyszczące dopuszczone przez producenta.']:['Środek do czyszczenia napędu, smar lub wosk zgodny z typem łańcucha.'],
             note:'Instrukcja orientacyjna. Limity zużycia, momenty dokręcania i kompatybilność części sprawdź w dokumentacji dokładnego modelu. Po regulacji sprawdź działanie napędu w bezpiecznych warunkach.',
@@ -1383,7 +1385,7 @@
           };
         }
 
-        if (id.startsWith('cfg-brake-') || name.includes('hamulce') || name.includes('hamulców')) {
+        if ( /^cfg-brake(?:-|$)/.test(id) || name.includes('hamulce') || name.includes('hamulców')) {
           const model = String(bike.equipment?.brake?.model || '');
           const brands = [
             [/^Shimano\b/i, 'Shimano', 'Stosuj wyłącznie płyn wskazany dla dokładnego modelu Shimano; nie mieszaj różnych olejów ani płynu DOT.', 'https://si.shimano.com/'],
@@ -1824,7 +1826,7 @@
         document.getElementById('guideMeta').innerHTML = `<strong>${esc(bike.name)}</strong>${serviceComponent(bike, svc) ? ` • ${esc(serviceComponent(bike, svc))}` : ""} • ${esc(ev.badge)} (${esc(ev.meta)})<br/>${esc(g.summary)}`;
         const manualBox = document.getElementById('guideManual');
         const manualUrl = g.manual || svc.manual;
-        manualBox.innerHTML = '<strong>Instrukcja producenta</strong><br/>' + (manualUrl && /^https:\/\//i.test(manualUrl) ? `<a class="btn-guide" style="display:block;padding:12px 0;font-weight:600" href="${esc(manualUrl)}" target="_blank" rel="noopener noreferrer">Otwórz oficjalną dokumentację ↗</a><span class="hint">Odnośnik może prowadzić do bazy producenta, tabeli technicznej lub instrukcji. Potwierdź kod modelu, generację i wersję tłumika przed serwisem.</span>` : '<span class="hint">Brak przypisanej instrukcji producenta dla tej czynności i modelu.</span>');
+        manualBox.innerHTML = '<strong>Instrukcja producenta</strong><br/>' + (manualUrl && /^https:\/\//i.test(manualUrl) ? `<a class="btn-guide" style="display:block;padding:12px 0;font-weight:600" href="${esc(manualUrl)}" target="_blank" rel="noopener noreferrer">Otwórz oficjalną dokumentację ↗</a><span class="hint">Odnośnik może prowadzić do bazy producenta, tabeli technicznej lub instrukcji. Potwierdź kod modelu, generację i wersję tłumika przed serwisem.</span>` : (g.links?.length ? '<span class="hint">Dokumentacja producenta – wybierz instrukcję odpowiednią dla dokładnego modelu.</span>' : '<span class="hint">Brak przypisanej instrukcji producenta dla tej czynności i modelu.</span>'));
         for (const [label,url] of (g.links || [])) manualBox.innerHTML += `<a class="btn-guide" style="display:block;padding:10px 0" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
         const detailBox = document.getElementById('guideDetails');
         const detailSection = (title, items) => items && items.length ? `<div class="guide-meta"><strong>${title}</strong><ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:5px;">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div>` : '';
@@ -1972,7 +1974,7 @@
       function readEquipment(){return Object.fromEntries(eqKeys.map(k=>[k,{type:el('eq_'+k)?.value||'',model:el('model_'+k).value.trim(),...(['fork','shock'].includes(k)?{serial:k==='shock'&&el('eq_shock').value==='Brak'?'':el('serial_'+k).value.trim()}: {})}]));}
       function templates(){
         const e=readEquipment(), electric=el('editElectric').checked;
-        const list=[['drive','Kontrola napędu','drivetrain',14],['brake','Kontrola hamulców','brakes',14],['tire','Kontrola opon','drivetrain',14],['bearings','Kontrola łożysk i sterów','drivetrain',30]];
+        const list=[['drive','Serwis napędu','drivetrain',30],['brake','Kontrola hamulców','brakes',14],['tire','Kontrola opon','drivetrain',14],['bearings','Kontrola łożysk i sterów','drivetrain',30]];
         if(e.shock.type!=='Brak') {list.push(['pivot','Kontrola luzów zawieszenia','suspension',30]);}
         if(e.tire.type==='Tubeless') list.push(['milk','Kontrola uszczelniacza','drivetrain',30]);
         if(e.post.type==='Regulowana') list.push(['post','Kontrola sztycy regulowanej','suspension',30]);
