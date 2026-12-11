@@ -888,6 +888,16 @@
 body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([data-screen="garage"]) #addBikeBtn, body[data-screen]:not([data-screen="garage"]) #statusStrip, body[data-screen]:not([data-screen="garage"]) #replaceComponentBtn {display:none!important;}
 [hidden].screen-bike-name {display:none!important;}
 @media(max-width:360px){.view-nav .view-btn{font-size:10px; padding:6px 1px;}}
+
+/* v100: align content cards with garage on mobile; keep garage and navigation unchanged */
+@media (max-width: 600px) {
+  #view-service > .card, #view-ride > .card, #view-history > .card, #view-costs > .card {
+    padding: 0; border: 0; background: transparent; min-width: 0;
+  }
+  #view-service .card-head, #view-ride .card-head, #view-history .card-head, #view-costs .card-head { padding-inline: 2px; }
+  #view-service .svc-row, #view-history .hist-item, #view-costs .hist-item { min-width: 0; }
+  #view-ride #rideForm, #view-costs #costSummary, #view-costs #extraCostForm { min-width: 0; }
+}
 </style>
 </head>
 <body>
@@ -1182,7 +1192,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>99.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>100.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
