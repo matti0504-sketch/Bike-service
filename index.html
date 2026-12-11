@@ -687,7 +687,7 @@
 
     .toast.show { opacity: 1; transform: translateY(0); }
   [hidden]{display:none!important}.header{display:flex;align-items:center;justify-content:space-between;gap:8px}.header .brand{min-width:0;flex:1;gap:8px}.header .title{font-size:clamp(18px,5.4vw,30px);white-space:nowrap;letter-spacing:0}.header-actions{flex-shrink:0}.header .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.header .bike-svg{flex-shrink:0;width:44px!important;height:44px!important}
-</style>
+.drive-choice{border:0;padding:0;margin:16px 0;min-width:0}.drive-choice legend{font-weight:700;margin-bottom:8px}.drive-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.drive-options label{position:relative;display:flex;margin:0;cursor:pointer}.drive-options input{position:absolute;opacity:0;width:1px;height:1px}.drive-options span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;width:100%;padding:8px;border:1px solid #64748b;border-radius:12px;font-weight:700;font-size:13px}.drive-options input:checked+span{border:2px solid #ff932e;background:#ff932e22;color:#ffad5c}.drive-options input:focus-visible+span{outline:2px solid white;outline-offset:2px}</style>
 </head>
 <body>
   <div class="wrap">
@@ -749,7 +749,7 @@
             <div>
               <label for="rideHours">Czas jazdy (h)</label>
               <input type="number" id="rideHours" step="0.1" min="0.1" max="48" placeholder="np. 2.5" required />
-              <div class="hint" id="speedHint">Podpowiedź na podstawie kilometrów; możesz wpisać rzeczywisty czas.</div>
+              <div class="hint" id="speedHint">Wpisz rzeczywisty czas jazdy.</div>
             </div>
           </div>
 
@@ -922,7 +922,7 @@
           <div class="hint">Ta opcja zapisuje samą nazwę, bez zmieniania pozostałych danych roweru.</div>
         </div>
         <div>
-          <label for="editBikeType">Rodzaj roweru</label><select id="editBikeType" style="width:100%"><option>XC Hardtail</option><option>XC Full Suspension</option><option>Downcountry</option><option>Trail</option><option>All Mountain</option><option>Enduro</option><option>Freeride</option><option>Downhill</option><option>Inny MTB</option></select><label style="display:block;margin:8px 0"><input type="checkbox" id="editElectric" /> Rower elektryczny</label><label for="editBikePhoto">Zdjęcie roweru</label>
+          <label for="editBikeType">Rodzaj roweru</label><select id="editBikeType" style="width:100%"><option>XC Hardtail</option><option>XC Full Suspension</option><option>Downcountry</option><option>Trail</option><option>All Mountain</option><option>Enduro</option><option>Freeride</option><option>Downhill</option><option>Inny MTB</option></select><fieldset class="drive-choice"><legend>Rodzaj napędu</legend><div class="drive-options"><label><input type="radio" name="bikeDrive" id="editRegular" checked><span>Rower tradycyjny</span></label><label><input type="radio" name="bikeDrive" id="editElectric"><span>⚡ Rower elektryczny</span></label></div></fieldset><label for="editBikePhoto">Zdjęcie roweru</label>
           <input type="file" id="editBikePhoto" accept="image/*" />
           <div class="hint">Wybierz zdjęcie z telefonu. Zostanie zapisane lokalnie w aplikacji.</div>
           <button type="button" id="removeBikePhoto" class="btn-sm" style="margin-top:7px;">Usuń własne zdjęcie</button>
@@ -937,11 +937,7 @@
             <input type="number" id="editKm" step="0.5" min="0" inputmode="decimal" />
           </div>
         </div>
-        <div class="row-2">
-          <div>
-            <label for="editSpeed">Średnia (km/h)</label>
-            <input type="number" id="editSpeed" step="0.5" min="5" max="45" inputmode="decimal" />
-          </div>
+        <div>
           <div>
             <label for="editSpec">Specyfikacja</label>
             <input type="text" id="editSpec" />
@@ -1267,7 +1263,7 @@
         document.getElementById('activeSpecLine').textContent = (bike.electric ? 'E-' : '') + (bike.type || 'Inny') + ' • ' + bike.spec;
         document.getElementById('serviceHeading').textContent = `Terminy • ${bike.name}`;
         document.getElementById('rideHeading').textContent = `Nowa jazda • ${bike.name}`;
-        document.getElementById('speedHint').textContent = `Przelicznik: ${Number(bike.speed || 14).toFixed(1)} km/h`;
+
         syncRideHoursFromKm();
 
         const tabsEl = document.getElementById('bikeTabs');
@@ -1521,34 +1517,17 @@
       const rideKmInput = document.getElementById('rideKm');
       const rideHoursInput = document.getElementById('rideHours');
 
-      function syncRideHoursFromKm() {
-        const bike = activeBike();
-        if (!bike) return;
-        const speed = Number(bike.speed) || 14;
-        const kmVal = parseFloat(rideKmInput.value);
-        if (Number.isNaN(kmVal) || kmVal <= 0) {
-          rideHoursInput.value = '';
-          return;
-        }
-        rideHoursInput.value = Number((kmVal / speed).toFixed(1)).toFixed(1);
-      }
-
-      rideKmInput.addEventListener('input', syncRideHoursFromKm);
-
       document.getElementById('rideDate').value = today();
       document.getElementById('rideForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const bike = activeBike();
-        const speed = Number(bike.speed) || 14;
         const km = parseFloat(rideKmInput.value);
         if (Number.isNaN(km) || km <= 0) {
           toast('Wpisz kilometry.');
           return;
         }
         const enteredHours = parseFloat(rideHoursInput.value);
-        const h = Number((Number.isFinite(enteredHours) && enteredHours > 0
-          ? enteredHours
-          : km / speed).toFixed(1));
+        const h = Number(enteredHours.toFixed(1));
         if (!Number.isFinite(h) || h <= 0 || h > 48) {
           toast('Wpisz prawidłowy czas jazdy (0,1–48 h).');
           return;
@@ -1727,6 +1706,7 @@
       }
       eqKeys.forEach(k=>el('eq_'+k)?.addEventListener('change',()=>showIntervals()));
       el('editElectric').addEventListener('change',()=>showIntervals());
+      el('editRegular').addEventListener('change',()=>showIntervals());
       el('editBikeType').addEventListener('change',()=>{const t=el('editBikeType').value;if(t==='XC Hardtail')el('eq_shock').value='Brak';else if(['XC Full Suspension','Downcountry','All Mountain','Freeride','Downhill'].includes(t)&&el('eq_shock').value==='Brak')el('eq_shock').value='Powietrzny';showIntervals();});
       document.getElementById('addBikeBtn').addEventListener('click', () => {
         draftBike={id:'bike-'+Date.now(),name:'',theme:'vitus',type:'XC Hardtail',electric:false,spec:'',hours:0,km:0,speed:14,services:[],history:[]};
@@ -1745,10 +1725,11 @@
         document.getElementById('editBikePhoto').value = '';
         document.getElementById('editHours').value = Number(bike.hours).toFixed(1);
         document.getElementById('editKm').value = Number(bike.km).toFixed(1);
-        document.getElementById('editSpeed').value = Number(bike.speed || 14).toFixed(1);
+
         document.getElementById('editSpec').value = bike.spec;
         const typeSelect=el('editBikeType'); const oldType=bike.type||'Inny MTB'; if(![...typeSelect.options].some(o=>o.value===oldType)) typeSelect.add(new Option(oldType+' (dotychczasowy)',oldType)); typeSelect.value=oldType;
         document.getElementById('editElectric').checked = !!bike.electric;
+        document.getElementById('editRegular').checked = !bike.electric;
         fillEquipment(bike);
         if(draftBike){el('eq_fork').value='Amortyzowany';el('eq_shock').value='Brak';showIntervals(true);}
         el('saveBikeNameOnly').hidden=!!draftBike;
@@ -1847,8 +1828,7 @@
         };
         const hours = readOptionalNumber('editHours', 'Godziny', 0);
         const km = readOptionalNumber('editKm', 'Kilometry', 0);
-        const speed = readOptionalNumber('editSpeed', 'Średnia prędkość', 5, 45);
-        if (hours.error || km.error || speed.error) return;
+        if (hours.error || km.error) return;
 
         // Aktualizuj wyłącznie pola, które użytkownik wypełnił.
         const name = document.getElementById('editBikeName').value.trim();
@@ -1856,7 +1836,7 @@
         if (name) bike.name = name.slice(0, 40);
         if (!hours.skip) bike.hours = Number(hours.value.toFixed(1));
         if (!km.skip) bike.km = Number(km.value.toFixed(1));
-        if (!speed.skip) bike.speed = Number(speed.value.toFixed(1));
+
         if (spec) bike.spec = spec;
         bike.type = document.getElementById("editBikeType").value;
         bike.electric = document.getElementById("editElectric").checked;
