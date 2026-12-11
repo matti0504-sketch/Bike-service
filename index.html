@@ -766,6 +766,23 @@
   #moreModal .modal-box { max-height:calc(100dvh - 16px); padding:10px; }
   #moreModal .settings-card { padding:10px; }
 }
+
+/* v83: compact bike editor, independent of replacement dialog */
+#bikeModal:not(.replacement-mode) > .modal-box { max-width:480px; padding:12px; box-sizing:border-box; }
+#bikeModal:not(.replacement-mode) .modal-top { padding:2px 4px; margin-bottom:10px; }
+#bikeModal:not(.replacement-mode) #bikeModalForm { gap:10px; width:100%; min-width:0; }
+#bikeModal:not(.replacement-mode) #bikeModalForm > div:not(:last-child) { width:100%; min-width:0; box-sizing:border-box; padding:10px; }
+#bikeModal:not(.replacement-mode) #bikeModalForm .bike-hero-banner { padding:8px; gap:10px; }
+#bikeModal:not(.replacement-mode) #bikeModalForm .auto-bike-art { margin:10px 0 12px; }
+#bikeModal:not(.replacement-mode) #bikeModalForm input,
+#bikeModal:not(.replacement-mode) #bikeModalForm select { max-width:100%; box-sizing:border-box; min-width:0; }
+#bikeModal:not(.replacement-mode) #bikeModalForm > div:last-child { flex-wrap:wrap; }
+@media(max-width:600px) {
+ #bikeModal:not(.replacement-mode) { padding:8px; }
+ #bikeModal:not(.replacement-mode) > .modal-box { padding:10px; max-height:calc(100dvh - 16px); }
+ #bikeModal:not(.replacement-mode) #bikeModalForm > div:not(:last-child) { padding:10px; }
+ #bikeModal:not(.replacement-mode) #bikeModalForm .bike-hero-banner { padding:8px; }
+}
 </style>
 </head>
 <body>
@@ -1050,7 +1067,7 @@
 <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button><button type="button" id="editBikeBtn" class="btn-sm">Edytuj rower</button></section>
 <details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
-<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>82.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>83.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
