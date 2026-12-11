@@ -1046,7 +1046,10 @@
         }
       }
 
-      function migrateState(data) { return data; }
+      function migrateState(data) {
+        for (const bike of Object.values(data.bikes)) bike.services = bike.services.filter(s => !['cfg-fork','cfg-shock'].includes(s.id));
+        return data;
+      }
 
       // Load state only after service templates are initialized.
       let state = migrateState(loadState());
@@ -1083,7 +1086,7 @@
           const full = id.endsWith('-full');
           return {
             summary: full ? 'RockShox ZEB / Lyrik / Pike — zakres pełnego serwisu 200 h' : 'RockShox ZEB / Lyrik / Pike — serwis dolnych goleni 50 h',
-            materials: ['Maxima PLUSH Dynamic Suspension Lube Light: 30 ml po stronie tłumika, 15 ml po stronie sprężyny (wyłącznie dolne golenie).','SRAM Butter — smar do wewnętrznych powierzchni uszczelek kurzowych.', 'Środek do czyszczenia zawieszenia, bezpyłowe czyściwo.', 'Uszczelki, pianki i elementy jednorazowe dobierz według kodu modelu i katalogu części.', ...(full ? ['Płyn tłumika: Charger 3 RC2 / 3.1 RC2 — Maxima PLUSH 7wt; Charger RC / Rush RC — Maxima PLUSH 3wt. Potwierdź faktyczny typ tłumika, także po modernizacji. Nie stosuj objętości dolnych goleni do tłumika. Źródło: SRAM Rev F, str. 11.'] : [])],
+            materials: ['Maxima PLUSH Dynamic Suspension Lube Light — objętość dolnych goleni sprawdź w tabeli SRAM dla dokładnego modelu i skoku; nie zakładaj jednakowej ilości dla ZEB, Lyrik i Pike.','SRAM Butter — smar do wewnętrznych powierzchni uszczelek kurzowych.', 'Środek do czyszczenia zawieszenia, bezpyłowe czyściwo.', 'Uszczelki, pianki i elementy jednorazowe dobierz według kodu modelu i katalogu części.', ...(full ? ['Płyn tłumika: Charger 3 RC2 / 3.1 RC2 — Maxima PLUSH 7wt; Charger RC / Rush RC — Maxima PLUSH 3wt. Potwierdź faktyczny typ tłumika, także po modernizacji. Nie stosuj objętości dolnych goleni do tłumika. Źródło: SRAM Rev F, str. 11.'] : [])],
             torque: ['Dolne śruby sprężyny i tłumika: 7,3 N·m (imbus 5 mm).', 'Śruba pokrętła powrotu: 0,84 N·m (imbus 2,5 mm).', ...(full ? ['Korek górny DebonAir+: 28,2 N·m.', 'Korek górny tłumika kompresji: 28,2 N·m.', 'Bottomless Token: 3,9 N·m (imbus 8 mm).'] : []), 'Źródło: SRAM Rev F, str. 10.'],
             parts: ['Numer zestawu niezweryfikowany — dobierz po kodzie modelu i numerze seryjnym w katalogu SRAM.'],
             tools: ['Stojak, okulary ochronne, rękawice i pojemnik na olej.', 'Klucz dynamometryczny, dozownik oleju, narzędzia do demontażu według tabeli producenta (str. 8).'],
@@ -1092,7 +1095,17 @@
             manual: manufacturerManual
           };
         }
+
+        const fox2024 = forkModel.match(/^FOX (34|36|38)(?:\s|$)/i);
+        if (/^cfg-fork-(small|full)$/.test(id) && fox2024 && (forkModel.match(/\b20\d{2}\b/g)||[]).join() === '2024' && !/Live Valve|Neo/i.test(forkModel)) {
+          const size=fox2024[1];
+          const air = size==='34' ? 'Strona sprężyny: FLOAT NA2 / E-Bike+ 100–120 mm: 25 ml; 130–160 mm: 10 ml; SC, AWL i Rhythm: 10 ml.' : `Strona sprężyny FLOAT NA2 / Rhythm: ${size==='36'?10:20} ml.`;
+          return {summary:forkModel+' — dane smarowania dolnych goleni (2024)',materials:[air+' Olej FOX 20wt Gold.', 'Strona tłumika FIT4: 15 ml FOX 20wt Gold.', 'GRIP / GRIP2: 40 ml FOX 5wt Teflon Infused; wyjątek 34 SC GRIP: 30 ml. Dla 34 AWL Rail: 10 ml FOX 20wt Gold.', 'Komora powietrzna FLOAT NA2 / Rhythm: 3 ml FOX 20wt Gold (nie jest to objętość dolnych goleni).'],parts:['Uszczelki kurzowe: '+({'34':'803-00-945','36':'803-00-933','38':'803-01-493'}[size])+'. Potwierdź zgodność po identyfikatorze FOX.'],tools:['Przyrząd do montażu uszczelek odpowiedniej średnicy, dozownik, klucz dynamometryczny, okulary i rękawice.'],steps:['Potwierdź skok, typ sprężyny i tłumika w tabeli FOX 2024.','Wykonaj serwis dolnych goleni zgodnie z procedurą producenta.','Przy pełnym serwisie zastosuj odrębną procedurę sprężyny i tłumika.','Sprawdź szczelność i działanie przed jazdą.'],note:'Wartości dotyczą tabeli FOX 2024, nie wnętrza tłumika. Nie stosuj ich do Live Valve ani innych roczników. Momenty dokręcania sprawdź w procedurze konkretnej wersji.',manual:'https://tech.ridefox.com/bike/service-procedures/2961/2024-bath-oil-volume-chart',links:[['Wymiana uszczelek kurzowych','https://tech.ridefox.com/bike/service-procedures/2973/32mm-or-34mm-or-36mm-or-38mm-or-40mm-dust-wiper-replacement']]};
+        }
         const shockModel = String(bike.equipment?.shock?.model || '');
+        if (/^cfg-shock-(small|full)$/.test(id) && /^RockShox Super Deluxe(?:\s|$)/i.test(shockModel) && (shockModel.match(/\b20\d{2}\b/g)||[]).join()==='2023' && bike.equipment?.shock?.type==='Powietrzny' && !/Coil|Flight Attendant|ThruShaft|NUDE/i.test(shockModel)) {
+          return {summary:shockModel+' — smarowanie komory powietrznej',materials:['Komora ujemna: 1 ml; komora główna: 1 ml. Maxima Extra 15w50 lub Maxima PLUSH Dynamic Suspension Lube Light.','RockShox Dynamic Seal Grease do uszczelnień tłoka powietrznego.'],steps:['Potwierdź kod modelu w instrukcji SRAM.','Zastosuj procedurę bezpiecznego rozładowania ciśnienia i serwisu komory.','Odmierz olej zgodnie z rozdziałem montażu komory, str. 84–85.','Przy pełnym serwisie zastosuj osobną procedurę tłumika.'],note:'Dane dotyczą komory powietrznej, nie oleju tłumika. Nie otwieraj elementów pod ciśnieniem. Zestaw i momenty dobierz według kodu modelu.',manual:'https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/rear-suspension/2023-super-deluxe-service-manual.pdf'};
+        }
         const verified = svc.source === 'Producent' && /^https:\/\//i.test(svc.manual || '');
         if (verified && (/^cfg-shock-(small|full)$/.test(id) || id === 'cfg-fork-full')) {
           const fork = id === 'cfg-fork-full';
@@ -1645,6 +1658,7 @@
         const manualBox = document.getElementById('guideManual');
         const manualUrl = g.manual || svc.manual;
         manualBox.innerHTML = '<strong>Instrukcja producenta</strong><br/>' + (manualUrl && /^https:\/\//i.test(manualUrl) ? `<a class="btn-guide" style="display:block;padding:12px 0;font-weight:600" href="${esc(manualUrl)}" target="_blank" rel="noopener noreferrer">Otwórz oficjalną dokumentację ↗</a><span class="hint">Sprawdź zgodność modelu i wersji przed serwisem.</span>` : '<span class="hint">Brak przypisanej instrukcji producenta dla tej czynności i modelu.</span>');
+        for (const [label,url] of (g.links || [])) manualBox.innerHTML += `<a class="btn-guide" style="display:block;padding:10px 0" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
         const detailBox = document.getElementById('guideDetails');
         const detailSection = (title, items) => items && items.length ? `<div class="guide-meta"><strong>${title}</strong><ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:5px;">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div>` : '';
         detailBox.innerHTML = detailSection('Materiały i środki smarne', g.materials) + detailSection('Narzędzia', g.tools) + detailSection('Momenty dokręcania', g.torque) + detailSection('Zestawy serwisowe', g.parts) + (g.note ? `<div class="guide-meta" style="border-color:var(--warn-border);background:var(--warn-soft);"><strong>Ważne</strong><br/>${esc(g.note)}</div>` : '');
@@ -1767,8 +1781,7 @@
       function templates(){
         const e=readEquipment(), electric=el('editElectric').checked;
         const list=[['drive','Kontrola napędu','drivetrain',14],['brake','Kontrola hamulców','brakes',14],['tire','Kontrola opon','drivetrain',14],['bearings','Kontrola łożysk i sterów','drivetrain',30]];
-        if(e.fork.type==='Amortyzowany') list.push(['fork','Kontrola widelca','suspension',30]);
-        if(e.shock.type!=='Brak') {list.push(['shock','Kontrola dampera','suspension',30]);list.push(['pivot','Kontrola luzów zawieszenia','suspension',30]);}
+        if(e.shock.type!=='Brak') {list.push(['pivot','Kontrola luzów zawieszenia','suspension',30]);}
         if(e.tire.type==='Tubeless') list.push(['milk','Kontrola uszczelniacza','drivetrain',30]);
         if(e.post.type==='Regulowana') list.push(['post','Kontrola sztycy regulowanej','suspension',30]);
         if(electric) list.push(['motor','Kontrola silnika','brakes',30],['battery','Kontrola baterii','brakes',30]);
