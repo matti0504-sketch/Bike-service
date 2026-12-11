@@ -1083,11 +1083,29 @@
           const full = id.endsWith('-full');
           return {
             summary: full ? 'RockShox ZEB / Lyrik / Pike — zakres pełnego serwisu 200 h' : 'RockShox ZEB / Lyrik / Pike — serwis dolnych goleni 50 h',
-            materials: ['Maxima PLUSH Dynamic Suspension Lube Light: 30 ml po stronie tłumika, 15 ml po stronie sprężyny (wyłącznie dolne golenie).','SRAM Butter — smar do wewnętrznych powierzchni uszczelek kurzowych.', 'Środek do czyszczenia zawieszenia, bezpyłowe czyściwo.', 'Uszczelki, pianki i elementy jednorazowe dobierz według kodu modelu i katalogu części.', ...(full ? ['Płyn tłumika i zestaw sprężyny dobierz według dokładnej wersji — nie stosuj objętości dolnych goleni do tłumika.'] : [])],
+            materials: ['Maxima PLUSH Dynamic Suspension Lube Light: 30 ml po stronie tłumika, 15 ml po stronie sprężyny (wyłącznie dolne golenie).','SRAM Butter — smar do wewnętrznych powierzchni uszczelek kurzowych.', 'Środek do czyszczenia zawieszenia, bezpyłowe czyściwo.', 'Uszczelki, pianki i elementy jednorazowe dobierz według kodu modelu i katalogu części.', ...(full ? ['Płyn tłumika: Charger 3 RC2 / 3.1 RC2 — Maxima PLUSH 7wt; Charger RC / Rush RC — Maxima PLUSH 3wt. Potwierdź faktyczny typ tłumika, także po modernizacji. Nie stosuj objętości dolnych goleni do tłumika. Źródło: SRAM Rev F, str. 11.'] : [])],
+            torque: ['Dolne śruby sprężyny i tłumika: 7,3 N·m (imbus 5 mm).', 'Śruba pokrętła powrotu: 0,84 N·m (imbus 2,5 mm).', ...(full ? ['Korek górny DebonAir+: 28,2 N·m.', 'Korek górny tłumika kompresji: 28,2 N·m.', 'Bottomless Token: 3,9 N·m (imbus 8 mm).'] : []), 'Źródło: SRAM Rev F, str. 10.'],
+            parts: ['Numer zestawu niezweryfikowany — dobierz po kodzie modelu i numerze seryjnym w katalogu SRAM.'],
             tools: ['Stojak, okulary ochronne, rękawice i pojemnik na olej.', 'Klucz dynamometryczny, dozownik oleju, narzędzia do demontażu według tabeli producenta (str. 8).'],
             steps: ['Potwierdź kod modelu i wersję tłumika w dokumentacji. Zapisz ustawienia zawieszenia.', 'Przygotuj widelec i usuń ciśnienie zgodnie z procedurą bezpieczeństwa producenta.', 'Zdemontuj dolne golenie według procedury od str. 32.', ...(full ? ['Wymień uszczelki dolnych goleni według rozdziału od str. 41.', 'Wykonaj serwis właściwego typu sprężyny i tłumika według odpowiednich rozdziałów instrukcji.'] : ['Oczyść pianki, uszczelki i dolne golenie według rozdziału od str. 39; wymień zużyte pianki.']), 'Zmontuj dolne golenie według rozdziału od str. 179, stosując właściwy olej i momenty z tabeli na str. 10.', 'Przywróć ustawienia i sprawdź działanie oraz szczelność przed jazdą.'],
-            note: 'To skrót zakresu prac, nie samodzielna instrukcja demontażu. Potwierdź zgodność modelu z dokumentacją SRAM Rev F (2025), szczególnie po modyfikacjach tłumika. Momenty i numery zestawów nie są jeszcze zweryfikowane dla konkretnej wersji. Pełny serwis wymaga specjalistycznych narzędzi i doświadczenia.',
+            note: 'To skrót zakresu prac, nie samodzielna instrukcja demontażu. Potwierdź zgodność modelu z dokumentacją SRAM Rev F (2025), szczególnie po modyfikacjach tłumika. Podane momenty dotyczą wyłącznie wymienionych połączeń; pozostałe momenty i zestawy dobierz według dokładnej wersji. Pełny serwis wymaga specjalistycznych narzędzi i doświadczenia.',
             manual: manufacturerManual
+          };
+        }
+        const shockModel = String(bike.equipment?.shock?.model || '');
+        const verified = svc.source === 'Producent' && /^https:\/\//i.test(svc.manual || '');
+        if (verified && (/^cfg-shock-(small|full)$/.test(id) || id === 'cfg-fork-full')) {
+          const fork = id === 'cfg-fork-full';
+          const small = id === 'cfg-shock-small';
+          const model = fork ? forkModel : shockModel;
+          const coil = !fork && bike.equipment?.shock?.type === 'Sprężynowy';
+          return {
+            summary: model + ' — ' + (small ? 'serwis komory powietrznej' : 'zakres pełnego serwisu'),
+            materials: ['Zestaw uszczelnień i środki smarne dobierz według dokładnego kodu modelu i dokumentacji producenta. Ilości oleju nie zostały jeszcze zweryfikowane.'],
+            tools: ['Bezpyłowe czyściwo, okulary ochronne, narzędzia i klucz dynamometryczny zgodne z dokumentacją modelu.'],
+            steps: ['Zidentyfikuj dokładny model, rocznik i wersję tłumika. Zapisz ustawienia zawieszenia.', 'Sprawdź stan powierzchni roboczych, uszczelnień i mocowań.', ...(coil ? ['Uwzględnij napięcie wstępne sprężyny oraz ciśnienie wewnętrzne tłumika.'] : ['Uwzględnij ciśnienie w komorach powietrznych; stosuj procedurę bezpieczeństwa producenta.']), small ? 'Zakres prac obejmuje komorę powietrzną i jej uszczelnienia zgodnie z dokumentacją.' : 'Pełny serwis obejmuje odpowiednie elementy sprężyny i tłumika; zleć go wyspecjalizowanemu serwisowi, jeśli nie masz wymaganych narzędzi i doświadczenia.', 'Po prawidłowym wykonaniu serwisu sprawdź działanie i szczelność zgodnie z dokumentacją, a następnie zapisz serwis.'],
+            note: 'Skrócony zakres prac, nie procedura demontażu. Nie otwieraj elementów pod ciśnieniem. Momenty dokręcania, ilości oleju i numery zestawów wymagają potwierdzenia dla konkretnej wersji.',
+            manual: svc.manual
           };
         }
         if(id.startsWith('cfg-')) return {summary:'Orientacyjna kontrola – sprawdź instrukcję producenta',steps:['Sprawdź stan i działanie podzespołu zgodnie z instrukcją producenta.','W razie uszkodzenia lub nieprawidłowego działania nie używaj roweru do czasu usunięcia usterki.','Zapisz wykonaną kontrolę.']};
@@ -1629,7 +1647,7 @@
         manualBox.innerHTML = '<strong>Instrukcja producenta</strong><br/>' + (manualUrl && /^https:\/\//i.test(manualUrl) ? `<a class="btn-guide" style="display:block;padding:12px 0;font-weight:600" href="${esc(manualUrl)}" target="_blank" rel="noopener noreferrer">Otwórz oficjalną dokumentację ↗</a><span class="hint">Sprawdź zgodność modelu i wersji przed serwisem.</span>` : '<span class="hint">Brak przypisanej instrukcji producenta dla tej czynności i modelu.</span>');
         const detailBox = document.getElementById('guideDetails');
         const detailSection = (title, items) => items && items.length ? `<div class="guide-meta"><strong>${title}</strong><ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:5px;">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div>` : '';
-        detailBox.innerHTML = detailSection('Materiały i środki smarne', g.materials) + detailSection('Narzędzia', g.tools) + (g.note ? `<div class="guide-meta" style="border-color:var(--warn-border);background:var(--warn-soft);"><strong>Ważne</strong><br/>${esc(g.note)}</div>` : '');
+        detailBox.innerHTML = detailSection('Materiały i środki smarne', g.materials) + detailSection('Narzędzia', g.tools) + detailSection('Momenty dokręcania', g.torque) + detailSection('Zestawy serwisowe', g.parts) + (g.note ? `<div class="guide-meta" style="border-color:var(--warn-border);background:var(--warn-soft);"><strong>Ważne</strong><br/>${esc(g.note)}</div>` : '');
         document.getElementById('guideSteps').innerHTML = g.steps.map((st) => `<li>${esc(st)}</li>`).join('');
         guideModal.classList.add('open');
       }
@@ -1759,7 +1777,7 @@
       const manufacturerManual = 'https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/front-suspension/2023-zeb-lyrik-pike-service-manual.pdf';
       function verifiedFork(model){
         // Match only explicit model years covered by the reviewed generation.
-        return /^RockShox (ZEB|Lyrik|Pike)\s/i.test(model) && /\b(2023|2024|2025)\b/.test(model) && !/Flight Attendant|\b202[0127-9]\b/i.test(model);
+        return /^RockShox (ZEB|Lyrik|Pike)\s/i.test(model) && /\b(2023|2024|2025)\b/.test(model) && !/Flight[ -]?Attendant|\bFA\b|\b202[0127-9]\b/i.test(model);
       }
       function automaticTemplates(){
         const e=readEquipment();
