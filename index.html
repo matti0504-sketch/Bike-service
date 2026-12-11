@@ -751,6 +751,8 @@
 #bikeTabs .bike-tab-thumb { width:43%; height:auto; aspect-ratio:1 / 1; flex-shrink:0; object-fit:contain; background:#101820; }
 @media(max-width:360px) { #bikeTabs .bike-tab-thumb { width:38%; height:auto; aspect-ratio:1 / 1; } }
 
+
+#moreModal .settings-card{border:1px solid var(--border);border-radius:16px;padding:14px;background:linear-gradient(145deg,#19232e,#111921);min-width:0} #moreModal .settings-card h4,#moreModal summary{margin:0 0 8px;font-size:17px;font-weight:750;color:#ff932e} #moreModal .settings-card p{margin:8px 0;line-height:1.5} #moreModal .settings-card button{width:100%;margin-top:10px} #moreModal .settings-line,#moreModal .settings-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--border);font-size:14px;color:var(--text)} #moreModal .settings-line span{color:#aab6c5} #moreModal .settings-toggle input{appearance:none;-webkit-appearance:none;flex:0 0 44px;width:44px;height:26px;min-height:0;padding:0;margin:0;border-radius:20px;background:#394452;border:1px solid #596575;position:relative;cursor:pointer} #moreModal .settings-toggle input:checked{background:#ff932e;border-color:#ff932e} #moreModal .settings-toggle input:before{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;background:white;border-radius:50%;transition:transform .15s} #moreModal .settings-toggle input:checked:before{transform:translateX(18px)} #moreModal summary{cursor:pointer;line-height:1.5} #moreModal details:not([open]) summary{margin:0} #moreModal button[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1023,28 +1025,19 @@
   <div class="modal-bg" id="moreModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-top">
-        <h3 class="display">Kopia zapasowa i dane</h3>
+        <h3 class="display">Ustawienia</h3>
         <button type="button" class="btn-sm" id="closeMoreModal">&times;</button>
       </div>
-      <div class="form-stack">
-        <button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button>
-        <button type="button" id="editBikeBtn" class="btn-sm">Edytuj</button>
-        <button type="button" id="exportBtn">Eksportuj kopię JSON</button>
-        <button type="button" id="importBtn">Importuj kopię JSON</button>
-        <div style="padding:12px;border:1px solid var(--border);border-radius:10px;display:grid;gap:12px;">
-          <strong>Ustawienia przypomnień</strong>
-          <label style="display:flex;align-items:center;gap:10px;"><input style="width:auto;min-height:0;" type="checkbox" id="noticeWarn" checked> Zbliżające się terminy</label>
-          <label style="display:flex;align-items:center;gap:10px;"><input style="width:auto;min-height:0;" type="checkbox" id="noticeDanger" checked> Pilne / przekroczone terminy</label>
-          <label style="display:flex;align-items:center;gap:10px;"><input style="width:auto;min-height:0;" type="checkbox" id="noticeSystem" checked> Powiadomienia systemowe (jeśli dostępne)</label>
-          <button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button>
-        </div>
-        <div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div>
-        <div class="hint" style="padding:10px;border:1px solid var(--border);border-radius:10px;">
-          <strong>Synchronizacja Google / Firebase</strong><br>
-          Przygotujemy ją po dodaniu konfiguracji aplikacji Firebase (klucze Web App). Dane lokalne pozostają bezpieczne.
-        </div>
-        <button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button>
-      </div>
+      <div class="form-stack settings-stack">
+        <section class="settings-card"><h4>☁ Konto i synchronizacja</h4><p class="hint">Wkrótce: logowanie Google i synchronizacja. Obecnie dane są zapisywane lokalnie.</p></section>
+        <section class="settings-card"><h4>Powiadomienia</h4>
+<label class="settings-toggle"><span>Zbliżające się terminy serwisu</span><input type="checkbox" role="switch" id="noticeWarn" checked></label>
+<label class="settings-toggle"><span>Pilne / przekroczone terminy</span><input type="checkbox" role="switch" id="noticeDanger" checked></label>
+<label class="settings-toggle"><span>Powiadomienia systemowe</span><input type="checkbox" role="switch" id="noticeSystem" checked></label>
+<button type="button" id="enableNotificationsBtn">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
+<section class="settings-card"><h4>Aplikacja</h4><div class="settings-line">Język <span>Polski</span></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span>Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm">Zainstaluj</button><button type="button" id="editBikeBtn" class="btn-sm">Edytuj rower</button></section>
+<details class="settings-card"><summary>Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn">Utwórz kopię zapasową</button><button type="button" id="importBtn">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;">Przywróć dane startowe</button></details>
+<section class="settings-card"><h4>Informacje o aplikacji</h4><div class="settings-line">BikeService <span>81.0</span></div><p class="hint">Twoje narzędzie do serwisu roweru.</p></section></div>
     </div>
   </div>
 
