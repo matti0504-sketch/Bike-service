@@ -695,6 +695,12 @@
     @media(max-width:600px) { .svc-actions { width:100%; } .svc-actions button { flex:1; } }
 .svc-method { min-height:48px; }
 .svc-method[aria-pressed="true"] { border:2px solid #ff932e; color:#ff932e; background:rgba(255,147,46,.10); }
+
+    #replacementPanel[hidden], #replacementChoices label[hidden] {display:none!important;}
+    .replacement-mode #bikeModalForm > div:not(.bike-hero-banner):not(#equipmentFields):not(:last-child) {display:none!important;}
+    .replacement-mode #equipmentFields > div:not(.replacement-selected), .replacement-mode #equipmentFields > h3, .replacement-mode #equipmentFields > p {display:none!important;}
+    .replacement-mode #equipmentFields > .replacement-selected {display:block!important;}
+    .replacement-mode #replacementPanel summary {color:#ff932e;}
 </style>
 </head>
 <body>
@@ -716,7 +722,7 @@
 
     <div class="bike-tabs" id="bikeTabs"></div>
 <button type="button" id="addBikeBtn" style="margin:8px 0;width:100%">+ Dodaj rower</button>
-    <div id="emptyGarage" class="card" style="text-align:center;padding:24px"><h2>Witaj w BikeService!</h2><p>Twój garaż jest pusty. Dodaj pierwszy rower, aby rozpocząć.</p></div><div id="bikeContent"><div class="status-strip" id="statusStrip"></div>
+    <div id="emptyGarage" class="card" style="text-align:center;padding:24px"><h2>Witaj w BikeService!</h2><p>Twój garaż jest pusty. Dodaj pierwszy rower, aby rozpocząć.</p></div><div id="bikeContent"><div class="status-strip" id="statusStrip"></div><button type="button" id="replaceComponentBtn" class="btn-guide" style="width:100%;margin:8px 0;min-height:44px">↻ Wymień podzespół</button>
 
 
     <nav class="view-nav" aria-label="Widoki aplikacji">
@@ -2030,6 +2036,7 @@
 
       const bikeModal = document.getElementById('bikeModal');
       let draftBike = null;
+      let replacementMode = false;
       let pendingPhoto, photoBusy = false, photoSession = 0;
       const replacementLabels={fork:'Widelec',shock:'Damper',drive:'Napęd (kompletny)',brake:'Hamulce (komplet)',tire:'Opony',post:'Sztyca regulowana',motor:'Silnik',battery:'Bateria'};
       function replacementKeys(k){return k==='tire'?['tire','milk']:[k];}
@@ -2246,8 +2253,8 @@
         document.getElementById('editElectric').checked = !!bike.electric;
         document.getElementById('editRegular').checked = !bike.electric;
         fillEquipment(bike);
-        el('replacementPanel').hidden=!!draftBike;
-        el('replacementPanel').open=false;
+        el('replacementPanel').hidden=!replacementMode;
+        el('replacementPanel').open=replacementMode;
         el('replacementChoices').innerHTML=Object.entries(replacementLabels).map(([k,label])=>`<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-replace="${k}" style="width:auto">${label}</label>`).join('');
         if(draftBike){el('eq_fork').value='Amortyzowany';el('eq_shock').value='Brak';showIntervals(true);}
         updateBikeBanner();
@@ -2256,9 +2263,22 @@
         photoSession++; pendingPhoto = bike.photo; photoBusy = false;
         el('editBikePhoto').disabled=false;
         el('removeBikePhoto').hidden=!pendingPhoto;
+        bikeModal.classList.toggle('replacement-mode',replacementMode);
+        if(replacementMode){
+          el('bikeModalTitle').textContent='Wymień podzespół';
+          const available=new Set(automaticTemplates().map(t=>t.k.split('-')[0]));
+          el('replacementChoices').querySelectorAll('input').forEach(x=>{x.disabled=!available.has(x.dataset.replace);x.closest('label').hidden=x.disabled;});
+          refreshReplacementFields();
+        }
         bikeModal.classList.add('open');
       });
-      function closeBikeModal() { photoSession++; photoBusy=false; pendingPhoto=undefined; draftBike=null; bikeModal.classList.remove('open'); }
+      function refreshReplacementFields(){
+        const selected=new Set([...el('replacementChoices').querySelectorAll('input:checked')].map(x=>x.dataset.replace));
+        for(const k of eqKeys){const wrapper=(el('eq_'+k)||el('model_'+k)).closest('div[style="margin:12px 0"]') || el('model_'+k).closest('.electricEquipment');if(wrapper) wrapper.classList.toggle('replacement-selected',selected.has(k));}
+      }
+      el('replacementChoices').addEventListener('change',refreshReplacementFields);
+      el('replaceComponentBtn').addEventListener('click',()=>{if(!activeBike())return;replacementMode=true;el('editBikeBtn').click();});
+      function closeBikeModal() { replacementMode=false; bikeModal.classList.remove('replacement-mode'); photoSession++; photoBusy=false; pendingPhoto=undefined; draftBike=null; bikeModal.classList.remove('open'); }
       document.getElementById('closeBikeModal').addEventListener('click', closeBikeModal);
       document.getElementById('cancelBikeModal').addEventListener('click', closeBikeModal);
 
@@ -2355,7 +2375,8 @@
         if (hours.error || km.error) return;
 
         for(const input of el('intervalFields').querySelectorAll('[data-interval]')) { if(input.value!=='' && (!Number.isInteger(Number(input.value)) || Number(input.value)<1)){ input.closest('details').open=true; input.focus(); return toast('Interwał musi być dodatnią liczbą całkowitą'); } }
-        const replacements=draftBike?[]:[...el('replacementChoices').querySelectorAll('input:checked')].map(x=>x.dataset.replace);
+        const replacements=!replacementMode?[]:[...el('replacementChoices').querySelectorAll('input:checked')].map(x=>x.dataset.replace);
+        if(replacementMode&&!replacements.length) return toast('Wybierz wymieniony podzespół');
         const oldEquipment=bike.equipment;
         const available=new Set(automaticTemplates().map(t=>t.k.split('-')[0]));
         if(replacements.some(k=>!available.has(k))) return toast('Wybrany podzespół nie występuje w nowym wyposażeniu');
@@ -2370,6 +2391,7 @@
         bike.electric = document.getElementById("editElectric").checked;
         if (pendingPhoto) bike.photo = pendingPhoto; else delete bike.photo;
         bike.equipment=readEquipment();
+        if(replacementMode) for(const k of eqKeys) if(!replacements.includes(k)&&oldEquipment?.[k]) bike.equipment[k]=oldEquipment[k];
         const previous=bike.services;
         bike.services=[...previous.filter(s=>!s.id.startsWith('cfg-')), ...automaticTemplates().map(({k,name,cat,days,hours,source,manual,annual,calendarMonths})=>{const old=previous.find(s=>s.id==='cfg-'+k);const raw=el('interval-'+k).value;const customInterval=raw===''||Number(raw)===(hours??days)?null:Number(raw);if(customInterval!==null){if(hours!=null) hours=customInterval;else days=customInterval;name=name.replace(/ \(orientacyjn[ya]\)/g,'')+' (własny interwał)';}return {...(old||{lastDate:today(),lastHours:bike.hours}),id:'cfg-'+k,name,cat,days,hours,customInterval,source:customInterval!==null?'Własny':source||'Orientacyjny',manual:manual||null,annual:customInterval===null&&!!annual,calendarMonths:customInterval===null?calendarMonths:null};})];
         resetReplacedServices(bike,replacements,oldEquipment);
