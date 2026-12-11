@@ -1070,6 +1070,18 @@
 
       function getServiceGuide(svc, bike) {
         const id = svc.id || '';
+        const forkModel = String(bike.equipment?.fork?.model || '');
+        if (/^cfg-fork-(small|full)$/.test(id) && verifiedFork(forkModel) && (forkModel.match(/\b20\d{2}\b/g)||[]).length===1) {
+          const full = id.endsWith('-full');
+          return {
+            summary: full ? 'RockShox ZEB / Lyrik / Pike — zakres pełnego serwisu 200 h' : 'RockShox ZEB / Lyrik / Pike — serwis dolnych goleni 50 h',
+            materials: ['Maxima PLUSH Dynamic Suspension Lube Light: 30 ml po stronie tłumika, 15 ml po stronie sprężyny (wyłącznie dolne golenie).','SRAM Butter — smar do wewnętrznych powierzchni uszczelek kurzowych.', 'Środek do czyszczenia zawieszenia, bezpyłowe czyściwo.', 'Uszczelki, pianki i elementy jednorazowe dobierz według kodu modelu i katalogu części.', ...(full ? ['Płyn tłumika i zestaw sprężyny dobierz według dokładnej wersji — nie stosuj objętości dolnych goleni do tłumika.'] : [])],
+            tools: ['Stojak, okulary ochronne, rękawice i pojemnik na olej.', 'Klucz dynamometryczny, dozownik oleju, narzędzia do demontażu według tabeli producenta (str. 8).'],
+            steps: ['Potwierdź kod modelu i wersję tłumika w dokumentacji. Zapisz ustawienia zawieszenia.', 'Przygotuj widelec i usuń ciśnienie zgodnie z procedurą bezpieczeństwa producenta.', 'Zdemontuj dolne golenie według procedury od str. 32.', ...(full ? ['Wymień uszczelki dolnych goleni według rozdziału od str. 41.', 'Wykonaj serwis właściwego typu sprężyny i tłumika według odpowiednich rozdziałów instrukcji.'] : ['Oczyść pianki, uszczelki i dolne golenie według rozdziału od str. 39; wymień zużyte pianki.']), 'Zmontuj dolne golenie według rozdziału od str. 179, stosując właściwy olej i momenty z tabeli na str. 10.', 'Przywróć ustawienia i sprawdź działanie oraz szczelność przed jazdą.'],
+            note: 'To skrót zakresu prac, nie samodzielna instrukcja demontażu. Potwierdź zgodność modelu z dokumentacją SRAM Rev F (2025), szczególnie po modyfikacjach tłumika. Momenty i numery zestawów nie są jeszcze zweryfikowane dla konkretnej wersji. Pełny serwis wymaga specjalistycznych narzędzi i doświadczenia.',
+            manual: manufacturerManual
+          };
+        }
         if(id.startsWith('cfg-')) return {summary:'Orientacyjna kontrola – sprawdź instrukcję producenta',steps:['Sprawdź stan i działanie podzespołu zgodnie z instrukcją producenta.','W razie uszkodzenia lub nieprawidłowego działania nie używaj roweru do czasu usunięcia usterki.','Zapisz wykonaną kontrolę.']};
         const name = (svc.name || '').toLowerCase();
 
@@ -1595,7 +1607,7 @@
         currentGuideServiceId = svc.id;
 
         document.getElementById('guideTitle').textContent = svc.name;
-        document.getElementById('guideMeta').innerHTML = `<strong>${esc(bike.name)}</strong>${serviceComponent(bike, svc) ? ` • ${esc(serviceComponent(bike, svc))}` : ""} • ${esc(ev.badge)} (${esc(ev.meta)})<br/>${esc(g.summary)}${svc.manual===manufacturerManual?`<br/><a href="${manufacturerManual}" target="_blank" rel="noopener">Oficjalna instrukcja SRAM</a>`:""}`;
+        document.getElementById('guideMeta').innerHTML = `<strong>${esc(bike.name)}</strong>${serviceComponent(bike, svc) ? ` • ${esc(serviceComponent(bike, svc))}` : ""} • ${esc(ev.badge)} (${esc(ev.meta)})<br/>${esc(g.summary)}${(g.manual||svc.manual)?`<br/><a href="${esc(g.manual||svc.manual)}" target="_blank" rel="noopener">Dokumentacja producenta</a>`:""}`;
         const detailBox = document.getElementById('guideDetails');
         const detailSection = (title, items) => items && items.length ? `<div class="guide-meta"><strong>${title}</strong><ul style="margin:6px 0 0;padding-left:18px;display:grid;gap:5px;">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div>` : '';
         detailBox.innerHTML = detailSection('Materiały i środki smarne', g.materials) + detailSection('Narzędzia', g.tools) + (g.note ? `<div class="guide-meta" style="border-color:var(--warn-border);background:var(--warn-soft);"><strong>Ważne</strong><br/>${esc(g.note)}</div>` : '');
@@ -1737,6 +1749,37 @@
         if(e.fork.type==='Amortyzowany'){add('fork-small','Mały serwis widelca (orientacyjny)',50);add('fork-full','Pełny serwis widelca (orientacyjny)',200);}
         if(e.shock.type!=='Brak'){if(e.shock.type==='Powietrzny')add('shock-small','Kontrola komory powietrznej dampera (orientacyjna)',50);add('shock-full','Pełny serwis dampera (orientacyjny)',200);}
         if(verifiedFork(e.fork.model)) for(const t of list) if(['fork-small','fork-full'].includes(t.k)) {t.name=t.name.replace(' (orientacyjny)','');t.source='Producent';t.manual=manufacturerManual;}
+        const year = model => /\b(2023|2024|2025)\b/.test(model) && !/\b(20(?:0\d|1\d|2[0126-9]))\b/.test(model);
+        const shockMatch = e.shock.model.match(/^RockShox (Super Deluxe|Deluxe)(?:\s|$)/i);
+        if(e.shock.type==='Powietrzny' && shockMatch && year(e.shock.model) && !/Coil|Flight Attendant|ThruShaft|NUDE/i.test(e.shock.model)) {
+          for(const t of list) if(['shock-small','shock-full'].includes(t.k)) {
+            t.name=t.k==='shock-small'?'Serwis komory powietrznej dampera':'Pełny serwis dampera';
+            t.source='Producent'; t.manual='https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/rear-suspension/2023-'+(shockMatch[1].toLowerCase()==='deluxe'?'deluxe':'super-deluxe')+'-service-manual.pdf';
+          }
+        }
+        const fox=e.fork.model.match(/^FOX (34|36|38)(?:\s|$)/i);
+        if(e.fork.type==='Amortyzowany' && fox && /\b2024\b/.test(e.fork.model) && !/Step.Cast|\bSC\b|E.Bike/i.test(e.fork.model)) {
+          const urls={'34':'2885/34mm-part-information','36':'2888/36mm-part-information','38':'2889/38mm-or-38mm-e-bike-part-information'};
+          const t=list.find(t=>t.k==='fork-full'); t.hours=125; t.name='Pełny serwis widelca'; t.source='Producent'; t.manual='https://tech.ridefox.com/bike/parts-drawings/'+urls[fox[1]];
+        }
+        const foxShock = e.shock.model.match(/^FOX (FLOAT X|FLOAT|DHX2|DHX)(?:\s|$)/i);
+        const years = e.shock.model.match(/\b20\d{2}\b/g) || [];
+        const foxDocs = {'FLOAT':{'2024':'2860'},'FLOAT X':{'2022':'1132','2023':'2813','2025':'2958'},'DHX':{'2024':'2865','2025':'2954'},'DHX2':{'2024':'2864'}};
+        if(foxShock && years.length===1 && !/Live Valve|Neo|NUDE|\bX2\b|\bDPS\b|\bSL\b|\bDPX2\b/i.test(e.shock.model)) {
+          const family=foxShock[1].toUpperCase(), doc=foxDocs[family]?.[years[0]];
+          const correctType=family.startsWith('DHX')?e.shock.type==='Sprężynowy':e.shock.type==='Powietrzny';
+          const t=list.find(t=>t.k==='shock-full');
+          if(doc && correctType && t){t.hours=125;t.name='Pełny serwis dampera';t.source='Producent';t.manual='https://tech.ridefox.com/bike/parts-drawings/'+doc+'/'+family.toLowerCase().replace(' ','-')+'-part-information';}
+        }
+        const post=e.post.model;
+        const rev=post.match(/^RockShox Reverb (Stealth )?(A1|A2|B1|C1)(?:\s|$)/i);
+        if(e.post.type==='Regulowana' && rev && !/AXS/i.test(post) && (rev[2].toUpperCase()!=='C1'||rev[1])){
+          const gen=rev[2].toUpperCase(), manual='https://www.sram.com/globalassets/document-hierarchy/user-manuals/rockshox/seatposts/95.4218.001.100-rev-g-user-manual-reverb-eeu.pdf';
+          const postService=(k,name,hours)=>list.push({k,name,cat:'suspension',hours,source:'Producent',manual});
+          postService('post-small','Serwis dolnej części sztycy',50);
+          if(gen==='B1'||gen==='C1')postService('post-medium','Serwis kołpaka i kołnierza sztycy',200);
+          postService('post-full','Pełny serwis sztycy',gen==='C1'?600:gen==='B1'?400:200);
+        }
         return list;
       }
       let intervalDraft = {};
@@ -1748,11 +1791,11 @@
         el('catalog_post').style.display=el('eq_post').value==='Regulowana'?'grid':'none';
         el('catalog_shock').style.display=el('eq_shock').value==='Brak'?'none':'';
         document.querySelectorAll('.electricEquipment').forEach(x=>x.hidden=!el('editElectric').checked);
-        box.innerHTML='<details open><summary>Automatyczny harmonogram – edycja interwałów</summary><p class="hint">Zmień wartości bezpośrednio poniżej. Puste pole przywraca interwał automatyczny. Wpisz rocznik modelowy widelca, aby dopasować dokumentację.</p>'+automaticTemplates().map(t=>`<div style="padding:12px 0;border-bottom:1px solid #29333d"><label for="interval-${t.k}">${t.name}</label><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><input style="width:110px;min-width:0" id="interval-${t.k}" data-interval="${t.k}" data-default="${t.hours??t.days}" type="number" min="1" step="1" inputmode="numeric" /><span>${t.hours?'h':'dni'}</span><button type="button" class="btn" data-reset="${t.k}" style="margin-left:auto">Przywróć</button></div><div class="hint">${t.source||'Orientacyjnie'}: ${t.hours??t.days} ${t.hours?'h':'dni'}${t.manual?' · <a href="'+t.manual+'" target="_blank" rel="noopener">Instrukcja producenta</a>':''}</div></div>`).join('')+'</details>';
+        box.innerHTML='<details open><summary>Automatyczny harmonogram – edycja interwałów</summary><p class="hint">Zmień wartości bezpośrednio poniżej. Puste pole przywraca interwał automatyczny. Wpisz rocznik modelowy widelca lub dampera albo generację Reverb (np. B1, Stealth C1), aby dopasować dokumentację.</p>'+automaticTemplates().map(t=>`<div style="padding:12px 0;border-bottom:1px solid #29333d"><label for="interval-${t.k}">${t.name}</label><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><input style="width:110px;min-width:0" id="interval-${t.k}" data-interval="${t.k}" data-default="${t.hours??t.days}" type="number" min="1" step="1" inputmode="numeric" /><span>${t.hours?'h':'dni'}</span><button type="button" class="btn" data-reset="${t.k}" style="margin-left:auto">Przywróć</button></div><div class="hint">${t.source||'Orientacyjnie'}: ${t.hours??t.days} ${t.hours?'h':'dni'}${t.manual?' · <a href="'+t.manual+'" target="_blank" rel="noopener">Instrukcja producenta</a>':''}</div></div>`).join('')+'</details>';
         box.querySelectorAll('[data-interval]').forEach(input=>{input.value=intervalDraft[input.dataset.interval]||input.dataset.default;});
         box.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',()=>{const input=el('interval-'+btn.dataset.reset);input.value=input.dataset.default;intervalDraft[btn.dataset.reset]=input.value;}));
       }
-      for(const k of ['fork','shock']) for(const prefix of ['brand_','family_','detail_','model_']) el(prefix+k).addEventListener(prefix==='detail_'||prefix==='model_'?'input':'change',()=>showIntervals());
+      for(const k of ['fork','shock','post']) for(const prefix of ['brand_','family_','detail_','model_']) el(prefix+k).addEventListener(prefix==='detail_'||prefix==='model_'?'input':'change',()=>showIntervals());
       function fillEquipment(bike){
         for(const o of [...el('eq_fork').options]) if(o.value!=='Amortyzowany') o.remove();
         if(draftBike) for(const o of [...el('editBikeType').options]) if(o.text.includes('(dotychczasowy)')) o.remove();
