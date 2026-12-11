@@ -734,8 +734,12 @@
             <option value="all">Wszystkie</option>
             <option value="urgent">Pilne / po terminie</option>
             <option value="suspension">Zawieszenie</option>
-            <option value="drivetrain">Napęd / opony</option>
-            <option value="chassis">Hamulce / silnik</option>
+            <option value="drivetrain">Napęd</option>
+            <option value="tires">Opony / tubeless</option>
+            <option value="brakes">Hamulce</option>
+            <option value="bearings">Łożyska i stery</option>
+            <option value="post">Sztyca</option>
+            <option value="electric">Układ elektryczny</option>
           </select>
         </div>
         <div class="service-overview" id="serviceOverview" aria-live="polite"></div>
@@ -779,7 +783,7 @@
 
           <div>
             <label for="rideNote">Notatka (opcjonalnie)</label>
-            <input type="text" id="rideNote" placeholder="np. Ciśnienie w ZEB..." />
+            <input type="text" id="rideNote" placeholder="np. Warunki jazdy, uwagi o rowerze…" />
           </div>
 
           <button type="submit" class="btn-primary" style="width:100%;">Zapisz jazdę</button>
@@ -862,7 +866,7 @@
             <input type="date" id="svcModalDate" required />
           </div>
           <div>
-            <label for="svcModalHours">Licznik (h)</label>
+            <label for="svcModalHours">Licznik czasu jazdy (h)</label>
             <input type="number" id="svcModalHours" step="0.1" min="0" required />
           </div>
         </div>
@@ -880,7 +884,7 @@
         </div>
         <div>
           <label for="svcModalNote">Uwagi (opcjonalnie)</label>
-          <textarea id="svcModalNote" rows="2" placeholder="np. Olej w lagach, klocki..."></textarea>
+          <textarea id="svcModalNote" rows="2" placeholder="np. Wynik kontroli, wykonane prace…"></textarea>
         </div>
         <div style="display:flex; gap:8px; justify-content:flex-end;">
           <button type="button" id="cancelServiceModal">Anuluj</button>
@@ -1515,6 +1519,26 @@
         return state.bikes[state.activeBike] || null;
       }
 
+      function servicePresentation(svc, bike) {
+        const key = String(svc.id || '').replace(/^cfg-/, '').split('-')[0];
+        const entries = {
+          drive:['drivetrain','NAPĘD','Wymiana łańcucha, regulacja przerzutki'],
+          brake:['brakes','HAMULCE','Stan klocków, odpowietrzanie'],
+          tire:['tires','OPONY','Stan bieżnika, ciśnienie'],
+          milk:['tires','OPONY / TUBELESS','Uzupełnienie uszczelniacza'],
+          bearings:['bearings','ŁOŻYSKA I STERY','Usunięcie luzów, stan łożysk'],
+          pivot:['suspension','ZAWIESZENIE','Luzy przegubów, stan połączeń'],
+          fork:['suspension','ZAWIESZENIE','Wymiana oleju, uszczelek'],
+          shock:['suspension','ZAWIESZENIE','Stan uszczelnień, wykonane prace'],
+          post:['post','SZTYCA REGULOWANA','Czyszczenie, płynność działania'],
+          motor:['electric','UKŁAD ELEKTRYCZNY','Nietypowe dźwięki, komunikaty błędów'],
+          battery:['electric','UKŁAD ELEKTRYCZNY','Stan obudowy, zmiana zasięgu']
+        };
+        const result = entries[key] || ['other','INNE','Wynik kontroli, wykonane prace'];
+        if (key === 'drive' && /Gates/i.test(bike?.equipment?.drive?.model || '')) return [result[0],result[1],'Stan paska, kontrola napięcia'];
+        if (key === 'drive' && /Pinion/i.test(bike?.equipment?.drive?.model || '')) return [result[0],result[1],'Stan napędu, działanie przekładni'];
+        return result;
+      }
       function serviceComponent(bike, svc) {
         const key = String(svc.id || '').replace(/^cfg-/, '').split('-')[0];
         if (!['fork','shock','motor','battery','drive','brake','post','tire'].includes(key)) return '';
@@ -1609,7 +1633,7 @@
         const filtered = evals.filter(({ s, e }) => {
           if (filterVal === 'urgent') return e.status === 'danger' || e.status === 'warn';
           if (filterVal === 'all') return true;
-          return s.cat === filterVal;
+          return servicePresentation(s, bike)[0] === filterVal;
         });
 
         const svcListEl = document.getElementById('serviceList');
@@ -1618,9 +1642,7 @@
         } else {
           svcListEl.innerHTML = filtered.map(({ s, e }) => {
             const g = getServiceGuide(s, bike);
-            const categoryLabel = s.cat === 'suspension' ? 'ZAWIESZENIE'
-              : s.cat === 'drivetrain' ? (s.id.includes('milk') ? 'OPONY' : 'NAPĘD')
-              : (s.id.includes('ep8') ? 'NAPĘD ELEKTRYCZNY' : 'UKŁAD HAMULCOWY');
+            const categoryLabel = servicePresentation(s, bike)[1];
             return `
             <div class="svc-row ${e.status}" data-guide="${s.id}">
               <div class="svc-top">
@@ -1935,6 +1957,7 @@
         document.getElementById('svcModalDate').value = today();
         document.getElementById('svcModalHours').value = Number(bike.hours).toFixed(1);
         document.getElementById('svcModalNote').value = '';
+        document.getElementById('svcModalNote').placeholder = 'np. ' + servicePresentation(svc, bike)[2] + '…';
         selectServiceMethod('');
         document.getElementById('svcPartsCost').value = '0';
         svcModal.classList.add('open');
