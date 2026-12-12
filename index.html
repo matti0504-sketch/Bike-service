@@ -2019,7 +2019,10 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
     "forkKitByGeneration": {"pl": "Dobierz zestaw do numeru seryjnego i generacji widelca.", "en": "Select the kit by serial number and fork generation.", "de": "Wählen Sie den Satz anhand der Seriennummer und Gabelgeneration aus.", "fr": "Choisissez le kit en fonction du numéro de série et de la génération de la fourche.", "it": "Scegliere il kit in base al numero di serie e alla generazione della forcella.", "es": "Seleccione el kit según el número de serie y la generación de la horquilla.", "cs": "Vyberte sadu podle sériového čísla a generace vidlice."},
     "hexTorqueWrench": {"pl": "Klucz imbusowy 5 mm i klucz dynamometryczny.", "en": "5 mm hex key and torque wrench.", "de": "5-mm-Innensechskantschlüssel und Drehmomentschlüssel.", "fr": "Clé hexagonale de 5 mm et clé dynamométrique.", "it": "Chiave a brugola da 5 mm e chiave dinamometrica.", "es": "Llave Allen de 5 mm y llave dinamométrica.", "cs": "Imbusový klíč 5 mm a momentový klíč."},
     "garageRideTime": {"pl": "CZAS JAZDY", "en": "RIDE TIME", "de": "FAHRZEIT", "fr": "DURÉE DE SORTIE", "it": "DURATA USCITA", "es": "DURACIÓN", "cs": "DOBA JÍZDY"},
-    "garageDistance": {"pl": "DYSTANS", "en": "DISTANCE", "de": "DISTANZ", "fr": "DISTANCE", "it": "DISTANZA", "es": "DISTANCIA", "cs": "VZDÁLENOST"}
+    "garageDistance": {"pl": "DYSTANS", "en": "DISTANCE", "de": "DISTANZ", "fr": "DISTANCE", "it": "DISTANZA", "es": "DISTANCIA", "cs": "VZDÁLENOST"},
+    "marzocchiOilChart": {"pl": "Tabela ilości i rodzajów oleju: {url}", "en": "Oil types and volumes: {url}", "de": "Ölsorten und Füllmengen: {url}", "fr": "Types et volumes d’huile : {url}", "it": "Tipi e quantità di olio: {url}", "es": "Tipos y volúmenes de aceite: {url}", "cs": "Typy a množství oleje: {url}"},
+    "marzocchiGuideNote": {"pl": "Nie stosuj ilości oleju z innej generacji. Oficjalna baza procedur: {url}. Momenty dokręcania wymagają sprawdzenia.", "en": "Do not use oil volumes from a different generation. Official service procedures: {url}. Verify the tightening torques.", "de": "Verwenden Sie keine Ölfüllmengen einer anderen Generation. Offizielle Wartungsverfahren: {url}. Prüfen Sie die Anzugsdrehmomente.", "fr": "N’utilisez pas les volumes d’huile d’une autre génération. Procédures d’entretien officielles : {url}. Vérifiez les couples de serrage.", "it": "Non usare i volumi di olio di un’altra generazione. Procedure di manutenzione ufficiali: {url}. Verificare le coppie di serraggio.", "es": "No use volúmenes de aceite de otra generación. Procedimientos de mantenimiento oficiales: {url}. Compruebe los pares de apriete.", "cs": "Nepoužívejte množství oleje pro jinou generaci. Oficiální servisní postupy: {url}. Ověřte utahovací momenty."},
+    "marzocchiFullService": {"pl": "Pełny serwis obejmuje także tłumik i sprężynę zgodnie z dokumentacją; zleć specjaliście, jeśli nie masz wyposażenia.", "en": "A full service also includes the damper and spring as described in the documentation. Use a specialist workshop if you lack the equipment.", "de": "Der Komplettservice umfasst laut Dokumentation auch die Dämpfungseinheit und die Feder. Lassen Sie die Arbeiten bei fehlender Ausrüstung in einer Fachwerkstatt durchführen.", "fr": "L’entretien complet comprend également la cartouche hydraulique et le ressort, conformément à la documentation. Confiez l’intervention à un atelier spécialisé si vous ne disposez pas de l’équipement nécessaire.", "it": "La manutenzione completa comprende anche la cartuccia idraulica e la molla, secondo la documentazione. Affidare il lavoro a un’officina specializzata se manca l’attrezzatura necessaria.", "es": "El mantenimiento completo también incluye el cartucho hidráulico y el muelle según la documentación. Si no dispone del equipo necesario, encargue el trabajo a un taller especializado.", "cs": "Kompletní servis podle dokumentace zahrnuje také tlumicí jednotku a pružinu. Nemáte-li potřebné vybavení, svěřte práci odbornému servisu."}
   };
   const supported = Object.freeze(['pl', 'en', 'de', 'fr', 'it', 'es', 'cs']);
   const storageKey = 'bikeservice_language_v1';
@@ -2543,7 +2546,33 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
             return {summary:model+' — '+(small?(springCoil?'obsługa podstawowa':'serwis komory powietrznej'):'pełny serwis'),manual:'https://www.sram.com/en/service/manuals--documents/service-manuals',links:[['Identyfikacja po numerze seryjnym','https://trailhead.rockshox.com/']],materials:['Olej, smar i uszczelnienia dobierz wyłącznie według instrukcji konkretnej generacji.'],parts:['Zestaw serwisowy dobierz po kodzie modelu i numerze seryjnym.'],tools:['Okulary ochronne, narzędzia i klucz dynamometryczny zgodne z instrukcją producenta.'],steps:[details[family],'Zapisz ustawienia i potwierdź zgodność dokumentacji.',springCoil?'Sprawdź stan sprężyny, mocowań i elementów zewnętrznych zgodnie z instrukcją.':'Obsługę komory powietrznej wykonaj według procedury producenta, po bezpiecznym rozładowaniu ciśnienia.',...(small?[]:['Serwis hydrauliki i zbiornika ciśnieniowego zleć wykwalifikowanemu serwisowi, jeśli nie dysponujesz wymaganym wyposażeniem i doświadczeniem.']),'Sprawdź szczelność, mocowania i działanie przed jazdą.'],note:'Zakres orientacyjny, nie pełna procedura demontażu. Odnośnik prowadzi do oficjalnej bazy SRAM. Nie otwieraj elementów pod ciśnieniem. Interwały, ilości oleju, momenty i zestawy wymagają potwierdzenia dla konkretnej wersji.'};
           }
           const mz=marzData(model);
-          if(mz) return {summary:model+' — '+(small?'serwis podstawowy (interwał orientacyjny)':'pełny serwis 125 h'+(fork?'':' · lub rok')),manual:'https://tech.ridefox.com/bike/parts-drawings/'+mz[0],parts:['Dobierz zestaw uszczelek według rysunku części dla numeru seryjnego.'],materials:[fork?'Tabela ilości i rodzajów oleju: https://tech.ridefox.com/bike/service-procedures/2912/marzocchi-fork-oil-volume-chart':'Rodzaj i ilość oleju dobierz według instrukcji konkretnej generacji.'],tools:['Okulary, rękawice, narzędzia dedykowane i klucz dynamometryczny.'],steps:['Potwierdź rocznik, kod i typ tłumika.', 'Zapisz ustawienia i postępuj według procedury bezpiecznego rozładowania ciśnienia producenta.',small?'Wykonaj konserwację uszczelnień i smarowania zgodnie z instrukcją modelu.':'Pełny serwis obejmuje także tłumik i sprężynę zgodnie z dokumentacją; zleć specjaliście, jeśli nie masz wyposażenia.', 'Sprawdź działanie i szczelność.'],note:'Nie stosuj ilości oleju z innej generacji. Oficjalna baza procedur: https://tech.ridefox.com/bike/list/service-procedures. Momenty dokręcania wymagają sprawdzenia.'};
+          if (mz) {
+            const serviceName = small
+              ? 'serwis podstawowy (interwał orientacyjny)'
+              : 'pełny serwis 125 h' + (fork ? '' : ' · lub rok');
+            return {
+              summary: model + ' — ' + serviceName,
+              manual: 'https://tech.ridefox.com/bike/parts-drawings/' + mz[0],
+              parts: ['Dobierz zestaw uszczelek według rysunku części dla numeru seryjnego.'],
+              materials: [fork
+                ? window.bsI18n.text('marzocchiOilChart', {
+                  url: 'https://tech.ridefox.com/bike/service-procedures/2912/marzocchi-fork-oil-volume-chart'
+                })
+                : 'Rodzaj i ilość oleju dobierz według instrukcji konkretnej generacji.'],
+              tools: ['Okulary, rękawice, narzędzia dedykowane i klucz dynamometryczny.'],
+              steps: [
+                'Potwierdź rocznik, kod i typ tłumika.',
+                'Zapisz ustawienia i postępuj według procedury bezpiecznego rozładowania ciśnienia producenta.',
+                small
+                  ? 'Wykonaj konserwację uszczelnień i smarowania zgodnie z instrukcją modelu.'
+                  : 'Pełny serwis obejmuje także tłumik i sprężynę zgodnie z dokumentacją; zleć specjaliście, jeśli nie masz wyposażenia.',
+                'Sprawdź działanie i szczelność.'
+              ],
+              note: window.bsI18n.text('marzocchiGuideNote', {
+                url: 'https://tech.ridefox.com/bike/list/service-procedures'
+              })
+            };
+          }
           if(fork && rxf38Air(model)) {
             const older=!/m[. ]?3(?:\s|$)/i.test(model);
             return {summary:model+' — '+(small?'serwis sprężyny powietrznej 50 h':'serwis goleni i sprężyny powietrznej 100 h'),manual:'https://www.ohlins.com/',materials:['Środki smarne i uszczelnienia według instrukcji danej generacji.'],tools:['Narzędzia Öhlins i klucz dynamometryczny według instrukcji.'],steps:['Zapisz ustawienia i ciśnienia.','Przed demontażem usuń ciśnienie ze wszystkich komór zgodnie z instrukcją producenta.',small?'Wykonaj serwis sprężyny powietrznej według instrukcji 50 h.':'Wykonaj serwis goleni i sprężyny powietrznej według instrukcji 100 h.','Sprawdź szczelność i działanie.'],parts:['Dobierz zestaw do numeru seryjnego i generacji widelca.'],torque:[],note:'Zakres 100 h nie oznacza serwisu hydraulicznego tłumika. Dobierz osobną procedurę producenta.'};

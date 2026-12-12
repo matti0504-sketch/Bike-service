@@ -272,12 +272,24 @@ def check_model_guides(browser, locale):
         ], "https://www.oneupcomponents.com/blogs/v3-dropper-post-service-install/v3-dropper-full-rebuild-instructions")
         expect(page.locator('[data-instruction="cfg-motor"]')).to_have_count(0)
         expect(page.locator('[data-instruction="cfg-battery"]')).to_have_count(0)
+
+        view(page, "garage")
+        add_equipped_bike(page, "Marzocchi MTB", {
+            "fork": "Marzocchi Super Z 2025",
+            "shock": "Marzocchi Bomber Air 2024",
+        })
+        expect_service_intervals(page, {"cfg-fork-full": 125, "cfg-shock-full": 125})
+        view(page, "service")
+        check_guide(page, "shock-full", [
+            ("Steps", "Pełny serwis obejmuje także tłumik i sprężynę zgodnie z dokumentacją; zleć specjaliście, jeśli nie masz wyposażenia."),
+        ], "https://tech.ridefox.com/bike/parts-drawings/2805/bomber-air")
         print(f"PASS model guides · {locale} · 390px", flush=True)
 
 
-with sync_playwright() as playwright:
-    with playwright.chromium.launch(executable_path=CHROMIUM) as browser:
-        for locale, garage in LOCALES.items():
-            for width in (320, 390, 1280):
-                check_screens(browser, locale, garage, width)
-            check_model_guides(browser, locale)
+if __name__ == "__main__":
+    with sync_playwright() as playwright:
+        with playwright.chromium.launch(executable_path=CHROMIUM) as browser:
+            for locale, garage in LOCALES.items():
+                for width in (320, 390, 1280):
+                    check_screens(browser, locale, garage, width)
+                check_model_guides(browser, locale)
