@@ -33,6 +33,20 @@ def add_bike(page, name, electric=False):
     expect(page.locator("#bikeModal")).to_be_hidden()
 
 
+def add_legacy_fork_service(page):
+    page.evaluate("""() => {
+        const key = 'bikeservice_public_v1';
+        const data = JSON.parse(localStorage.getItem(key));
+        const bike = data.bikes[data.activeBike];
+        bike.services.unshift({
+            id: 'c-zeb-50', name: 'Mały serwis widelca', hours: 50,
+            lastHours: bike.hours, lastDate: '2025-01-01', source: 'Producent'
+        });
+        localStorage.setItem(key, JSON.stringify(data));
+    }""")
+    page.reload(wait_until="domcontentloaded")
+
+
 def check_screens(browser, locale, garage, width):
     context = browser.new_context(locale=locale, viewport={"width": width, "height": 850})
     page = context.new_page()
@@ -48,13 +62,19 @@ def check_screens(browser, locale, garage, width):
 
     add_bike(page, "Garaż")
     add_bike(page, "Model $& • Garaż", electric=True)
+    add_legacy_fork_service(page)
     expect(page.locator(".bike-tab-name")).to_have_text(["Garaż", "Model $& • Garaż"])
     view(page, "service")
     expect(page.locator("#serviceHeading")).to_contain_text("Model $& • Garaż")
     expect(page.locator("#screenBikeSelect option").first).to_have_text("Garaż")
-    page.locator("[data-instruction]").first.click()
+    page.locator('[data-instruction="c-zeb-50"]').click()
     expect(page.locator("#guideModal")).to_be_visible()
     expect(page.locator("#guideSteps li").first).to_be_visible()
+    procedure = page.evaluate("lang => window.bsI18nText('guide_074', lang)", lang)
+    expect(page.locator("#guideSteps")).to_contain_text(procedure)
+    assert "30 ml" in procedure and "15 ml" in procedure and "Charger RC" in procedure
+    warning = page.evaluate("lang => window.bsI18nText('guide_077', lang)", lang)
+    expect(page.locator("#guideDetails")).to_contain_text(warning)
     page.locator("#closeGuideModal").click()
     page.locator("[data-done]").first.click()
     expect(page.locator("#serviceModal")).to_be_visible()
@@ -66,10 +86,23 @@ def check_screens(browser, locale, garage, width):
     page.locator("#rideKm").fill("10")
     page.locator("#rideHours").fill("1")
     page.locator("#rideNote").fill("Garaż")
+    page.locator("#rideType").select_option("Błoto / Mokro")
+    ride_type = page.locator("#rideType option:checked").inner_text()
     page.locator('#rideForm button[type="submit"]').click()
     view(page, "history")
+    expect(page.locator(".hist-ride .hist-head")).to_contain_text(ride_type)
+    page.locator("#historySearch").fill(ride_type)
+    expect(page.locator(".hist-ride")).to_be_visible()
+    page.locator("#historySearch").clear()
     page.locator("[data-delete-ride]").first.click()
     expect(page.locator("#bikeDialog")).to_be_visible()
+    question = page.evaluate("""title => {
+        const key = 'bikeservice_public_v1';
+        const data = JSON.parse(localStorage.getItem(key));
+        const ride = data.bikes[data.activeBike].history.find(item => item.kind === 'ride');
+        return window.bsI18n.text('deleteRideQuestion', {title, date: window.bsI18n.date(ride.date)});
+    }""", ride_type)
+    expect(page.locator("#bikeDialog p")).to_have_text(question)
     page.locator("#bikeDialog .dialogCancel").click()
     expect(page.locator("[data-delete-ride]").first).to_be_visible()
 
@@ -78,6 +111,7 @@ def check_screens(browser, locale, garage, width):
     page.locator("#extraCostName").fill("Garaż")
     page.locator("#extraCostAmount").fill("100")
     page.locator('#extraCostForm button[type="submit"]').click()
+    expect(page.locator("#costSummary .cost-total")).to_contain_text("100")
 
     page.locator("#moreBtn").click()
     expect(page.locator("#moreModal")).to_be_visible()
@@ -93,6 +127,7 @@ def check_screens(browser, locale, garage, width):
     expect(page.locator("html")).to_have_attribute("lang", lang)
     assert not errors, errors
     assert not native_dialogs, native_dialogs
+    assert page.evaluate("window.bsI18nCheck().length") == 0
     context.close()
     print(f"PASS {locale} · {width}px", flush=True)
 

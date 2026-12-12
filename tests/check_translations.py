@@ -10,6 +10,9 @@ import sys
 LOCALES = ("pl", "en", "de", "fr", "it", "es", "cs")
 PAGE = Path(__file__).resolve().parents[1] / "index.html"
 PLACEHOLDER = re.compile(r"\{([a-zA-Z]+)\}")
+NUMBER = re.compile(r"\d+")
+JS_STRING = re.compile(r"""'([^'\n]+)'|"([^"\n]+)" """.strip())
+POLISH_CHARACTERS = re.compile(r"[ąćęłńóśźż]", re.IGNORECASE)
 
 
 class Labels(HTMLParser):
@@ -42,9 +45,21 @@ def main():
         if count > 1:
             print(f"Duplicate Polish source ({count}): {source}")
             errors += 1
+    guide = html.split("function getServiceGuide", 1)[1].split("function evalService", 1)[0]
+    normalized_sources = {source.casefold() for source in sources}
+    for match in JS_STRING.finditer(guide):
+        source = (match[1] or match[2]).strip()
+        if (
+            POLISH_CHARACTERS.search(source)
+            and not re.search(r"[<>{}\\]", source)
+            and source.casefold() not in normalized_sources
+        ):
+            print(f"Guide text missing from the catalog: {source}")
+            errors += 1
     for locale in LOCALES:
         missing = []
         invalid = []
+        mismatched_numbers = []
         for key, entry in catalog.items():
             value = entry.get(locale)
             if not isinstance(value, str) or not value.strip():
@@ -53,14 +68,22 @@ def main():
                 PLACEHOLDER.findall(entry["pl"])
             ):
                 invalid.append(key)
-        errors += len(missing) + len(invalid)
+            if (
+                key.startswith("guide_") and isinstance(value, str) and value.strip()
+                and collections.Counter(NUMBER.findall(value)) != collections.Counter(NUMBER.findall(entry["pl"]))
+            ):
+                mismatched_numbers.append(key)
+        errors += len(missing) + len(invalid) + len(mismatched_numbers)
         print(f"{locale}: {len(catalog) - len(missing)}/{len(catalog)} entries, "
-              f"{len(missing)} missing, {len(invalid)} with invalid placeholders")
+              f"{len(missing)} missing, {len(invalid)} with invalid placeholders, "
+              f"{len(mismatched_numbers)} with different guide numbers")
         if args.verbose:
             for key in missing:
                 print(f"  missing {key}: {catalog[key]['pl']}")
             for key in invalid:
                 print(f"  invalid placeholders {key}: {catalog[key][locale]}")
+            for key in mismatched_numbers:
+                print(f"  different guide numbers {key}: {catalog[key][locale]}")
     return int(bool(errors))
 
 
