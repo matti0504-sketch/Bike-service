@@ -16,6 +16,16 @@ LOCALES = {
     "es-ES": "Garaje",
     "cs-CZ": "Garáž",
 }
+DRIVE_CLEANING = "Wyłącz wspomaganie, jeśli rower jest elektryczny. Czyść napęd bez myjki ciśnieniowej i bez obracania napędu silnikiem."
+MOTOR_PROHIBITION = {
+    "pl-PL": "bez obracania napędu silnikiem",
+    "en-GB": "do not use the motor to turn the drivetrain",
+    "de-DE": "drehen Sie den Antrieb nicht mit dem Motor",
+    "fr-FR": "ne faites pas tourner la transmission avec le moteur",
+    "it-IT": "non azionare la trasmissione con il motore",
+    "es-ES": "ni accione la transmisión con el motor",
+    "cs-CZ": "bez roztáčení motorem",
+}
 
 
 def view(page, name):
@@ -147,6 +157,7 @@ def check_screens(browser, locale, garage, width):
 
     page.locator("#moreBtn").click()
     expect(page.locator("#moreModal")).to_be_visible()
+    expect(page.locator("#moreModal").get_by_text("133.0", exact=True)).to_be_visible()
     expect(page.locator("#bsLanguage")).to_have_attribute(
         "aria-label", page.evaluate("window.bsText('Język')")
     )
@@ -236,9 +247,11 @@ def check_model_guides(browser, locale):
             ("Details", "RockShox Dynamic Seal Grease do uszczelnień tłoka powietrznego."),
         ], "https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/rear-suspension/2023-super-deluxe-service-manual.pdf")
         check_guide(page, "drive", [
+            ("Steps", DRIVE_CLEANING),
             ("Steps", "Użyj przymiaru Shimano TL-CN42 (Y12160000). Wymień łańcuch, gdy przymiar wskazuje zużycie; nie przyjmuj uniwersalnego progu procentowego."),
             ("Manual", "Shimano — oficjalna baza instrukcji"),
         ], "https://si.shimano.com/")
+        expect(page.locator("#guideSteps li").first).to_contain_text(MOTOR_PROHIBITION[locale])
         check_guide(page, "brake", [
             ("Details", "Level, Guide, G2 i Code: sprawdź generację i wymagany płyn DOT. Maven i DB8: olej mineralny wskazany przez SRAM. Nigdy nie mieszaj DOT i oleju mineralnego."),
             ("Steps", "Po pracach sprawdź szczelność i skuteczność obu hamulców w bezpiecznych warunkach; nowe klocki dotrzyj zgodnie z instrukcją."),
