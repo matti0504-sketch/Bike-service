@@ -86,6 +86,9 @@ def check_screens(browser, locale, garage, width):
     procedure = page.evaluate("lang => window.bsI18nText('guide_074', lang)", lang)
     expect(page.locator("#guideSteps")).to_contain_text(procedure)
     assert "30 ml" in procedure and "15 ml" in procedure and "Charger RC" in procedure
+    assembly = page.evaluate("lang => window.bsI18nText('guide_072', lang)", lang)
+    expect(page.locator("#guideSteps")).to_contain_text(assembly)
+    assert "SRAM Butter Grease" in assembly
     warning = page.evaluate("lang => window.bsI18nText('guide_077', lang)", lang)
     expect(page.locator("#guideDetails")).to_contain_text(warning)
     page.locator("#closeGuideModal").click()

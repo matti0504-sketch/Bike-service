@@ -10,9 +10,26 @@ import sys
 LOCALES = ("pl", "en", "de", "fr", "it", "es", "cs")
 PAGE = Path(__file__).resolve().parents[1] / "index.html"
 PLACEHOLDER = re.compile(r"\{([a-zA-Z]+)\}")
-NUMBER = re.compile(r"\d+")
+NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
+MEASUREMENT = re.compile(r"(\d+(?:[.,]\d+)?)\s*-?\s*(mm|ml|N·m|wt|h|%)(?!\w)", re.IGNORECASE)
+TECHNICAL_NAMES = re.compile(
+    r"(?<!\w)(?:RockShox|DebonAir\+?|Charger RC|"
+    r"Maxima PLUSH Dynamic Suspension Lube Light|Maxima PLUSH 3wt|"
+    r"SRAM Butter(?: Grease)?|E-Optimized|FOX BIKE APP|Park Tool CC-4|"
+    r"Shimano TL-CN42|DOT|E-TUBE PROJECT|PowerLock|Flattop|Reverb|"
+    r"TrailHead|Step-Cast|Live Valve|Micro Spline|LINKGLIDE|GRIP2?|FIT4|RAIL)(?!\w)",
+    re.IGNORECASE,
+)
 JS_STRING = re.compile(r"""'([^'\n]+)'|"([^"\n]+)" """.strip())
 POLISH_CHARACTERS = re.compile(r"[ąćęłńóśźż]", re.IGNORECASE)
+
+
+def numbers(text):
+    return [value.replace(",", ".") for value in NUMBER.findall(text)]
+
+
+def measurements(text):
+    return [(value.replace(",", "."), unit.casefold()) for value, unit in MEASUREMENT.findall(text)]
 
 
 class Labels(HTMLParser):
@@ -60,6 +77,8 @@ def main():
         missing = []
         invalid = []
         mismatched_numbers = []
+        mismatched_units = []
+        mismatched_names = []
         for key, entry in catalog.items():
             value = entry.get(locale)
             if not isinstance(value, str) or not value.strip():
@@ -68,22 +87,34 @@ def main():
                 PLACEHOLDER.findall(entry["pl"])
             ):
                 invalid.append(key)
-            if (
-                key.startswith("guide_") and isinstance(value, str) and value.strip()
-                and collections.Counter(NUMBER.findall(value)) != collections.Counter(NUMBER.findall(entry["pl"]))
-            ):
+            if not isinstance(value, str) or not value.strip():
+                continue
+            if numbers(value) != numbers(entry["pl"]):
                 mismatched_numbers.append(key)
-        errors += len(missing) + len(invalid) + len(mismatched_numbers)
+            if measurements(value) != measurements(entry["pl"]):
+                mismatched_units.append(key)
+            source_names = {name.casefold() for name in TECHNICAL_NAMES.findall(entry["pl"])}
+            translated_names = {name.casefold() for name in TECHNICAL_NAMES.findall(value)}
+            removed_names = source_names - translated_names
+            if removed_names:
+                mismatched_names.append((key, ", ".join(sorted(removed_names))))
+        errors += len(missing) + len(invalid) + len(mismatched_numbers) + len(mismatched_units) + len(mismatched_names)
         print(f"{locale}: {len(catalog) - len(missing)}/{len(catalog)} entries, "
               f"{len(missing)} missing, {len(invalid)} with invalid placeholders, "
-              f"{len(mismatched_numbers)} with different guide numbers")
+              f"{len(mismatched_numbers)} with different numbers, "
+              f"{len(mismatched_units)} with different measurements, "
+              f"{len(mismatched_names)} with missing technical names")
         if args.verbose:
             for key in missing:
                 print(f"  missing {key}: {catalog[key]['pl']}")
             for key in invalid:
                 print(f"  invalid placeholders {key}: {catalog[key][locale]}")
             for key in mismatched_numbers:
-                print(f"  different guide numbers {key}: {catalog[key][locale]}")
+                print(f"  different numbers {key}: {catalog[key][locale]}")
+            for key in mismatched_units:
+                print(f"  different measurements {key}: {catalog[key][locale]}")
+            for key, names in mismatched_names:
+                print(f"  missing technical names {key}: {names}")
     return int(bool(errors))
 
 
