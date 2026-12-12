@@ -95,8 +95,14 @@ def check_screens(browser, locale, garage, width):
     assembly = page.evaluate("lang => window.bsI18nText('guide_072', lang)", lang)
     expect(page.locator("#guideSteps")).to_contain_text(assembly)
     assert "SRAM Butter Grease" in assembly
+    cleaner = page.evaluate("lang => window.bsI18nText('guide_062', lang)", lang)
+    expect(page.locator("#guideDetails")).to_contain_text(cleaner)
+    assert "RockShox Suspension Cleaner" in cleaner
     warning = page.evaluate("lang => window.bsI18nText('guide_077', lang)", lang)
     expect(page.locator("#guideDetails")).to_contain_text(warning)
+    model_check = page.evaluate("window.bsI18n.text('legacyZebModelCheck')")
+    expect(page.locator("#guideDetails")).to_contain_text(model_check)
+    expect(page.locator('#guideManual a[href="https://trailhead.rockshox.com/"]')).to_be_visible()
     page.locator("#closeGuideModal").click()
     page.locator('[data-done="cfg-drive"]').click()
     expect(page.locator("#serviceModal")).to_be_visible()
@@ -235,6 +241,7 @@ def check_model_guides(browser, locale):
         ], "https://si.shimano.com/")
         check_guide(page, "brake", [
             ("Details", "Level, Guide, G2 i Code: sprawdź generację i wymagany płyn DOT. Maven i DB8: olej mineralny wskazany przez SRAM. Nigdy nie mieszaj DOT i oleju mineralnego."),
+            ("Steps", "Po pracach sprawdź szczelność i skuteczność obu hamulców w bezpiecznych warunkach; nowe klocki dotrzyj zgodnie z instrukcją."),
         ], "https://www.sram.com/en/service")
         check_guide(page, "post", [
             ("Steps", "Dla standardowego Neo 2025–2027 sprawdzaj także licznik uruchomień w FOX BIKE APP: smarowanie po 1000, pełny serwis fabryczny po 8000. BikeService odlicza tylko godziny. Wersja E-Optimized wymaga osobnej dokumentacji."),

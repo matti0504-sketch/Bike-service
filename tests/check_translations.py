@@ -13,10 +13,10 @@ PLACEHOLDER = re.compile(r"\{([a-zA-Z]+)\}")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
 MEASUREMENT = re.compile(r"(\d+(?:[.,]\d+)?)\s*-?\s*(mm|ml|N·m|wt|h|%)(?!\w)", re.IGNORECASE)
 TECHNICAL_NAMES = re.compile(
-    r"(?<!\w)(?:RockShox|DebonAir\+?|Charger RC|"
+    r"(?<!\w)(?:RockShox Suspension Cleaner|RockShox|DebonAir\+?|Charger RC|"
     r"Maxima PLUSH Dynamic Suspension Lube Light|Maxima PLUSH 3wt|"
     r"SRAM Butter(?: Grease)?|E-Optimized|FOX BIKE APP|Park Tool CC-4|"
-    r"Shimano TL-CN42|DOT|E-TUBE PROJECT|PowerLock|Flattop|Reverb|"
+    r"Shimano TL-CN42|MAGURA Royal Blood|DOT|E-TUBE PROJECT|PowerLock|Flattop|Reverb|"
     r"TrailHead|Step-Cast|Live Valve|Micro Spline|LINKGLIDE|GRIP2?|FIT4|RAIL)(?!\w)",
     re.IGNORECASE,
 )
