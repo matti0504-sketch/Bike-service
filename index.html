@@ -1231,7 +1231,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status"></div>
+  <div class="toast" id="toast" role="status" data-bs-i18n-rendered></div>
 
 <script>
 (() => {
@@ -2022,7 +2022,9 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
     "garageDistance": {"pl": "DYSTANS", "en": "DISTANCE", "de": "DISTANZ", "fr": "DISTANCE", "it": "DISTANZA", "es": "DISTANCIA", "cs": "VZDÁLENOST"},
     "marzocchiOilChart": {"pl": "Tabela ilości i rodzajów oleju: {url}", "en": "Oil types and volumes: {url}", "de": "Ölsorten und Füllmengen: {url}", "fr": "Types et volumes d’huile : {url}", "it": "Tipi e quantità di olio: {url}", "es": "Tipos y volúmenes de aceite: {url}", "cs": "Typy a množství oleje: {url}"},
     "marzocchiGuideNote": {"pl": "Nie stosuj ilości oleju z innej generacji. Oficjalna baza procedur: {url}. Momenty dokręcania wymagają sprawdzenia.", "en": "Do not use oil volumes from a different generation. Official service procedures: {url}. Verify the tightening torques.", "de": "Verwenden Sie keine Ölfüllmengen einer anderen Generation. Offizielle Wartungsverfahren: {url}. Prüfen Sie die Anzugsdrehmomente.", "fr": "N’utilisez pas les volumes d’huile d’une autre génération. Procédures d’entretien officielles : {url}. Vérifiez les couples de serrage.", "it": "Non usare i volumi di olio di un’altra generazione. Procedure di manutenzione ufficiali: {url}. Verificare le coppie di serraggio.", "es": "No use volúmenes de aceite de otra generación. Procedimientos de mantenimiento oficiales: {url}. Compruebe los pares de apriete.", "cs": "Nepoužívejte množství oleje pro jinou generaci. Oficiální servisní postupy: {url}. Ověřte utahovací momenty."},
-    "marzocchiFullService": {"pl": "Pełny serwis obejmuje także tłumik i sprężynę zgodnie z dokumentacją; zleć specjaliście, jeśli nie masz wyposażenia.", "en": "A full service also includes the damper and spring as described in the documentation. Use a specialist workshop if you lack the equipment.", "de": "Der Komplettservice umfasst laut Dokumentation auch die Dämpfungseinheit und die Feder. Lassen Sie die Arbeiten bei fehlender Ausrüstung in einer Fachwerkstatt durchführen.", "fr": "L’entretien complet comprend également la cartouche hydraulique et le ressort, conformément à la documentation. Confiez l’intervention à un atelier spécialisé si vous ne disposez pas de l’équipement nécessaire.", "it": "La manutenzione completa comprende anche la cartuccia idraulica e la molla, secondo la documentazione. Affidare il lavoro a un’officina specializzata se manca l’attrezzatura necessaria.", "es": "El mantenimiento completo también incluye el cartucho hidráulico y el muelle según la documentación. Si no dispone del equipo necesario, encargue el trabajo a un taller especializado.", "cs": "Kompletní servis podle dokumentace zahrnuje také tlumicí jednotku a pružinu. Nemáte-li potřebné vybavení, svěřte práci odbornému servisu."}
+    "marzocchiFullService": {"pl": "Pełny serwis obejmuje także tłumik i sprężynę zgodnie z dokumentacją; zleć specjaliście, jeśli nie masz wyposażenia.", "en": "A full service also includes the damper and spring as described in the documentation. Use a specialist workshop if you lack the equipment.", "de": "Der Komplettservice umfasst laut Dokumentation auch die Dämpfungseinheit und die Feder. Lassen Sie die Arbeiten bei fehlender Ausrüstung in einer Fachwerkstatt durchführen.", "fr": "L’entretien complet comprend également la cartouche hydraulique et le ressort, conformément à la documentation. Confiez l’intervention à un atelier spécialisé si vous ne disposez pas de l’équipement nécessaire.", "it": "La manutenzione completa comprende anche la cartuccia idraulica e la molla, secondo la documentazione. Affidare il lavoro a un’officina specializzata se manca l’attrezzatura necessaria.", "es": "El mantenimiento completo también incluye el cartucho hidráulico y el muelle según la documentación. Si no dispone del equipo necesario, encargue el trabajo a un taller especializado.", "cs": "Kompletní servis podle dokumentace zahrnuje také tlumicí jednotku a pružinu. Nemáte-li potřebné vybavení, svěřte práci odbornému servisu."},
+    "backupImportRejected": {"pl": "Import odrzucony: {reason}", "en": "Import rejected: {reason}", "de": "Import abgelehnt: {reason}", "fr": "Import refusé : {reason}", "it": "Importazione rifiutata: {reason}", "es": "Importación rechazada: {reason}", "cs": "Import odmítnut: {reason}"},
+    "backupRecoveryFilename": {"pl": "bikeservice-odzyskiwanie-{date}.json", "en": "bikeservice-recovery-{date}.json", "de": "bikeservice-wiederherstellung-{date}.json", "fr": "bikeservice-recuperation-{date}.json", "it": "bikeservice-recupero-{date}.json", "es": "bikeservice-recuperacion-{date}.json", "cs": "bikeservice-obnova-{date}.json"}
   };
   const supported = Object.freeze(['pl', 'en', 'de', 'fr', 'it', 'es', 'cs']);
   const storageKey = 'bikeservice_language_v1';
@@ -2272,16 +2274,18 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         return Object.prototype.hasOwnProperty.call(candidate.bikes, candidate.activeBike);
       }
 
+      class BackupValidationError extends Error {}
+
       function validateBackup(candidate) {
         const obj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
         const num = x => (typeof x === 'number' || (typeof x === 'string' && x.trim() !== '')) && Number.isFinite(Number(x)) && Number(x) >= 0;
         const positive = x => num(x) && Number(x)>0;
         const date = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().slice(0,10) === x;
         const str = x => typeof x === 'string' && x.trim().length>0;
-        const fail = x => { throw new Error(x); };
-        if (!obj(candidate) || !obj(candidate.bikes) || !isValidState(candidate)) fail('Nieprawidłowa struktura garażu.');
+        const fail = message => { throw new BackupValidationError(message); };
+        if (!obj(candidate) || !obj(candidate.bikes) || !isValidState(candidate)) fail(window.bsText('Nieprawidłowa struktura garażu.'));
         for (const [id,b] of Object.entries(candidate.bikes)) {
-          if (['__proto__','constructor','prototype'].includes(id) || !obj(b) || !num(b.hours) || !num(b.km)) fail('Nieprawidłowe dane roweru.');
+          if (['__proto__','constructor','prototype'].includes(id) || !obj(b) || !num(b.hours) || !num(b.km)) fail(window.bsText('Nieprawidłowe dane roweru.'));
           const label = String(b.name || id).slice(0,80);
           const ids = new Set();
           for (const v of b.services) {
@@ -2413,12 +2417,16 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
       function bikePrompt(message,initial){return bikeDialog('prompt',message,initial);}
       function bikeAlert(message){return bikeDialog('alert',message);}
 
-      function toast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = window.bsText(msg);
-        el.classList.add('show');
-        clearTimeout(toast._t);
-        toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      function showToast(message) {
+        const element = document.getElementById('toast');
+        element.textContent = message;
+        element.classList.add('show');
+        clearTimeout(showToast.timeout);
+        showToast.timeout = setTimeout(() => element.classList.remove('show'), 2200);
+      }
+
+      function toast(message) {
+        showToast(window.bsText(message));
       }
 
       function esc(s) {
@@ -4014,7 +4022,10 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `bikeservice-${storageReadError ? "odzyskiwanie-" : ""}${today()}.json`;
+        const date = today();
+        a.download = storageReadError
+          ? window.bsI18n.text('backupRecoveryFilename', {date})
+          : `bikeservice-${date}.json`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         moreModal.classList.remove('open');
@@ -4047,7 +4058,10 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
               toast('Plik nie zawiera prawidłowych danych garażu');
             }
           } catch (error) {
-            toast('Import odrzucony: ' + (error instanceof SyntaxError ? 'Błąd pliku JSON' : String(error.message || 'Nieprawidłowe dane')));
+            const reason = error instanceof BackupValidationError
+              ? error.message
+              : window.bsText(error instanceof SyntaxError ? 'Błąd pliku JSON' : 'Nieprawidłowe dane');
+            showToast(window.bsI18n.text('backupImportRejected', {reason}));
           }
           impFile.value = '';
         };
@@ -4204,10 +4218,10 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
         const warning = document.createElement('div');
         warning.id = 'storageRecoveryWarning';
         warning.setAttribute('role','alert');
-        warning.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:1000;background:#552323;color:white;padding:12px;text-align:center';
+        warning.style.cssText = 'margin-bottom:10px;background:#552323;color:white;padding:12px;text-align:center;overflow-wrap:anywhere';
         warning.textContent = 'Błąd odczytu danych. Zapis zablokowany. W ustawieniach wyeksportuj dane odzyskiwania lub zaimportuj sprawną kopię.';
         const close = document.createElement('button'); close.textContent = 'Rozumiem'; close.style.marginLeft = '8px'; close.onclick = () => warning.remove(); warning.append(close);
-        document.body.append(warning);
+        document.getElementById('bikeTabs').before(warning);
       }
     })();
   </script>
