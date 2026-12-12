@@ -23,6 +23,7 @@ def view(page, name):
     expect(navigation).to_have_attribute("aria-current", "page")
     if name != "garage":
         expect(page.locator(f"#view-{name}")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
 
 
 def add_bike(page, name, electric=False):
@@ -48,7 +49,10 @@ def add_legacy_fork_service(page):
 
 
 def check_screens(browser, locale, garage, width):
-    context = browser.new_context(locale=locale, viewport={"width": width, "height": 850})
+    context = browser.new_context(
+        locale=locale, viewport={"width": width, "height": 850},
+        is_mobile=width < 600, has_touch=width < 600,
+    )
     page = context.new_page()
     errors = []
     native_dialogs = []
@@ -66,6 +70,15 @@ def check_screens(browser, locale, garage, width):
     expect(page.locator(".bike-tab-name")).to_have_text(["Garaż", "Model $& • Garaż"])
     view(page, "service")
     expect(page.locator("#serviceHeading")).to_contain_text("Model $& • Garaż")
+    for selector, key in [
+        (".view-nav", "viewNavigation"),
+        ("#screenBikeSelect", "chooseBike"),
+        ("#serviceFilter", "filterSchedule"),
+    ]:
+        translated = page.evaluate("id => window.bsI18n.text(id)", key)
+        expect(page.locator(selector)).to_have_attribute("aria-label", translated)
+    hydraulic = page.evaluate("window.bsText('Hydrauliczne')")
+    expect(page.locator('[data-guide="cfg-brake"] .svc-component')).to_have_text(hydraulic)
     expect(page.locator("#screenBikeSelect option").first).to_have_text("Garaż")
     page.locator('[data-instruction="c-zeb-50"]').click()
     expect(page.locator("#guideModal")).to_be_visible()
@@ -76,8 +89,12 @@ def check_screens(browser, locale, garage, width):
     warning = page.evaluate("lang => window.bsI18nText('guide_077', lang)", lang)
     expect(page.locator("#guideDetails")).to_contain_text(warning)
     page.locator("#closeGuideModal").click()
-    page.locator("[data-done]").first.click()
+    page.locator('[data-done="cfg-drive"]').click()
     expect(page.locator("#serviceModal")).to_be_visible()
+    example = page.evaluate("""() => window.bsI18n.text('serviceNoteExample', {
+        example: window.bsText('Wymiana łańcucha, regulacja przerzutki')
+    })""")
+    expect(page.locator("#svcModalNote")).to_have_attribute("placeholder", example)
     page.locator('#serviceModalForm [data-method="Samodzielnie"]').click()
     page.locator('#serviceModalForm button[type="submit"]').click()
     expect(page.locator("#serviceModal")).to_be_hidden()
@@ -115,6 +132,9 @@ def check_screens(browser, locale, garage, width):
 
     page.locator("#moreBtn").click()
     expect(page.locator("#moreModal")).to_be_visible()
+    expect(page.locator("#bsLanguage")).to_have_attribute(
+        "aria-label", page.evaluate("window.bsText('Język')")
+    )
     expect(page.locator("#bsLanguage")).to_have_value("auto")
     state = page.evaluate("localStorage.getItem('bikeservice_public_v1')")
     next_lang = "cs" if lang != "cs" else "pl"
@@ -135,5 +155,5 @@ def check_screens(browser, locale, garage, width):
 with sync_playwright() as playwright:
     with playwright.chromium.launch(executable_path=CHROMIUM) as browser:
         for locale, garage in LOCALES.items():
-            for width in (390, 1280):
+            for width in (320, 390, 1280):
                 check_screens(browser, locale, garage, width)
