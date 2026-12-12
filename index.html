@@ -1207,7 +1207,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
 <label class="settings-toggle"><span data-bs-i18n="Zbliżające się terminy serwisu">Zbliżające się terminy serwisu</span><input type="checkbox" role="switch" id="noticeWarn" checked></label>
 <label class="settings-toggle"><span data-bs-i18n="Pilne / przekroczone terminy">Pilne / przekroczone terminy</span><input type="checkbox" role="switch" id="noticeDanger" checked></label>
 <label class="settings-toggle"><span data-bs-i18n="Powiadomienia systemowe">Powiadomienia systemowe</span><input type="checkbox" role="switch" id="noticeSystem" checked></label>
-<button type="button" id="enableNotificationsBtn" data-bs-i18n="Udziel zgody systemowej">Udziel zgody systemowej</button><div class="hint" id="notificationStatus">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
+<button type="button" id="enableNotificationsBtn" data-bs-i18n="Udziel zgody systemowej">Udziel zgody systemowej</button><div class="hint" id="notificationStatus" role="status">Przypomnienia dotyczą wszystkich rowerów i działają w otwartej aplikacji. Powiadomienia systemowe zależą od przeglądarki. Brak powiadomień w tle po zamknięciu aplikacji.</div></section>
 <section class="settings-card"><h4 data-bs-i18n="Aplikacja">Aplikacja</h4><div class="settings-line"><span data-bs-i18n="Język">Język</span> <select id="bsLanguage" aria-label="Język"><option value="auto">Auto</option><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="cs">Čeština</option></select></div><div class="settings-line">Jednostki <span>km / h</span></div><div class="settings-line">Motyw <span data-bs-i18n="Ciemny">Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm" data-bs-i18n="Zainstaluj">Zainstaluj</button></section>
 <details class="settings-card"><summary data-bs-i18n="Ustawienia zaawansowane">Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn" data-bs-i18n="Utwórz kopię zapasową">Utwórz kopię zapasową</button><button type="button" id="importBtn" data-bs-i18n="Przywróć kopię zapasową">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;" data-bs-i18n="Przywróć dane startowe">Przywróć dane startowe</button></details>
 <section class="settings-card"><h4 data-bs-i18n="Informacje o aplikacji">Informacje o aplikacji</h4><div class="settings-line">BikeService <span>130.0</span></div><p class="hint" data-bs-i18n="Twoje narzędzie do serwisu roweru.">Twoje narzędzie do serwisu roweru.</p></section></div>
@@ -2024,7 +2024,10 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
     "marzocchiGuideNote": {"pl": "Nie stosuj ilości oleju z innej generacji. Oficjalna baza procedur: {url}. Momenty dokręcania wymagają sprawdzenia.", "en": "Do not use oil volumes from a different generation. Official service procedures: {url}. Verify the tightening torques.", "de": "Verwenden Sie keine Ölfüllmengen einer anderen Generation. Offizielle Wartungsverfahren: {url}. Prüfen Sie die Anzugsdrehmomente.", "fr": "N’utilisez pas les volumes d’huile d’une autre génération. Procédures d’entretien officielles : {url}. Vérifiez les couples de serrage.", "it": "Non usare i volumi di olio di un’altra generazione. Procedure di manutenzione ufficiali: {url}. Verificare le coppie di serraggio.", "es": "No use volúmenes de aceite de otra generación. Procedimientos de mantenimiento oficiales: {url}. Compruebe los pares de apriete.", "cs": "Nepoužívejte množství oleje pro jinou generaci. Oficiální servisní postupy: {url}. Ověřte utahovací momenty."},
     "marzocchiFullService": {"pl": "Pełny serwis obejmuje także tłumik i sprężynę zgodnie z dokumentacją; zleć specjaliście, jeśli nie masz wyposażenia.", "en": "A full service also includes the damper and spring as described in the documentation. Use a specialist workshop if you lack the equipment.", "de": "Der Komplettservice umfasst laut Dokumentation auch die Dämpfungseinheit und die Feder. Lassen Sie die Arbeiten bei fehlender Ausrüstung in einer Fachwerkstatt durchführen.", "fr": "L’entretien complet comprend également la cartouche hydraulique et le ressort, conformément à la documentation. Confiez l’intervention à un atelier spécialisé si vous ne disposez pas de l’équipement nécessaire.", "it": "La manutenzione completa comprende anche la cartuccia idraulica e la molla, secondo la documentazione. Affidare il lavoro a un’officina specializzata se manca l’attrezzatura necessaria.", "es": "El mantenimiento completo también incluye el cartucho hidráulico y el muelle según la documentación. Si no dispone del equipo necesario, encargue el trabajo a un taller especializado.", "cs": "Kompletní servis podle dokumentace zahrnuje také tlumicí jednotku a pružinu. Nemáte-li potřebné vybavení, svěřte práci odbornému servisu."},
     "backupImportRejected": {"pl": "Import odrzucony: {reason}", "en": "Import rejected: {reason}", "de": "Import abgelehnt: {reason}", "fr": "Import refusé : {reason}", "it": "Importazione rifiutata: {reason}", "es": "Importación rechazada: {reason}", "cs": "Import odmítnut: {reason}"},
-    "backupRecoveryFilename": {"pl": "bikeservice-odzyskiwanie-{date}.json", "en": "bikeservice-recovery-{date}.json", "de": "bikeservice-wiederherstellung-{date}.json", "fr": "bikeservice-recuperation-{date}.json", "it": "bikeservice-recupero-{date}.json", "es": "bikeservice-recuperacion-{date}.json", "cs": "bikeservice-obnova-{date}.json"}
+    "backupRecoveryFilename": {"pl": "bikeservice-odzyskiwanie-{date}.json", "en": "bikeservice-recovery-{date}.json", "de": "bikeservice-wiederherstellung-{date}.json", "fr": "bikeservice-recuperation-{date}.json", "it": "bikeservice-recupero-{date}.json", "es": "bikeservice-recuperacion-{date}.json", "cs": "bikeservice-obnova-{date}.json"},
+    "reminderBike": {"pl": "{bike}: {services}", "en": "{bike}: {services}", "de": "{bike}: {services}", "fr": "{bike} : {services}", "it": "{bike}: {services}", "es": "{bike}: {services}", "cs": "{bike}: {services}"},
+    "notificationsDenied": {"pl": "Brak zgody na powiadomienia.", "en": "Notification permission denied.", "de": "Benachrichtigungsberechtigung verweigert.", "fr": "Autorisation de notification refusée.", "it": "Autorizzazione alle notifiche negata.", "es": "Permiso de notificaciones denegado.", "cs": "Oprávnění k oznámením bylo zamítnuto."},
+    "notificationsDismissed": {"pl": "Nie podjęto decyzji w sprawie powiadomień.", "en": "Notification permission has not been set.", "de": "Die Berechtigung für Benachrichtigungen wurde noch nicht festgelegt.", "fr": "L’autorisation de notification n’a pas encore été définie.", "it": "L’autorizzazione alle notifiche non è ancora stata impostata.", "es": "Aún no se ha definido el permiso de notificaciones.", "cs": "O oprávnění k oznámením zatím nebylo rozhodnuto."}
   };
   const supported = Object.freeze(['pl', 'en', 'de', 'fr', 'it', 'es', 'cs']);
   const storageKey = 'bikeservice_language_v1';
@@ -3208,7 +3211,9 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
           const describe = items => items.map(({svc, status}) =>
             window.bsI18n.text(status === 'danger' ? 'reminderUrgent' : 'reminderSoon', {service: window.bsText(svc.name)})
           ).join('; ');
-          if (fresh.length) messages.push(`${bike.name}: ${describe(fresh)}`);
+          if (fresh.length) {
+            messages.push(window.bsI18n.text('reminderBike', {bike: bike.name, services: describe(fresh)}));
+          }
           if (noticePrefs.system && 'Notification' in window && Notification.permission === 'granted' && urgent.length) {
             const key = `bikeservice_system_${today()}_${bike.id}`;
             const signature = JSON.stringify(urgent.map(x => [x.svc.id,x.status]));
@@ -3220,7 +3225,7 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
             } catch { /* Android may require a service worker. In-app alerts remain available. */ }
           }
         }
-        if (messages.length) toast(messages.join(' | '));
+        if (messages.length) showToast(messages.join(' | '));
       }
 
       function historyEntryTitle(item) {
@@ -3997,14 +4002,24 @@ body[data-screen]:not([data-screen="garage"]) #bikeTabs, body[data-screen]:not([
       document.getElementById('moreBtn').addEventListener('click', () => moreModal.classList.add('open'));
       document.getElementById('closeMoreModal').addEventListener('click', () => moreModal.classList.remove('open'));
       document.getElementById('enableNotificationsBtn').addEventListener('click', async () => {
+        const status = document.getElementById('notificationStatus');
         if (!('Notification' in window)) {
-          document.getElementById('notificationStatus').textContent = 'Ta przeglądarka nie obsługuje powiadomień.';
+          status.textContent = window.bsText('Ta przeglądarka nie obsługuje powiadomień.');
           return;
         }
         let permission;
-        try { permission = await Notification.requestPermission(); } catch { document.getElementById('notificationStatus').textContent = 'Nie można uzyskać zgody w tej przeglądarce.'; return; }
-        document.getElementById('notificationStatus').textContent =
-          permission === 'granted' ? 'Zgoda udzielona. Powiadomienia systemowe zależą od przeglądarki; przypomnienia w aplikacji działają niezależnie.' : 'Brak zgody na powiadomienia.';
+        try {
+          permission = await Notification.requestPermission();
+        } catch {
+          status.textContent = window.bsText('Nie można uzyskać zgody w tej przeglądarce.');
+          return;
+        }
+        const outcomes = {
+          granted: 'notificationsGranted',
+          denied: 'notificationsDenied',
+          default: 'notificationsDismissed'
+        };
+        status.textContent = window.bsI18n.text(outcomes[permission] || outcomes.default);
         if (permission === 'granted') checkServiceReminders(true);
       });
 
