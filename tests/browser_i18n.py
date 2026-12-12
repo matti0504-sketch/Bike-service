@@ -1,5 +1,6 @@
 """Run against the Python HTTP server using Playwright and installed Chromium."""
 import os
+import re
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -68,6 +69,11 @@ def check_screens(browser, locale, garage, width):
     add_bike(page, "Model $& • Garaż", electric=True)
     add_legacy_fork_service(page)
     expect(page.locator(".bike-tab-name")).to_have_text(["Garaż", "Model $& • Garaż"])
+    for position, key in [("first", "garageRideTime"), ("last", "garageDistance")]:
+        tile_value = page.locator(f".bike-tab-meta span:{position}-child").first
+        expected = page.evaluate("key => window.bsI18n.text(key)", key)
+        actual = tile_value.evaluate("node => getComputedStyle(node, '::before').content.slice(1, -1)")
+        assert actual == expected, (locale, key, actual)
     view(page, "service")
     expect(page.locator("#serviceHeading")).to_contain_text("Model $& • Garaż")
     for selector, key in [
@@ -155,8 +161,123 @@ def check_screens(browser, locale, garage, width):
     print(f"PASS {locale} · {width}px", flush=True)
 
 
+def add_equipped_bike(page, name, models, electric=False):
+    page.locator("#addBikeBtn").click()
+    page.locator("#editBikeName").fill(name)
+    page.locator("#editElectric").set_checked(electric)
+    page.locator("#eq_shock").select_option("Powietrzny")
+    page.locator("#eq_post").select_option("Regulowana")
+    for component, model in models.items():
+        brand = page.locator(f"#brand_{component}")
+        if brand.count():
+            brand.select_option("__other")
+        page.locator(f"#model_{component}").fill(model)
+    page.locator('#bikeModalForm button[type="submit"]').click()
+    expect(page.locator("#bikeModal")).to_be_hidden()
+
+
+def check_guide(page, service, phrases, link=None):
+    trigger = page.locator(f'[data-instruction="cfg-{service}"]')
+    trigger.click()
+    expect(page.locator("#guideModal")).to_be_visible()
+    for section, source in phrases:
+        translated = page.evaluate("source => window.bsText(source)", source)
+        if page.locator("html").get_attribute("lang") != "pl":
+            assert translated != source, f"Missing translation for {service}: {source}"
+        expect(page.locator(f"#guide{section}")).to_contain_text(translated)
+    if link:
+        expect(page.locator(f'#guideManual a[href="{link}"]').first).to_be_visible()
+    if page.locator("html").get_attribute("lang") == "en":
+        content = page.locator("#guideModal").inner_text()
+        untranslated = [line for line in content.splitlines() if re.search(r"[ąćęłńóśźż]", line, re.I)]
+        assert not untranslated, f"Polish text in English {service}: {untranslated}"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), service
+    page.locator("#closeGuideModal").click()
+
+
+def expect_service_intervals(page, expected):
+    stored = page.evaluate("""() => {
+        const data = JSON.parse(localStorage.getItem('bikeservice_public_v1'));
+        const bike = data.bikes[data.activeBike];
+        return Object.fromEntries(bike.services.map(service => [service.id, service.hours]));
+    }""")
+    assert {service: stored.get(service) for service in expected} == expected
+
+
+def check_model_guides(browser, locale):
+    with browser.new_context(
+        locale=locale, viewport={"width": 390, "height": 850},
+        is_mobile=True, has_touch=True,
+    ) as context:
+        page = context.new_page()
+        page.goto(URL, wait_until="domcontentloaded")
+        add_equipped_bike(page, "FOX e-MTB", {
+            "fork": "FOX 36 2024",
+            "shock": "RockShox Super Deluxe 2023",
+            "drive": "Shimano XT Di2",
+            "brake": "SRAM Maven",
+            "post": "FOX Transfer Neo 2025",
+            "motor": "Bosch Performance Line CX",
+            "battery": "Bosch PowerTube 625",
+        }, electric=True)
+        expect_service_intervals(page, {"cfg-fork-full": 125, "cfg-shock-small": 50})
+        view(page, "service")
+        check_guide(page, "fork-full", [
+            ("Steps", "Potwierdź skok, typ sprężyny i tłumika w tabeli FOX 2024."),
+            ("Manual", "Wymiana uszczelek kurzowych"),
+        ], "https://tech.ridefox.com/bike/service-procedures/2961/2024-bath-oil-volume-chart")
+        check_guide(page, "shock-small", [
+            ("Details", "RockShox Dynamic Seal Grease do uszczelnień tłoka powietrznego."),
+        ], "https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/rear-suspension/2023-super-deluxe-service-manual.pdf")
+        check_guide(page, "drive", [
+            ("Steps", "Użyj przymiaru Shimano TL-CN42 (Y12160000). Wymień łańcuch, gdy przymiar wskazuje zużycie; nie przyjmuj uniwersalnego progu procentowego."),
+            ("Manual", "Shimano — oficjalna baza instrukcji"),
+        ], "https://si.shimano.com/")
+        check_guide(page, "brake", [
+            ("Details", "Level, Guide, G2 i Code: sprawdź generację i wymagany płyn DOT. Maven i DB8: olej mineralny wskazany przez SRAM. Nigdy nie mieszaj DOT i oleju mineralnego."),
+        ], "https://www.sram.com/en/service")
+        check_guide(page, "post", [
+            ("Steps", "Dla standardowego Neo 2025–2027 sprawdzaj także licznik uruchomień w FOX BIKE APP: smarowanie po 1000, pełny serwis fabryczny po 8000. BikeService odlicza tylko godziny. Wersja E-Optimized wymaga osobnej dokumentacji."),
+        ], "https://tech.ridefox.com/bike/owners-manuals/3029/2025-2026-transfer-neo-seatpost-owner%27s-guide")
+        check_guide(page, "motor", [
+            ("Steps", "Oczyść obudowę miękką wilgotną ściereczką. Nie używaj myjki ciśnieniowej."),
+        ], "https://www.bosch-ebike.com/")
+        check_guide(page, "battery", [
+            ("Steps", "Wyłącz rower i odłącz ładowarkę. Wyjmij baterię tylko wtedy, gdy przewiduje to instrukcja producenta."),
+        ], "https://www.bosch-ebike.com/")
+
+        view(page, "garage")
+        add_equipped_bike(page, "RockShox MTB", {
+            "fork": "RockShox ZEB 2025",
+            "shock": "FOX FLOAT X 2025",
+            "drive": "SRAM Eagle Transmission",
+            "brake": "Shimano Deore",
+            "post": "OneUp V3",
+        })
+        expect_service_intervals(page, {"cfg-fork-small": 50, "cfg-shock-full": 125, "cfg-post-full": 250})
+        view(page, "service")
+        check_guide(page, "fork-small", [
+            ("Meta", "RockShox ZEB / Lyrik / Pike — serwis dolnych goleni 50 h"),
+            ("Details", "Numer zestawu niezweryfikowany — dobierz po kodzie modelu i numerze seryjnym w katalogu SRAM."),
+        ], "https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/front-suspension/2023-zeb-lyrik-pike-service-manual.pdf")
+        check_guide(page, "shock-full", [
+            ("Steps", "Rozróżnij starszą i nowszą generację FLOAT X."),
+        ], "https://tech.ridefox.com/bike/list/service-procedures")
+        check_guide(page, "drive", [
+            ("Steps", "Zalecenie SRAM: wymień łańcuch przy wydłużeniu 0,8%, zmierzonym zatwierdzonym przymiarem, np. Park Tool CC-4."),
+            ("Manual", "SRAM — instrukcja Transmission (PL)"),
+        ], "https://docs.sram.com/pl-PL/publications/5jblJ4SRpeHwjcuWG1vPy4")
+        check_guide(page, "post-full", [
+            ("Steps", "Rozróżnij V2 i V3; zestawy i procedury nie są uniwersalne."),
+        ], "https://www.oneupcomponents.com/blogs/v3-dropper-post-service-install/v3-dropper-full-rebuild-instructions")
+        expect(page.locator('[data-instruction="cfg-motor"]')).to_have_count(0)
+        expect(page.locator('[data-instruction="cfg-battery"]')).to_have_count(0)
+        print(f"PASS model guides · {locale} · 390px", flush=True)
+
+
 with sync_playwright() as playwright:
     with playwright.chromium.launch(executable_path=CHROMIUM) as browser:
         for locale, garage in LOCALES.items():
             for width in (320, 390, 1280):
                 check_screens(browser, locale, garage, width)
+            check_model_guides(browser, locale)
