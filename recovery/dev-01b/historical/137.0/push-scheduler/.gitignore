@@ -1,0 +1,5 @@
+vapid.private.json
+vapid.public.txt
+enrollment.private.txt
+wrangler.toml
+.wrangler/

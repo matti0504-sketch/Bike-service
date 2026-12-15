@@ -1,0 +1,16 @@
+name = "bikeservice-test-reminders"
+main = "worker.mjs"
+compatibility_date = "2026-03-01"
+workers_dev = true
+
+[vars]
+APP_ORIGIN = "https://bikeservice-test.firebaseapp.com"
+VAPID_SUBJECT = "mailto:YOUR-EMAIL@example.com"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "NOTICE_DB"
+database_name = "bikeservice-test-reminders"
+database_id = "REPLACE_WITH_TEST_DATABASE_ID"

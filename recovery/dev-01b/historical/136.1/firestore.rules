@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) { return request.auth != null && request.auth.uid == uid; }
+    function id(v) { return v is string && v.matches('^[A-Za-z0-9._-]{1,160}$') && !(v in ['__proto__', 'constructor', 'prototype']); }
+    function stringField(m, key, max) {
+      let value = m.get(key, '');
+      return value is string && value.size() <= max;
+    }
+    function numberField(m, key, minimum) {
+      let value = m.get(key, 0);
+      return value is number && value >= minimum && value <= 1000000000000;
+    }
+    function flag(m, key) { return m.get(key, false) is bool; }
+    function nonblank(v) { return v is string && v.matches('(?s).*\\S.*'); }
+    function calendarDay(parts) {
+      let year = int(parts[0]);
+      let month = int(parts[1]);
+      let date = int(parts[2]);
+      let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+      return date <= (month == 2 ? (leap ? 29 : 28) : (month in [4, 6, 9, 11] ? 30 : 31));
+    }
+    function day(v) {
+      return v is string && v.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+        && calendarDay(v.split('-'));
+    }
+    function positiveOptional(m, key) { return numberField(m, key, 0) && (!(key in m) || m[key] > 0); }
+
+    function bike(m) {
+      return m.keys().hasAll(['name', 'hours', 'km'])
+        && m.keys().hasOnly(['name','theme','type','spec','art','marzocchi','hours','km','speed','electric'])
+        && stringField(m, 'name', 200) && nonblank(m.name) && stringField(m, 'theme', 80)
+        && stringField(m, 'type', 100) && stringField(m, 'spec', 500) && stringField(m, 'art', 100)
+        && stringField(m, 'marzocchi', 100) && numberField(m, 'hours', -1000000000000)
+        && numberField(m, 'km', -1000000000000) && numberField(m, 'speed', 0) && flag(m, 'electric');
+    }
+    function component(m) {
+      return m.keys().hasOnly(['type','model','serial','cassette','speeds','chain','ring','teeth'])
+        && stringField(m, 'type', 200) && stringField(m, 'model', 500) && stringField(m, 'serial', 200)
+        && stringField(m, 'cassette', 500) && stringField(m, 'speeds', 100) && stringField(m, 'chain', 500)
+        && stringField(m, 'ring', 500) && stringField(m, 'teeth', 100);
+    }
+    function serviceCounter(m) {
+      return m.keys().hasAll(['name','lastDate','lastHours'])
+        && m.keys().hasOnly(['name','cat','lastDate','lastEventId','source','manual','customUnit','hours','days','lastHours','customInterval','calendarMonths','annual'])
+        && stringField(m, 'name', 300) && nonblank(m.name) && day(m.lastDate)
+        && stringField(m, 'cat', 100) && stringField(m, 'lastEventId', 160) && stringField(m, 'source', 100)
+        && stringField(m, 'manual', 1600) && m.get('customUnit', '') in ['', 'h', 'days']
+        && positiveOptional(m, 'hours') && positiveOptional(m, 'days')
+        && (m.get('hours', 0) > 0 || m.get('days', 0) > 0)
+        && numberField(m, 'lastHours', -1000000000000) && positiveOptional(m, 'customInterval')
+        && positiveOptional(m, 'calendarMonths') && flag(m, 'annual');
+    }
+    function entry(m) {
+      return m.keys().hasAll(['kind','date','title']) && m.kind in ['ride','service','replacement','cost']
+        && m.keys().hasOnly(['kind','date','title','note','serviceId','component','method','currency','h','km','amount','partsCost','laborCost','atHours','costRemoved'])
+        && day(m.date) && stringField(m, 'title', 400) && nonblank(m.title) && stringField(m, 'note', 12000)
+        && stringField(m, 'serviceId', 160) && stringField(m, 'component', 500) && stringField(m, 'method', 100)
+        && stringField(m, 'currency', 3) && m.get('currency', '').matches('^([A-Z]{3})?$')
+        && (m.kind != 'ride' || m.keys().hasAll(['h','km'])) && (m.kind != 'cost' || m.keys().hasAll(['amount']))
+        && (!(m.kind in ['service','replacement']) || m.keys().hasAll(['atHours']))
+        && numberField(m, 'h', 0) && numberField(m, 'km', 0) && numberField(m, 'amount', 0)
+        && numberField(m, 'partsCost', 0) && numberField(m, 'laborCost', 0)
+        && numberField(m, 'atHours', -1000000000000) && flag(m, 'costRemoved');
+    }
+    function setting(item, m) {
+      let v = m.get('value', null);
+      return m.keys().hasOnly(['value']) && ((item == 'language' && v in ['auto','pl','en','de','fr','it','es','cs'])
+        || (item == 'currency' && v in ['PLN','EUR','USD','GBP','CZK','CHF'])
+        || (item == 'distance' && v in ['km','mi']) || (item == 'speed' && v in ['km/h','mph'])
+        || (item == 'pressure' && v in ['bar','PSI']) || (item in ['warn','danger','system'] && v is bool));
+    }
+    function identity(r) {
+      return (r.kind == 'setting' && r.bike == '' && r.item in ['language','currency','distance','speed','pressure','warn','danger','system'])
+        || (id(r.bike) && ((r.kind == 'bike' && r.item == '')
+          || (r.kind == 'component' && r.item in ['fork','shock','drive','brake','tire','post','motor','battery'])
+          || (r.kind in ['entry','service','hidden'] && id(r.item))));
+    }
+    function record(key, r) {
+      return r.keys().hasAll(['kind','bike','item','deleted','data','rev','updatedAt'])
+        && r.keys().hasOnly(['kind','bike','item','deleted','data','rev','updatedAt'])
+        && identity(r) && key == r.kind + '!' + r.bike + '!' + r.item
+        && r.rev is int && r.rev > 0 && r.rev <= 1000000000 && r.updatedAt == request.time
+        && r.data is map && r.deleted is bool
+        && (r.deleted ? r.data.size() == 0 :
+          (r.kind == 'bike' && bike(r.data)) || (r.kind == 'component' && component(r.data))
+          || (r.kind == 'service' && serviceCounter(r.data)) || (r.kind == 'entry' && entry(r.data))
+          || (r.kind == 'hidden' && r.data.size() == 0) || (r.kind == 'setting' && setting(r.item, r.data)));
+    }
+
+    match /users/{uid}/syncRecords/{key} {
+      allow get, list: if owns(uid);
+      allow create: if owns(uid) && record(key, request.resource.data) && request.resource.data.rev == 1;
+      allow update: if owns(uid) && record(key, request.resource.data) && request.resource.data.rev == resource.data.rev + 1;
+      // Keep tombstones so a device that was offline observes the deletion.
+      allow delete: if false;
+    }
+    match /users/{uid}/entitlements/current { allow get: if owns(uid); }
+    match /users/{uid}/integrations/{provider} { allow get: if owns(uid) && provider in ['strava', 'garmin']; }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

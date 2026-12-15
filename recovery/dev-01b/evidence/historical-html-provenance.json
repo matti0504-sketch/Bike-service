@@ -1,0 +1,26 @@
+[
+  {
+    "version": "136.1",
+    "original_git_blob_sha": "6a07a436b363bb589dee1a131eee8000b4c22e83",
+    "repo_guest_git_blob_sha": "63c53cbc88b4a239dd7aa32dcb15327dc76c8e39",
+    "original_bytes": 2731476,
+    "repo_guest_bytes": 2731180,
+    "modified_part": "only script#bikeServiceFirebaseConfig JSON replaced with {}"
+  },
+  {
+    "version": "137.0",
+    "original_git_blob_sha": "53817898a20774f6bc570a2757c595442f7a6309",
+    "repo_guest_git_blob_sha": "738c32239f839c9fa4bd3423b937bc800b5b5388",
+    "original_bytes": 2759516,
+    "repo_guest_bytes": 2759220,
+    "modified_part": "only script#bikeServiceFirebaseConfig JSON replaced with {}"
+  },
+  {
+    "version": "138.0",
+    "original_git_blob_sha": "bb754980d8ae43efa00140c4649366e1bf20f2d7",
+    "repo_guest_git_blob_sha": "38cc7a06431bb4072823343eb695138df6682c74",
+    "original_bytes": 2514455,
+    "repo_guest_bytes": 2514159,
+    "modified_part": "only script#bikeServiceFirebaseConfig JSON replaced with {}"
+  }
+]
