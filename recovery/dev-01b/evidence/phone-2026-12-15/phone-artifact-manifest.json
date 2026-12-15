@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-15",
+  "source": "10 plików załączonych przez użytkownika z kopii pobranych na telefon",
+  "prior_recovery_commit": "4cc6aae7eeb5d2a6ca40013ea180db8f1c1c182e",
+  "base_main": "7acc4d8337bf16b26ddbe38406de2b5dff6bdad4",
+  "previous_audit_archive": "BikeService-DEV-01-pakiet-audytu.zip / BikeService-Master-3.1-Codex-Review-R22.zip",
+  "attachments": [
+    {
+      "name": "BikeService-139.0-audyt-Service-Intelligence.html",
+      "size": 59136,
+      "sha256": "5129560429f8ca63cba983dafc1944cdf37e88ca798de60e60cebeda20bab9ee",
+      "disposition": "new_document_original_in_private_recovery_bundle"
+    },
+    {
+      "name": "BikeService-139.0-statystyki-katalogu.xlsx",
+      "size": 75752,
+      "sha256": "de8035b731ec19fb57b2e57bcfad23e5722d1ce41f98b1237e245f9648762da1",
+      "disposition": "new_document_original_in_private_recovery_bundle"
+    },
+    {
+      "name": "BikeService-139.1-Service-Core-etap-A-raport.html",
+      "size": 21364,
+      "sha256": "2ab1e113256b4d5406499749c656366435508963ea5b1146e72086ad79abb30c",
+      "disposition": "duplicate_exact_file_already_preserved"
+    },
+    {
+      "name": "BikeService-139.1-Service-Core-etap-B-lokalny-test.zip",
+      "size": 3034747,
+      "sha256": "2511fe3126a2596234fb17acb4e3285068c4e385605cd31c0983b45bbd88cf22",
+      "disposition": "duplicate_exact_file_already_preserved"
+    },
+    {
+      "name": "BikeService-139.1-Service-Core-etap-B-raport.html",
+      "size": 15867,
+      "sha256": "38101d6f333f1aeb1b5d8c43c68ee6ab6b335bee461d478ec4c157f8981b835e",
+      "disposition": "duplicate_exact_file_already_preserved"
+    },
+    {
+      "name": "BikeService-139.1-Service-Core-etap-B-zrzuty.jpg",
+      "size": 101054,
+      "sha256": "27be6a323011b37a0f88ca91616719ff9302726fb23a30b0de6ad5fcd80c3e1f",
+      "disposition": "new_visual_evidence_private_original_WebP"
+    },
+    {
+      "name": "BikeService-139.1-Service-Core-macierz-testow.xlsx",
+      "size": 23471,
+      "sha256": "0f95e5602044ac514aec2082a1893b486bd8e406d54f4ee70b7c0140117b7d23",
+      "disposition": "new_document_original_in_private_recovery_bundle"
+    },
+    {
+      "name": "BikeService-139.1-Service-Core-projekt-techniczny.html",
+      "size": 52825,
+      "sha256": "81c9f0fdeff4d5ac18f4726055d39ff75e6872434c1d5b0d5057da80975134c0",
+      "disposition": "duplicate_exact_file_already_preserved"
+    },
+    {
+      "name": "BikeService-139.2-Master-3.0-RC1-Codex.zip",
+      "size": 165966,
+      "sha256": "38d1e923b7ef690597c07dbfc5cf41b7b9453b34ff3220bd8961e7fe7049048b",
+      "disposition": "new_original_zip_container_26_of_26_identical_members_in_R22"
+    },
+    {
+      "name": "BikeService-Master-3.1-Quality-A.zip",
+      "size": 9321,
+      "sha256": "082d0afce5fc031e45eaafc2efe22cf0bef361df9abed9cd79d04f5ca3faf51a",
+      "disposition": "duplicate_exact_file_already_preserved"
+    }
+  ],
+  "rc1_members": [
+    {
+      "path": "README-FINAL.md",
+      "sha256": "5f576a84921638ba831d56a25e1dab48b7bd3d14101db4c27ec09d79759c6a3c",
+      "size": 1834,
+      "previous_archive_member": "master_rc1/README-FINAL.md"
+    },
+    {
+      "path": "README-v1.6.md",
+      "sha256": "9f53aa2b0508865aecbbec26b04d2987708bc5b132877ec590d7b06da715638a",
+      "size": 583,
+      "previous_archive_member": "master_rc1/README-v1.6.md"
+    },
+    {
+      "path": "README-v2.0.md",
+      "sha256": "e940fcae94b221418fe03bd750683877919232cdc3dd17cdbedc271f270f2b32",
+      "size": 1234,
+      "previous_archive_member": "master_rc1/README-v2.0.md"
+    },
+    {
+      "path": "README-v2.2.md",
+      "sha256": "d80d4bf96b9c5f6130a0b5ea6bee3f8749a074f13a9225b0d9aaba06f55b2c4f",
+      "size": 801,
+      "previous_archive_member": "master_rc1/README-v2.2.md"
+    },
+    {
+      "path": "README.md",
+      "sha256": "89083cc661894915318eb2c9357a3c658f64cc3f378e29a3b57384362907c6bd",
+      "size": 1177,
+      "previous_archive_member": "master_rc1/README.md"
+    },
+    {
+      "path": "advanced.mjs",
+      "sha256": "aa96be1bfcda428e3da01fe533009218bb11cab0f83520e8bcd2a439986051d9",
+      "size": 3010,
+      "previous_archive_member": "master_rc1/advanced.mjs"
+    },
+    {
+      "path": "advanced.test.mjs",
+      "sha256": "fc22add9c889e365c81c55e8b460f3440cbdde572e573e5ccca15b08f39155ce",
+      "size": 3375,
+      "previous_archive_member": "master_rc1/advanced.test.mjs"
+    },
+    {
+      "path": "audit.json",
+      "sha256": "77f6886a4cfd3d9075f484c7525cd23958d32eca4c5117eb619dda1ea459ab3b",
+      "size": 118,
+      "previous_archive_member": "master_rc1/audit.json"
+    },
+    {
+      "path": "browser-results.txt",
+      "sha256": "383ca4ec6f6d6c5722933998cdd1f148735f2388cc9ba146106314e20592b4bf",
+      "size": 2930,
+      "previous_archive_member": "master_rc1/browser-results.txt"
+    },
+    {
+      "path": "browser-test.py",
+      "sha256": "6b59f447431b320152c56954d736f183d58fc66d818cab0d3fd93e801030f74b",
+      "size": 2352,
+      "previous_archive_member": "master_rc1/browser-test.py"
+    },
+    {
+      "path": "catalog.json",
+      "sha256": "583fb994f6ec2b5866e954f0a6bdcc2fa995d5255e30459ada4183706e0bcfa1",
+      "size": 2673011,
+      "previous_archive_member": "master_rc1/catalog.json"
+    },
+    {
+      "path": "engine.mjs",
+      "sha256": "abe892f6814312c9e367eabc26a87efcfba39f0b097bf3e807dd858a4e64306a",
+      "size": 2355,
+      "previous_archive_member": "master_rc1/engine.mjs"
+    },
+    {
+      "path": "engine.test.mjs",
+      "sha256": "afe2eafd50ecc6485455a3883a3ed48b71f411e1226d30593edeb25accfe5f1d",
+      "size": 1941,
+      "previous_archive_member": "master_rc1/engine.test.mjs"
+    },
+    {
+      "path": "evidence.test.mjs",
+      "sha256": "2fc198ee5c3f74093061f25005d20de564a5b9c92192d7179a50fffcd31f1cf3",
+      "size": 928,
+      "previous_archive_member": "master_rc1/evidence.test.mjs"
+    },
+    {
+      "path": "index.html",
+      "sha256": "cf843fa58d45c9b59b6918ab038c5db854ae332ae734e39587012b9b1e51442f",
+      "size": 2588,
+      "previous_archive_member": "master_rc1/index.html"
+    },
+    {
+      "path": "labels.mjs",
+      "sha256": "716026e5510a664bab61c4541cd9f8f0c5a10251f40a58c170cf8e8045b2c5ec",
+      "size": 1128,
+      "previous_archive_member": "master_rc1/labels.mjs"
+    },
+    {
+      "path": "offline.mjs",
+      "sha256": "7514fbc2088c38d116314284192ba8b8009588bb8d75bdeaca15e2329825269e",
+      "size": 1568,
+      "previous_archive_member": "master_rc1/offline.mjs"
+    },
+    {
+      "path": "release.test.mjs",
+      "sha256": "9c30ae2d551d93936d30e3097ca0d6c376c151f35e22093c3871c5f6fd9797e5",
+      "size": 805,
+      "previous_archive_member": "master_rc1/release.test.mjs"
+    },
+    {
+      "path": "review-queue.json",
+      "sha256": "68bc66ab96a2d9b3629924f72248e76026569b1f17057ecba5ad7f20dd649e25",
+      "size": 153045,
+      "previous_archive_member": "master_rc1/review-queue.json"
+    },
+    {
+      "path": "test-results-final.txt",
+      "sha256": "409a981f201ab6021f50673369ad48e5f86a1ddfe3ca313ff1b56d3a8d632b7e",
+      "size": 5346,
+      "previous_archive_member": "master_rc1/test-results-final.txt"
+    },
+    {
+      "path": "test-results-v1.6.txt",
+      "sha256": "26030af27027afe7e091d3e478ef50673f5c3d1a8b9f897273534059df59b7df",
+      "size": 1809,
+      "previous_archive_member": "master_rc1/test-results-v1.6.txt"
+    },
+    {
+      "path": "test-results-v2.2.txt",
+      "sha256": "fc147cc4b32ff69dd599b76ca2d6ddc0f26940df3213ac9acb40ab03c6bd3cc2",
+      "size": 4887,
+      "previous_archive_member": "master_rc1/test-results-v2.2.txt"
+    },
+    {
+      "path": "test-results.txt",
+      "sha256": "4ce799f5f220f06d76a5a3680d9a4bbb26623f3c80da7c50cf3559de6f59ed65",
+      "size": 4333,
+      "previous_archive_member": "master_rc1/test-results.txt"
+    },
+    {
+      "path": "verified-evidence.json",
+      "sha256": "13f81c4461332ba8a98b0f598de3be594c4383bd817d28a72ad9f16092221c23",
+      "size": 11472,
+      "previous_archive_member": "master_rc1/verified-evidence.json"
+    },
+    {
+      "path": "workshop.mjs",
+      "sha256": "0acbb0c03720dd347185013784d73cb39dea2fe776b2570aa80b2b0045a3b227",
+      "size": 1349,
+      "previous_archive_member": "master_rc1/workshop.mjs"
+    },
+    {
+      "path": "workshop.test.mjs",
+      "sha256": "5cb55fdce0e5df778bc827e4246e9696e099785b3d153d0b3cad47c47f0fcc6f",
+      "size": 963,
+      "previous_archive_member": "master_rc1/workshop.test.mjs"
+    }
+  ],
+  "original_138_commit_from_139_0_report": "417b3d9ed63a8c168cacef27c84c284be61a73f7",
+  "github_138_object": "HTTP 404",
+  "stage_c_commit": "9f356da411f276f807fd8e4efdac568d6161ccba",
+  "stage_c_recovered": false,
+  "new_application_code_count": 0
+}

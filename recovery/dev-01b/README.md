@@ -17,3 +17,6 @@ Brak oryginalnego repozytorium roboczego i ZIP C. GitHub zwraca 422 dla 417b3d9,
 
 ## Uzupełnienie po raporcie przekazania Codexa
 Dodatkowo odzyskano paczki 136.1, 137.0 i 138.0 (w tym rzeczywiste źródła Firestore i harmonogramu Cloudflare). Zabezpieczone migawki historyczne i ich ograniczenia: `historical/README.md`. Szczegóły pełnego SHA C, 11 brakujących wersji plików C, rozbieżności, PR #1, W1/W2, otwarta diagnostyka PUSH i macierz wyników: `evidence/DEV-01B-uzupelnienie-PM-00.md`. Raport źródłowy: `evidence/Codex-raport-przekazania-2026-12-15.md`. Nie odzyskano C. Nie zmieniono root ani nie wdrożono aplikacji.
+
+## Dodatkowe materiały z telefonu
+Weryfikacja 10 załączników: 5 identycznych oryginałów, RC1 jako osobny kontener z 26/26 identycznymi plikami w R22, 4 nowe dowody dokumentacyjne. Raport z porównania i manifest integralności są w `evidence/phone-2026-12-15/`; oryginalny raport i statystyki 139.0, macierz 87 testów 139.1, zrzut B i ZIP RC1 w prywatnym pakiecie. Pełny SHA 138.0 `417b3d9ed63a8c168cacef27c84c284be61a73f7` potwierdzony dokumentacją, obiekt Git nadal niedostępny. Brak nowego kodu C oraz brak podstaw do powtórzenia testów aplikacji.

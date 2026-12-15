@@ -1,0 +1,21 @@
+# DEV-01B — uzupełnienie PM-00: pliki odzyskane z telefonu
+
+Data 15.12.2026 (Europe/Warsaw). Stan wejściowy z GitHub: main `7acc4d8337bf16b26ddbe38406de2b5dff6bdad4`, recovery/dev-01b `4cc6aae7eeb5d2a6ca40013ea180db8f1c1c182e`. Zakres: wyłącznie porównanie 10 nowych załączników; bez zmiany kodu aplikacji.
+
+## Wynik porównania
+- 5/10 plików to dokładne duplikaty SHA-256: ZIP etapu B, ZIP Quality A, raport A, raport B, projekt techniczny. Nie kopiowano ponownie ani nie testowano.
+- Oryginalny kontener ZIP `BikeService-139.2-Master-3.0-RC1-Codex.zip` (165 966 B) jest nowym artefaktem w zbiorczym pakiecie, ale **26/26** plików w środku ma identyczną zawartość jak `master_rc1/` z R22 w oryginalnym pakiecie DEV-01. CRC ZIP poprawne. Nie odzyskano nowego kodu. Nie publikowano ponownie katalogu.
+- 4/10 nowe materiały dokumentacyjne: raport 139.0 HTML, statystyki katalogu XLSX, planowana macierz testów 139.1 XLSX, zrzuty B. Trzy dokumenty przeznaczono do zabezpieczenia jako oryginały w prywatnym katalogu dowodów zbiorczego ZIP. Próba zapisu pierwszego oryginału w GitHub nie została potwierdzona (odczyt oczekiwanego blob SHA HTTP 404); nie ponawiano transferu binariów. W repo wystarcza raport oraz manifest integralności, bez powielania oryginałów. Oryginał zrzutu ma rozszerzenie .jpg, ale format WebP (1536 × 894), bez EXIF, wartości poglądowe testowego roweru. Zachować bajtowo w prywatnym pakiecie, bez konwersji. Zrzut potwierdza podgląd ALL na etapie B, nie trwały zapis.
+- `phone-artifact-manifest.json` dokumentuje SHA-256 każdego załącznika oraz zgodność wszystkich elementów RC1 z archiwum R22.
+
+## Znaczenie dla C
+RC1 to prototyp wyszukiwarki i katalogu technicznego (research), z `autoApply=false`. `offline.mjs` zapisuje katalog i rewizje w IndexedDB, nie plany i historię użytkownika W2; `advanced.mjs` udostępnia podgląd katalogu, nie migrację garażu W1. README-FINAL wprost uzależnia integrację 139.2 od wcześniejszego odzyskania etapu C. Brak plików `history-projection.mjs`, `storage-local.mjs`, testów historii i skryptu build C. RC1 ma demonstracyjne index.html (2588 B), a nie właściwą aplikację. Nie zastępować nim aplikacji, nie aktywować katalogu.
+
+Raport 139.0 i arkusz statystyki potwierdzają pełny SHA bazy 138.0: `417b3d9ed63a8c168cacef27c84c284be61a73f7` (14.12.2026). Odczyt tego pełnego obiektu Git w GitHub zwraca HTTP 404. Sam raport nie odtwarza obiektu Git. Historyczne wyniki: 218 pozycji, 34 etykiety marek, 491 kombinacji, 94 oznaczone jako Producent, 0 niezależnie potwierdzonych. Są to dane audytu 138.0, nie aktualne wyniki katalogu ani zalecenia warsztatowe.
+
+Macierz techniczna 139.1 to **87 unikatowych planowanych przypadków** (79 P0, 8 P1), 9 kryteriów akceptacji. Arkusz wyraźnie wskazuje brak wyników implementacji; nie jest macierzą wynikową C (48 zaliczonych, 15 częściowych, 24 odłożone z raportu przekazania Codexa). Jest użyteczna przy przyszłym odbiorze i ewentualnej rekonstrukcji zatwierdzonej osobno.
+
+## Zabezpieczenia i testy
+Sprawdzono tylko nowe artefakty: zgodność SHA i CRC RC1 oraz 2 XLSX, unikatowość ID planu i odczyt dokumentacji. HTML nie ma skryptów ani formularzy; oba XLSX nie zawierają makr, osadzonych obiektów, zewnętrznych linków skoroszytu ani formuł. Skan statyczny 3 nowych dokumentów (w tym XML arkuszy) pod kątem zapisanych kluczy PEM, JWK, AWS/GitHub/Google/OpenAI/Slack/JWT, dosłownych przypisań sekretów, Bearer i URL z poświadczeniami: 0 pasujących wartości. Nie jest to pełny audyt bezpieczeństwa. Oryginalne RC1 i zrzut zabezpieczone tylko w prywatnym pakiecie. Nie opublikowano kluczy ani konfiguracji uwierzytelniającej.
+
+Brak nowego kodu, więc nie powtarzano 559 historycznych testów, 19 świeżych testów Node, 20/20 składni wcześniejszych paczek, 16/16 składni etapu B ani pełnej regresji. Konsolidacja nadal zablokowana. W1/W2, kalendarzowy PUSH (due/next_try NULL przed otwarciem aplikacji), późniejsze lokalne poprawki diagnostyczne i etapy D/E pozostają otwarte. Wciąż szukany artefakt to 31-plikowy ZIP 139.1 C lub oryginalne repozytorium z `9f356da411f276f807fd8e4efdac568d6161ccba`. Zachowano bazę main, odzyskaną B i historyczne 136–138. Jeżeli nie ma C, decyzja PM-00 o kontrolowanej rekonstrukcji pozostaje wymagana. Nie rozpoczęto jej.
