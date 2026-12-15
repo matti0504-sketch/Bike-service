@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl" xml:lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BikeService 139.1 · Raport etapu B</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  :root { color-scheme: light; --paper:#f8fafc; --ink:#19242f; --sub:#475667; --rule:#d8e0e8; --accent:#9a4111; }
+  html { background:var(--paper); color:var(--ink); }
+  body { margin:auto; max-width:1100px; padding:24px clamp(15px,4vw,48px) 55px; font:16px/1.58 system-ui,sans-serif; }
+  .toc-heading { font-size: 15px; font-weight: 750; margin: 0 0 4px; }
+  h1,h2,h3 { color:#17212c; line-height:1.18; }
+  h1 { font-size:clamp(29px,5vw,47px); padding-bottom:18px; border-bottom:3px solid #e37d43; margin-top:10px; }
+  h2 { font-size:clamp(23px,3.8vw,33px); margin-top:1.55em; }
+  h3 { font-size:20px; margin-top:1.55em; }
+  p,li { overflow-wrap:anywhere; }
+  li { margin-block:.55em; }
+  a { color:var(--accent); text-underline-offset:.18em; }
+  a:focus-visible, .table-scroll:focus-visible { outline:2px solid #b75521; outline-offset:3px; }
+  nav { background:white; border:1px solid var(--rule); border-radius:14px; padding:13px 15px; }
+  nav ul { margin-block:.25em; padding-inline-start:24px; }
+  nav > ul { columns:2; }
+  nav li { break-inside:avoid; }
+  .table-scroll { overflow-x:auto; margin:18px 0; border:1px solid var(--rule); border-radius:9px; background:white; }
+  table { width:100%; min-width:570px; border-collapse:collapse; font-size:14px; line-height:1.47; }
+  th,td { text-align:left; vertical-align:top; padding:9px 11px; border-bottom:1px solid var(--rule); }
+  th { background:#25303b; color:white; }
+  tbody tr:nth-child(even) { background:#f2f5f8; }
+  tbody tr:last-child td { border-bottom:0; }
+  code { padding:.1em .23em; border-radius:3px; background:#e9eef3; color:#213349; overflow-wrap:anywhere; }
+  header h1.title { display:none; }
+  @media(max-width:600px) {
+    nav > ul { columns:1; }
+    table { min-width:515px; }
+    h2 { margin-top:1.25em; }
+  }
+  @media print {
+    html,nav,.table-scroll { background:white; }
+    .table-scroll { overflow:visible; }
+    table { min-width:0; }
+  }
+  </style>
+</head>
+<body>
+<h1 id="bikeservice-139.1-etap-b-local-integration">BikeService 139.1 ·
+Etap B — Local Integration</h1>
+<p>Wersja do lokalnych testów na gałęzi
+<code>feature/bikeservice-139.1-service-core</code>. Punktem wyjścia
+jest zaakceptowany commit etapu A <code>4f3ae77</code>.</p>
+<p><strong>Commit etapu B</strong>
+<code>a2d92c8506958b7a262b64d14d1add189a390c36</code></p>
+<h2 id="wdrożone-w-kodzie">Wdrożone w kodzie</h2>
+<ul>
+<li>Garaż i Harmonogram korzystają z tej samej oceny Service Core.
+Zachowane są cztery statusy, ich kolory, wygląd Hybrid Premium i odczyty
+liczników. Kafelek pokazuje decydujący warunek. Przy więcej niż jednym
+warunku szczegóły rozwijają się w kafelku. Oceny niepełne są opisane, a
+warunek bez podstawy nie staje się automatycznie zielony.</li>
+<li>W poradniku można otworzyć podgląd zmiany interwału w h, km/mi,
+dniach lub miesiącach. Można zastąpić plan jednym warunkiem, dodać
+warunek oraz wybrać ANY albo ALL. Podgląd porównuje skutek z bieżącym
+terminem. Jeżeli brakuje podstawy km, symulacja może jawnie rozpocząć od
+bieżącego przebiegu. Zamknięcie poradnika odrzuca podgląd. Dotychczasowy
+zapis godzin/dni i lokalnego przypomnienia dystansowego działa według
+zasad 138.0.</li>
+<li>Interfejs rozróżnia zatwierdzoną rekomendację producenta, wartość
+orientacyjną BikeService, własny interwał i brak wartości. Zatwierdzony
+wpis katalogu wymaga dokładnego wariantu, identyfikatora czynności,
+zgodnego zakresu, odpowiedniego dokumentu i rewizji. Katalog
+przeznaczony do użycia w aplikacji jest pusty. Wartości historyczne i
+ich odnośniki pozostają danymi W1, a pole „Producent” z tych rekordów
+nie rozstrzyga wiarygodności widoku.</li>
+<li>Super Deluxe 2023 nie pokazuje czynności komory powietrznej jako
+instrukcji pełnego serwisu. W przypadku braku sprawdzonej instrukcji
+zakres modelowy jest zastąpiony ogólną listą kontrolną i, gdy jest
+odpowiedni, katalogiem dokumentacji. Nowy nierozpoznany SR Suntour z
+tekstem „2026” otrzymuje istniejący ogólny szablon. Uprzednio zapisane
+wartości SR Suntour i źródłowe metadane pozostają dostępne. Nie dodano
+żadnych nowych zaleceń technicznych.</li>
+<li>Interfejs korzysta z siedmiu języków. Podgląd czyta ułamki z
+separatorem urządzenia i nie przelicza danych po samej zmianie języka.
+Moduł nie zmienia lokalnego formatu danych, uwierzytelniania,
+synchronizacji, zgód, Service Workera ani konfiguracji Cloudflare.</li>
+</ul>
+<h2 id="pliki">Pliki</h2>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Plik</th>
+<th>Zakres</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>index.html</code></td>
+<td>Podłączenie oceny, prezentacja i tłumaczenia, podgląd w poradniku,
+dobór bezpiecznych instrukcji oraz zachowanie dotychczasowych wartości
+W1.</td>
+</tr>
+<tr class="even">
+<td><code>service-core/local.mjs</code></td>
+<td>Odczyt stanu do oceny lokalnej, formatowanie powodów, źródeł i
+postępu oraz obliczenie podglądu bez zapisu.</td>
+</tr>
+<tr class="odd">
+<td><code>service-core/evidence.mjs</code></td>
+<td>Pusta lista zaakceptowanych dowodów, dopasowanie wariantu i zakresu
+oraz niezależna weryfikacja dowodu interwału i poradnika.</td>
+</tr>
+<tr class="even">
+<td><code>build_local_139_1.py</code></td>
+<td>Powtarzalne utworzenie lokalnej paczki gościa z zasobami PWA i
+odłączoną konfiguracją Firebase.</td>
+</tr>
+<tr class="odd">
+<td><code>tests/browser_i18n.py</code></td>
+<td>Aktualizacja oczekiwań wobec wersji i zabezpieczeń poradników.
+Asercje zachowania zapisanych interwałów pozostały.</td>
+</tr>
+<tr class="even">
+<td><code>tests/local_service_core.py</code></td>
+<td>Testy macierzy etapu B, syntetyczny katalog, 49 kombinacji mobilnych
+i generator zrzutów.</td>
+</tr>
+<tr class="odd">
+<td><code>service-core/ETAP-B.md</code></td>
+<td>Raport i ograniczenia etapu.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="macierz-weryfikacji">Macierz weryfikacji</h2>
+<div class="table-scroll" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Wynik</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E06</td>
+<td>Zaliczone dla prezentacji ALL. Przy jednym osiągniętym i drugim
+przekroczonym podgląd pokazuje osiągnięty. Przełączenie na ANY pokazuje
+przekroczony.</td>
+</tr>
+<tr class="even">
+<td>E07</td>
+<td>Zaliczone dla prezentacji ANY. Brak odczytu km przy osiągniętych
+godzinach daje „co najmniej”, bez postępu całego planu. Brak pewnej
+oceny przy stanie aktualnym drugiego warunku nie generuje zielonego
+oznaczenia.</td>
+</tr>
+<tr class="odd">
+<td>E10</td>
+<td>Częściowo zaliczone. Godziny i roczny warunek W1 zostały odczytane
+jako ANY. Harmonogram pokazuje termin i przyczynę kalendarzową bez
+zapisu W2. Trwałe przeniesienie pozostaje w C.</td>
+</tr>
+<tr class="even">
+<td>D05</td>
+<td>Częściowo zaliczone. Ten sam jawny plan strefowy zwrócił identyczne
+dane w przeglądarkach o strefach Warszawy i Los Angeles. Aplikacja w B
+korzysta ze strefy urządzenia. Potwierdzenie i trwała strefa profilu
+należą do C.</td>
+</tr>
+<tr class="odd">
+<td>U01, U02</td>
+<td>Zaliczone dla prezentacji. Sprawdzono 10 mi i dokładną równoważną
+wartość w km oraz kombinacje polskiego/angielskiego języka interfejsu i
+niezależnej lokalizacji urządzenia.</td>
+</tr>
+<tr class="even">
+<td>U05, U06</td>
+<td>Częściowo zaliczone. Sprawdzono własne dni W1, symulację dodatkowego
+km oraz pominięcie warunku km przez puste pole lub zero. Sam podgląd nie
+zmienia zapisanej kotwicy, interwału ani przypomnienia. Trwała edycja
+nowych planów należy do C.</td>
+</tr>
+<tr class="odd">
+<td>Z01, Z03</td>
+<td>Zaliczone lokalnie na danych syntetycznych. Ocena dostaje etykietę
+producenta po zgodności całej reguły. Obcy wariant, zakres, rynek lub
+brak jednoznacznego dowodu jej nie dostają.</td>
+</tr>
+<tr class="even">
+<td>Z02</td>
+<td>Zaliczone. Nowy nieznany SR Suntour z tekstem „2026” pozostaje na
+ogólnym szablonie. Zachowana historyczna wartość jest widoczna jako
+orientacyjna.</td>
+</tr>
+<tr class="odd">
+<td>Z04</td>
+<td>Częściowo zaliczone. Własne pola <code>approved</code> i
+<code>evidenceRef</code> w danych użytkownika nie zmieniają źródła w UI.
+Kontrola rzeczywistych reguł chmurowych pozostaje w D.</td>
+</tr>
+<tr class="even">
+<td>Z05</td>
+<td>Zaliczone lokalnie. Sprawdzono oddzielne poradniki dla komory i
+pełnego zakresu. Mały zakres ze zgodnym syntetycznym dowodem wyświetla
+właściwy poradnik, a pełny bez dowodu pokazuje ogólną listę.</td>
+</tr>
+<tr class="odd">
+<td>Z06</td>
+<td>Zaliczone. Dopasowanie interwału i poradnika nie uzupełnia
+brakujących ilości oleju, momentów ani numeru zestawu.</td>
+</tr>
+<tr class="even">
+<td>Z07</td>
+<td>Zaliczone w zakresie lokalnego odczytu katalogu. Zmienione zaufanie
+usuwa etykietę i instrukcję przy tym samym rekordzie W1. Wersjonowane
+przekazywanie katalogów i trwałe zapisy pozostają do osobnego
+etapu.</td>
+</tr>
+<tr class="odd">
+<td>Z08</td>
+<td>Zaliczone w istniejącym edytorze W1. Zmiana języka i „Przywróć”
+zachowują datę, licznik oraz ID wykonania. Syntetyczny dowód obowiązuje
+wyłącznie po dopasowaniu przywróconej reguły.</td>
+</tr>
+<tr class="even">
+<td>Z09</td>
+<td>Zaliczone dla odczytu lokalnego. Pusta lista dowodów nie wyświetla
+źródła producenta i nie zapisuje nowych rekordów. Źródłowy interwał i
+kotwica zostają w W1.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="regresja-i-ograniczenia">Regresja i ograniczenia</h2>
+<ul>
+<li>Ponownie wykonano dziewięć przeglądarkowych zestawów regresji 138.0.
+Test logowania wykorzystał lokalny Firebase Auth Emulator. Test
+poradników nadal sprawdza 359 wariantów na każdy język. Zaktualizowana
+asercja UI wymaga teraz ogólnego poradnika, gdy model nie ma
+wiarygodnego dowodu. Test liczników regionalnych wykrył brak
+bieżące/limit w pierwszej wersji układu. Licznik przywrócono i
+powtórzono regresję.</li>
+<li>Testy silnika A i starego mechanizmu przypomnień zaliczone 28/28.
+Test parytetu strony z lokalnym workerem nadal przechodzi. Manifest i
+logo sprawdzono w Chromium. Siedem języków ma po 888 sprawdzonych
+wpisów. Widoki 320, 340, 360, 375, 390, 412 i 430 px sprawdzono w każdym
+języku także z nowym podglądem.</li>
+<li>Działający mechanizm powiadomień wciąż używa wersji 138.0. Dla
+niepełnego zapisu lub różnych progów może pokazać inną fazę niż lokalny
+Service Core. Ujednolicenie kanału wysyłki, nowych migawek i
+dostarczenia należy do D.</li>
+<li>Nie utworzono ani nie zmigrowano zapisów W2. Numery katalogowe i
+instrukcje w testach pochodzą z syntetycznej próbki lub z
+dotychczasowych danych. Rzeczywista weryfikacja materiałów producentów
+pozostaje poza tym raportem. Zrzuty przedstawiają testowy garaż.
+Zachowania Androida poza emulacją i rzeczywiste dostarczenie Push
+pozostają do etapu E.</li>
+<li>Po rozpakowaniu uruchom w katalogu paczki
+<code>python3 -m http.server 8765 --bind 127.0.0.1 --directory public</code>
+i otwórz <code>http://localhost:8765/</code>. Użyj świeżego adresu
+lokalnego lub osobnego profilu przeglądarki do importu przykładowego
+garażu, ponieważ dotychczasowy import zastępuje dane bieżącego garażu.
+Paczka wymaga serwera lokalnego dla modułów JavaScript i działa jako
+tryb gościa.</li>
+</ul>
+<h2 id="zrzuty">Zrzuty</h2>
+<ul>
+<li><code>zrzuty/01-garaz.png</code> — widok całego roweru i wspólna
+ocena.</li>
+<li><code>zrzuty/02-harmonogram.png</code> — powody terminu i klasy
+źródeł.</li>
+<li><code>zrzuty/03-podglad-ALL-320.png</code> i
+<code>zrzuty/03-podglad-ALL-390.png</code> — podgląd wąskiego i
+standardowego telefonu.</li>
+<li><code>zrzuty/04-poradnik.png</code> — ogólna lista kontrolna pełnego
+serwisu.</li>
+<li><code>zrzuty/05-niepelne-dane.png</code> — warunki z brakującymi
+danymi.</li>
+</ul>
+<p>Gałęzie 137.0, 138.0 i <code>main</code> oraz Firebase i Cloudflare
+pozostały bez zmian. Następny etap wymaga zatwierdzenia.</p>
+</body>
+</html>

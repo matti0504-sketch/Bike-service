@@ -1,0 +1,14 @@
+BikeService 139.1 · etap B
+Zawartość do lokalnych testów gościa.
+
+1. Wypakuj archiwum i przejdź w terminalu do wypakowanego katalogu.
+2. Uruchom lokalny serwer za pomocą Pythona 3:
+
+   python3 -m http.server 8765 --bind 127.0.0.1 --directory public
+
+3. Otwórz http://localhost:8765/ w przeglądarce na tym samym urządzeniu.
+4. Dodaj rower lub zaimportuj przykladowy-garaz.json w świeżym profilu. Import
+   zastępuje lokalny garaż w danym profilu. Dla testów użyj odrębnego adresu.
+5. Otwórz Harmonogram, „Instrukcja”, a następnie „Podgląd zmiany interwału”.
+
+Paczka działa przez lokalny serwer HTTP. Raport i zrzuty są w katalogu paczki.

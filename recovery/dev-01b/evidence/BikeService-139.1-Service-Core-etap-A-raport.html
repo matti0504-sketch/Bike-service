@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl" xml:lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BikeService 139.1 · Raport etapu A</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  :root { color-scheme: light; --paper:#f8fafc; --ink:#19242f; --sub:#475667; --rule:#d8e0e8; --accent:#9a4111; }
+  html { background:var(--paper); color:var(--ink); }
+  body { margin:auto; max-width:1100px; padding:24px clamp(15px,4vw,48px) 55px; font:16px/1.58 system-ui,sans-serif; }
+  .toc-heading { font-size: 15px; font-weight: 750; margin: 0 0 4px; }
+  h1,h2,h3 { color:#17212c; line-height:1.18; }
+  h1 { font-size:clamp(29px,5vw,47px); padding-bottom:18px; border-bottom:3px solid #e37d43; margin-top:10px; }
+  h2 { font-size:clamp(23px,3.8vw,33px); margin-top:1.55em; }
+  h3 { font-size:20px; margin-top:1.55em; }
+  p,li { overflow-wrap:anywhere; }
+  li { margin-block:.55em; }
+  a { color:var(--accent); text-underline-offset:.18em; }
+  a:focus-visible, .table-scroll:focus-visible { outline:2px solid #b75521; outline-offset:3px; }
+  nav { background:white; border:1px solid var(--rule); border-radius:14px; padding:13px 15px; }
+  nav ul { margin-block:.25em; padding-inline-start:24px; }
+  nav > ul { columns:2; }
+  nav li { break-inside:avoid; }
+  .table-scroll { overflow-x:auto; margin:18px 0; border:1px solid var(--rule); border-radius:9px; background:white; }
+  table { width:100%; min-width:570px; border-collapse:collapse; font-size:14px; line-height:1.47; }
+  th,td { text-align:left; vertical-align:top; padding:9px 11px; border-bottom:1px solid var(--rule); }
+  th { background:#25303b; color:white; }
+  tbody tr:nth-child(even) { background:#f2f5f8; }
+  tbody tr:last-child td { border-bottom:0; }
+  code { padding:.1em .23em; border-radius:3px; background:#e9eef3; color:#213349; overflow-wrap:anywhere; }
+  header h1.title { display:none; }
+  @media(max-width:600px) {
+    nav > ul { columns:1; }
+    table { min-width:515px; }
+    h2 { margin-top:1.25em; }
+  }
+  @media print {
+    html,nav,.table-scroll { background:white; }
+    .table-scroll { overflow:visible; }
+    table { min-width:0; }
+  }
+  </style>
+</head>
+<body>
+<h1 id="bikeservice-139.1-etap-a-service-core-engine">BikeService 139.1
+· Etap A — Service Core Engine</h1>
+<p>Implementacja na gałęzi
+<code>feature/bikeservice-139.1-service-core</code>, na podstawie
+<code>417b3d9</code>. Moduły działają samodzielnie. Etap A zakończono
+przed podłączeniem silnika do Garażu, Harmonogramu i powiadomień.</p>
+<p><strong>Commit etapu A</strong>
+<code>4f3ae77aaba03694b7b80b33585363c488bfc1bd</code></p>
+<h2 id="pliki-dodane">Pliki dodane</h2>
+<div class="table-scroll" role="region" aria-label="Tabela raportu" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Plik</th>
+<th>Rola</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>service-core/units-calendar.mjs</code></td>
+<td>Kanoniczne jednostki, konwersja km/mi, cywilne dni i miesiące,
+granice doby w strefach IANA.</td>
+</tr>
+<tr class="even">
+<td><code>service-core/models.mjs</code></td>
+<td>Kontrakty modeli <code>ServicePlan</code>, <code>Condition</code>,
+<code>ServiceAnchor</code>, <code>Reading</code> i
+<code>ServiceAssessment</code> oraz wersja silnika i stałe
+statusów.</td>
+</tr>
+<tr class="odd">
+<td><code>service-core/evaluate.mjs</code></td>
+<td>Walidacja planu, warunki ANY/ALL, zakres statusów przy niepełnych
+danych, przyczyny oraz postęp.</td>
+</tr>
+<tr class="even">
+<td><code>service-core/legacy-138.mjs</code></td>
+<td>Odczyt pojedynczej czynności, garażu i osobnych opcji kilometrowych
+z 138.0.</td>
+</tr>
+<tr class="odd">
+<td><code>tests/service_core_engine.mjs</code></td>
+<td>Testy jednostkowe i odczyt przykładowych rekordów 138.0.</td>
+</tr>
+<tr class="even">
+<td><code>tests/service_core_browser.py</code></td>
+<td>Porównanie całych wyników tej samej wersji modułu w stronie i w
+lokalnym Service Workerze.</td>
+</tr>
+<tr class="odd">
+<td><code>service-core/ETAP-A.md</code></td>
+<td>Raport i granice etapu.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Żadnego istniejącego pliku nie zmodyfikowano. W szczególności nie
+zmieniły się HTML, aktywne moduły harmonogramu i powiadomień, manifest,
+reguły Firestore ani pliki Cloudflare.</p>
+<h2 id="kontrakt-dla-dalszych-etapów">Kontrakt dla dalszych etapów</h2>
+<ul>
+<li><code>evaluate(plan, anchors, reading, asOf)</code> przyjmuje czas w
+milisekundach Unix i strefę IANA z planu. <code>anchors</code> jest mapą
+kotwic według identyfikatorów. <code>Reading.counters</code> i
+<code>ServiceAnchor.counters</code> zawierają kanoniczne ciągi cyfr.
+Godziny zapisuje się w dziesiątych częściach godziny, dystans w
+milionowych częściach kilometra, a dni i miesiące jako całkowite
+wielkości kalendarzowe. Ostrzeżenie dla miesięcy jest podawane w
+dniach.</li>
+<li>Arytmetyka liczników korzysta z <code>BigInt</code>. Konwersja
+odległości odbywa się raz, przez dokładne
+<code>1 mi = 1,609344 km</code> i zaokrąglenie na granicy zapisu. Postęp
+jest ułamkiem dwóch kanonicznych liczb całkowitych. Wybór maksimum lub
+minimum wykorzystuje porównanie całkowite bez zaokrąglania procentów.
+Dane wejściowe mogą być zamrożone. Wynik można zapisać jako JSON.</li>
+<li><code>ANY</code> stosuje najwyższą, a <code>ALL</code> najniższą
+ocenę. Warunek bez wystarczających danych wnosi zakres możliwych stanów
+0–3. Wynik zawiera obie granice oraz oznaczenia dokładności i
+kompletności. Jeżeli pewna jest tylko dolna granica pilności, dodatnia
+wartość może zasilać informację „co najmniej”. Niepewność obejmująca
+stan 0 nie generuje zielonego statusu. Przy niepełnym odczycie nie ma
+zagregowanego paska postępu.</li>
+<li><code>nextCalendarBoundary</code> opisuje najbliższą znaną przyszłą
+granicę <strong>warunku</strong>. Etap D rozstrzygnie, czy rzeczywiście
+zmienia stan całego planu i czy urządzenie może wysłać przypomnienie.
+Obliczenie nie zależy od zgód, języka ani strefy urządzenia. Model dat
+korzysta z bazy stref <code>Intl</code> dostępnej w danym silniku. Różne
+wersje tej bazy pozostają przedmiotem przyszłej weryfikacji
+platformowej.</li>
+<li>Plan dopuszcza zastąpienie reguły przez własne warunki albo ich
+dodanie w płaskim trybie ANY/ALL. Każda jednostka może wystąpić raz w
+efektywnym planie. Własne h/dni i próg do 100 000 km zachowują przyjętą
+walidację, a brak lub zero w polu km wyłącza warunek zgodnie z
+kontraktem wejścia. Klucz cyklu opiera się na stabilnej kotwicy
+wykonania, bez uwzględniania bieżących odczytów i preferencji
+wysyłki.</li>
+<li>Adapter rozpoznaje własny interwał W1 jako zastąpienie. Przy
+zachowanym kluczu cyklu używa zapisanego startu km jako początku
+obserwacji. Rozbieżny klucz zostawia pierwotne dane i nieustaloną
+podstawę. Adapter nie tworzy odczytu km z bieżącego przebiegu ani nie
+przyznaje etykiety zweryfikowanego producenta na podstawie nazwy lub
+linku. Zachowuje oryginalną etykietę i adres wyłącznie w metadanych. W1
+z własnym interwałem może zawierać tylko aktywną wartość. Przywracanie
+wiarygodnej reguły referencyjnej wymaga jej późniejszego
+dostarczenia.</li>
+</ul>
+<h2 id="wyniki">Wyniki</h2>
+<div class="table-scroll" role="region" aria-label="Tabela raportu" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID macierzy lub testu</th>
+<th>Wynik w zakresie A</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>E01–E04</strong></td>
+<td>Zaliczone. Granice h, km, dni, włączenie punktu ostrzeżenia i próg
+zero.</td>
+</tr>
+<tr class="even">
+<td><strong>E05–E09</strong></td>
+<td>Zaliczone w silniku. Cztery warunki w ANY i ALL, dolna i górna
+granica pewności, dokładny postęp, nieprawidłowy plan i brak
+wiarygodnego odczytu.</td>
+</tr>
+<tr class="odd">
+<td><strong>D01–D04, D06</strong></td>
+<td>Zaliczone. Miesiące krótsze, lata przestępne, DST 23/25 h, pominięta
+doba w Apia, brak północy w São Paulo i podwójna granica doby w Goose
+Bay.</td>
+</tr>
+<tr class="even">
+<td><strong>U01, U03, U04</strong></td>
+<td>Zaliczone w arytmetyce i adapterze. Konwersja mil, minimalny krok,
+limit km i odrzucanie wadliwych danych. Zachowana dokładność dużych
+liczników wejściowych i kanonicznego wyniku.</td>
+</tr>
+<tr class="odd">
+<td><strong>E10/A, U05/A, U07/A</strong></td>
+<td>Zaliczone w adapterze i silniku. Reguła h + rok, własne dni,
+dodatkowe km, zachowanie identyfikatora kotwicy, poprawny i niezgodny
+cykl 138.0.</td>
+</tr>
+<tr class="even">
+<td><strong>Z02/A</strong></td>
+<td>Zaliczone w adapterze. Przeniesienie starego wpisu z etykietą
+„Producent” nie podnosi wiarygodności. Dobór wariantu w katalogu jest
+odłożony.</td>
+</tr>
+<tr class="odd">
+<td><strong>A01–A03, A05</strong></td>
+<td>Zaliczone. 50 kombinacji obu trybów, powtarzalność obliczeń i
+zachowanie wejść, niepełne rekordy 138.0 oraz domyślne progi.</td>
+</tr>
+<tr class="even">
+<td><strong>A04 / D05-A</strong></td>
+<td>Zaliczone w Chromium. 12 migawek porównanych w dwóch kontekstach o
+różnych językach i strefach. Strona i rzeczywisty testowy Service Worker
+zwróciły identyczne pełne wyniki.</td>
+</tr>
+<tr class="odd">
+<td>Regresja 138.0</td>
+<td>Zaliczone 3 dotychczasowe testy planowania powiadomień oraz kontrola
+katalogu po 853 wpisy w 7 językach.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wynik testów nowego silnika to <strong>25/25 w Node.js</strong>,
+także przy powtórzeniu ze strefą systemową Ameryki. Test Chromium
+sprawdzał obliczenia bez połączenia z Firebase i bez wywoływania Web
+Push. Zaliczone części jednostkowe odpowiadają 17 przypadkom z
+zatwierdzonej macierzy. Kilka testów zakresu dalszych etapów ma już
+sprawdzony podprzypadek oznaczony tu przyrostkiem A.</p>
+<p>Polecenia lokalne:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">TZ</span><span class="op">=</span>Europe/Warsaw <span class="ex">node</span> <span class="at">--test</span> tests/service_core_engine.mjs tests/background_reminders.mjs</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">TZ</span><span class="op">=</span>America/Los_Angeles <span class="ex">node</span> <span class="at">--test</span> tests/service_core_engine.mjs</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/service_core_browser.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> tests/check_translations.py</span></code></pre></div>
+<p>Test przeglądarkowy potrzebuje Python Playwright i Chromium.
+<code>CHROMIUM_PATH</code> może wskazać inny plik wykonywalny. Używa
+lokalnego portu wybranego przez system.</p>
+<h2 id="testy-odłożone">Testy odłożone</h2>
+<p>Poniższa tabela rozdziela 70 pozostałych pozycji macierzy według
+głównego etapu. Podprzypadki A nie zamykają pełnego scenariusza.</p>
+<div class="table-scroll" role="region" aria-label="Tabela raportu" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Etap</th>
+<th>ID i zakres</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B · Local Integration</td>
+<td><strong>E10, D05, U02, U05–U06, Z01–Z09</strong>. Połączenie z
+aplikacją i prezentacją, lokalne ustawienia oraz obsługa zweryfikowanych
+źródeł i zakresów poradników. W Z04 kontrola reguł chmurowych przypada
+dodatkowo na D.</td>
+</tr>
+<tr class="even">
+<td>C · History &amp; Migration</td>
+<td><strong>D07, U07, H01–H14, M01–M07</strong>. Potwierdzenie strefy
+profilu, rzeczywiste zapisy i cofanie historii, migracja, trwała obsługa
+kotwic, kopie oraz eksport i import.</td>
+</tr>
+<tr class="odd">
+<td>D · Cloud &amp; Push</td>
+<td><strong>S01–S16, P01–P08, P11–P12, M09</strong>. Reguły, transakcje,
+konkurencja, konta, polityka wysyłki, rzeczywisty adapter workera i
+wycofanie rozszerzenia chmurowego.</td>
+</tr>
+<tr class="even">
+<td>E · Final Testing</td>
+<td><strong>M08, P09–P10, R01–R03</strong>. Próby powrotu do 138.0 i
+przywrócenia 139.1, regresja całej aplikacji, fizyczny Android i
+dostarczenie Web Push.</td>
+</tr>
+</tbody>
+</table></div>
+<p>W przypadkach jednostkowych sprawdzono część obliczeniową. Jeżeli
+scenariusz odwołuje się również do ekranu lub dostarczenia, pozostają
+odpowiednio porównanie widoków z E06/E07 i U01, blokada wysyłki z E09,
+trwały zapis granic z U03 oraz eksport W1 z U04. Ustawienie wyprzedzenia
+kanału z P02 zostało poza etapem A. Sprawdzono tylko, że preferencja
+wysyłki nie zmienia oceny silnika.</p>
+<h2 id="wykryte-problemy-i-ograniczenia">Wykryte problemy i
+ograniczenia</h2>
+<ul>
+<li>Historyczny serwis bez licznika km nie ma podstawy do obliczenia
+zużycia tej jednostki. W1 potrafi odtworzyć przypuszczalny start z
+historii, ale taki start nie jest rzeczywistym odczytem serwisowym.
+Adapter traktuje niedopasowany cykl jako niepełny i zachowuje jego
+oryginalne pola do późniejszego potwierdzenia.</li>
+<li>Brak poprawnej jednostki w W1 i uszkodzony interwał nie mogą
+bezpiecznie otrzymać zastępczych 90 dni. Adapter sygnalizuje taki
+przypadek. Gdy plan zawiera nieprawidłową zapisaną wartość, wynik nie
+udaje statusu serwisowego.</li>
+<li>Kotwice kalendarzowe w historycznych strefach mogą przypadać na
+pominiętą dobę albo mieć więcej niż jedno przejście przez tę samą
+granicę. Silnik wyznacza prawidłowy pierwszy moment i potrafi znaleźć
+kolejną granicę, jeśli czas lokalny cofnął się przez północ. Gdy cała
+doba terminu nie występuje, na pierwszej następnej dobie wynik jest już
+„przekroczony”.</li>
+<li>Spójność między interfejsem i rzeczywistym dostarczaniem zależy
+także od integracji, danych zsynchronizowanych oraz wersji stref
+czasowych na urządzeniu. Etap A potwierdza wynik samodzielnego silnika w
+badanych środowiskach. Fizyczne urządzenie, dokumentację producentów i
+usługi produkcyjne pozostawiono do dalszych etapów.</li>
+</ul>
+<p>Etap B wymaga zatwierdzenia. Wersje 137.0, 138.0 i <code>main</code>
+oraz konfiguracje Firebase i Cloudflare pozostały bez zmian.</p>
+</body>
+</html>

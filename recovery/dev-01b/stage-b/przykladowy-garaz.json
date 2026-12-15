@@ -1,0 +1,130 @@
+{
+  "activeBike": "bike-1797249600000-6f32d321-0ba4-41e7-82be-02b061d480c7",
+  "bikes": {
+    "bike-1797249600000-6f32d321-0ba4-41e7-82be-02b061d480c7": {
+      "id": "bike-1797249600000-6f32d321-0ba4-41e7-82be-02b061d480c7",
+      "name": "Ridge Enduro",
+      "theme": "vitus",
+      "type": "XC Hardtail",
+      "electric": true,
+      "spec": "",
+      "hours": 50,
+      "km": 1011,
+      "speed": 14,
+      "services": [
+        {
+          "id": "cfg-shock-small",
+          "name": "Serwis komory powietrznej dampera",
+          "hours": 50,
+          "lastDate": "2026-12-10",
+          "lastHours": 0,
+          "lastEventId": "s-1796860800000",
+          "source": "Producent",
+          "manual": "https://www.sram.com/en/service"
+        },
+        {
+          "id": "cfg-shock-full",
+          "name": "Pełny serwis dampera",
+          "hours": 200,
+          "lastDate": "2026-12-10",
+          "lastHours": 0,
+          "lastEventId": "s-1796860800000",
+          "source": "Producent",
+          "manual": "https://www.sram.com/en/service"
+        },
+        {
+          "id": "cfg-fork-full",
+          "name": "Pełny serwis widelca",
+          "hours": 100,
+          "lastDate": "2025-12-14",
+          "lastHours": 0,
+          "lastEventId": "s-1796860800000",
+          "source": "Producent",
+          "annual": true,
+          "manual": "https://www.srsuntour.com/support/service-guide/service-manuals/"
+        },
+        {
+          "id": "cfg-brake",
+          "name": "Kontrola hamulców",
+          "hours": 50,
+          "lastDate": "2026-12-10",
+          "lastHours": 0,
+          "lastEventId": "s-1796860800000",
+          "source": "Orientacyjny"
+        },
+        {
+          "id": "cfg-tire",
+          "name": "Kontrola opon",
+          "hours": 50,
+          "lastDate": "2026-12-10",
+          "lastHours": 0,
+          "lastEventId": "s-1796860800000",
+          "source": "Orientacyjny"
+        },
+        {
+          "id": "cfg-drive",
+          "name": "Serwis napędu",
+          "hours": 200,
+          "lastDate": "2026-12-10",
+          "lastHours": 0,
+          "lastEventId": "s-1796860800000",
+          "source": "Orientacyjny"
+        },
+        {
+          "id": "cfg-post",
+          "name": "Kontrola sztycy regulowanej",
+          "hours": 120,
+          "lastDate": "2026-12-10",
+          "lastHours": 0,
+          "lastEventId": "s-1796860800000",
+          "source": "Własny",
+          "customInterval": 10,
+          "customUnit": "days",
+          "days": 10
+        }
+      ],
+      "history": [],
+      "equipment": {
+        "fork": {
+          "type": "Amortyzowany",
+          "model": "SR Suntour audit unknown 2026"
+        },
+        "shock": {
+          "type": "Powietrzny",
+          "model": "RockShox Super Deluxe 2023 BS-PROBE"
+        },
+        "drive": {
+          "type": "Łańcuch",
+          "model": "",
+          "parts": {
+            "cassette": "",
+            "speeds": "",
+            "chain": "",
+            "ring": "",
+            "teeth": ""
+          }
+        },
+        "brake": {
+          "type": "Hydrauliczne",
+          "model": ""
+        },
+        "tire": {
+          "type": "Dętki",
+          "model": ""
+        },
+        "post": {
+          "type": "Klasyczna",
+          "model": ""
+        },
+        "motor": {
+          "type": "",
+          "model": ""
+        },
+        "battery": {
+          "type": "",
+          "model": ""
+        }
+      }
+    }
+  }
+}

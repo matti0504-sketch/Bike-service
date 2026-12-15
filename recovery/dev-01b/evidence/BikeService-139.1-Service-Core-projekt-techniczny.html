@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl" xml:lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BikeService 139.1 · Service Core</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  :root { color-scheme: light; --paper:#f8fafc; --ink:#19242f; --sub:#475667; --rule:#d8e0e8; --accent:#9a4111; }
+  html { background:var(--paper); color:var(--ink); }
+  body { margin:auto; max-width:1100px; padding:24px clamp(15px,4vw,48px) 55px; font:16px/1.58 system-ui,sans-serif; }
+  .toc-heading { font-size: 15px; font-weight: 750; margin: 0 0 4px; }
+  h1,h2,h3 { color:#17212c; line-height:1.18; }
+  h1 { font-size:clamp(29px,5vw,47px); padding-bottom:18px; border-bottom:3px solid #e37d43; margin-top:10px; }
+  h2 { font-size:clamp(23px,3.8vw,33px); margin-top:1.55em; }
+  h3 { font-size:20px; margin-top:1.55em; }
+  p,li { overflow-wrap:anywhere; }
+  li { margin-block:.55em; }
+  a { color:var(--accent); text-underline-offset:.18em; }
+  a:focus-visible, .table-scroll:focus-visible { outline:2px solid #b75521; outline-offset:3px; }
+  nav { background:white; border:1px solid var(--rule); border-radius:14px; padding:13px 15px; }
+  nav ul { margin-block:.25em; padding-inline-start:24px; }
+  nav > ul { columns:2; }
+  nav li { break-inside:avoid; }
+  .table-scroll { overflow-x:auto; margin:18px 0; border:1px solid var(--rule); border-radius:9px; background:white; }
+  table { width:100%; min-width:570px; border-collapse:collapse; font-size:14px; line-height:1.47; }
+  th,td { text-align:left; vertical-align:top; padding:9px 11px; border-bottom:1px solid var(--rule); }
+  th { background:#25303b; color:white; }
+  tbody tr:nth-child(even) { background:#f2f5f8; }
+  tbody tr:last-child td { border-bottom:0; }
+  code { padding:.1em .23em; border-radius:3px; background:#e9eef3; color:#213349; overflow-wrap:anywhere; }
+  header h1.title { display:none; }
+  @media(max-width:600px) {
+    nav > ul { columns:1; }
+    table { min-width:515px; }
+    h2 { margin-top:1.25em; }
+  }
+  @media print {
+    html,nav,.table-scroll { background:white; }
+    .table-scroll { overflow:visible; }
+    table { min-width:0; }
+  }
+  </style>
+</head>
+<body>
+
+<h1 id="bikeservice-139.1-service-core">BikeService 139.1 · Service
+Core</h1>
+<p><strong>Projekt techniczny do zatwierdzenia</strong> · 14.12.2026 ·
+baza BikeService 138.0, commit <code>417b3d9</code></p>
+<p>139.1 wprowadza wspólną ocenę terminu dla Garażu, Harmonogramu i
+powiadomień. Projekt zachowuje wygląd Hybrid Premium i siedem języków.
+Obejmuje model czynności, pochodzenie danych, historię, zgodność
+wsteczną i plan wdrożenia po osobnej akceptacji. Zweryfikowaną
+dokumentację producentów dostarczy właściciel produktu. Przykładowe
+liczby w projekcie opisują algorytm i testy syntetyczne. Dokumentację
+opracowano bez implementacji i bez zmian na Firebase lub Cloudflare.</p>
+<nav id="TOC" role="doc-toc">
+<p class="toc-heading">Spis treści</p><ul>
+<li><a href="#bikeservice-139.1-service-core"
+id="toc-bikeservice-139.1-service-core">BikeService 139.1 · Service
+Core</a>
+<ul>
+<li><a href="#stan-wyjściowy-i-proponowane-decyzje"
+id="toc-stan-wyjściowy-i-proponowane-decyzje">1. Stan wyjściowy i
+proponowane decyzje</a></li>
+<li><a href="#wspólny-silnik-i-statusy"
+id="toc-wspólny-silnik-i-statusy">2. Wspólny silnik i statusy</a></li>
+<li><a href="#pochodzenie-reguł-i-ochrona-zakresu-instrukcji"
+id="toc-pochodzenie-reguł-i-ochrona-zakresu-instrukcji">3. Pochodzenie
+reguł i ochrona zakresu instrukcji</a></li>
+<li><a href="#historia-pomiary-i-cykl-życia-części"
+id="toc-historia-pomiary-i-cykl-życia-części">4. Historia, pomiary i
+cykl życia części</a></li>
+<li><a href="#dane-lokalne-eksport-i-synchronizacja"
+id="toc-dane-lokalne-eksport-i-synchronizacja">5. Dane lokalne, eksport
+i synchronizacja</a></li>
+<li><a href="#migracja-odwracalna-i-plan-wycofania"
+id="toc-migracja-odwracalna-i-plan-wycofania">6. Migracja odwracalna i
+plan wycofania</a></li>
+<li><a href="#proponowane-moduły" id="toc-proponowane-moduły">7.
+Proponowane moduły</a></li>
+<li><a href="#kryteria-akceptacji" id="toc-kryteria-akceptacji">8.
+Kryteria akceptacji</a></li>
+</ul></li>
+</ul>
+</nav>
+<h2 id="stan-wyjściowy-i-proponowane-decyzje">1. Stan wyjściowy i
+proponowane decyzje</h2>
+<p>W 138.0 harmonogram korzysta z <code>evalService</code>, a
+powiadomienia z <code>reminder-plan.js</code>. Własny próg km jest
+zapisany oddzielnie w lokalnym profilu. Eksport standardowy zapisuje
+stan garażu w JSON. Firestore przyjmuje określone rodzaje rekordów i
+odrzuca obce pola oraz typy. Starszy klient waliduje wszystkie pobrane
+rekordy, więc dopisanie nowego rodzaju do obecnej kolekcji zablokowałoby
+jego synchronizację. <a
+href="https://github.com/matti0504-sketch/Bike-service/blob/417b3d9/index.html#L3389-L3431">Ocena
+serwisu</a> · <a
+href="https://github.com/matti0504-sketch/Bike-service/blob/417b3d9/index.html#L4097-L4118">Próg
+km</a> · <a
+href="https://github.com/matti0504-sketch/Bike-service/blob/417b3d9/reminder-plan.js">Silnik
+powiadomień</a> · <a
+href="https://github.com/matti0504-sketch/Bike-service/blob/417b3d9/firestore.rules#L43-L97">Reguły
+Firestore</a></p>
+<div class="table-scroll" role="region" aria-label="Tabela projektu technicznego" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Decyzja</th>
+<th>Proponowany kontrakt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Jeden wynik</td>
+<td>Czysta funkcja oceny działa w przeglądarce i Service Workerze. Wynik
+opiera się na tej samej wersji planu, liczników i zegara. Ustawienia
+wysyłki stanowią osobną warstwę.</td>
+</tr>
+<tr class="even">
+<td>Zachowanie starszych danych</td>
+<td>Dotychczasowy garaż i dokumenty synchronizacji zachowują format.
+Rozszerzenie jest wersjonowane osobno. Po powrocie do 138.0 można czytać
+i zapisywać zwykły garaż bez usuwania danych 139.1.</td>
+</tr>
+<tr class="odd">
+<td>Łączenie warunków</td>
+<td>Dwa jawne tryby „którykolwiek” i „wszystkie”. Domyślna migracja
+obecnych reguł łączonych stosuje „którykolwiek”. Grupy zagnieżdżone są
+poza zakresem 139.1.</td>
+</tr>
+<tr class="even">
+<td>Niepełne dane</td>
+<td>Cztery właściwe statusy pozostają bez zmian. Brak podstawy obliczeń
+to osobna informacja bez statusu lub adnotacja przy już potwierdzonym
+zagrożeniu.</td>
+</tr>
+<tr class="odd">
+<td>Pochodzenie</td>
+<td>„Producent” wymaga przekazanego i zatwierdzonego dowodu dla wariantu
+i czynności. Stare etykiety, linki i reguły pozostają dostępne do
+audytu.</td>
+</tr>
+<tr class="even">
+<td>Własny interwał</td>
+<td>Istniejące własne h/dni pozostają zastąpieniem automatu. Lokalny km
+pozostaje dodatkowym warunkiem, dopóki użytkownik jawnie nie wybierze
+innego trybu.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="wspólny-silnik-i-statusy">2. Wspólny silnik i statusy</h2>
+<h3 id="dane-wejściowe-i-wyjściowe">Dane wejściowe i wyjściowe</h3>
+<div class="table-scroll" role="region" aria-label="Tabela projektu technicznego" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Obiekt</th>
+<th>Minimalna zawartość</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ServicePlan</code></td>
+<td><code>planId</code>, rower, opcjonalny egzemplarz części,
+identyfikator czynności i zakresu, rewizja, <code>ANY</code> lub
+<code>ALL</code>, lista warunków, pochodzenie reguły, stan monitorowania
+i opcjonalne nadpisanie.</td>
+</tr>
+<tr class="even">
+<td><code>Condition</code></td>
+<td>Niezmienny identyfikator w planie, jednostka <code>h</code>,
+<code>km</code>, <code>d</code> albo miesiące, dodatnia wartość, próg
+ostrzeżenia, reguła kotwicy i odwołanie do dowodu dla zweryfikowanej
+wartości. Od jednego do czterech warunków, najwyżej jeden na każdą
+jednostkę.</td>
+</tr>
+<tr class="odd">
+<td><code>ServiceAnchor</code></td>
+<td>Identyfikator wykonania lub montażu, lokalna data cywilna, stała
+strefa IANA dla planu, kolejność zdarzenia i bazowe stan(y) licznika.
+Oddzielne umocowanie własnego dodatkowego km pozwala zachować zgłoszony
+moment włączenia.</td>
+</tr>
+<tr class="even">
+<td><code>Reading</code></td>
+<td>Bieżące wartości kanoniczne i ich kompletność, rewizja garażu oraz
+czas ostatniego potwierdzenia. Interpretacja daty odbywa się względem
+strefy planu.</td>
+</tr>
+<tr class="odd">
+<td><code>ServiceAssessment</code></td>
+<td>Jeden z czterech statusów lub brak statusu, kompletność,
+potwierdzona dolna granica pilności, stany i pozostałe wartości
+poszczególnych warunków, przyczyna statusu, postęp, następna znana
+granica kalendarzowa, identyfikator cyklu i wersja ewaluatora.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Proponowany kontrakt funkcji to
+<code>evaluate(plan, anchors, reading, asOf)</code>. Zwrócony wynik
+można serializować i sprawdzić w testach z zadanym czasem. Funkcja nie
+pobiera danych, nie czyta czasu systemowego samodzielnie i nie tłumaczy
+tekstu. Warstwa prezentacji otrzymuje klucz wiadomości i dane do
+formatowania regionalnego. Harmonogram i Garaż używają tego samego
+wyniku przy tej samej migawce.</p>
+<h3 id="jednostki-i-daty">Jednostki i daty</h3>
+<ul>
+<li>Godziny kanoniczne są w dziesiątych części godziny, zgodnie z
+licznikiem 138.0. Dystans wewnętrzny jest w milionowych części
+kilometra, zgodnie z dokładnością zapisu przebiegu. W obliczeniach
+stosować liczby całkowite, a na granicy rozszerzonego JSON i
+synchronizacji ich zapis dziesiętny o ograniczonej długości. Zapobiega
+to błędom binarnego zaokrąglania i utracie cyfr przy dużych
+historycznych licznikach. Dekodowanie sprawdza typ, zakres, znak i
+jednoznaczność reprezentacji. W1 zachowuje obecny format i konwertuje
+przy granicy adaptera.</li>
+<li>Własne h/dni istniejące w 138.0 zachowują dotychczasowe wymaganie
+dodatniej liczby całkowitej. Projekt dopuszcza dni i miesiące jako
+dodatnie liczby całkowite, własny dystans zgodnie z limitem istniejącego
+pola 100 000 km. Granice nowego edytora przed implementacją należy
+związać z dozwolonym zakresem dat i schematem. Wartości historyczne poza
+nową walidacją zachować w oryginalnym zapisie i oznaczyć do sprawdzenia.
+Zmiana km/mi, języka lub separatora niczego nie przelicza w zapisie.
+Wejście w milach konwertuje się raz według
+<code>1 mi = 1,609344 km</code>, a wynik zaokrągla do rozdzielczości
+zapisu. Puste pole usuwa dodatkowy próg zgodnie z obecnym zachowaniem, a
+zero nie tworzy warunku.</li>
+<li>Dni dodaje się do daty cywilnej. Miesiące dodaje się od daty
+kotwicy, ograniczając dzień do ostatniego dnia miesiąca docelowego.
+Termin miesięczny jest liczony od oryginalnej daty, więc 31 stycznia + 2
+mies. daje 31 marca. Przejście na następny status odbywa się w strefie
+planu. Osiągnięty obowiązuje przez dzień terminu, przekroczony od
+początku kolejnej lokalnej doby. Zmiana czasu o godzinę nie zmienia
+daty. Dla lokalnej doby bez północy wybiera się pierwszy prawidłowy
+moment tej doby, a przy pominięciu całej daty pierwszy moment następnej
+dostępnej daty cywilnej. Reguła kalendarza i jej wersja muszą być
+jednakowe w stronie i workerze.</li>
+<li>Przy migracji wyświetlić ustaloną strefę (domyślną propozycją jest
+strefa bieżącego urządzenia) i umożliwić jej potwierdzenie na profilu
+przed aktywacją zapisów W2. Podróż, czas letni i odczyt na innym
+urządzeniu nie zmieniają zapisanej strefy. Zmiana strefy przez
+użytkownika jest osobną edycją z podglądem wpływu na terminy i nie
+resetuje wykonanego serwisu. Wadliwa data, brak licznika i odczyt
+poniżej wiarygodnej podstawy otrzymują powód do sprawdzenia. Stare
+rekordy bez pomiaru km zachowują datę i godziny.</li>
+</ul>
+<h3 id="próg-ostrzeżenia-i-ewaluacja">Próg ostrzeżenia i ewaluacja</h3>
+<div class="table-scroll" role="region" aria-label="Tabela projektu technicznego" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stan</th>
+<th>Warunek licznikowy lub kalendarzowy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aktualny <code>0</code></td>
+<td>Do terminu zostało więcej niż próg ostrzeżenia.</td>
+</tr>
+<tr class="even">
+<td>Zbliżający się <code>1</code></td>
+<td>Pozostała wartość jest dodatnia i mieści się w progu ostrzeżenia.
+Dolna granica okna jest włączona. Próg 0 pomija ten stan.</td>
+</tr>
+<tr class="odd">
+<td>Osiągnięty <code>2</code></td>
+<td>Licznik jest równy granicy lub lokalna data równa dacie
+terminu.</td>
+</tr>
+<tr class="even">
+<td>Przekroczony <code>3</code></td>
+<td>Licznik jest większy od granicy lub lokalna data jest
+późniejsza.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dotychczasowe reguły h/dni i 30-dniowe ostrzeżenie dla terminu
+miesięcznego przenosi się z harmonogramu 138.0. Przy domyślnym
+ostrzeżeniu km proponuję mniejszą z wartości 25 km i połowy interwału.
+To ustawienie czytelności, niezależne od zaleceń technicznych. Własny
+próg ostrzegawczy może być zapisany w planie osobno od preferencji
+wysyłki. Zmiana ostrzeżeń nie zmienia podstawy, wartości terminu ani
+rewizji wykonania.</p>
+<ul>
+<li>Dla kompletnych warunków w <code>ANY</code> wygrywa najwyższa
+pilność, a postęp jest maksimum z wartości. W <code>ALL</code> wygrywa
+najniższa pilność, a postęp jest minimum. Przy <code>ALL</code> jeden
+warunek osiągnięty i drugi przekroczony dają status „osiągnięty”.
+Wszystkie warunki przekroczone dają status „przekroczony”. Pojedynczy
+warunek używa tej samej logiki.</li>
+<li>Brak danych warunku traktuje się jako zakres możliwych stanów
+<code>0–3</code>. Agregat liczy maksimum (ANY) lub minimum (ALL) osobno
+dla dolnych i górnych granic. Równe granice dają dokładny status. Przy
+różnych granicach i potwierdzonym stanie 1–3 widok pokazuje tę wartość
+ze wskazaniem „co najmniej” oraz brakującą daną. Przy niepewności
+obejmującej 0 wynik nie przyjmuje koloru „aktualny”. W realnym
+<code>ALL</code> ze znanym stanem 0 i nieznanym drugim warunkiem stan 0
+jest dokładny, a brak kotwicy można pokazać w szczegółach. Agregacja
+liczb w Garażu wyklucza rekordy bez wyliczalnego statusu. Przy braku
+pełnego postępu pasek jest ukryty, a szczegóły pokazują znane
+liczniki.</li>
+<li>Przykład syntetyczny: 50 h lub 6 mies. Jeżeli wynik godzin to
+„aktualny”, a data jest po terminie, <code>ANY</code> zwraca
+„przekroczony”. Przy <code>ALL</code> i tych samych wejściach plan
+pozostaje aktualny. Dokładna przyczyna przypomnienia obok statusu w
+Harmonogramie pochodzi z tego samego wyniku, także dla progu km.</li>
+<li>Własne h/dni importujemy jako pełne nadpisanie wcześniejszego
+automatu. Własny km z 138.0 dopisujemy w trybie <code>ANY</code> do
+efektywnego planu, z dotychczasowym momentem startu. Po zmianie w 139.1
+użytkownik wybiera „dodaj warunek” albo „zastąp interwał”. Przy
+dodatkowym warunku podgląd pokazuje wszystkie jednoczesne progi i
+wybraną zasadę „którykolwiek” lub „wszystkie”. „Przywróć” odbudowuje
+bieżącą regułę referencyjną i zachowuje ostatnie wykonanie w tym
+zakresie. Dane referencyjne o producencie pozostają widoczne jako osobne
+źródło, a aktywna modyfikacja ma etykietę „Własny”.</li>
+</ul>
+<h3 id="powiadomienia-i-zgodność-widoków">Powiadomienia i zgodność
+widoków</h3>
+<ol type="1">
+<li><strong>Ocena i dostarczenie.</strong> Preferencje wysyłania
+pozostają per profil/urządzenie zgodnie z istniejącą zgodą,
+zaznaczeniami etapów, konfiguracją Web Push i kanałami. „Przypomnij
+wcześniej” może opóźniać lub włączyć wysyłkę w obrębie już widocznego
+okna zbliżania. Gdy wyprzedzenie urządzenia przekracza to okno, wysyłka
+rozpoczyna się w chwili początku statusu „zbliżający się”. W podglądzie
+ustawia się faktyczne wyprzedzenie. Wyciszenie, brak zgody, limit
+powtórzeń i stan offline nie zmieniają wskaźnika terminu. Jeżeli
+urządzenie przegapiło stan, najwyżej jedna wiadomość opisuje stan
+bieżący zgodnie z włączonymi etapami. Ścieżka w otwartej karcie przy
+braku możliwości Service Workera używa tego samego wyniku i polityki
+kanału. Aktualna przeglądarka może ograniczać wyświetlanie powiadomień.
+Harmonogram i komunikaty w aplikacji pozostają dostępne.</li>
+<li><strong>Migawka dla workera.</strong> Strona po zapisie,
+synchronizacji, imporcie i zmianach konta przekazuje lokalnie
+znormalizowane wejścia, rewizję schematu oraz numer migawki, wersję
+ewaluatora, identyfikator epoki profilu i ustawienia wysyłki. Worker na
+tym samym pakiecie ocenia znane liczniki i bieżący kalendarz. Wyznacza
+kandydatów czasowych z granic dat i wysyłki, przelicza wynik dla każdej
+kandydackiej daty w danym trybie, a do serwera przesyła tylko najbliższy
+termin zgodny z polityką. Bez nowej jazdy lub synchronizacji worker
+pracuje na ostatnich znanych godzinach i km. Pakiet codziennych
+przypomnień i kontrakt <code>endpoint</code> / <code>due</code> z
+Cloudflare nie wymagają zmiany. Treść, lista rowerów, liczniki, źródła,
+UID i identyfikatory części pozostają poza danymi wysyłanymi do
+Cloudflare.</li>
+<li><strong>Ochrona przed duplikatami.</strong> Klucz w urządzeniu
+wyznaczają profil, stabilny plan, egzemplarz, zatwierdzone wykonanie
+stanowiące początek cyklu i faza. Zmiana języka, urządzeniowej polityki
+wysyłania, aktualizacja licznika wskutek edycji jazdy lub ten sam
+zsynchronizowany zapis nie tworzą nowego cyklu. Zmienione warunki
+ponownie obliczają termin, a potwierdzona wymiana lub nowe wykonanie
+właściwego zakresu tworzy nowy cykl. Przy migracji przenieść dostarczone
+fazy tylko przy jednoznacznym związku z istniejącym cyklem. Przy
+niejednoznacznym mapowaniu ustalić bazę bieżącej fazy bez ponownego
+wysłania podczas pierwszego otwarcia. Odróżnić deduplikację na
+urządzeniu od celowego dostarczenia na drugim zarejestrowanym
+urządzeniu. Pomiędzy systemem powiadomień a IndexedDB brak wspólnej
+transakcji. Zaprojektować stały tag, zapisy przed i po wysyłce oraz
+odzyskiwanie z ograniczonym powtórzeniem w razie awarii w tym
+oknie.</li>
+<li><strong>Przełączenie workera.</strong> Wersję pakietu i migawki
+uzgadnia handshake z aktywnym workerem. Przy sprzecznych wersjach klient
+zawiesza automatyczną wysyłkę przez zgodny komunikat wyłączenia, ponawia
+przygotowanie po gotowości właściwego workera i pokazuje lokalny stan.
+Worker przyjmuje wyłącznie migawki z nowszym numerem przypisanym podczas
+zatwierdzenia lokalnego stanu w aktywnej epoce. To chroni przed
+opóźnionymi aktualizacjami innych kart. Zmiana konta unieważnia migawkę
+i bilety poprzedniej epoki. Przy cofnięciu wydania wstrzymać nowe
+migawki, rozbroić zaplanowany termin z tego samego mechanizmu i
+odtworzyć bezpieczny odczyt V1. Sygnał Push jest pobudką, która wymaga
+lokalnej ponownej oceny. Po zmianie profilu lub anulowaniu cyklu
+kliknięcie starego biletu nie otwiera danych innego konta.</li>
+<li><strong>Hybrid Premium.</strong> Dotychczasowe etykiety i kolory,
+układ, logo i nawigacja pozostają. Jeżeli potrzeba doprecyzować
+przyczynę, kompletność lub rzeczywiste wyprzedzenie, służy do tego
+podpowiedź w istniejącym wierszu, dialogu lub ustawieniach. Klucze są
+wspólne dla PL, EN, DE, FR, IT, ES i CS. Dystans, liczby i kalendarz są
+formatowane zgodnie z ustawieniem regionalnym niezależnie od
+języka.</li>
+</ol>
+<h2 id="pochodzenie-reguł-i-ochrona-zakresu-instrukcji">3. Pochodzenie
+reguł i ochrona zakresu instrukcji</h2>
+<div class="table-scroll" role="region" aria-label="Tabela projektu technicznego" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Klasa widoczna</th>
+<th>Jak rozpoznać ją w 139.1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Zweryfikowany producent</td>
+<td>Zatwierdzony wpis w katalogu dostarczonych dowodów, dokładne
+dopasowanie wariantu (kod, generacja i wszystkie potrzebne cechy),
+właściwa czynność i zakres, zweryfikowana wartość/jednostka, rewizja i
+sekcja dokumentu. Dopasowanie producenta przez prefiks, pasujący rocznik
+wpisany ręcznie lub ogólny URL pozostają propozycją identyfikacji.</td>
+</tr>
+<tr class="even">
+<td>Orientacyjny BikeService</td>
+<td>Domyślna heurystyka aplikacji albo zachowany stary interwał po
+jawnej degradacji. Licznik może działać z obecną wartością oznaczoną
+orientacyjnie. W metadanych zostaje informacja „przeniesiony z
+138.0”.</td>
+</tr>
+<tr class="odd">
+<td>Własny</td>
+<td>Jednostka i wartość wybrane przez użytkownika, w trybie zastąpienia
+lub dodatkowego warunku. Etykieta nie pochodzi z obliczonego terminu ani
+linku do instrukcji.</td>
+</tr>
+<tr class="even">
+<td>Brak danych</td>
+<td>Brak wartości lub pewnego dopasowania w danym zakresie. Możliwa
+ogólna lista kontrolna do oględzin. Informacja uzyskana bez dowodu nie
+wypełnia wartości liczbowej, ilości płynu, zestawu ani momentu.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Importer zweryfikowanych źródeł powinien przyjmować przewidywalne
+pola: <code>documentId</code>, wydawcę, tytuł, rewizję, stabilny URL,
+język, miejsce w dokumencie, datę weryfikacji, zweryfikowany wariant i
+czynność, wartość z jednostką, uwagi o zakresie i status akceptacji.
+Pochodzenie jest osobne dla każdej obserwacji, np. liczby godzin i
+rodzaju oleju. „Producent” jako ciąg tekstowy w eksporcie,
+użytkownikowski link lub rekord konta nie przyznają poziomu
+wiarygodności. Weryfikacja korzysta z referencyjnej rewizji
+zaakceptowanego zbioru. Cofnięcie dowodu usuwa etykietę i instrukcję
+tego zakresu. Przy takim cofnięciu zachowana wartość klienta jest
+czytelnie oznaczona jako historyczna/orientacyjna do przeglądu, dopóki
+użytkownik nie zaakceptuje zastąpienia. W pilotażu można wystartować z
+pustym zbiorem dowodów.</p>
+<p><strong>Procedura doboru instrukcji.</strong> Zestawić
+<code>variantId + serviceActionId + scopeId + revision</code>. Sekcję
+pełnego serwisu udostępnić wyłącznie po dopasowaniu pełnego zakresu.
+Przy braku tej sekcji wyświetlić ogólną informację o identyfikacji i
+odesłać do zweryfikowanego adresu lub oznaczonego katalogu
+informacyjnego. Instrukcja małego serwisu nie może podszyć się pod
+pełną. Podobnie rekord nie odziedziczy procedury wariantu powietrznego
+przez samą nazwę rodziny. Sprawa Super Deluxe 2023 z audytu staje się
+testem negatywnym. Do renderowania dopuszczać istniejące zasady
+filtrujące adresy i bezpieczne linki. Tekstów z PDF nie trzeba
+osadzać.</p>
+<h2 id="historia-pomiary-i-cykl-życia-części">4. Historia, pomiary i
+cykl życia części</h2>
+<p><strong>Zapis zdarzenia.</strong> Nowe wykonanie zachowuje
+identyfikator zdarzenia i roweru, lokalną datę wykonania, kolejność,
+zestaw faktycznie wykonanych zakresów, egzemplarz, odczyt godzin i km,
+źródło odczytów, rewizję planu i dowodu oraz istniejące pola metody,
+notatki i kosztu z walutą. Odczyty zapisane przy wykonaniu są
+historyczne. Wyliczona podstawa harmonogramu jest odrębną projekcją,
+którą przelicza się po zmianie historii. Dzięki temu raport historyczny
+może pokazać odczyt wpisany przez użytkownika i wyjaśnić ewentualną
+różnicę w bieżącym planie.</p>
+<ul>
+<li>Przy bieżącym wykonaniu domyślnie odczytać bieżące godziny i km i
+pozwolić potwierdzić pomiary. Przy zapisie z datą wsteczną odczyt z dziś
+nie zostaje podstawiony automatycznie. Jeśli da się policzyć historyczny
+odczyt ze spójnej historii i licznika, pokazać go jako propozycję do
+potwierdzenia. W pozostałych przypadkach przyjąć odczyt od użytkownika
+lub jawny brak danej. Historyczne brakujące km z 138.0 pozostają
+nieustalone.</li>
+<li>Dla nowego wykonania utrwalić wartość stałą wyznaczoną jako
+potwierdzony odczyt przy wykonaniu minus suma znanych jazd
+poprzedzających to wykonanie. Dla każdej jednostki robi się to osobno.
+Przy ponownym przeliczeniu dodać sumę poprzedzających jazd według
+bieżącej historii. Projekcja nie sumuje zdarzeń drugi raz podczas
+importu lub synchronizacji. Oryginalny odczyt można naprawić jawną,
+audytowalną korektą, która tworzy nową rewizję.</li>
+<li>Jazda dopisana, zmieniona lub usunięta przed wykonaniem zmienia obie
+projekcje tak samo, więc faktyczne użycie po wykonaniu pozostaje bez
+zmian. Jazda po wykonaniu zmienia tylko licznik bieżący. Przeniesienie
+jazdy przez granicę serwisu zmienia wkład po serwisie, a powrót do
+pierwotnej daty odtwarza poprzedni wynik. Gdy stary wpis z tego samego
+dnia nie ma rozstrzygającej kolejności, zachować dotychczasową
+interpretację z 138.0 dla h oraz jawnie rozwiązać niepewność km. Dla
+nowych wpisów porządek jest całkowity, według lokalnej daty, zapisanego
+czasu/kolejności i stabilnego identyfikatora. Losowa końcówka
+identyfikatora jest jedynie ostatecznym rozstrzygnięciem remisu, nigdy
+czasem rzeczywistym przejazdu.</li>
+<li>Zdarzenie wcześniejsze w tej samej historii nie cofa aktualnej bazy.
+Po usunięciu wykonania projekt wybiera wcześniejsze wykonanie tej samej
+czynności na tym samym egzemplarzu. Gdy takiego wykonania nie ma,
+wykorzystuje poprawną kotwicę montażu tylko dla reguły, która zaczyna
+się od montażu. W pozostałych przypadkach prosi o potwierdzenie
+podstawy. Wycofanie wpisu wymiany jest odrębną operacją z potwierdzeniem
+stanu wyposażenia. Samo skasowanie kosztu nie zmienia cyklu.</li>
+<li>Nadpisanie km utworzone w 138.0 posiada <code>interval</code>,
+<code>start</code>, <code>cycle</code> i identyfikator ustawienia.
+Jeżeli <code>cycle</code> pasuje do aktualnego stanu, migracja przejmuje
+zapisany start jako <strong>początek obserwacji od włączenia
+progu</strong>, bez przypisywania go wykonaniu serwisu. Jeżeli nie
+pasuje, zachować wartość i oryginalny rekord. Używać potwierdzonego
+odczytu po serwisie, gdy istnieje. Gdy odczytu brak, poprosić o
+potwierdzenie wcześniejszego oszacowania lub rozpoczęcie od bieżącego
+licznika. Dostępny plan h/dni nadal działa. Dwa wcześniejsze urządzenia
+z różnymi startami mogą wymagać wyboru całej konfiguracji, w tym
+podstawy.</li>
+<li>Nowa wymiana tworzy nowy identyfikator egzemplarza dla jawnie
+wymienionej pozycji i zamyka poprzednią. Czynności nowej części startują
+zgodnie z jej zweryfikowaną regułą montażu albo potwierdzeniem
+użytkownika. Korekta nazwy, rocznika lub wariantu na tej samej części
+zachowuje egzemplarz i bazę. Przypomnienia związane ze starym
+egzemplarzem przestają być aktywne. Zapis częściowej wymiany nie
+resetuje innej części, np. samej czynności związanej z uszczelniaczem
+bez potwierdzenia, że była wykonana. Historyczne wpisy pozostają
+przypisane do wcześniejszego egzemplarza tylko wtedy, gdy identyfikacja
+jest jednoznaczna. Starszych zapisów nie łączy się przez podobieństwo
+tytułu.</li>
+<li><strong>Mały i pełny zakres.</strong> Każda czynność ma własną
+kotwicę. Relacja <code>covers</code> jest kierunkowa, wersjonowana i
+ważna tylko dla określonego wariantu i zakresu potwierdzonego w
+przekazanej dokumentacji. Domyślnie zapis resetuje tylko zaznaczoną
+czynność. Gdy pełny zakres potwierdzono i operator zaznaczył, że wykonał
+również zakres podstawowy, jedno zdarzenie aktualizuje obie kotwice i
+zachowuje oba wykonane zakresy. Można jawnie zapisać osobne faktycznie
+wykonane czynności nawet przy braku reguły <code>covers</code>. Ukryta
+czynność pozostaje ukryta po wykonaniu. Rekord kosztu zostaje jeden dla
+jednego zdarzenia.</li>
+</ul>
+<p>Przykład syntetyczny: rower ma 1050 km, a serwis ma potwierdzony
+odczyt 1000 km. Dodanie brakującej jazdy 20 km sprzed serwisu daje
+bieżący licznik 1070 km i skorygowaną bazę 1020 km. Zużycie w cyklu
+pozostaje 50 km, a zapisany odczyt historyczny to wciąż 1000 km. Jeżeli
+tę jazdę przeniesie się po serwisie, zużycie wzrośnie do 70 km bez
+zmiany całkowitego przebiegu.</p>
+<h2 id="dane-lokalne-eksport-i-synchronizacja">5. Dane lokalne, eksport
+i synchronizacja</h2>
+<h3 id="kanoniczne-dane-i-zgodność-w1w2">Kanoniczne dane i zgodność
+W1/W2</h3>
+<p>W tym dokumencie <strong>W1</strong> to dotychczasowy format garażu,
+eksportu i dokumentów <code>syncRecords</code>. <strong>W2</strong> to
+osobne, wersjonowane rozszerzenie Service Core. W2 wskazuje przez
+stabilne identyfikatory dane z W1. W1 pozostaje źródłem rowerów,
+przejazdów, kosztów i ustawień podstawowych. Dla dotychczasowych planów
+W2 przechowuje wyłącznie informacje nowe lub uzgodnioną nadbudowę nad
+ich wersją W1. Przy zapisie istniejących godzin/dni 139.1 aktualizuje
+projekcję W1 i adnotacje W2 w jednym logicznym poleceniu. Jeden adapter
+odpowiada za mapowanie, więc przeliczenia nie są rozproszone między
+formularzami.</p>
+<div class="table-scroll" role="region" aria-label="Tabela projektu technicznego" tabindex="0"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dane W2</th>
+<th>Identyfikator i powiązanie</th>
+<th>Współpraca z W1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>plan</code> i <code>distanceRule</code></td>
+<td>Rower, stabilny plan, odwołanie do egzemplarza, warunki, tryb,
+pochodzenie, ewentualna kotwica uruchomienia km i odniesienie do
+ostatniej znanej projekcji W1.</td>
+<td>W1 zachowuje dozwolone h/dni i dane bieżącego planu. Własne km i
+<code>ALL</code> pozostają w W2. Dla działań widocznych wyłącznie w W2
+plik W1 nie tworzy zastępczych godzin ani dni.</td>
+</tr>
+<tr class="even">
+<td><code>eventExtension</code></td>
+<td>Związany z <code>entry!rower!zdarzenie</code>. Zawiera odczyt i
+projekcję km, obserwowane h, egzemplarz, zakresy, kolejność oraz
+pochodzenie.</td>
+<td>Podstawowy wpis W1 zachowuje datę, nazwę, dotychczasowe godziny,
+notatkę, koszt i walutę. Przeprowadzane wyliczenie dopasowania odwołuje
+się do tożsamości i skutku zdarzenia.</td>
+</tr>
+<tr class="odd">
+<td><code>mount</code></td>
+<td>Stabilny identyfikator instalacji na rowerze z datami
+montażu/demontażu i wskazaniem zdarzenia.</td>
+<td>Obecny slot <code>component</code> pozostaje widoczny w W1. W2 wiąże
+go z konkretnym egzemplarzem. Niejednoznaczna edycja ze starego klienta
+nie może przejąć starej podstawy nowej części.</td>
+</tr>
+<tr class="even">
+<td><code>calendarPrefs</code></td>
+<td>Strefa planowania potwierdzona na profilu, możliwa jawna zmiana ze
+śladem rewizji.</td>
+<td>W1 nadal działa według swojej dotychczasowej strefy urządzenia.
+Ustawienia języka i jednostek W1 zachowują format. Lokalne zgody
+wysyłki, subskrypcje, bilety i klucze urządzenia nie są częścią W2.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kontrakt walidacji W2.</strong> Każdy rekord ma klucz złożony
+z rodzaju, ID roweru i ID elementu, schemat <code>2</code>, dane danego
+rodzaju, identyfikator operacji, rewizję, status usunięcia i serwerowy
+czas aktualizacji. Dla profilu dopuszczalny jest osobny stały klucz.
+Składnia i ograniczenie długości ID z W1 pozostają obowiązujące dla
+wspólnych danych. Import starszego lokalnego identyfikatora poza tym
+zakresem zachowuje go bez próby wysłania, dopóki nie istnieje
+potwierdzona mapa aliasu. Rekord z usunięciem ma puste dane. Reguła
+planu ogranicza liczbę warunków do czterech i przechowuje je w jawnych
+slotach jednostek. To pozwala sprawdzać unikatowość jednostek bez
+zależności od kolejności tablicy. Powiązania obejmują istniejący rower
+właściciela, a zdarzenie i plan muszą wskazywać tę samą instancję w
+obrębie tego roweru. Parametry pomocnicze mają limity typów i długości
+zgodne między klientem a regułami. Obecny limit klienta 60 KB
+zserializowanych danych na rekord pozostaje górną granicą. Wartości
+historyczne nie mieszczące się w nowej normalizacji zostają do
+odzyskania. Bazowe liczby całkowite mogą mieć znak jedynie w jawnie
+określonych polach projekcji, a odczyty i interwały podlegają osobnej
+walidacji dodatniości. Nieznana wersja schematu jest przechowywana bez
+nakładania na aktualny widok.</p>
+<p><strong>Magazyn lokalny.</strong> Zachować klucze localStorage oraz
+rozdzielenie gościa i każdego UID. W2 w oddzielnym magazynie IndexedDB
+per profil, z własną rewizją, kopią migracji i dziennikiem
+nieukończonych zapisów. Zmiana obejmująca oba formaty zapisuje intencję
+z identyfikatorem operacji, rewizją lub odciskiem części W1 przed/po i
+zmianą W2. Po zapisie W1 finalizacja W2 ma być idempotentna. Po awarii
+porównanie W1 z intencją rozstrzyga, czy ją wznowić, czy zostawić do
+odzyskania. Operacja jest uznana za gotową do synchronizacji dopiero po
+pełnym zapisie lokalnym. Przy braku miejsca albo niezgodnym stanie
+zachować oryginał, wstrzymać stosowanie zmian W2 i udostępnić kopię.
+Nowe karty korzystają z blokady procesu i porównują rewizje. Ponowne
+odczytanie stanu weryfikuje także edycje ze starszej karty, która nie
+zna nowego kontraktu.</p>
+<p><strong>Eksport i import.</strong></p>
+<ul>
+<li>Zwykły eksport pozostaje plikiem W1 czytelnym przez 138.0. Zachowuje
+wszystkie istniejące dane wspierane przez W1, m.in. zdjęcia lokalne,
+daty, koszty, waluty i identyfikatory. Przed pobraniem poinformować,
+jeśli w pliku W1 brakuje nowych pól W2, np. dodatkowych progów km czy
+podstawy kilometrowej.</li>
+<li>Pełna kopia 139.1 ma jawny znacznik formatu i zawiera projekcję W1,
+W2, ustawienia aplikacji, oryginał kopii migracyjnej lub odniesienie
+umożliwiające jego osobny eksport i wersje formatów. Zawartość opisać w
+manifestie z sumą kontrolną. Bez tokenów logowania, urządzeniowych
+kluczy Push i uprawnień. Dziennik chmurowy może trafić tylko do lokalnej
+kopii odzyskiwania przypisanej do tego samego profilu, gdy jest
+niezbędny do bezpiecznego wznowienia.</li>
+<li>Import 138.0 do 139.1 weryfikuje plik i pokazuje zwykłe
+potwierdzenie zastąpienia garażu. Rozszerzenia dotychczasowego garażu są
+archiwizowane i stosowane wyłącznie dla potwierdzonych relacji, bez
+automatycznego przyklejania do przypadkowo zbieżnych identyfikatorów.
+Kopia 139.1 przechodzi pełną walidację, potwierdzenie profilu i
+odtwarzanie W1/W2. Odtworzenie gościa do konta pozostaje osobną,
+dobrowolną operacją. Przed importem lokalnym zapisać odzyskiwalny stan.
+Zbieżność nazwy użytkownika lub roweru nie zastępuje potwierdzenia.</li>
+</ul>
+<h3 id="projekt-synchronizacji-własnych-km-i-nowych-odczytów">Projekt
+synchronizacji własnych km i nowych odczytów</h3>
+<ol type="1">
+<li><strong>Oddzielna ścieżka Firestore.</strong> Pozostawić
+<code>users/{uid}/syncRecords/{key}</code> i jej schemat dla 138.0. Nowe
+dokumenty zaprojektować pod
+<code>users/{uid}/serviceCoreRecords/{key}</code>, z osobnym kursorem po
+czasie serwera i ID, wersją schematu, identyfikatorem operacji, rewizją
+i znacznikiem usunięcia. Korzystać z dotychczasowej zgody na
+synchronizację oraz jawnej aktywacji rozszerzenia po migracji. Dopóki
+reguły W2 nie są dostępne, W2 działa lokalnie i wyświetla stan
+„synchronizacja rozszerzenia niedostępna”. W1 działa dalej. Wygaszenie
+możliwości W2 nie wyłącza konta.</li>
+<li><strong>Bezpieczeństwo rekordów.</strong> Przewidzieć reguły
+wyłącznie dla właściciela UID z osobną listą kluczy i typów na rodzaj,
+zgodnością ID dokumentu i pól, rewizją monotoniczną, czasem serwera,
+limitami rozmiaru, dodatnimi wartościami i kontrolą powiązania z
+istniejącym rowerem. Przy przekazaniu zestawu rekordów sprawdzać ten sam
+ważny zestaw w transakcji, uwzględniając limity odczytów reguł. W
+walidacji klienta i reguł użyć tych samych opisanych granic
+długości/zakresu liczb, dat i identyfikatorów. Zawartość referencji do
+dowodu pozostaje pod kontrolą wersjonowanego katalogu. Zapis użytkownika
+nie może nadać uprawnień, włączyć cudzych funkcji ani zatwierdzić
+własnego dowodu. Fizyczne kasowanie rekordów przez klienta pozostaje
+zablokowane.</li>
+<li><strong>Przesyłanie i współbieżność.</strong> 139.1 pobiera zmiany
+W1 i W2 osobnymi kursorami, z ochroną przed pominięciem rekordów o tym
+samym czasie aktualizacji. Dla operacji zależnej, np. wykonania serwisu
+z nowym odczytem, zapisać powiązane dokumenty obu ścieżek w jednej
+transakcji Firestore z kontrolą rewizji. Niezależne operacje nadal mogą
+być paczkowane. Gdy nie da się rozliczyć operacji zależnej bez
+przekroczenia limitu, podzielić tylko różne operacje albo zachować ją w
+kolejce z komunikatem. Odpowiedź utracona po zapisie jest uzgadniana po
+ID operacji i rewizji zamiast wysłania nowego zdarzenia. Klient stosuje
+do lokalnego widoku potwierdzony komplet zależnych dokumentów.
+Osierocone rozszerzenie odkłada do ponownego odczytu/kontroli. Kursory,
+potwierdzone zapisy i oczekujące operacje muszą pozostać spójne po
+restarcie i zmianie konta. Ustawienia urządzeń nie są synchronizowane
+bez osobnej decyzji.</li>
+<li><strong>Zmiany W1 wykonane w 138.0.</strong> Rozszerzenie porównuje
+stabilny odcisk podstawy W1: tożsamość i rodzaj zdarzenia, instancję lub
+potwierdzone przypisanie do slotu, datę, kolejność i znormalizowane
+liczniki, jeśli mają wpływ na podstawę. Edycja kosztu lub notatki nie
+unieważnia odczytu km. Zmiana jazdy przelicza projekcję. Serwis dopisany
+w 138.0 bez pomiaru km jest jawnym brakiem pomiaru dla nowego cyklu.
+Przy zmianie modelu lub wymianie ze starego klienta zachować oba możliwe
+powiązania w stanie do rozstrzygnięcia zamiast odziedziczyć podstawę
+automatycznie. Usunięcie W1 zachowuje odpowiedni stan usunięcia W2 lub
+odkłada rozszerzenie do odzyskiwalnego archiwum. Zapis W2 nie wskrzesza
+skasowanego roweru lub zdarzenia. Nieobecny na urządzeniu dziennik W2
+nie jest sygnałem kasowania w chmurze.</li>
+<li><strong>Konflikty.</strong> Rozłączne rekordy i niezależne pola W1
+zachowują dotychczasową politykę. W2 scala niezależne obiekty, lecz plan
+z własnym interwałem, typem trybu i kotwicą rozpatruje jako całość.
+Jeśli dwa urządzenia niezależnie zmienią ten sam zestaw, pozostaje
+ostatni poprawny plan wspólny lub potwierdzona wersja serwera z
+oznaczeniem konfliktu, a obie propozycje trafiają do odzyskania i
+ręcznego wyboru. Nie łączyć wartości z jednego telefonu ze startem z
+drugiego. Usunięcie wygrywa z konfliktową zmianą, z zachowaniem drugiej
+wersji do odzyskania. Wylogowanie zatrzymuje oczekujące operacje na
+dotychczasowej epoce. Następne konto nie dziedziczy ani migawki, ani
+kolejki, ani lokalnych progów poprzedniego profilu.</li>
+<li><strong>Koszt i działanie offline.</strong> Synchronizować tylko
+zmienione rekordy tego profilu, bez dodatkowego pollingu. Pierwsze
+otwarcie lub import lokalnego km do W2 tworzy co najwyżej jeden nowy
+rekord dla konkretnego planu. Jeśli inne urządzenie pierwszy raz
+przesłało własny próg i użytkownik na tym telefonie ma inny lokalny
+próg, zastosować konflikt migracji przed zastąpieniem. Wolna sieć, limit
+Firestore, odmowa dostępu i awaria rozszerzenia zostawiają bieżący
+lokalny stan i możliwość eksportu. Powtórzenie nie zużywa zapisów dla
+niezmienionych danych. Przed pilotażem zmierzyć oba kursory, koszty
+pierwszej migracji i prób bez zmian w izolowanym projekcie.</li>
+</ol>
+<h2 id="migracja-odwracalna-i-plan-wycofania">6. Migracja odwracalna i
+plan wycofania</h2>
+<div class="table-scroll" role="region" aria-label="Tabela projektu technicznego" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Faza</th>
+<th>Przebieg i warunek przejścia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A. Inwentaryzacja i kopia</td>
+<td>Dla każdego profilu osobno odczytać surowy stan W1, edytowalne
+ustawienia, lokalne opcje km, ślad synchronizacji i obecność zdjęć.
+Wygenerować kontrolowalną kopię z sumą i raportem rekordów
+rozpoznanych/nieustalonych. Odczyt surowych danych poprzedza standardową
+migrację istniejących funkcji. Awaria kopii oznacza zachowanie W1 i
+wstrzymanie nowej migracji.</td>
+</tr>
+<tr class="even">
+<td>B. Równoległe obliczenia</td>
+<td>Zbudować W2 według stabilnych ID. W1 nadal wyświetla produkcyjne
+wyniki. Zmierzyć różnice na przykładach bez danych użytkowników
+przesyłanych do telemetrii. Dozwolone wyjaśnione różnice to m.in.
+widoczny próg km i brak etykiety dowodu. Stare kotwice, koszty i
+ustawienia nie zmieniają się wskutek samego zbudowania kopii.</td>
+</tr>
+<tr class="odd">
+<td>C. Lokalna aktywacja</td>
+<td>Po sprawdzeniu spójności i potwierdzeniu strefy przełączyć cały
+profil na wspólny silnik. Zostawić W1 czytelne i nadal zapisywać jego
+kompatybilną projekcję. Niejasne przypadki rozwiązuje lokalny dialog bez
+wymuszania nowych liczb. Przejście jest ponawialne, a przerwanie między
+etapami pozostawia raport i kolejkę do odzyskania.</td>
+</tr>
+<tr class="even">
+<td>D. Pilot W2 i Android</td>
+<td>Osobne zatwierdzenie środowiska pilotażowego i reguł. Najpierw testy
+na emulatorach, potem dwa urządzenia z mieszanymi wersjami, test powrotu
+do 138.0 i przywrócenia 139.1. Uruchomienie rozszerzenia chmurowego
+osobno od lokalnej funkcji. Rzeczywisty Web Push przy zamkniętym PWA i
+instalacja na Androidzie są częścią pilotażu, a nie weryfikacji tego
+dokumentu.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Procedura wycofania po przyszłym wdrożeniu.</strong>
+Wstrzymać nowe zapisy W2 i automatyczną wysyłkę w profilu, zamknąć pracę
+na kolejce i zabezpieczyć aktualny eksport obu formatów wraz z
+oczekującymi operacjami. Przełączyć klienta na sprawdzony wariant W1,
+zachowując aktualne W1 (w tym przejazdy i koszty zapisane już po
+migracji). Odtworzenie pierwotnej kopii ma służyć wyłącznie odzyskaniu
+po uszkodzeniu, po sprawdzeniu i przeniesieniu późniejszych zdarzeń
+przez stabilne ID, aby niczego nie cofnąć bez kontroli. Wyłączenie
+synchronizacji W2 nie usuwa dokumentów w bocznej kolekcji. Na
+wcześniejsze reguły chmurowe można wrócić po sprawdzeniu na kliencie
+138.0 i zachowaniu danych W2 do odczytu po przywróceniu obsługi.
+Pierwsze uruchomienie wersji przywróconej nie uruchamia starego terminu
+Web Push bez odświeżenia własnego stanu. Po poprawce wznowienie 139.1
+odczytuje zachowane W2, uzgadnia nowsze zmiany W1 i pokazuje konflikty
+do rozstrzygnięcia.</p>
+<p>Natychmiastowo zatrzymać pilotaż po stwierdzeniu utraty rekordu,
+niezgodnego kosztu/waluty, dostępu między kontami, fałszywej etykiety
+producenta, powtórzeń push po zmianie profilu lub przyjęcia uszkodzonej
+kopii. Wyłączenie wyświetlania rozszerzeń jest bezpieczniejsze od
+ręcznej edycji chmury. Produkcyjne operacje wymagają osobnego
+zatwierdzenia.</p>
+<h2 id="proponowane-moduły">7. Proponowane moduły</h2>
+<div class="table-scroll" role="region" aria-label="Tabela projektu technicznego" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Moduł</th>
+<th>Obowiązki i zależności</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>service-core/units-calendar</code></td>
+<td>Jednostki, stałoprzecinkowa arytmetyka, daty cywilne i granice
+lokalne. Funkcje z jawną strefą i zegarem wejściowym.</td>
+</tr>
+<tr class="even">
+<td><code>service-core/evaluate</code></td>
+<td>Walidacja planów, ocena warunków, agregacja i powód. Zależy od
+jednostek i kalendarza. Ten sam pakiet dla strony, Service Workera i
+testów.</td>
+</tr>
+<tr class="odd">
+<td><code>service-core/history-projection</code></td>
+<td>Wyliczenie bieżących liczników i kotwic z historii, wykonania,
+zakresy i instancje części, odtworzenie po zmianie i usunięciu. Bez
+dostępu do interfejsu.</td>
+</tr>
+<tr class="even">
+<td><code>service-core/evidence</code></td>
+<td>Import zatwierdzonych rekordów, dopasowanie wariantu, klasy źródła,
+dobór instrukcji do zakresu i jej rewizji. Każdy warunek może wskazać
+inny dowód.</td>
+</tr>
+<tr class="odd">
+<td><code>service-core/compatibility</code></td>
+<td>Mapowanie W1/W2, niezależne walidatory eksportu i importu,
+porównanie projekcji, migracja i odzyskiwanie bez zmian pozostałych
+modułów garażu.</td>
+</tr>
+<tr class="even">
+<td><code>service-core/storage-sync</code></td>
+<td>Magazyn rozszerzeń, lokalny dziennik, transport W2, kontrola
+profilu, rewizji i konfliktów. Współpracuje z dotychczasowym klientem
+Firestore oraz etapem zgodności W1.</td>
+</tr>
+<tr class="odd">
+<td><code>service-core/notification-policy</code></td>
+<td>Zgody, okno wysyłki, preferencje, deduplikacja, serializacja migawki
+i jej zgodność z workerem. Korzysta z ewaluatora i nie dostarcza
+aplikacji drugiej oceny terminu.</td>
+</tr>
+<tr class="even">
+<td><code>service-core/presenter</code></td>
+<td>Modele dla Garażu, harmonogramu, poradnika i przypomnienia. Jedna
+baza etykiet w i18n, lokalne formatowanie i zachowanie istniejących
+komponentów Hybrid Premium.</td>
+</tr>
+</tbody>
+</table></div>
+<p>W przyszłej implementacji wyodrębnić funkcje z obecnego HTML etapami.
+Pierwszy krok to czytające adaptery i testy kontraktu na przykładowych
+danych 138.0. Kolejny krok to wspólny silnik i działanie lokalne.
+Integracje W2 i Service Workera następują po potwierdzeniu zgodności
+lokalnej. Po przejściu wszystkich bramek usunąć równoległą ocenę UI z
+aktywnego trybu nowej wersji. Odczyt W1 pozostaje w adapterze importu i
+odzyskiwania.</p>
+<h2 id="kryteria-akceptacji">8. Kryteria akceptacji</h2>
+<div class="table-scroll" role="region" aria-label="Tabela projektu technicznego" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Warunek przed zatwierdzeniem przyszłej implementacji</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>KA1</td>
+<td>Dla tego samego planu, czasu i potwierdzonych liczników status i
+przyczyna są identyczne w Garażu, harmonogramie i module wysyłki. Cztery
+stany i wyjątki niepełności pokrywa test tabelaryczny.</td>
+</tr>
+<tr class="even">
+<td>KA2</td>
+<td>h/km/dni/miesiące, <code>ANY</code>, <code>ALL</code>, granice,
+koniec miesiąca, strefy i wyprzedzenie mają deterministyczne wyniki.
+Zgody i ustawienia kanału zmieniają wyłącznie dostarczenie. Własne
+interwały są jawne i nie tracą podstawy w migracji.</td>
+</tr>
+<tr class="odd">
+<td>KA3</td>
+<td>Każdy komunikat „Producent” ma zweryfikowany dowód dla dokładnego
+wariantu oraz czynności. Bez dowodu są dostępne tylko poprawnie opisane
+dane orientacyjne, własne albo brak. Brak instrukcji pełnego zakresu nie
+gwarantuje dopasowania instrukcji małej.</td>
+</tr>
+<tr class="even">
+<td>KA4</td>
+<td>Nowe zdarzenia zachowują datę, zapisane i wyliczone liczniki oraz
+faktycznie wykonane czynności. Edycja i usuwanie jazdy są idempotentne.
+Usunięcie serwisu lub wymiana nigdy nie bierze podstawy z innego
+egzemplarza bez potwierdzenia.</td>
+</tr>
+<tr class="odd">
+<td>KA5</td>
+<td>Wersja 138.0 importuje zwykły eksport W1 i synchronizuje stare dane
+w obecności dokumentów rozszerzenia. Cykl eksport W2 → import W2
+odtwarza dane i ustawienia. Przełączenie 139.1 → 138.0 → 139.1 zachowuje
+także edycje wykonane podczas cofnięcia.</td>
+</tr>
+<tr class="even">
+<td>KA6</td>
+<td>Powtórzona migracja, zerwane połączenie, brak miejsca, utracony
+wynik zapisu i restart nie duplikują rekordów, nie usuwają danych ani
+nie mieszają zakresów. Emulator reguł odrzuca gościa, obcy UID,
+niepoprawne rewizje i niedozwolone pola zatwierdzenia. Wiarygodność
+referencji weryfikuje klient względem zatwierdzonego katalogu.</td>
+</tr>
+<tr class="odd">
+<td>KA7</td>
+<td>Android potwierdza kliknięcie i dostarczenie Web Push przy
+zamkniętej PWA dla znanego zdarzenia kalendarzowego. Sztuczny Push z
+DevTools jest wyłącznie testem integracji. Brak internetu i zmiana konta
+pozostawiają prywatność. Akceptacja uwzględnia ograniczenie czasu
+dostawy przez przeglądarkę oraz harmonogram serwera.</td>
+</tr>
+<tr class="even">
+<td>KA8</td>
+<td>Wszystkie istniejące funkcje i dane użytkownika, w tym koszty,
+zdjęcia lokalne, MTB/e-MTB, statusy i nastawy, przechodzą regresję. Test
+wszystkich siedmiu języków w szerokościach 320–430 px potwierdza
+zachowanie Hybrid Premium. Treści statyczne weryfikować w katalogu, a
+dynamiczne na danych z macierzy.</td>
+</tr>
+<tr class="odd">
+<td>KA9</td>
+<td>Każda przyszła zmiana chmurowa ma osobną akceptację, zapis wersji
+reguł, próbę wycofania i sprawdzoną kopię danych. Raport z pilotażu
+odróżnia wyniki emulacji od fizycznego Androida.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Szczegółowe przypadki i oczekiwania są w dołączonej macierzy testów.
+ID kryteriów łączą projekt z macierzą. Prace na tym etapie kończą się
+zatwierdzeniem projektu oraz uzgodnieniem zasad przyjęcia przekazywanych
+dowodów.</p>
+<p><a href="BikeService-139.1-Service-Core-macierz-testow.xlsx">Otwórz
+macierz 87 planowanych testów XLSX</a></p>
+</body>
+</html>

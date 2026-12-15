@@ -1,0 +1,7585 @@
+[
+  {
+    "recordId": "RockShox:rules:19",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:48",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "scope_extension_candidate"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:73",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "task_ambiguous"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:77",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "task_ambiguous"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:74",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:78",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:81",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:84",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:86",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:17",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:18",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:workshopParameters:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:17",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:18",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:19",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:20",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:21",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:22",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:23",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:24",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:27",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:17",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:18",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:20",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "source_mismatch"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:21",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "conflicting_scope"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:22",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:23",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:24",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:25",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:26",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:27",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:28",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:29",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:30",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:31",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "conflicting_scope"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:32",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:33",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:34",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:35",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:36",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:37",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:38",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:39",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:40",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:41",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:42",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:43",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:44",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:45",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:46",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:47",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:49",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:50",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:51",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:52",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:53",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:54",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:55",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:56",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:57",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:58",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:59",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:60",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:61",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "conflicting_scope"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:62",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:63",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:64",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:65",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:66",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:67",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:68",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:69",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:70",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "conflicting_scope"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:71",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:72",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:75",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:76",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:79",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:80",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:82",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:83",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:rules:85",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:18",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:19",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:20",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:32",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:33",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:34",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:26",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:27",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:39",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:40",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:53",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:compatibility:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:21",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:22",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:23",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:24",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:25",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:28",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:29",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:35",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:36",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:37",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:38",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:41",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:42",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:43",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:44",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:45",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:47",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:50",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:51",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:56",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:57",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:58",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:17",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:18",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:19",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:20",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:21",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:22",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:23",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:24",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:25",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:26",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:27",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:28",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:29",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:30",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:31",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:32",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:33",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:34",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:35",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:36",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:37",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:38",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:39",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:40",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:128",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:129",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:130",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:131",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:132",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:133",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:134",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:135",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:136",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:137",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:138",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:139",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:140",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:141",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:142",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:143",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:144",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:145",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:146",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:147",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:148",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:149",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:150",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:151",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:152",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:153",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:154",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:155",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:156",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:157",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:158",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:159",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:160",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:161",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:98",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:99",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:100",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:101",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:102",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:103",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:104",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:105",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:106",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:107",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:108",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:109",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:110",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:111",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:112",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:113",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:114",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:115",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:116",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:117",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:118",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:119",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:120",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:121",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:122",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:123",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:124",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:125",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:126",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:127",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:17",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:18",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:19",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:compatibility:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:compatibility:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:64",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:65",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:66",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:67",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:68",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:69",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:70",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:71",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:72",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:73",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:74",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:75",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:76",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:77",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:78",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:79",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:80",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:81",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:82",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:83",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:84",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:85",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:86",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:87",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:88",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:89",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:90",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:91",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:92",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:93",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:94",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:95",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:96",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:97",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:safetyAlerts:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "invalid_source_asset"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "invalid_source_asset"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "invalid_source_asset"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "invalid_source_asset"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:41",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "invalid_source_asset"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:42",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "invalid_source_asset"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:43",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "invalid_source_asset"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:44",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "invalid_source_asset"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:45",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "invalid_source_asset"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:46",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "invalid_source_asset"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:47",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "invalid_source_asset"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:48",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "invalid_source_asset"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:safetyAlerts:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:20",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:21",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:22",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:23",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:24",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:25",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:26",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "scope_extension_candidate"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:27",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:28",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:29",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:30",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:31",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:32",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:33",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:34",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:compatibility:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:30",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:rules:31",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:46",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:48",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:49",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:50",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:51",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:52",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:54",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:55",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:59",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:60",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:61",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:62",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:53",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:54",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:55",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:serviceKitCandidates:56",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:49",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:52",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:workshopParameters:63",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:compatibility:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "FOX:safetyAlerts:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:17",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:18",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:19",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:20",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:21",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:19",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:18",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:19",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:22",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:20",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:21",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:22",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:safetyAlerts:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:27",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:33",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:34",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:36",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:37",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:17",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:23",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:23",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:24",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:25",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:26",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:27",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:24",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:28",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:29",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:30",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:31",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:32",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:25",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:26",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:29",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:30",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:31",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:32",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:17",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:18",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:workshopParameters:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:35",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:serviceKitCandidates:35",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "scope_extension_candidate"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "scope_extension_candidate"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:17",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:20",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:21",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:22",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:19",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:workshopParameters:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:workshopParameters:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:workshopParameters:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:workshopParameters:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:workshopParameters:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:safetyAlerts:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:serviceKitCandidates:23",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:workshopParameters:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:workshopParameters:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "RockShox:upgradeEvidence:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "conflicting_scope"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:25",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:28",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:33",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:35",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:51",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:17",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:18",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:19",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:20",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:21",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:22",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:23",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:24",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:25",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:26",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:34",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:17",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:18",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:19",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:20",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:21",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:22",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:23",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:24",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:25",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:26",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:35",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:26",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:50",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:52",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:29",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:30",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:34",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:40",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:29",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:30",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:31",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:32",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:33",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:36",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:37",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:39",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:40",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:41",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:42",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:43",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:44",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:31",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:38",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:rules:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:32",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:33",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:34",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:35",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:45",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:46",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:47",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:30",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:31",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:49",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:27",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:28",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:29",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:48",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:safetyNotices:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:rules:32",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:27",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:28",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:28",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:39",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:safetyAlerts:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:36",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:37",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:38",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:serviceKitCandidates:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:workshopParameters:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:33",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:41",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:43",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:65",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:66",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:67",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:68",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:69",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:70",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:71",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:72",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:23",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:24",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:25",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:26",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:27",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:28",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "scope_extension_candidate"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:29",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:30",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:31",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:32",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:33",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:34",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:35",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:36",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:62",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "conflicting_scope"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:63",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:64",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "conflicting_scope"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:73",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:74",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:75",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:76",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:workshopParts:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:workshopParts:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:workshopParts:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:workshopParts:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:workshopParts:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:workshopParts:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:37",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:38",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:39",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:40",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:41",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:42",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:43",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:44",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:45",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:46",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "conflicting_scope"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:47",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:48",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:49",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:50",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:51",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:52",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "conflicting_scope"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:53",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "conflicting_scope"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:54",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:55",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:56",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:57",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:14",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:17",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:18",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:19",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:20",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:21",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:22",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:61",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:15",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "scope_extension_candidate"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:16",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "scope_extension_candidate"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:8",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:58",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:59",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:2",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:3",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:rules:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:4",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:13",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Shimano:compatibility:34",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:safetyAlerts:1",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:5",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:6",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:compatibility:7",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:11",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:12",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:60",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved",
+      "task_ambiguous"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:9",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "Bafang:parameters:10",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  },
+  {
+    "recordId": "SRAM:compatibility:42",
+    "status": "blocked_pending_review",
+    "reasons": [
+      "inherited_evidence_not_rechecked",
+      "exact_scope_not_approved"
+    ],
+    "autoApply": false,
+    "workshopEligible": false
+  }
+]

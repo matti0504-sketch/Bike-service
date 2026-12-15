@@ -1,0 +1,26 @@
+{
+  "catalogSha256": "583fb994f6ec2b5866e954f0a6bdcc2fa995d5255e30459ada4183706e0bcfa1",
+  "records": 2137,
+  "technicalRecords": 755,
+  "invalidSources": [
+    "FOX:sources:23",
+    "FOX:sources:4"
+  ],
+  "affectedRecords": [
+    "FOX:serviceKitCandidates:3",
+    "FOX:serviceKitCandidates:4",
+    "FOX:serviceKitCandidates:5",
+    "FOX:serviceKitCandidates:6",
+    "FOX:workshopParameters:41",
+    "FOX:workshopParameters:42",
+    "FOX:workshopParameters:43",
+    "FOX:workshopParameters:44",
+    "FOX:workshopParameters:45",
+    "FOX:workshopParameters:46",
+    "FOX:workshopParameters:47",
+    "FOX:workshopParameters:48"
+  ],
+  "openIssues": 21,
+  "newSourceConfirmations": 0,
+  "productionReady": false
+}
