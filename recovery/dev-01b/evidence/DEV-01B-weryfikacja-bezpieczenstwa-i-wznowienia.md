@@ -1,0 +1,16 @@
+# DEV-01B — kontrola bezpieczeństwa i wznowienie zapisu
+
+## Stan wejściowy
+- Po poprzednim przerwaniu `main` i `r49-catalog-integration` miały SHA `7acc4d8337bf16b26ddbe38406de2b5dff6bdad4`, a `recovery/dev-01b` wskazywała `e8d322d76c5f640d5ac63f633df19b2b253f391d` (36 plików pod ścieżką odzyskania, root index osobno, 37 blobów).
+- 43 pliki oczekiwały na zapis; żaden z nich nie miał jeszcze identycznej ścieżki i SHA na gałęzi. Ponowne odczyty trzech HTML zwróciły 404; ikonę 137.0 przesłano wcześniej (potwierdzony blob), więc jej nie przesyłano ponownie. Współdzielone zasoby korzystają z istniejących blobów.
+- Pierwszy checkpoint `0a5010e1e03beaf99fe928b3e66f056262a4c810` dodał 37 brakujących plików: rzeczywisty kod reguł Firestore, Worker/SQL, zasoby PWA, raporty i logi. Po zapisie sprawdzono 37/37 zgodnych ścieżek i SHA, a poprzednie drzewo w całości zachowane.
+- Ponowiono tylko trzy nieudane przesłania HTML (138.0 / 137.0 / 136.1), kolejno, nie równolegle. Każde zwróciło oczekiwany Git blob SHA; wszystkie 3/3 przesłane. Nie pojawiło się nowe żądanie zatwierdzenia. Żadnego wcześniejszego testu regresyjnego nie powtórzono.
+
+## Kontrola sekretów
+- Weryfikacja 43 plików lokalnego manifestu przed publikacją: zgodność długości i Git blob SHA; skan szukał zapisanych literalnie kluczy PEM, JWK z prywatnym składnikiem, kluczy Google/AWS/OpenAI, tokenów GitHub/Slack/JWT/Cloudflare, sekretów/hasła/tokenów przypisanych w tekście, dosłownych nagłówków Bearer i adresów URL z poświadczeniami. Nie wykryto pasujących wartości w plikach tekstowych przekazywanych do repo; nie drukowano wartości sekretów.
+- W surowych HTML 136.1–138.0 znajduje się konfiguracja klienta Firebase środowiska testowego, różna od main. Oryginały zachowano wyłącznie w prywatnych archiwach użytkownika. W odłączonych kopiach publicznych zmieniono tylko JSON `script#bikeServiceFirebaseConfig` na `{}` niezależnie od tego, czy konfiguracja jest przeznaczona do ujawnienia; sprawdzono, że wszystkie trzy są puste. Surowe pliki HTML, `firebase.json` i aktywny `wrangler.toml`, rzeczywiste klucze prywatne VAPID, tokeny i dane urządzeń nie są publikowane. `wrangler.example.toml` ma jedynie placeholder identyfikatora bazy, `generate-keys.mjs` jest kodem generowania, nie wygenerowanym kluczem. Nie wykonywano go ani nie nawiązywano połączeń z usługami produkcyjnymi.
+- To ograniczona kontrola statyczna kandydatów do zapisu, nie pełen audyt bezpieczeństwa całego istniejącego repozytorium i nie gwarancja braku każdego rodzaju sekretu. Nie skanowano ponownie wcześniej zatwierdzonych/niezmienionych plików repozytorium, nie modyfikowano historii i nie rotowano kluczy. Jeżeli klucz produkcyjny wcześniej opublikowano, potrzebna osobna weryfikacja oraz ewentualna rotacja.
+- Zachowano oryginalne SHA 136.1–138.0 i odłączone SHA w `historical-html-provenance.json`. Nie udajemy odzyskania oryginalnego commita Git ani identycznego surowego HTML. Kopie historyczne nie są przeznaczone do wdrożenia.
+
+## Granice zadania
+C nadal nieodzyskany, nie rozpoczęto rekonstrukcji ani konsolidacji wykonawczej. Oryginalny 9f356da pozostaje nieosiągalny, testy historyczne i poprzednie 19/19 oraz 20/20 składni nie są ponawiane. W1/W2, diagnostyka PUSH i etapy D/E pozostają otwarte. Main i r49-catalog-integration bez zmian; nie uruchamiano wdrożeń ani usług.
