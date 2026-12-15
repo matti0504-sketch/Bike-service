@@ -20,3 +20,6 @@ Dodatkowo odzyskano paczki 136.1, 137.0 i 138.0 (w tym rzeczywiste źródła Fir
 
 ## Dodatkowe materiały z telefonu
 Weryfikacja 10 załączników: 5 identycznych oryginałów, RC1 jako osobny kontener z 26/26 identycznymi plikami w R22, 4 nowe dowody dokumentacyjne. Raport z porównania i manifest integralności są w `evidence/phone-2026-12-15/`; oryginalny raport i statystyki 139.0, macierz 87 testów 139.1, zrzut B i ZIP RC1 w prywatnym pakiecie. Pełny SHA 138.0 `417b3d9ed63a8c168cacef27c84c284be61a73f7` potwierdzony dokumentacją, obiekt Git nadal niedostępny. Brak nowego kodu C oraz brak podstaw do powtórzenia testów aplikacji.
+
+## Kolejne materiały z telefonu — rewizja 3
+Pięć pełnych duplikatów wykluczono, 11/14 wpisów przedfinalnej paczki UX było już odzyskanych. Odnotowano trzy unikatowe elementy UX (raport tylko raz), prototyp Garażu, raport logo/PWA i oryginalny ZIP 20 par zrzutów przed/po. W Git zapisujemy tylko nowe raporty i manifest `evidence/phone-138-2026-12-15/`; surowe HTML z konfiguracją klienta Firebase oraz materiały wizualne pozostają w prywatnym pakiecie. Różnice względem finalnej 138.0 to CSS i prezentacja historii; kod Google/Firebase i powiadomień jest już zabezpieczony. Nie odzyskano C, nie zmieniono main ani nie wdrożono aplikacji.
