@@ -1294,6 +1294,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 <style>
 #crPanel:not([hidden]),#crService:not([hidden]){display:grid;gap:10px;overflow-wrap:anywhere}
 #crPanel button,#crSave,#crService label,#scPreview :is(input,select),#serviceModalForm :is(input,button){min-height:44px}
+#crConflict{min-width:0;overflow-wrap:anywhere} #crConflict button{margin-top:8px}
 #crPanel button,#crSave{white-space:normal;height:auto;width:100%;overflow-wrap:anywhere}
 #crService label{display:flex;align-items:center;gap:10px}
 #crConfirm,#crExtra input{flex:0 0 24px;width:24px;accent-color:var(--primary)}
@@ -1654,7 +1655,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 <details><summary>Przelicznik ciśnienia</summary><label for="pressureValue" id="pressureLabel">Ciśnienie (bar)</label><input id="pressureValue" type="text" inputmode="decimal" autocomplete="off" /><output id="pressureResult" for="pressureValue" role="status"></output></details><div class="settings-line">Motyw <span data-bs-i18n="Ciemny">Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm" data-bs-i18n="Zainstaluj">Zainstaluj</button></section>
 <section id="crPanel" hidden class="settings-card" data-bs-i18n-rendered>
 <h4>Service Core 139.1 C-R · <span id="crStatus" role="status"></span></h4>
-<p class="hint" data-cr="local"></p>
+<p class="hint" data-cr="local"></p><div id="crConflict" hidden></div>
 <label for="crZone" data-cr="zone"></label><input id="crZone" type="text" autocomplete="off">
 <button type="button" class="btn-primary" id="crStart"></button>
 <button type="button" id="crExport" data-cr="export"></button>
@@ -3868,7 +3869,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         const item=bike && (cr?.entries(bike)??bike.history).find(x=>x.id===id); if(!item||item.kind==='ride')return;
         const costOnly=btn.dataset.costOnly==='true', backup=JSON.parse(JSON.stringify(bike));
         if(cr?.active && item.kind==='service') return cr.entry(bike,item,btn.hasAttribute('data-entry-delete'),costOnly);
-        if(cr?.active && item.kind==='replacement' && !costOnly && btn.hasAttribute('data-entry-delete')) return cr.fail();
+        if(cr?.active && item.kind==='replacement' && !costOnly && btn.hasAttribute('data-entry-delete')) return cr.undoMount(bike,item);
         if(btn.hasAttribute('data-entry-delete')){
           if(costOnly && item.kind!=='cost'){
             if(!await bikeConfirm('Usunąć koszt? Zdarzenie serwisowe pozostanie w historii.'))return;
@@ -5357,7 +5358,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
             if (importUid !== window.bsProfiles.uid) return;
             const p = JSON.parse(String(r.result || ''));
             impFile.value='';
-            if (cr.active && p?.payload) return cr.restore({file:p});
+            if (p?.payload) return cr.restore({file:p});
             cr.validateImport(p);
             if (validateBackup(p)) {
               if (cr.active) return cr.restore({garage:p});

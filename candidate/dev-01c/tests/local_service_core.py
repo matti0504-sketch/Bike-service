@@ -39,7 +39,7 @@ def restore(app,doc=None):
     with p.expect_navigation():p.click('.dialogAccept')
     app.ready()
 
-def transfer(browser):
+def transfer(browser,only_backup=False):
     app=App(browser)
     p=app.p
     app.migrate()
@@ -72,14 +72,41 @@ def transfer(browser):
               x=>x.toString(16).padStart(2,'0')).join('')""",wrong['payload'])
         p.eval_on_selector('#toast','e=>e.textContent=""')
         upload(p,wrong)
-        p.click('.dialogAccept')
-        wait(p,'document.querySelector("#toast").textContent.includes("odrzucona")')
+        wait(p,'document.querySelector("#toast").textContent.length>0')
+        assert not p.locator('#bikeDialog').count()
         assert app.w1()==newer and app.w2()['revision']==5
+    upload(p,full)
+    p.locator('#bikeDialog').wait_for()
+    assert 'W2 · 4' in p.inner_text('#bikeDialog') and 'Ridge Enduro' in p.inner_text('#bikeDialog')
+    p.click('.dialogCancel')
+    assert app.w1()==newer
     restore(app,full)
     assert app.w1()==original and app.w2()['model']==state['model']
     restore(app)
     assert app.w1()==newer
     print('M06 full + rejection x5 + restore newer archive PASS')
+    if only_backup:
+        app.close()
+        fresh=App(browser)
+        q=fresh.p
+        first=fresh.w1()
+        upload(q,full)
+        wait(q,'document.querySelector("#toast").textContent.includes("pochodzenia")')
+        assert fresh.w1()==first and fresh.w2() is None
+        q.eval_on_selector('#toast','e=>e.textContent=""')
+        fresh.migrate()
+        upload(q,full)
+        wait(q,'document.querySelector("#toast").textContent.includes("pochodzenia")')
+        assert fresh.w1()==first and fresh.w2()['revision']==1
+        q.evaluate('''()=>{bsProfiles.select("A");bsProfiles.saveData(localStorage.bikeservice_public_v1);
+                       bsSyncHost.select("A")}''')
+        fresh.ready('w1')
+        upload(q,full)
+        wait(q,'document.querySelector("#toast").textContent.includes("Inny profil")')
+        assert fresh.w2() is None
+        fresh.close()
+        print('fresh profile no receipt, foreign owner rejected PASS')
+        return
     # Move the old garage through the real 138.0 file handler.
     app.base=legacy
     p.reload()
@@ -118,6 +145,7 @@ def conflict(browser):
     p.check('#crConfirm')
     p.click('#serviceModalForm [type=submit]')
     app.changed(2)
+    prior=app.w2()
     app.base=legacy
     p.reload()
     ride(p)
@@ -130,7 +158,76 @@ def conflict(browser):
     ride(p)
     p.wait_for_timeout(300)
     assert app.w1()==before
-    print('M08 138.0 ride and later cost retained, writes blocked PASS')
+    p.set_viewport_size({'width':320,'height':844})
+    p.click('#moreBtn')
+    assert '+ · r-' in p.inner_text('#crConflict') and '1020 km' in p.inner_text('#crConflict')
+    assert p.eval_on_selector('#crConflict','e=>e.scrollWidth<=e.clientWidth+1')
+    for name in ['W1','W2']:
+        with p.expect_download() as save:p.click('#cr'+name)
+        saved=json.loads(save.value.path().read_text())
+        if name=='W1':assert saved==before
+        else:assert saved['payload']['copy']['payload']['model']==prior['model']
+    p.click('#crAccept')
+    p.click('.dialogCancel')
+    assert app.w1()==before and app.rev()==0
+    p.evaluate("""()=>{const put=IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put=function(v,k){
+        if(k==='head'){this.transaction.abort();throw new DOMException('abort','AbortError')}
+        return put.call(this,v,k)
+      }}""")
+    p.click('#crAccept')
+    p.click('.dialogAccept')
+    wait(p,'document.querySelector("#toast").textContent.includes("zablokowany") && !document.body.inert')
+    assert app.w1()==before
+    p.reload()
+    app.ready('blocked')
+    p.click('#moreBtn')
+    p.click('#crAccept')
+    p.click('.dialogAccept')
+    app.ready()
+    p.click('#closeMoreModal')
+    assert app.w1()==before
+    restored=app.w2()['model']['bikes'][0]
+    old=prior['model']['bikes'][0]
+    assert restored['history']['revisions'][:-1]==old['history']['revisions']
+    assert restored['plans'][0]['anchors']==old['plans'][0]['anchors']
+    assert restored['projection']['reading']['counters']=={'h':'1010','km':'1020000000'}
+    n=app.rev()
+    ride(p)
+    app.changed(n)
+    p.reload()
+    app.ready()
+    live=app.w1()['bikes']['a']
+    assert live['km']==1040 and live['history'][1:]==before['bikes']['a']['history']
+    print('M08 confirm, abort, reload, replay, further ride PASS')
+    app_state=app.w1()
+    # A changed historical reading with the same ID cannot be replayed as an insertion.
+    p.evaluate("""()=>{const g=JSON.parse(bsProfiles.getData());g.bikes.a.history[2].atHours=17;
+                   bsProfiles.saveData(JSON.stringify(g))}""")
+    p.reload()
+    app.ready('blocked')
+    assert not p.locator('#crAccept').count() and 'Δ' in p.text_content('#crConflict')
+    assert app.w1()['bikes']['a']['history'][2]['atHours']==17
+    print('ambiguous legacy correction locked PASS')
+    # A separate W1 expense is safe. Changing it after preview invalidates consent.
+    p.evaluate('''g=>{g.bikes.a.history.unshift({id:"c-555",kind:"cost",date:"2025-03-15",
+      title:"Parts",note:"",amount:42,currency:"CHF"});bsProfiles.saveData(JSON.stringify(g))}''',app_state)
+    p.reload()
+    app.ready('blocked')
+    p.click('#moreBtn')
+    assert '42 CHF' in p.inner_text('#crConflict')
+    p.click('#crAccept')
+    p.evaluate('''()=>{const g=JSON.parse(bsProfiles.getData());g.bikes.a.history[0].amount=43;
+                    bsProfiles.saveData(JSON.stringify(g))}''')
+    p.click('.dialogAccept')
+    p.get_by_text('43 CHF',exact=False).first.wait_for(state='attached')
+    assert app.w1()['bikes']['a']['history'][0]['amount']==43 and app.rev()==0
+    p.click('#crAccept')
+    p.click('.dialogAccept')
+    app.ready()
+    assert app.w1()['bikes']['a']['history'][0]['amount']==43
+    print('stale consent refused, W1 expense confirmed PASS')
+
     app.close()
 
 def profiles(browser):

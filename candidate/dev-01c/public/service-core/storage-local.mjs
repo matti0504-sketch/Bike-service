@@ -1,6 +1,6 @@
 /** C-R.2 local only. A Web Lock covers all cooperating tabs. The intent
  * bridges the two independent transaction domains (W1 and IndexedDB). */
-import {check, checkJSON, materialize, validateImport} from './migration-local.mjs';
+import {check, checkJSON, materialize, validateImport, priorMount} from './migration-local.mjs';
 import {isTimeZone} from './units-calendar.mjs';
 
 const garageKey='bikeservice_public_v1';
@@ -296,7 +296,118 @@ export function localStore(uid,currentUid) {
     return view(copy.payload);
   }
 
+  async function trusted(db,target) {
+    check(target?.payload && new TextEncoder().encode(json(target)).length<=64*1024*1024,'invalidCopy');
+    checkJSON(target);
+    check(typeof target.sha256==='string' && target.sha256===await digest(target.payload),'untrustedCopy');
+    check(target.payload.profileId===profileId,'wrongOwner');
+    check(await get(db,'issued:'+target.sha256),'noReceipt');
+    const data=await inspect(db,target);
+    validateImport(JSON.parse(data.current.data));
+    return data;
+  }
+
+  // Only prefix insertions are candidates. A replay must reproduce every
+  // byte of the live garage, including old entries, counters and baselines.
+  async function divergence(db) {
+    check(!await journalFor(db),'recoveryRequired');
+    const head=await active(db);
+    const current=live();
+    check(head && !current.syncEnabled && !matches(current,head.w1),'noConflict');
+    const migration=await migrationCopy(db);
+    const copy=await get(db,'head');
+    const file=await seal({schema:2,profileId,migration,copy,current:head.w1});
+    const pair=await seal({schema:2,profileId,current,file,epoch:await get(db,'epoch')??null});
+    const changes=[],lines=[];
+    let next;
+    try {
+      const a=JSON.parse(head.w1.data), b=JSON.parse(current.data);
+      validateImport(b);
+      if (a.activeBike!==b.activeBike) lines.push(['Δ',a.activeBike,'→',b.activeBike]);
+      if (!same(current.distance,head.w1.distance)) lines.push(['Δ','km']);
+      for (const id of new Set([...Object.keys(a.bikes),...Object.keys(b.bikes)])) {
+        const old=a.bikes[id],now=b.bikes[id];
+        if (same(old,now)) continue;
+        const known=new Set(head.model.bikes.find(x=>x.bikeId===id)?.history.revisions.map(e=>e.id));
+        const before=new Map(old?.history.map(e=>[e.id,e]));
+        const after=new Map(now?.history.map(e=>[e.id,e]));
+        if (old?.name!==now?.name) lines.push(['Δ',old?.name,'→',now?.name]);
+        if (!same(old?.services,now?.services)) lines.push(['Δ',id,'h / km / d / m']);
+        lines.push([id,old?.hours,old?.km,now?.hours,now?.km]);
+        for (const k of new Set([...before.keys(),...after.keys()])) {
+          const left=before.get(k),right=after.get(k);
+          if (same(left,right)) continue;
+          const describe=e=>{
+            if (!e) return '—';
+            const amount=e.amount??((e.partsCost??0)+(e.laborCost??0));
+            const metric=e.kind==='ride'?e.h+' h / '+e.km+' km':
+              [e.atHours!=null?e.atHours+' h':'',amount,e.currency].join(' ');
+            return [e.date,e.title,metric].join(' · ');
+          };
+          lines.push([right?(left?'Δ':'+'):'−',k,describe(left),'→ '+describe(right)]);
+        }
+        if (!old||!now) continue;
+        const added=now.history.slice(0,Math.max(0,now.history.length-old.history.length));
+        for (const entry of added.reverse()) {
+          if (before.has(entry.id)||known.has(entry.id)) continue;
+          if (entry.kind==='ride') changes.push({kind:'legacyRide',bikeId:id,ride:entry});
+          if (entry.kind==='cost' && typeof entry.amount==='number' &&
+              ['PLN','EUR','USD','GBP','CZK','CHF'].includes(entry.currency) &&
+              Object.keys(entry).every(k=>['id','kind','date','title','note','amount','currency'].includes(k)))
+            changes.push({kind:'shell',bikeId:id,entries:[entry]});
+        }
+      }
+      if (changes.length) {
+        const ops=head.ops.concat(changes.map(change=>({id:crypto.randomUUID(),change})));
+        const result=assemble(migration.payload,head.zone,ops,head.firstId);
+        if (matches(current,result.w1)) next=await seal(result);
+      }
+    } catch { /* malformed, ambiguous or non-replayable W1 stays locked */ }
+    check(same(live(),current),'w1Conflict');
+    await batch(db,[['put','conflict:'+pair.sha256,pair],['put','issued:'+file.sha256,true]]);
+    return {pair,lines,next};
+  }
+
   return Object.freeze({
+    conflict() {
+      return locked(async db=>{
+        const {pair,lines,next}=await divergence(db);
+        return {pin:pair.sha256,lines,allowed:!!next,file:pair.payload.file,raw:pair.payload.current.data};
+      });
+    },
+    reconcile(pin,confirmed) {
+      return locked(async db=>{
+        const {pair,next}=await divergence(db);
+        check(confirmed===true && pair.sha256===pin && next,'w1Conflict');
+        await verify(db,next);
+        check(same(live(),pair.payload.current),'w1Conflict');
+        // W1 is never written. An abort leaves the old head plus both backups.
+        await batch(db,[['put','head',next],['put','lastGood',next],['put','stamp',next.sha256],
+          ['put','resolved:'+pin,next.sha256]]);
+        check(matches(live(),next.payload.w1),'w1Conflict');
+      });
+    },
+    previewFile(file) {
+      const target=structuredClone(file);
+      return locked(async db=>{
+        const data=await trusted(db,target);
+        return {revision:data.copy.payload.revision,garage:JSON.parse(data.current.data)};
+      });
+    },
+    previousMount(bikeId,id) {
+      return locked(async db=>{
+        const head=await active(db);
+        const index=priorMount(head.ops,bikeId,id);
+        const slot=head.ops[index].change.mounts.find(m=>m.id===id).slotId;
+        const before=assemble(await sourceFor(db),head.zone,head.ops.slice(0,index),head.firstId);
+        const old=before.model.bikes.find(b=>b.bikeId===bikeId);
+        const previous=old.projection.rows.findLast(r=>r.original.kind==='mount' && r.original.slotId===slot);
+        const equipment=JSON.parse(before.w1.data).bikes[bikeId].equipment?.[slot];
+        check(equipment,'unknownMount');
+        return {slot,equipment,confirmedMountId:previous?.original.mountId??null,revision:head.revision,epoch:await get(db,'epoch')};
+      });
+    },
+
     saveLegacy(before,data,archive=false) {
       return locked(async db=>{
         check(!await journalFor(db) && !await active(db) && !await migrationCopy(db),'w1Conflict');
@@ -331,8 +442,7 @@ export function localStore(uid,currentUid) {
           check(pin && target?.sha256===pin,'damagedCopy');
         } else if (input.file) {
           target=input.file;
-          check(target.sha256===await digest(target.payload),'untrustedCopy');
-          check(typeof target.sha256==='string' && await get(db,'issued:'+target.sha256),'untrustedCopy');
+          await trusted(db,target);
         } else {
           // W1 has no proof of identity for old extension records.
           validateImport(input.garage);

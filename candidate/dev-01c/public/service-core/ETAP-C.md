@@ -29,3 +29,17 @@ Nie przypisujemy temu plikowi pochodzenia z utraconego commita C.
    epokę zapisów. Import W1 rozpoczyna nową historię rozszerzeń. Cofnięcie
    importu również archiwizuje zastępowany stan. Przycisk cofa jeden import.
    Nie przenosić identyfikatorów między profilami ani nie wysyłać W2 do chmury.
+
+## C-R.3A • rozstrzygnięcie konfliktu i cofnięcie montażu
+
+- Po niezależnym zapisie 138.0 otworzyć ustawienia Service Core. Porównać
+  daty, odczyty i koszty, pobrać W1 oraz W2. Dziennik zabezpiecza obie wersje
+  lokalnie. Potwierdzenie dotyczy konkretnej pary stanów i profilu.
+- Wznowienie przez dopisanie jazd i wydatków jest dostępne tylko po zgodnym
+  odtworzeniu całego W1. Zapis dotyczy wyłącznie IndexedDB. Po przerwaniu
+  odświeżyć stronę i sprawdzić różnice ponownie. Zmiany istniejących zdarzeń
+  wymagają oddzielnego wyjaśnienia. Pozostawić oba oryginały bez zmian.
+- Przed cofnięciem wymiany sprawdzić wskazany poprzedni montaż. Potwierdzenie
+  zachowuje wydatek oraz wersje zdarzeń. Zależny serwis blokuje cofnięcie.
+- Pełny import W2 nadal wymaga potwierdzenia pochodzenia w profilu eksportu.
+  Przenoszenie zaufania na inne urządzenie oczekuje na decyzję PM-00.

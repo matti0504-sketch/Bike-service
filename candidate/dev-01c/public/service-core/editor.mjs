@@ -45,6 +45,8 @@ export function editor(host) {
     document.body.dataset.storage='loading';
     blocked=true;
     head=editing=null;
+    el('crConflict').hidden=true;
+    el('crConflict').replaceChildren();
     store=localStore(uid(),uid);
     try {
       const result=local?await store.read():null;
@@ -56,7 +58,16 @@ export function editor(host) {
       }
       head=result;
       blocked=false;
-    } catch { if (current===session) fail(); }
+    } catch (error) {
+      if (current!==session) return;
+      if (error.message==='w1Conflict') {
+        try {
+          checkOffline();
+          const data=await store.conflict();
+          if (current===session) showConflict(data,current);
+        } catch { if (current===session) fail(); }
+      } else fail();
+    }
     if (current===session) {display();host.render(false);}
   }
 
@@ -71,7 +82,11 @@ export function editor(host) {
     } catch (error) {
       if (current===session) {
         if (/Conflict|recoveryRequired|damaged|offlineOnly|Quota|Abort|integrity/i.test(error.name+' '+error.message)) blocked=true;
-        display();fail();
+        display();
+        if (error.message==='w1Conflict') await load();
+        else if (['unknownMount','inactiveMount','dependentService'].includes(error.message)) host.toast(t('dependency'));
+        else if (['unlinkedBaselineNeedsReview','missingW1Fallback','wouldLoseW1Entry','scopeCorrectionNeedsReview'].includes(error.message)) host.toast(t('anchor'));
+        else fail();
       }
       return false;
     } finally {busy=false;document.body.inert=false;}
@@ -93,9 +108,81 @@ export function editor(host) {
     });
   }
 
+  function download(name,raw) {
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+    a.download='BikeService-'+name+'.json';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+
+  function showConflict(data,current) {
+    const panel=el('crConflict');
+    const lines=data.lines.map(row=>row.length===5 ?
+      row[0]+' · '+row[1]+' h / '+row[2]+' km → '+row[3]+' h / '+row[4]+' km' : row.join(' · '));
+    const summary=[t('conflict'),...lines].join('\n');
+    const info=document.createElement('p');
+    info.textContent=summary+(data.allowed?'':'\n'+t('review'));
+    info.style.whiteSpace='pre-line';
+    panel.replaceChildren(info);
+    panel.hidden=false;
+    function button(id,text,action) {
+      const node=document.createElement('button');
+      node.type='button';
+      node.id=id;
+      node.textContent=text;
+      node.onclick=async()=>{
+        if (session!==current) return;
+        try {checkOffline();await action();} catch {fail();}
+      };
+      panel.append(node);
+    }
+    button('crW1',t('download')+' W1',()=>download('W1',data.raw));
+    button('crW2',t('download')+' W2',()=>download('W2',json(data.file)));
+    if (data.allowed) button('crAccept',t('accept'),async()=>{
+      if (!await host.confirm(t('accept')+'?\n'+summary) || session!==current) return;
+      await run(async()=>{
+        checkOffline();
+        await store.reconcile(data.pin,true);
+        await load();
+      });
+    });
+    host.toast(t('conflict'));
+  }
+
+  async function undoMount(b,item) {
+    const current=session;
+    const event=row(b.id,item.id)?.original;
+    try {
+      check(event?.kind==='mount');
+      const prev=await store.previousMount(b.id,item.id);
+      check(current===session && prev.revision===head.revision && prev.epoch===head.epoch);
+      const eq=prev.equipment;
+      const description=[b.name,prev.slot,eq.type,eq.model,eq.serial,prev.confirmedMountId??'W1'].filter(Boolean).join(' · ');
+      if (!await host.confirm(t('mount')+' '+description) || current!==session) return;
+      await commit({kind:'undoMount',bikeId:b.id,id:item.id,expected:event.revision,
+        confirmedMountId:prev.confirmedMountId,confirmed:true});
+    } catch { if (current===session) host.toast(t('dependency')); }
+  }
+
   async function restore(input) {
     const current=session;
-    if (!await host.confirm(t('replace')) || current!==session) return;
+    let summary='';
+    try {
+      checkOffline();
+      const preview=input.file?await store.previewFile(input.file):{garage:input.garage};
+      if (current!==session) return;
+      if (preview.garage) {
+        host.validate(preview.garage);
+        const bikes=Object.values(preview.garage.bikes);
+        summary=[window.bsProfiles.uid??window.bsText('Gość'),preview.revision?'W2 · '+preview.revision:'W1',
+          ...bikes.map(b=>b.name+' · '+b.hours+' h / '+b.km+' km · '+b.history.length+' × '+window.bsText('Historia'))].join('\n');
+      }
+    } catch (e) {
+      if (current===session) host.toast(t(e.message==='noReceipt'?'receipt':e.message==='wrongOwner'?'owner':'failed'));
+      return;
+    }
+    if (!await host.confirm(summary+'\n'+t('replace')) || current!==session) return;
     await run(async()=>{
       checkOffline();
       check(!blocked && head);
@@ -136,11 +223,7 @@ export function editor(host) {
   el('crExport').onclick=()=>run(async()=>{
     checkOffline();
     const file=await store.exportFull();
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([json(file)],{type:'application/json'}));
-    a.download='BikeService-139.1-W2.json';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    download('139.1-W2',json(file));
   });
 
   // Translate a B form edit into one replayable command. Discard B's
@@ -228,7 +311,7 @@ export function editor(host) {
   }
 
   return {
-    load,fail,commit,open,service,restore,validateImport,
+    load,fail,commit,open,service,restore,validateImport,undoMount,
     saveLegacy(before,data,archive) {
       if (!local) return window.bsProfiles.saveData(data);
       return store.saveLegacy(before,data,archive);

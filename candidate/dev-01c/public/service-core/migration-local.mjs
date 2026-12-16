@@ -392,6 +392,17 @@ function apply(model,g,op,revision) {
   const bike=model.bikes.find(x=>x.bikeId===cmd.bikeId);
   check(bike && validId(cmd.bikeId),'unknownBike');
   const b=g.bikes[cmd.bikeId];
+  if (cmd.kind==='legacyRide') {
+    const {id,date,h,km,title,note}=cmd.ride;
+    check(!b.history.some(e=>e.id===id) && /^r-\d+-/.test(id) && h>0 && km>0,'unsafeRide');
+    const event={id,date,title,note,kind:'ride',order:Number(id.split('-')[1]),counters:pair(h,km)};
+    updateHistory(bike,b,{expected:0,event},revision);
+    // Keep 138.0's field order, but accept only lossless replay.
+    check(JSON.stringify(cmd.ride)===JSON.stringify({id,kind:'ride',date,h,km,title,note}) &&
+      b.history[0].h===h && b.history[0].km===km,'unsafeRide');
+    b.history[0]=cmd.ride;
+    return;
+  }
   if (cmd.kind==='removeCost') {
     const prior=bike.history.revisions.findLast(e=>e.id===cmd.id);
     check(prior?.kind==='service' && !prior.deleted,'unknownService');
@@ -508,6 +519,78 @@ function apply(model,g,op,revision) {
   } else throw Error('unknownCommand');
 }
 
+// The previous installation comes from the journal immediately before this
+// mount, never from a matching label or an unrelated bike's history.
+export function priorMount(ops,bikeId,id) {
+  const index=ops.findIndex(({change:c})=>c.kind==='shell' && c.bikeId===bikeId &&
+    c.mounts?.some(m=>m.id===id));
+  check(index>=0,'unknownMount');
+  return index;
+}
+
+function undoMount(model,g,cmd,revision,prior) {
+  const {bikeId,id,confirmedMountId}=cmd;
+  const bike=model.bikes.find(b=>b.bikeId===bikeId);
+  const b=g.bikes[bikeId];
+  const event=projectHistory(bike.history).rows.find(r=>r.original.id===id)?.original;
+  check(event?.kind==='mount' && cmd.confirmed===true && cmd.expected===event.revision,'unknownMount');
+  const slot=event.slotId;
+  const installed=projectHistory(bike.history).rows.filter(r=>r.original.kind==='mount' && r.original.slotId===slot);
+  check(installed.at(-1)?.original.id===id && (installed.at(-2)?.original.mountId??null)===confirmedMountId,'inactiveMount');
+  check(prior && prior.equipment && prior.plans.length,'unknownMount');
+  const entry=b.history.find(x=>x.id===id && x.kind==='replacement');
+  check(entry && b.equipment,'unknownMount');
+  // Do not discard later settings, assign dependent services to another
+  // installation or infer the basis of a newly introduced plan.
+  const current=bike.plans.filter(item=>item.plan.mountId===id);
+  check(current.length===prior.plans.length && !projectHistory(bike.history).rows.some(
+    r=>r.original.kind==='service' && r.original.mountId===id),'dependentService');
+  for (const old of prior.plans) {
+    const key=old.plan.planId;
+    const item=current.find(x=>x.plan.planId===key);
+    const service=b.services.find(s=>s.id===key);
+    const before=prior.services.find(s=>s.id===key);
+    check(item && before && service?.lastEventId===id && item.plan.revision===prior.revision &&
+      (old.plan.mountId??null)===confirmedMountId,'dependentService');
+    old.plan.revision=revision;
+    old.plan.timeZone=model.timeZone;
+    bike.plans[bike.plans.indexOf(item)]=old;
+    b.services[b.services.indexOf(service)]=before;
+  }
+  bike.history=removeEvent(bike.history,{profileId:model.profileId,bikeId,id},cmd.expected,confirmedMountId);
+  b.equipment[slot]=prior.equipment;
+  // Retain the actual expenditure once. Original W1 entry, mount counters
+  // and revisions remain in the journal and the tombstoned mount.
+  if (!entry.costRemoved && (entry.partsCost || entry.laborCost)) {
+    const cents=Math.round((entry.partsCost??0)*100)+Math.round((entry.laborCost??0)*100);
+    b.history[b.history.indexOf(entry)]={id,kind:'cost',date:entry.date,title:entry.title,
+      note:entry.note??'',amount:cents/100,currency:entry.currency};
+  } else b.history.splice(b.history.indexOf(entry),1);
+}
+
+function replay(model,g,ops) {
+  const undo=new Map();
+  for (const {change:c} of ops) if (c.kind==='undoMount') {
+    const index=priorMount(ops,c.bikeId,c.id);
+    if (!undo.has(index)) undo.set(index,[]);
+    undo.get(index).push(c.id);
+  }
+  const snapshots=new Map();
+  for (const [index,op] of ops.entries()) {
+    const c=op.change;
+    for (const id of undo.get(index)??[]) {
+      const slot=c.mounts.find(m=>m.id===id).slotId;
+      const b=g.bikes[c.bikeId];
+      const bike=model.bikes.find(x=>x.bikeId===c.bikeId);
+      const services=b.services.filter(s=>s.id.replace(/^cfg-/,'').split('-')[0]===slot);
+      const plans=bike.plans.filter(x=>services.some(s=>s.id===x.plan.planId));
+      snapshots.set(key(c.bikeId,id),structuredClone({equipment:b.equipment?.[slot],services,plans,revision:index+2}));
+    }
+    if (c.kind==='undoMount') undoMount(model,g,c,index+2,snapshots.get(key(c.bikeId,c.id)));
+    else apply(model,g,op,index+2);
+  }
+}
+
 export function materialize(profileId,seed,timeZone,ops=[]) {
   check(isTimeZone(timeZone),'confirmZone');
   checkJSON(seed); checkJSON(ops);
@@ -524,7 +607,7 @@ export function materialize(profileId,seed,timeZone,ops=[]) {
     }
     model.bikes.push(bike);
   }
-  for (const [index,op] of ops.entries()) apply(model,g,op,index+2);
+  replay(model,g,ops);
   for (const bike of model.bikes) {
     bike.projection=projectHistory(bike.history);
     for (const item of bike.plans) {
