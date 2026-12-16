@@ -1,12 +1,26 @@
-# DEV-01C • C-R.1 • PASS w zakresie modułu, do odbioru
+# DEV-01C • C-R.2 • PASS w zakresie lokalnym, do odbioru
+
+Nadzór techniczny zatwierdził i zamknął C-R.1 po niezależnej kontroli
+`0541768eba4482d6cae1f084d42a82e58f2a04b8`. Od tej rewizji rozpoczęto C-R.2.
+
+[Raport C-R.2](candidate/dev-01c/CR2.md) obejmuje magazyn IndexedDB, migrację
+W1, dziennik i odzyskiwanie. Testowany kod `adef13686843787c8bafd9394ecea9eb30e6987c`.
+11 testów Node oraz 13 grup kontroli w Chromium zakończonych powodzeniem.
+W [macierzy](candidate/dev-01c/matrix.csv) 25 PASS i 62 NIEWYKONANY.
+Wyniki C-R.2 obejmują D07, E10, H06, M01–M04, U05 i U07.
+Nie potwierdzono M05–M09, pilotażu, UI ani trwałości poza badanym profilem.
+Brak zmian chmury, PUSH, W1 w środowisku użytkowników i aplikacji B.
+C-R.3 nie rozpoczęto. Odbiór C-R.2 należy do nadzoru technicznego.
+
+## C-R.1 • zamknięty
 
 Nadzór techniczny zatwierdził i zamknął C-R.0 po niezależnej kontroli
 `1e49834b75fe974f308df66b08df5bed7d38e531`. To punkt wejścia C-R.1.
 [Raport C-R.1 i 11 ścieżek](candidate/dev-01c/CR1.md) opisuje rekonstrukcję
 historii oraz integrację obliczeń z silnikiem B. Testowana rewizja
-`7662d8a741d9e2716fe2d1d41b5e1613b3a79ecb` przeszła 27/27 testów celowanych. W macierzy 16 PASS
+`7662d8a741d9e2716fe2d1d41b5e1613b3a79ecb` przeszła 27/27 testów celowanych. Na koniec C-R.1 w macierzy 16 PASS
 i 71 NIEWYKONANY. Brak podłączenia do UI, trwałych zapisów i usług.
-C-R.2 pozostaje wstrzymany do decyzji nadzoru.
+
 
 ## C-R.0 • zamknięty
 

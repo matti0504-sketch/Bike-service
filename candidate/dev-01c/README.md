@@ -1,5 +1,10 @@
 # DEV-01C • kandydat lokalny
 
+[Magazyn W2 i migracja C-R.2](CR2.md) korzystają z lokalnego IndexedDB.
+Warstwę uruchamiają wyłącznie testy. Brak podłączenia do strony i usług.
+SHA256SUMS.CR2 zawiera aktualny skrót check.sh i pięć nowych plików kodu oraz testów.
+Zachowano manifest C-R.1. Jego wpis check.sh dotyczy poprzedniej rewizji.
+
 [Historia i projekcje C-R.1](CR1.md) są osobnym modułem bez połączenia z UI.
 Manifest SHA256SUMS.CR1 obejmuje nowy moduł, testy i zmianę check.sh.
 Poniżej zachowano opis bazy C-R.0. Kopiowanie B dotyczy jedynie odtworzenia bazy.

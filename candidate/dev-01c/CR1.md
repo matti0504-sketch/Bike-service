@@ -1,10 +1,10 @@
 # C-R.1 • Historia i projekcje serwisowe
 
-**PASS w zakresie modułu.** Do odbioru przez nadzór. Kod oraz testy z rewizji
+**PASS w zakresie modułu.** Nadzór zatwierdził zamknięcie C-R.1. Kod oraz testy z rewizji
 `7662d8a741d9e2716fe2d1d41b5e1613b3a79ecb` są nową rekonstrukcją.
 Punkt wejścia to zatwierdzony C-R.0 `1e49834b75fe974f308df66b08df5bed7d38e531`.
 
-## Raport 11 ścieżek
+## Raport 11 ścieżek po C-R.2
 
 Wykaz pochodzi z [raportu przekazania](../../recovery/dev-01b/evidence/Codex-raport-przekazania-2026-12-15.md).
 W katalogu evidence źródłem reguł jest rozdział 4 projektu technicznego
@@ -17,14 +17,17 @@ Przed pracami istniały trzy odpowiedniki B. Brakowało ośmiu ścieżek.
 | index.html | istnieje | bez zmian, formularze w C-R.3 |
 | build_local_139_1.py | brak | budowanie aplikacji w C-R.3 |
 | service-core/history-projection.mjs | brak | C-R.1, [nowy moduł](public/service-core/history-projection.mjs) |
-| service-core/storage-local.mjs | brak | C-R.2, trwałość i odzysk |
-| service-core/legacy-138.mjs | istnieje | użyty w teście zgodności, migracja w C-R.2 |
+| service-core/storage-local.mjs | brak | [C-R.2, magazyn i odzysk](public/service-core/storage-local.mjs) |
+| service-core/legacy-138.mjs | istnieje | bez zmian, wywoływany przez [migrację C-R.2](public/service-core/migration-local.mjs) |
 | service-core/local.mjs | istnieje | bez zmian, powiązanie z UI w C-R.3 |
 | tests/service_history.mjs | brak | C-R.1, [nowe testy](tests/service_history.mjs) |
 | tests/local_history_browser.py | brak | C-R.3, edytory historii |
 | tests/browser_i18n.py | brak | C-R.3, języki i układ |
 | tests/local_service_core.py | brak | C-R.3, integracja przeglądarkowa |
 | service-core/ETAP-C.md | brak | bieżący kontrakt opisano w CR1.md, bez tworzenia fikcyjnego oryginału |
+
+Nowy moduł migracji rozdziela mapowanie danych od operacji na magazynie.
+Nie jest dwunastą historyczną ścieżką. [Wyniki C-R.2](CR2.md).
 
 ## Kontrakt lokalny
 
@@ -59,7 +62,7 @@ Przed pracami istniały trzy odpowiedniki B. Brakowało ośmiu ścieżek.
   przy braku wykonania. Wywołujący odpowiada za udokumentowanie tej reguły
   lub potwierdzenia. Bez podstawy ocena pozostaje niepełna.
 
-## Dowody i ograniczenia
+## Dowody i ograniczenia na koniec C-R.1
 
 Z katalogu candidate/dev-01c w Node 24.22.3 wykonano
 `node --test --test-isolation=none tests/service_history.mjs`.
@@ -84,4 +87,4 @@ Stan jest przekazywany w pamięci. To nie jest importer niezaufanych kopii,
 migracja W1, osobna obserwacja km od włączenia ani zapis W2. Otwarte pozostają
 integracja edytorów, operacje trwałe, połączenie z rzeczywistymi profilami
 i weryfikacja rzeczywistej relacji covers po otrzymaniu dowodu. Bez zmian UI,
-katalogu, synchronizacji, PUSH i usług. C-R.2 nie rozpoczęto.
+katalogu, synchronizacji, PUSH i usług. Kolejna warstwa została opisana w CR2.md.
