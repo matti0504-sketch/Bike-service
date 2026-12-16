@@ -1,4 +1,12 @@
-# DEV-01C • kandydat lokalny
+# DEV-01C • lokalny kandydat 139.1 C-R
+
+Aktualne [uruchomienie i wyniki C-R.3](CR3.md), [11 ścieżek](CR1.md)
+i [integralność](SHA256SUMS.CR3). Do weryfikacji użyj `sh check.sh`.
+Manifesty bez sufiksu oraz CR1 i CR2 odnoszą się do poprzednich checkpointów.
+Nie kopiuj ponownie B do istniejącego kandydata.
+
+## Archiwalne ustalenia C-R.0 do C-R.2
+
 
 [Magazyn W2 i migracja C-R.2](CR2.md) korzystają z lokalnego IndexedDB.
 Warstwę uruchamiają wyłącznie testy. Brak podłączenia do strony i usług.

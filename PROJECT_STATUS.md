@@ -1,4 +1,16 @@
-# DEV-01C • C-R.2 • PASS w zakresie lokalnym, do odbioru
+# DEV-01C • C-R.3 • WIP/BLOCKED
+
+Nadzór techniczny zatwierdził i zamknął C-R.2 po niezależnej kontroli
+`58bc8bd7a608852e99f5d14c1c5db5115d257b08`. Ten checkpoint jest bazą C-R.3.
+
+[Raport C-R.3](candidate/dev-01c/CR3.md) i [macierz](candidate/dev-01c/matrix.csv).
+Kod i testy `d4a976968191fcb314e979fe3a0857f4082efbd3`. Zintegrowano lokalny W2
+z powłoką B. 32 PASS, 1 BLOCKED (M08), 54 NIEWYKONANY. Po zmianie W1 przez
+138.0 aplikacja blokuje zapis. Do odbioru pozostaje ograniczenie współistnienia
+wersji. DEV-02 pozostaje otwarte. C-R.4 nie rozpoczęto.
+
+## C-R.2 • zamknięty
+
 
 Nadzór techniczny zatwierdził i zamknął C-R.1 po niezależnej kontroli
 `0541768eba4482d6cae1f084d42a82e58f2a04b8`. Od tej rewizji rozpoczęto C-R.2.

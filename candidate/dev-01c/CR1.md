@@ -4,7 +4,7 @@
 `7662d8a741d9e2716fe2d1d41b5e1613b3a79ecb` są nową rekonstrukcją.
 Punkt wejścia to zatwierdzony C-R.0 `1e49834b75fe974f308df66b08df5bed7d38e531`.
 
-## Raport 11 ścieżek po C-R.2
+## Raport 11 ścieżek po C-R.3
 
 Wykaz pochodzi z [raportu przekazania](../../recovery/dev-01b/evidence/Codex-raport-przekazania-2026-12-15.md).
 W katalogu evidence źródłem reguł jest rozdział 4 projektu technicznego
@@ -14,17 +14,17 @@ Przed pracami istniały trzy odpowiedniki B. Brakowało ośmiu ścieżek.
 
 | Ścieżka z raportu | Stan B | Decyzja |
 |---|---|---|
-| index.html | istnieje | bez zmian, formularze w C-R.3 |
-| build_local_139_1.py | brak | budowanie aplikacji w C-R.3 |
+| index.html | istnieje | [powłoka B z edytorami C-R.3](public/index.html) |
+| build_local_139_1.py | brak | [odtworzony build offline](build_local_139_1.py) |
 | service-core/history-projection.mjs | brak | C-R.1, [nowy moduł](public/service-core/history-projection.mjs) |
-| service-core/storage-local.mjs | brak | [C-R.2, magazyn i odzysk](public/service-core/storage-local.mjs) |
+| service-core/storage-local.mjs | brak | [C-R.2 oraz archiwa i odzysk importu C-R.3](public/service-core/storage-local.mjs) |
 | service-core/legacy-138.mjs | istnieje | bez zmian, wywoływany przez [migrację C-R.2](public/service-core/migration-local.mjs) |
-| service-core/local.mjs | istnieje | bez zmian, powiązanie z UI w C-R.3 |
+| service-core/local.mjs | istnieje | [B udostępnia warunki podglądu edytorowi C-R.3](public/service-core/local.mjs) |
 | tests/service_history.mjs | brak | C-R.1, [nowe testy](tests/service_history.mjs) |
-| tests/local_history_browser.py | brak | C-R.3, edytory historii |
-| tests/browser_i18n.py | brak | C-R.3, języki i układ |
-| tests/local_service_core.py | brak | C-R.3, integracja przeglądarkowa |
-| service-core/ETAP-C.md | brak | bieżący kontrakt opisano w CR1.md, bez tworzenia fikcyjnego oryginału |
+| tests/local_history_browser.py | brak | [C-R.3, historia i interwały](tests/local_history_browser.py) |
+| tests/browser_i18n.py | brak | [C-R.3, 98 kontroli układu](tests/browser_i18n.py) |
+| tests/local_service_core.py | brak | [C-R.3, eksport i import, blokada M08](tests/local_service_core.py) |
+| service-core/ETAP-C.md | brak | [nowa dokumentacja kontraktu C-R.3](public/service-core/ETAP-C.md) |
 
 Nowy moduł migracji rozdziela mapowanie danych od operacji na magazynie.
 Nie jest dwunastą historyczną ścieżką. [Wyniki C-R.2](CR2.md).
