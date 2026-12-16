@@ -1,4 +1,4 @@
-# DEV-01C • C-R.0 • WIP / BLOCKED
+# DEV-01C • C-R.0 • Gotowy do odbioru technicznego
 
 Baza recovery/dev-01b `88209f70fe2075e09d3e255c5612ac458d8705ac`.
 main `7acc4d8337bf16b26ddbe38406de2b5dff6bdad4`.
@@ -7,12 +7,42 @@ Nowa gałąź feature/dev-01c-reconstruction. [Pochodzenie, porównanie, testy i
 
 Instrukcja PM-00 ma 26 424 bajty, SHA-256
 `05eb1f26d0e0d929ef7a2924c41a4356ee5873d649f6973fc75dc68955e3e981`.
-Kopie identyczne. Brak pliku BikeService-DEV-01B-Recovery.zip w dostępnych
-załącznikach. Wymagane potwierdzenie rewizji 4 poza publicznym repozytorium
-(28 288 373 bajty, 112 plików, SHA-256
-`6d906582efbf8aab84ea9ce6793ec9f6ca8c201a8921e1badbfbfaee46512e4b`,
-111 sum i 88 wpisów Git). Drzewo bazowe ma 88 wpisów typu blob.
-Zgodność z manifestem ZIP pozostaje niezweryfikowana.
+
+## Rewizja 4 • zakres potwierdzenia
+
+**Weryfikacja zewnętrzna ZIP.** Właściciel przekazał wynik kontroli
+`BikeService-DEV-01B-Recovery.zip` z osobnego czatu. Rozmiar 28 288 373 bajty,
+112 plików, CRC PASS, SHA-256
+`6d906582efbf8aab84ea9ce6793ec9f6ca8c201a8921e1badbfbfaee46512e4b`.
+Wynik odpowiada instrukcji PM-00. Codex w tej sesji nie otrzymał pełnego
+archiwum i nie sprawdzał samodzielnie jego CRC, rozmiaru ani skrótu.
+
+**Kontrola lokalna po wznowieniu z `02b4374d0b1e9fc14637b9d9a097abf883afb83e`.**
+Właściciel dostarczył oddzielnie trzy pliki. Ich SHA-256 podano poniżej.
+
+| Plik | SHA-256 |
+|---|---|
+| SHA256SUMS.txt | `13ccc7002aac9c2e1e1e19bd567e7fb1e4401dddd3a2b2995d332e03c4947626` |
+| recovery-final-github-manifest.json | `116294a3cdca71e040494f9cccd690fb1cfa18f671f13cc8c98c1c6c671f58c8` |
+| DEV-01B-raport-PM-00.md | `9d1f927332fa259fa527243e5147de6f929d46bf1bc226cc0605824b253cf942` |
+
+- Manifest Git zgadza się z pełnym drzewem bazowym `88209f70` dla 88/88
+  ścieżek, rozmiarów i identyfikatorów blobów. Przeliczono identyfikatory
+  z zawartości obiektów. Drzewo ma SHA `ddcb9c70e0110b777b16ef54fb5a3e1ddfacda14`,
+  a główny index.html ma identyfikator `27f537e9a37324b07df2e63444a23333c6384472`.
+  Raport opisuje także wcześniejszy checkpoint `4cc6aae7`. Git potwierdza,
+  że jest on przodkiem bazy. Zawartość recovery i główny index.html pozostały bez zmian.
+- SHA256SUMS.txt zawiera 111 poprawnie sformatowanych wpisów o unikalnych
+  ścieżkach. Jego własny skrót w tabeli służy do identyfikacji otrzymanej kopii.
+  Dla 88 plików Git porównano bajty pod ścieżkami pakietu po odwzorowaniu
+  `index.html` na `baza-github/index.html` i `recovery/dev-01b/` na `recovery/`.
+  Sprawdzono także raport PM-00, manifest Git i dostarczoną wcześniej macierz XLSX.
+  Wynik wynosi **91 zgodnych sum na 91 dostępnych plików**, bez rozbieżności.
+- Dla pozostałych 20 wpisów brak lokalnych bajtów do przeliczenia.
+  Obejmują osiem archiwów źródłowych, dwa wcześniejsze manifesty JSON,
+  sześć materiałów z telefonu i cztery logi. Dla 11 z tych 20 skróty
+  występują też w metadanych JSON w recovery/dev-01b/evidence.
+  Zbieżność metadanych nie zwiększa liczby zweryfikowanych plików.
 
 ## Macierz Service Core 139.1 • weryfikacja PASS
 
@@ -39,41 +69,13 @@ i rodzaju uruchomienia pozostają puste. Przy przyszłym wykonaniu P0 zapisać
 rewizję aplikacji, build reguł, ID i rodzaj uruchomienia. Dla regresji zachować
 zanonimizowany stan przed i po operacji. Nie przypisano wcześniejszych wyników B ani C.
 
-Plan checkpointów według PM-00
+## Decyzja dla nadzoru
 
-1. C-R.0 WIP obejmuje bazę B i testy offline. Zamknięcie osobnym commitem po
-   potwierdzeniu ZIP i weryfikacji technicznej.
-2. C-R.1 dopiero po odbiorze. Dalsze C-R.2, C-R.3 i C-R.4 poza tym zleceniem.
-   Brak zmian usług i wdrożeń. Kopia aktywnej konfiguracji pozostaje otwarta w DEV-02.
+Wszystkie trzy wymagane dokumenty dostarczono. Rekomendujemy zamknięcie C-R.0
+na podstawie lokalnego porównania i zewnętrznej kontroli ZIP. Decyzję podejmuje
+nadzór techniczny. C-R.1 pozostaje wstrzymany do jego wyraźnej zgody.
 
-## Uzupełnienie C-R.0 • WIP/BLOCKED
-
-Checkpoint wykonawczy `dcc406a308754db3e0507fc3a2852a93e9ca2c29` pozostaje
-źródłem wyników bazowych. Pusty szablon z checkpointu
-`db3bfd4382c96b8a2d174cd2e7f5056c45bd2a0d` zastąpiono pełnym rejestrem.
-Bez ponownego uruchamiania testów. C-R.1 wstrzymany.
-
-Porównanie z sekcją I instrukcji PM-00 potwierdza w Git drzewo bazowe
-`ddcb9c70e0110b777b16ef54fb5a3e1ddfacda14` i blob głównego index.html
-`27f537e9a37324b07df2e63444a23333c6384472`. PM-00 potwierdził wcześniej
-integralność rewizji 4. Niezależna kontrola archiwum w tej sesji pozostaje otwarta.
-
-### Materiały do przekazania poza publicznym repozytorium
-
-1. Do częściowego porównania zawartości wystarczą `SHA256SUMS.txt` z 111 wpisami
-   oraz manifest Git z 88 blobami rewizji 4. Dokładna nazwa tego drugiego
-   pliku nie występuje w instrukcji. Odczytać ją ze spisu SHA. Nie używać
-   manifestu stage-b jako manifestu całego pakietu.
-2. Do uzupełnienia źródeł PM-00 potrzebny jest główny `DEV-01B-raport-PM-00.md`.
-   Pomocnicze źródła wymagań z katalogu macierzy to
-   `BikeService-139.0-audyt-Service-Intelligence.html` (59 136 B) oraz
-   `BikeService-139.0-statystyki-katalogu.xlsx` (75 752 B). Nie są wymagane
-   do przepisania macierzy. Sumy w manifeście telefonu.
-3. Do potwierdzenia SHA-256 samego ZIP, CRC, pełnego zestawu plików i wszystkich
-   sum potrzebny jest oryginalny ZIP rewizji 4 lub jego identyczna bajtowo kopia.
-   Po udostępnieniu całego ZIP osobna wysyłka pozycji 1–2 jest zbędna.
-
-W Git są już B, raporty A/B, projekt techniczny, raport przekazania Codexa,
-uzupełnienie PM-00, status historyczny, dowód testu PUSH oraz mapa pochodzenia HTML.
-Nie potrzeba ich osobnych kopii, prywatnych konfiguracji ani danych użytkowników.
-Blokada usług DEV-02 pozostaje niezależna od dostarczenia materiałów.
+Wyniki bazowe pochodzą z `dcc406a308754db3e0507fc3a2852a93e9ca2c29`,
+a rejestr macierzy z `02b4374d0b1e9fc14637b9d9a097abf883afb83e`.
+Nie powtarzano testów ani audytów. Zabezpieczenie aktywnej konfiguracji
+pozostaje w DEV-02 przed zmianami usług lub pilotażem. Nie wdrażano zmian.
