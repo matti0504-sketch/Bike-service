@@ -21,6 +21,7 @@ def build(output):
                 html,n=re.subn(r'(<script[^>]*id="bikeServiceFirebaseConfig"[^>]*>).*?(</script>)',
                                r'\1{}\2',html,flags=re.S)
                 assert n==1
+                html=re.sub(r'<link[^>]*https://fonts[.][^>]*>', '', html)
                 html=html.replace('<head>',f'<head><meta http-equiv="Content-Security-Policy" content="{policy}">')
                 data=html.encode()
             if path.name=='push-config.js':

@@ -173,10 +173,27 @@ self.addEventListener('message', event => {
   if (!event.ports[0] || !event.source?.url) return;
   const sender = new URL(event.source.url);
   const scope = new URL(self.registration.scope);
-  if (sender.origin !== scope.origin || ![scope.pathname, scope.pathname + 'index.html'].includes(sender.pathname)) return;
+  const loopback=sender.hostname==='127.0.0.1' && sender.origin===scope.origin && event.source.type==='window';
+  const returning=loopback && sender.pathname==='/return.html';
+  if (!returning && (sender.origin !== scope.origin || ![scope.pathname, scope.pathname + 'index.html'].includes(sender.pathname))) return;
   const {type, snapshot, config, code, profile, ticket} = event.data || {};
   const job = enqueue(async () => {
     if(type==='notice-version')return '139.1-CR4A/2/1';
+    if(loopback && returning && type==='rb-resume'){
+      await store('rollback',false);
+      return true;
+    }
+    if(returning)return false;
+    if(loopback && type==='rb-stop'){
+      await store('rollback',true);
+      await store('rbClients',(await clients.matchAll({includeUncontrolled:true})).map(c=>c.id));
+      const prior=await store('snapshot');
+      await store('snapshot',{epoch:prior?.epoch||0,profile:prior?.profile,enabled:false,background:false,items:[]});
+      await store('localVersion',null);
+      await store('links',{});
+      return true;
+    }
+    if(loopback && (await store('rollback') || (await store('rbClients'))?.includes(event.source.id)))return false;
     if(type==='notice-local')return localUpdate(snapshot);
     if (type === 'update') return update(snapshot);
     const active = await store('snapshot');
@@ -208,6 +225,7 @@ self.addEventListener('message', event => {
 
 self.addEventListener('push', event => event.waitUntil(enqueue(async () => {
   const snapshot = await store('snapshot');
+  if (await store('rollback'))return;
   if (!snapshot?.background || !snapshot.enabled) return;
   await show(snapshot);
   await reschedule(snapshot);

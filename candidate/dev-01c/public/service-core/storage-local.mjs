@@ -115,7 +115,7 @@ export function localStore(uid,currentUid,verifyOwner=async()=>false) {
   check(uid===null || (typeof uid==='string' && uid.length>0 && uid.length<=128 && uid!=='guest'),'profile');
   const profileId=uid===null?'guest':'uid:'+uid;
   const name='bikeservice_cr_w2:'+profileId;
-  function guard() { check(currentUid()===uid,'profileChanged'); }
+  function guard() { check(!globalThis.bsRollbackBlocked?.() && currentUid()===uid,'profileChanged'); }
   const live=()=>{ guard(); return readW1(uid); };
   async function locked(action) {
     guard();

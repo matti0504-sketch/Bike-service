@@ -3,11 +3,13 @@
   let registration;
 
   async function send(command) {
+    if (window.bsRollbackBlocked?.())return false;
     if (!navigator.serviceWorker || !window.isSecureContext) return null;
     registration ||= navigator.serviceWorker.register('./service-notice-worker.js', {scope: './'})
       .then(() => navigator.serviceWorker.ready)
       .catch(error => { registration = null; throw error; });
     const worker = (await registration).active;
+    if(window.bsRollbackBlocked?.())return false;
     return request(worker,command);
   }
 
@@ -55,7 +57,7 @@
     const worker=reg?.active;
     if(!worker || !live())return false;
     const version=await request(worker,{type:'notice-version'});
-    if(!live() || worker!==reg.active)return false;
+    if(window.bsRollbackBlocked?.() || !live() || worker!==reg.active)return false;
     if(version!=='139.1-CR4A/2/1') {
       // Only a legacy-compatible disable can reach the old worker.
       await request(worker,{type:'update',snapshot:{epoch:snapshot.epoch,profile:snapshot.profile,

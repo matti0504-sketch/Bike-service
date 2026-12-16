@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+<script>
+  window.bsRollbackBlocked=()=>Boolean(localStorage.bs_rb1 || window.bsOldContext);
+  function suspendOldContext(){
+    if(!window.bsRollbackBlocked())return;
+    window.bsOldContext=true;
+    if(document.body)document.body.inert=true;
+  }
+  addEventListener('storage',e=>{if(e.key==='bs_rb1' && e.newValue){window.bsOldContext=true;suspendOldContext();}});
+  addEventListener('pageshow',suspendOldContext);
+  suspendOldContext();
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="theme-color" content="#0b0f14" />
@@ -1736,7 +1747,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
     get(name) { return !uid ? localStorage.getItem(name) : read().prefs[name] ?? null; },
     set(name, value) { if (!uid) localStorage.setItem(name, value); else change(next => { next.prefs[name] = value; }); },
     getData() { return !uid ? localStorage.getItem(garageKey) : read().data; },
-    saveData(value) { if (!uid) localStorage.setItem(garageKey, value); else change(next => { next.data = value; }); },
+    saveData(value) { if(window.bsRollbackBlocked())throw Error('ADR-002'); if (!uid) localStorage.setItem(garageKey, value); else change(next => { next.data = value; }); },
     version() { return uid ? localStorage.getItem(key(uid)) : null; },
     select(value) { uid = value; },
     guest() { return {data: localStorage.getItem(garageKey), prefs: Object.fromEntries(preferenceKeys.map(k => [k, localStorage.getItem(k)]))}; }
@@ -3105,6 +3116,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 
       let committedState = JSON.stringify(state);
       async function saveState(mounts=[],archive=false) {
+        if(window.bsRollbackBlocked())return false;
         if (!cr || cr.blocked || cr.active) {
           if (cr?.active && !cr.blocked && await cr.save(loadedData,state,mounts)) return true;
           if (!cr || cr.blocked) cr?.fail();
@@ -4013,6 +4025,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       }
       function backgroundStatus(key) { noticeStatus.textContent = notificationText(key); }
       function noticeAvailable() {
+        if(window.bsRollbackBlocked())return false;
         return Boolean(noticePlan && noticeWorker && navigator.serviceWorker && window.isSecureContext);
       }
       function backgroundConfigured() {
