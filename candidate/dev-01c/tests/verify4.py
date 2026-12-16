@@ -32,3 +32,15 @@ for f in ['adr001','local_service_core','node','mount','storage_browser','offlin
     if f=='views4':assert log.count('6 x 7 PASS')==7
     if f=='browser_i18n':assert log.count('2 x 7 layouts PASS')==7
 print('ADR T01–19 and T22 + T20/21 via transfer and conflict, 7 languages')
+if release.get('phase')=='C-R.4B':
+    import re
+    log=Path('evidence/adr002.log').read_text()
+    assert 'Traceback' not in log and 'FAIL' not in log and 'JS error' not in log
+    assert sorted(re.findall(r'^RB(\d\d) PASS ',log,re.M))==[f'{i:02}' for i in range(1,21)]
+    assert release['rollback']['P07-R']=='PASS'
+    assert [r[0] for r in rows if r[8]=='FAIL']==['P07']
+    assert 'unknown payload enabled True' in Path('evidence/worker4.log').read_text()
+    assert 'M08 confirm, abort, reload, replay, further ride PASS' in Path('evidence/local_service_core.log').read_text()
+    for priority in ['P0','P1']:
+        print(priority,dict(Counter(r[8] for r in rows if r[3]==priority)))
+    print('RB01–20 PASS separately, historical P07 FAIL')

@@ -1,10 +1,10 @@
 {
-  "input": "5b4a68f4f5efe262d3a9dd2da73bd4406232cf84",
-  "tested": "c8d0463b6254ebcb23a2e2563c0c4dd2a18c1c13",
+  "input": "3d6872cf6d03bdd7dc8d554bdd2d19f2cc7e2964",
+  "tested": "1a65f279ae2b9f9c697d22895e7d2dda7fe15ef6",
   "branch": "feature/dev-01c-reconstruction",
-  "build_sha256": "9865aa62dfcfe921e2bddc2f488701139afc05e6ac4ffc91aab67547961ec749",
-  "bytes": 3529761,
-  "files": 26,
+  "build_sha256": "6fe151c3c97cfc2c85b189f8b4567e6c498350aadcdc9732d97f30231454e3d4",
+  "bytes": 3538090,
+  "files": 29,
   "matrix": {
     "PASS": 65,
     "BLOCKED": 21,
@@ -14,9 +14,22 @@
   "autoApply": false,
   "status": "FAIL",
   "production": false,
-  "manifest": "SHA256SUMS.CR4A",
+  "manifest": "SHA256SUMS.CR4B",
   "origin": "B + DEV-01C reconstruction",
   "adr": "TEST_REPORT.md",
-  "phase": "C-R.4A",
-  "old_evidence": "evidence/cr4/"
+  "phase": "C-R.4B",
+  "old_evidence": "evidence/cr4a/",
+  "rollback": {
+    "id": "138.0-RB1",
+    "P07-R": "PASS",
+    "log": "evidence/adr002.log",
+    "manifest": "SHA256SUMS",
+    "build_sha256": "d2b4fdbf56ce4f84b26e523ce967cd28f7a85f69d291eeaa32ff1f8cc1bd915e",
+    "bytes": 3354811,
+    "files": 17
+  },
+  "status_scope": "C-R.4 / original matrix",
+  "adr002_local": "PASS",
+  "approval": "pending PM-00",
+  "deviation": "P07 proposed only"
 }

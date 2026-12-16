@@ -1,3 +1,27 @@
+# BikeService 139.1 C-R • C-R.4B
+
+[Raport](CR4.md) · [ADR-002 i projekt odstępstwa](ADR-002.md) · [Instrukcja RB1](rollback/README.md) · [Manifest](SHA256SUMS.CR4B) · [Zmiany](CHANGES.CR4B.txt)
+
+Wyłącznie lokalne dane syntetyczne. Reprodukcja na Linuxie z Node 24, Pythonem 3.12, Playwright i Chromium w /usr/bin/chromium (można ustawić CHROMIUM_PATH). W rozpakowanym pakiecie uruchom poniższe polecenia od jego korzenia.
+
+```sh
+sha256sum -c --quiet SHA256SUMS
+cd candidate/dev-01c
+sha256sum -c --quiet SHA256SUMS.CR4B
+python3 tests/verify4.py
+work=$(mktemp -d)
+export CR_BUILD="$work/app" RB_BUILD="$work/rb" PYTHONDONTWRITEBYTECODE=1
+python3 -m zipfile -e ../../build/BikeService-139.1-CR.zip "$CR_BUILD"
+python3 -m zipfile -e ../../build/BikeService-138-RB1.zip "$RB_BUILD"
+(cd "$RB_BUILD" && sha256sum -c --quiet SHA256SUMS)
+python3 offline.py
+python3 rollback/test.py
+```
+
+Z oknem użyj `python3 offline.py --interactive`. W checkout Git użyj `python3 build_local_139_1.py "$work/app.zip"` i `python3 rollback/build.py "$work/rb.zip"`, a następnie rozpakuj te pliki. Na świeżej kopii `sh check.sh ADR-002` odtwarza próbę przejścia, `sh check.sh CR4B` uruchamia pozostałe zestawy i nadpisuje logi oraz PNG. Komendy uruchamiaj w tej kolejności, bo check.sh sprawdza manifest przed uruchomieniem. Patrz też [ADR-001](ADR-001.md).
+
+## Archiwum C-R.4A i wcześniejszych etapów
+
 # BikeService 139.1 C-R • C-R.4A • FAIL
 
 [Raport](CR4.md) · [Aktualna macierz](matrix.csv) · [Manifest](SHA256SUMS.CR4A) · [Pliki](CHANGES.CR4A.txt)

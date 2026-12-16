@@ -9,3 +9,4 @@ Python 3.12.14
 v24.22.3
 Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
 W C-R.4A testy notice_bridge i notice_calendar rejestrują worker na loopback przed przełączeniem Chromium w tryb offline. Konta syntetyczne przez bsSyncAccount. Nie dodano dostępu do zewnętrznych usług.
+C-R.4B • nadal brak firebase i adb oraz środowisk z macierzy. Testy RB01–20 w Chromium 156 z osobnym trwałym profilem i rzeczywistym workerem. Dwa katalogi plików pod jednym portem 127.0.0.1. Tryb offline strony C-R i kontrolowane przejścia online do loopback. Bez produkcji.

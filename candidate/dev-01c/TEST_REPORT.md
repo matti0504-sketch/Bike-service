@@ -1,3 +1,16 @@
+# C-R.4B • wyniki końcowego przebiegu
+
+Kod 1a65f279ae2b9f9c697d22895e7d2dda7fe15ef6. [Macierz](matrix.csv) zawiera środowiska, procedury, kryteria, obserwacje i dowody. [Weryfikacja](evidence/verify.log), [kompilacja](evidence/build.log), [bezpieczeństwo](evidence/security.log), [poprzedni przebieg](evidence/cr4a/). Dane syntetyczne na Linuxie.
+
+- Node 73/73. Chromium z IndexedDB i localStorage, kontrola trwałości, awarii i ograniczeń w storage_browser.log. Zapis między dwoma magazynami wymaga odzyskiwania.
+- ADR-001 22/22 w zakresie lokalnym. T01–19 i T22 w [adr001.log](evidence/adr001.log), T20 import 138.0 oraz T21 odzyskiwanie i M08 w [local_service_core.log](evidence/local_service_core.log). T10, T16 i T18 z symulacją logowania lub chmury.
+- ADR-002 [RB01–20](ADR-002.md) w [adr002.log](evidence/adr002.log). P07-R PASS. Test P07 w [worker4.log](evidence/worker4.log) uruchamia obie wersje workera i potwierdza historyczny FAIL. Kod zakończenia skryptu potwierdza odtworzenie obserwacji.
+- Garaż, harmonogram, W2, ANY/ALL i zmiana cyklu w channels4.log, notice_bridge.log i notice_calendar.log. Odbiorca czasu oraz wyświetlenia powiadomień symulowane. P08 przy czterech wywołaniach z powtarzaną awarią odnotowuje dwie próby dla jednego zdarzenia. P11 +60 s ANY, +120 s ALL i anulowanie. Brak rzeczywistej dostawy PUSH.
+- Pierwsze próby ADR-002 ujawniły timeout przy przełączeniu katalogu serwera testowego oraz sześć prób GET poza loopback. Wybór katalogu przy każdym żądaniu oraz usunięcie linków do zewnętrznych fontów z obu buildów pozwoliły zaliczyć kontrolę. Nie zarejestrowano wysyłki danych użytkownika. Log przebiegu końcowego obejmuje kontrolę RB18.
+- Próba 503 wpisów na współdzielonym CPU w [cr_integration.log](evidence/cr_integration.log). Czasy odnoszą się wyłącznie do tej maszyny. Zrzuty [screens](screens/) pochodzą z przebiegu Chromium.
+
+## Archiwum C-R.4A i wcześniejszych etapów
+
 # C-R.4A • FAIL
 
 [Podsumowanie i kryteria](CR4.md) · [Macierz](matrix.csv) · [Logi sprzed napraw](evidence/cr4/)

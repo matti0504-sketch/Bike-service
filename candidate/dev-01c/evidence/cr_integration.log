@@ -2,4 +2,4 @@ settings, zone, observation, miles PASS
 aborted ride + interrupted import + recovery/undo PASS
 two confirmed scopes, one charge PASS
 replacement and Tubeless isolation PASS
-503 rows, startup/migration s 4.814 2.214 read+validation/export ms then W1/export/origin bytes [101.60000000149012, 269.79999999701977, 47856, 543398, 122880]
+503 rows, startup/migration s 3.131 1.882 read+validation/export ms then W1/export/origin bytes [69.10000000149012, 169.5, 47856, 543398, 122880]

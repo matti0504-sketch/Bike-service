@@ -1,3 +1,9 @@
+# C-R.4B • ADR-002
+
+Dodano odrębną pochodną 138.0-RB1, kontrolę aktywnego odbiorcy, blokadę nieaktualnych kart, kopię gościa i powrót z obsługą M08. Generator lokalny usuwa odwołania do zewnętrznych fontów zablokowanych już przez CSP. Zachowano oryginalny kod 138.0 i historyczne FAIL. [Lista zmian](CHANGES.CR4B.txt) · [Procedura](rollback/README.md).
+
+## Archiwum C-R.4A i wcześniejszych etapów
+
 # C-R.4A
 
 P01, P03, P05 i P11 zaliczone lokalnie. Dodano powiązanie W2 z istniejącym mechanizmem powiadomień, wyliczenie przyszłych zmian faz przez evaluate, negocjację wersji i trwały licznik prób z identyfikatorem zdarzenia. W P07 wycofanie przez kandydata jest zabezpieczone, niezmienny odbiorca 138.0 nadal akceptuje obcy schemat w bezpośrednim wywołaniu. [Pliki](CHANGES.CR4A.txt) · [Dowody](CR4.md).

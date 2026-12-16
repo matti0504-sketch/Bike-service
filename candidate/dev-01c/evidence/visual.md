@@ -8,3 +8,5 @@ Osiem PNG w ../screens pochodzi z bieżących prób. Powtarzalne obrazy o identy
 
 R01 łączy 294 pomiary widoków z W1/B, 98 pomiarów formularzy W2 oraz kontrole ADR. Szerokości 320, 340, 360, 375, 390, 412, 430 px. Test wpisania dystansu sprawdza utrzymanie fokusu. Fizyczna klawiatura ekranowa, instalacja, ekran startowy po aktualizacji i rzeczywiste powiadomienia Android pozostają niepotwierdzone. Ikony i logo ujęto w sumach buildu.
 W C-R.4A ponowiono kontrolę ośmiu widoków. Zachowano układ garażu, nawigację, formularze i widoczność przycisków zapisu w badanych widokach.
+
+C-R.4B • ponowne oględziny ośmiu bieżących zrzutów. Widoczny pasek postępu w harmonogramie, karty historii, zdjęcie garażu i zapis w obu modalach. Na ekranie jazdy długa nazwa zawija się w nagłówku, w selektorze pozostaje skrócona. Stan języka angielskiego przy polskich preferencjach regionalnych jest celowy. W Git zmieniły się bajty schedule.png.

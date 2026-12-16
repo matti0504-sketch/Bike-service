@@ -1,3 +1,12 @@
+# Po C-R.4B
+
+- Niezależnie sprawdzić buildy, RB01–20 i ograniczenia lokalnego profilu gościa.
+- PM-00 decyduje o [odstępstwie P07](ADR-002.md). Oryginalny 138.0 pozostaje niewspierany jako bezpośredni rollback.
+- 21 warunków do sprawdzenia po uzyskaniu odpowiednich środowisk, szczegóły w matrix.csv. DEV-02 pozostaje otwarte i nie rozpoczęto go w tym pakiecie.
+- Zachować ograniczenie P08 i blokadę przesyłania odzyskanych danych. Nie uruchamiać produkcji.
+
+## Archiwum C-R.4A i wcześniejszych etapów
+
 # C-R.4A • do decyzji PM-00
 
 - Nie zamykać P07. Zatwierdzić sposób weryfikacji formatu po stronie odbiorcy przy wycofaniu, zgodnie z [propozycją](CR4.md).

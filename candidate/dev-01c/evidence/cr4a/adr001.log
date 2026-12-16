@@ -1,0 +1,27 @@
+T01 bytes, separate download, unique ID PASS
+T04 local receipt PASS
+T12 cancel PASS
+T02 T03 T15 T19 empty guest, double restore, exact history and projection PASS
+T05 rejected PASS
+T06 rejected PASS
+T07 rejected PASS
+T07 rejected PASS
+T08 rejected PASS
+T09 rejected PASS
+T17 stale destination + invalid projections PASS
+T11 guest denied account PASS
+T10 wrong UID or SDK subject denied PASS (simulation)
+T16 switched account PASS (simulation)
+T18 W1 cloud hold PASS (simulation)
+T13 T14 swap PASS
+T13 T14 prefs PASS
+T13 T14 garage PASS
+T13 T14 head PASS
+T13 T14 cancel PASS
+T22 pl 7 widths PASS
+T22 en 7 widths PASS
+T22 de 7 widths PASS
+T22 fr 7 widths PASS
+T22 it 7 widths PASS
+T22 es 7 widths PASS
+T22 cs 7 widths PASS

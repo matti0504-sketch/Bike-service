@@ -1,3 +1,9 @@
+# DEV-01C • C-R.4B • do odbioru technicznego
+
+PM-00 przyjął zakres napraw C-R.4A, zatwierdził ADR-002 i dopuścił C-R.4B. [Raport](candidate/dev-01c/CR4.md) • 65 PASS, 1 FAIL P0 (P07), 21 BLOCKED. Osobno P07-R PASS lokalnie. [Projekt odstępstwa](candidate/dev-01c/ADR-002.md) wymaga decyzji PM-00. C-R.4 i DEV-01C pozostają otwarte. DEV-02 odrębne. Bez zgody na merge, wdrożenie i pilotaż.
+
+## Archiwum C-R.4A i wcześniejszych etapów
+
 # DEV-01C • C-R.4A • FAIL
 
 [Raport](candidate/dev-01c/CR4.md) • 65 PASS, 1 FAIL P0 (P07), 21 BLOCKED. Nadzór dopuścił C-R.4A po przyjęciu raportu C-R.4. Pozostaje decyzja PM-00 o zgodnym pakiecie wycofania. Zatrzymano do niezależnego odbioru. Bez zmian usług, merge, pilotażu i wdrożenia. DEV-02 otwarte.
