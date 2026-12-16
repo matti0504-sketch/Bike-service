@@ -15,7 +15,7 @@ def wait(p,code):
 
 def upload(p,doc):
     p.set_input_files('#importFile',{'name':'backup.json','mimeType':'application/json',
-                                   'buffer':json.dumps(doc,ensure_ascii=False).encode()})
+                                   'buffer':json.dumps(doc,ensure_ascii=False,separators=(',',':')).encode()})
 
 def download(p,full):
     p.click('#moreBtn')

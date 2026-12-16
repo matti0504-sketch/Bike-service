@@ -43,3 +43,24 @@ Nie przypisujemy temu plikowi pochodzenia z utraconego commita C.
   zachowuje wydatek oraz wersje zdarzeń. Zależny serwis blokuje cofnięcie.
 - Pełny import W2 nadal wymaga potwierdzenia pochodzenia w profilu eksportu.
   Przenoszenie zaufania na inne urządzenie oczekuje na decyzję PM-00.
+
+## C-R.3B • ADR-001 (zastępuje ograniczenie przenośności C-R.3A)
+
+Eksportuj W2. Osobno skopiuj lub zapisz potwierdzenie i przenieś je do
+niezależnego zaufanego miejsca, np. menedżera haseł. Nie przechowuj obu
+plików razem. Potwierdzenie BS-W2 zawiera schemat, ID eksportu i SHA-256
+dokładnych bajtów UTF-8. Nie zmieniaj formatowania JSON. Kopia zawiera dane
+prywatne w postaci jawnej. Skrót nie jest podpisem ani dowodem tożsamości.
+
+W nowym profilu wybierz odzyskiwanie W2 w panelu Service Core. Wklej
+niezależne potwierdzenie, wskaż kopię i sprawdź profil oraz garaż przed
+zgodą. Gość nie ma kryptograficznie potwierdzonej tożsamości. Konto wymaga
+aktywnej sesji Firebase zgodnej z właścicielem. Stary import lokalny używa
+rejestru eksportów. Bez obu źródeł zaufania pełny import jest zablokowany.
+Jeśli masz dostęp do profilu źródłowego, wykonaj nowy eksport.
+
+Po przerwaniu odśwież stronę i wznów lub wycofaj import. Przed zmianami
+zabezpieczany jest również stan bez aktywnego W2. Nowsza wersja docelowa
+unieważnia zgodę. Po imporcie obowiązuje trwała blokada wysyłania W1 i
+kopiowania przywróconego garażu gościa na konto. Nie usuwaj blokady ręcznie.
+Rozstrzygnięcie stanu chmury wymaga odrębnej procedury.

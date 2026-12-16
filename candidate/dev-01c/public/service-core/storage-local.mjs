@@ -1,6 +1,7 @@
 /** C-R.2 local only. A Web Lock covers all cooperating tabs. The intent
  * bridges the two independent transaction domains (W1 and IndexedDB). */
 import {check, checkJSON, materialize, validateImport, priorMount} from './migration-local.mjs';
+import {decodeBackup,serializeExport,validateData} from './portable.mjs';
 import {isTimeZone} from './units-calendar.mjs';
 
 const garageKey='bikeservice_public_v1';
@@ -52,8 +53,13 @@ function batch(db,actions) {
   });
 }
 
+function accountProfile(key) {
+  const raw=localStorage.getItem(key);
+  return raw===null?{data:null,prefs:{},sync:{enabled:false,base:{},last:null,cursor:null}}:JSON.parse(raw);
+}
+
 function readW1(uid) {
-  const profile=uid===null?null:JSON.parse(localStorage.getItem('bikeservice_profile_v2:'+uid));
+  const profile=uid===null?null:accountProfile('bikeservice_profile_v2:'+uid);
   if (uid!==null) check(profile?.prefs && profile.sync?.base,'missingProfile');
   const data=profile?profile.data:localStorage.getItem(garageKey);
   const prefs=Object.fromEntries(preferenceKeys.map(k=>[k,profile?profile.prefs[k]??null:localStorage.getItem(k)]));
@@ -69,10 +75,10 @@ function readW1(uid) {
 }
 
 function writeGarage(uid,data) {
-  if (uid===null) localStorage.setItem(garageKey,data);
+  if (uid===null) { if (data===null) localStorage.removeItem(garageKey); else localStorage.setItem(garageKey,data); }
   else {
     const key='bikeservice_profile_v2:'+uid;
-    const profile=JSON.parse(localStorage.getItem(key));
+    const profile=accountProfile(key);
     profile.data=data;
     localStorage.setItem(key,json(profile));
   }
@@ -105,7 +111,7 @@ function assemble(source,zone,ops,firstId) {
 
 /** uid must be null (guest) or the exact account identifier. currentUid is
  * supplied by the session owner and rechecked after asynchronous boundaries. */
-export function localStore(uid,currentUid) {
+export function localStore(uid,currentUid,verifyOwner=async()=>false) {
   check(uid===null || (typeof uid==='string' && uid.length>0 && uid.length<=128 && uid!=='guest'),'profile');
   const profileId=uid===null?'guest':'uid:'+uid;
   const name='bikeservice_cr_w2:'+profileId;
@@ -267,7 +273,7 @@ export function localStore(uid,currentUid) {
       writeGarage(uid,after.data);
     } else {
       const key='bikeservice_profile_v2:'+uid;
-      const p=JSON.parse(localStorage.getItem(key));
+      const p=accountProfile(key);
       for (const k of preferenceKeys) {
         if (after.prefs[k]===null) delete p.prefs[k];
         else p.prefs[k]=after.prefs[k];
@@ -278,35 +284,69 @@ export function localStore(uid,currentUid) {
     check(same(live(),after),'w1Conflict');
   }
 
-  async function finishSwap(db,swap) {
+  async function destination(db) {
+    check(!await journalFor(db),'recoveryRequired');
+    const head=await active(db);
+    if (head) return snapshot(db);
+    check(!await migrationCopy(db),'recoveryRequired');
+    const current=live();
+    check(!current.syncEnabled,'w1Conflict');
+    return seal({schema:2,profileId,empty:true,current});
+  }
+
+  async function archiveData(db,box) {
+    const data=await unpack(box);
+    return data.empty===true?data:inspect(db,box);
+  }
+
+  // Auth comes exclusively from the session owner, never from backup fields.
+  async function authorize() {
+    guard();
+    if (uid!==null) check(await verifyOwner(uid),'wrongOwner');
+    guard();
+  }
+
+  async function finishSwap(db,swap,initial=false) {
     check(swap.sha256===await get(db,'swapStamp'),'damagedIntent');
     const {prior,target}=await unpack(swap);
     const archive=await get(db,'archive:'+prior);
     check(archive?.sha256===prior,'damagedCopy');
-    const before=await inspect(db,archive);
-    const {migration,copy,current}=await inspect(db,target);
-    check(before.copy.sha256===await get(db,'stamp'),'revisionConflict');
+    const before=await archiveData(db,archive);
+    const {migration,copy,current,empty}=await archiveData(db,target);
+    check(before.copy?.sha256===await get(db,'stamp'),'revisionConflict');
+    await authorize();
+    if (initial && !same(live(),before.current)) {
+      // No cross-store writes yet. Invalidate this stale intent.
+      await batch(db,[['delete','swap'],['delete','swapStamp']]);
+      throw Error('revisionConflict');
+    }
+    // Fail closed on quota errors and keep the hold across reloads. No
+    // automatic upload even if a different tab later enables W1 sync.
+    localStorage.setItem('bikeservice_recovery_hold:' + profileId,'1');
     replaceW1(before.current,current);
     const epoch=crypto.randomUUID();
-    await batch(db,[['put','migration',migration],['put','migrationMirror',migration],
-      ['put','migrationStamp',migration.sha256],['put','head',copy],['put','lastGood',copy],
-      ['put','stamp',copy.sha256],['put','previous',prior],['put','epoch',epoch],
+    const writes=empty?['migration','migrationMirror','migrationStamp','head','lastGood','stamp'].map(k=>['delete',k]):
+      [['put','migration',migration],['put','migrationMirror',migration],
+       ['put','migrationStamp',migration.sha256],['put','head',copy],['put','lastGood',copy],['put','stamp',copy.sha256]];
+    await batch(db,[...writes,['put','previous',prior],['put','epoch',epoch],
       ['delete','swap'],['delete','swapStamp']]);
     check(same(live(),current),'w1Conflict');
-    return view(copy.payload);
+    return empty?null:view(copy.payload);
   }
 
-  async function trusted(db,target) {
-    check(target?.payload && new TextEncoder().encode(json(target)).length<=64*1024*1024,'invalidCopy');
-    checkJSON(target);
-    check(typeof target.sha256==='string' && target.sha256===await digest(target.payload),'untrustedCopy');
-    check(target.payload.profileId===profileId,'wrongOwner');
-    check(await get(db,'issued:'+target.sha256),'noReceipt');
+  async function trusted(db,input) {
+    const target=await decodeBackup(input.bytes,input.receipt,profileId,async(box,hash)=>
+      box.payload.exportId===undefined ? await get(db,'issued:'+box.sha256)===true :
+        await get(db,'bytes:'+hash)===box.payload.exportId);
+    await authorize();
     const data=await inspect(db,target);
-    validateImport(JSON.parse(data.current.data));
-    return data;
+    validateData(data,preferenceKeys);
+    return target;
   }
 
+  async function pin(db,prior) {
+    return digest([prior.sha256,await get(db,'epoch')??null]);
+  }
   // Only prefix insertions are candidates. A replay must reproduce every
   // byte of the live garage, including old entries, counters and baselines.
   async function divergence(db) {
@@ -388,10 +428,14 @@ export function localStore(uid,currentUid) {
       });
     },
     previewFile(file) {
-      const target=structuredClone(file);
+      const input=structuredClone(file);
       return locked(async db=>{
-        const data=await trusted(db,target);
-        return {revision:data.copy.payload.revision,garage:JSON.parse(data.current.data)};
+        const target=await trusted(db,input);
+        const data=target.payload;
+        const prior=await destination(db);
+        return {revision:data.copy.payload.revision,garage:JSON.parse(data.current.data),
+          targetPin:await pin(db,prior),count:data.copy.payload.model.bikes.reduce(
+            (n,b)=>n+b.history.revisions.length,0)};
       });
     },
     previousMount(bikeId,id) {
@@ -417,32 +461,44 @@ export function localStore(uid,currentUid) {
           await batch(db,[['put','legacy:'+backup.sha256,backup]]);
         }
         check(live().data===before,'w1Conflict');
+        if (archive) localStorage.setItem('bikeservice_recovery_hold:'+profileId,'1');
         writeGarage(uid,data);
       });
     },
-    exportFull() {
+    exportFull(conflictPin) {
       return locked(async db=>{
-        const file=await snapshot(db);
+        await authorize();
+        let snapshotBox;
+        if (conflictPin) {
+          const pair=await get(db,'conflict:'+conflictPin);
+          check(pair?.sha256===conflictPin,'invalidCopy');
+          snapshotBox=(await unpack(pair)).file;
+          await inspect(db,snapshotBox);
+        } else snapshotBox=await snapshot(db);
+        const exportId=crypto.randomUUID();
+        const file=await seal({...snapshotBox.payload,exportId});
+        validateData(file.payload,preferenceKeys);
+        const output=await serializeExport(file);
         // Receipt is local and profile-specific. Never trust a receipt in a file.
-        await batch(db,[['put','issued:'+file.sha256,true]]);
-        return file;
+        await batch(db,[['put','bytes:'+output.hash,exportId]]);
+        return output;
       });
     },
-    restore({file,garage,previous,confirmed,expectedRevision,epoch}) {
+    restore({file,garage,previous,confirmed,expectedRevision,epoch,targetPin}) {
       const input=structuredClone({file,garage,previous});
       return locked(async db=>{
         check(confirmed===true && Object.values(input).filter(Boolean).length===1,'confirmRestore');
-        const prior=await snapshot(db);
+        const prior=await destination(db);
+        if (input.file) check(targetPin===await pin(db,prior),'revisionConflict');
         const {current,copy}=prior.payload;
-        check(copy.payload.revision===expectedRevision && epoch===await get(db,'epoch'),'revisionConflict');
+        check((copy?.payload.revision??0)===expectedRevision && epoch===await get(db,'epoch'),'revisionConflict');
         let target;
         if (input.previous) {
           const pin=await get(db,'previous');
           target=await get(db,'archive:'+pin);
           check(pin && target?.sha256===pin,'damagedCopy');
         } else if (input.file) {
-          target=input.file;
-          await trusted(db,target);
+          target=await trusted(db,input.file);
         } else {
           // W1 has no proof of identity for old extension records.
           validateImport(input.garage);
@@ -451,11 +507,13 @@ export function localStore(uid,currentUid) {
           const next=assemble(migration.payload,copy.payload.model.timeZone,[],crypto.randomUUID());
           target=await seal({schema:2,profileId,migration,copy:await seal(next),current:w1});
         }
-        await inspect(db,target);
+        await archiveData(db,target);
+        await authorize();
         const intent=await seal({schema:2,profileId,prior:prior.sha256,target});
         check(same(live(),current),'w1Conflict');
+        guard();
         await batch(db,[['put','archive:'+prior.sha256,prior],['add','swap',intent],['add','swapStamp',intent.sha256]]);
-        return finishSwap(db,intent);
+        return finishSwap(db,intent,true);
       });
     },
 
@@ -515,6 +573,33 @@ export function localStore(uid,currentUid) {
         check(id!==head.firstId && expectedRevision===head.revision,'revisionConflict');
         const next=assemble(await sourceFor(db),head.zone,[...head.ops,{id,change}],head.firstId);
         return stage(db,head.w1,next);
+      });
+    },
+    interruptedImport() {
+      return locked(async db=>{
+        const swap=await get(db,'swap');
+        if (!swap) return null;
+        check(swap.sha256===await get(db,'swapStamp'),'damagedIntent');
+        await unpack(swap);
+        return digest([swap.sha256,live()]);
+      });
+    },
+    cancelImport(pin,confirmed) {
+      return locked(async db=>{
+        const swap=await get(db,'swap');
+        check(confirmed===true && swap && swap.sha256===await get(db,'swapStamp'),'confirmIntent');
+        const {target,prior}=await unpack(swap);
+        const archive=await get(db,'archive:'+prior);
+        check(archive?.sha256===prior,'damagedCopy');
+        const before=await archiveData(db,archive);
+        const after=await archiveData(db,target);
+        check(before.copy?.sha256===await get(db,'stamp'),'revisionConflict');
+        await authorize();
+        const current=live();
+        check(pin===await digest([swap.sha256,current]) && same(live(),current),'revisionConflict');
+        if (!same(current,before.current)) replaceW1(after.current,before.current);
+        await batch(db,[['delete','swap'],['delete','swapStamp']]);
+        check(same(live(),before.current),'w1Conflict');
       });
     },
     resume() {

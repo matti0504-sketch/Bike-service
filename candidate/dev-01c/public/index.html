@@ -1294,6 +1294,10 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 <style>
 #crPanel:not([hidden]),#crService:not([hidden]){display:grid;gap:10px;overflow-wrap:anywhere}
 #crPanel button,#crSave,#crService label,#scPreview :is(input,select),#serviceModalForm :is(input,button){min-height:44px}
+#adrPanel,#adrPanel details{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#adrPanel textarea{width:100%;box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#adrPanel button{margin:4px 0}
+#adrPanel summary{min-height:44px;padding-block:12px;cursor:pointer}
 #crConflict{min-width:0;overflow-wrap:anywhere} #crConflict button{margin-top:8px}
 #crPanel button,#crSave{white-space:normal;height:auto;width:100%;overflow-wrap:anywhere}
 #crService label{display:flex;align-items:center;gap:10px}
@@ -1659,6 +1663,25 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 <label for="crZone" data-cr="zone"></label><input id="crZone" type="text" autocomplete="off">
 <button type="button" class="btn-primary" id="crStart"></button>
 <button type="button" id="crExport" data-cr="export"></button>
+<div id="adrPanel">
+  <p class="hint" data-cr="instructions"></p>
+  <div id="adrOutput" hidden>
+    <label for="adrReceipt" data-cr="receiptLabel"></label>
+    <textarea id="adrReceipt" rows="4" readonly></textarea>
+    <button type="button" id="adrCopy" data-cr="copyReceipt"></button>
+    <button type="button" id="adrSave" data-cr="saveReceipt"></button>
+  </div>
+  <details id="adrRestore">
+    <summary data-cr="portable"></summary>
+    <label for="adrInput" data-cr="receiptLabel"></label>
+    <textarea id="adrInput" autocomplete="off" spellcheck="false" rows="4" maxlength="160"></textarea>
+    <input type="file" id="adrFile" hidden accept=".json,application/json">
+    <button type="button" id="adrVerify" data-cr="verify"></button>
+  </details>
+  <p class="hint" data-cr="hold"></p>
+  <button type="button" id="adrCancel" hidden data-cr="stopImport"></button>
+  <div id="adrMessage" role="status"></div>
+</div>
 <button type="button" id="crUndo" data-cr="undo"></button>
 <button type="button" id="crRecover" data-cr="recover"></button>
 <p class="hint" data-cr="legacy"></p>
@@ -5351,21 +5374,22 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         if (!cr || cr.blocked || f.size>64*1024*1024) {impFile.value='';return cr?.fail();}
-        const importUid = window.bsProfiles.uid;
+        const importUid = window.bsProfiles.uid, importSession=cr.session;
         const r = new FileReader();
         r.onload = async () => {
           try {
-            if (importUid !== window.bsProfiles.uid) return;
-            const p = JSON.parse(String(r.result || ''));
+            if (importUid !== window.bsProfiles.uid || importSession!==cr.session) return;
+            const bytes=new Uint8Array(r.result);
+            const p=JSON.parse(new TextDecoder().decode(bytes));
             impFile.value='';
-            if (p?.payload) return cr.restore({file:p});
+            if (p?.payload) return cr.restore({file:{bytes}});
             cr.validateImport(p);
             if (validateBackup(p)) {
               if (cr.active) return cr.restore({garage:p});
               const imported = migrateState(p);
               validateBackup(imported);
               if (!await bikeConfirm("Import zastąpi cały aktualny garaż, historię i koszty. Kontynuować?")) { impFile.value = ""; return; }
-              if (importUid !== window.bsProfiles.uid) return;
+              if (importUid !== window.bsProfiles.uid || importSession!==cr.session) return;
               const wasLocked = storageReadError;
               storageReadError = false;
               state = imported;
@@ -5387,7 +5411,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
           impFile.value = '';
         };
         r.onerror = () => { toast("Nie udało się odczytać kopii zapasowej"); impFile.value = ""; };
-        r.readAsText(f);
+        r.readAsArrayBuffer(f);
       });
 
       let deferredInstall = null;
@@ -5916,11 +5940,14 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
     } catch { status = 'syncLocalError'; panel(); }
   }
 
+  const held=uid=>localStorage.getItem('bikeservice_recovery_hold:'+(uid?'uid:'+uid:'guest'))!==null;
   function check(uid, version, expectedGeneration) {
+    if (held(uid)) throw Error('syncCanceled');
     if (signingOut || generation !== expectedGeneration || account !== uid || !profiles.read().sync.enabled) throw Error('syncCanceled');
     if (profiles.version() !== version) throw Error('syncLocalChanged');
   }
   async function synchronize(uid, expectedGeneration) {
+    if (held(uid)) return;
     if (generation !== expectedGeneration || account !== uid || !profiles.read().sync.enabled) return;
     let version = profiles.version();
     const profile = profiles.read(), state = host.snapshot();
@@ -5986,6 +6013,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
   }
 
   async function syncNow() {
+    if (held(account)) {pendingOnline=null;status='syncCanceled';panel();return;}
     if (working || signingOut || !account) return;
     const uid = account, expectedGeneration = generation;
     if (!navigator.onLine) { pendingOnline = uid; status = 'syncOffline'; panel(); return; }
@@ -6032,6 +6060,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         if (profiles.version() !== version) { status = 'syncLocalChanged'; return; }
       }
       profiles.change(next => {
+        if (enabled && held(uid)) throw Error('syncCanceled');
         next.sync.enabled = enabled;
         if (enabled) next.sync.backup = backup;
       });
@@ -6049,6 +6078,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       const version = profiles.version();
       if (!await host.confirm(text('syncCopyConfirm')) || account !== uid || generation !== epoch || working) return;
       if (profiles.version() !== version) { status = 'syncLocalChanged'; panel(); return; }
+      if (held(null)||held(uid)) throw Error('syncCanceled');
       const guest = profiles.guest();
       if (!guest.data) { status = 'syncNoGuest'; panel(); return; }
       host.validate(JSON.parse(guest.data));
@@ -6116,6 +6146,15 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 
       let session = null;
       let user = null;
+      // Only a Firebase SDK session can attest to an account. Profile
+      // selection or a UID in an imported file does not establish a session.
+      Object.defineProperty(window,'bsRecoveryOwner',{value:async uid=>{
+        const current=session?.currentUser();
+        if (!current || current!==user || current.isAnonymous || current.uid!==uid) return false;
+        const result=await current.getIdTokenResult();
+        return session.currentUser()===current && user===current &&
+          result.claims.sub===uid && Date.parse(result.expirationTime)>Date.now();
+      }});
       let pending = false;
       let retry = false;
       let message = '';

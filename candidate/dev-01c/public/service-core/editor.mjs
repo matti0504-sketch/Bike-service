@@ -47,7 +47,10 @@ export function editor(host) {
     head=editing=null;
     el('crConflict').hidden=true;
     el('crConflict').replaceChildren();
-    store=localStore(uid(),uid);
+    el('adrReceipt').value=el('adrInput').value=el('adrFile').value='';
+    el('adrOutput').hidden=el('adrCancel').hidden=true;
+    el('adrMessage').textContent='';
+    store=localStore(uid(),()=>current===session?uid():undefined,id=>window.bsRecoveryOwner(id));
     try {
       const result=local?await store.read():null;
       if (current!==session) return;
@@ -60,7 +63,23 @@ export function editor(host) {
       blocked=false;
     } catch (error) {
       if (current!==session) return;
-      if (error.message==='w1Conflict') {
+      if (error.message==='recoveryRequired') {
+        try {
+          const pin=await store.interruptedImport();
+          if (pin && current===session) {
+            feedback('interrupted');
+            el('adrCancel').hidden=false;
+            el('adrCancel').onclick=async()=>{
+              if (!await host.confirm(t('stopImport')+'?') || current!==session) return;
+              await run(async()=>{
+                checkOffline();
+                await store.cancelImport(pin,true);
+                location.reload();
+              });
+            };
+          } else if (current===session) fail();
+        } catch { if (current===session) fail(); }
+      } else if (error.message==='w1Conflict') {
         try {
           checkOffline();
           const data=await store.conflict();
@@ -83,7 +102,9 @@ export function editor(host) {
       if (current===session) {
         if (/Conflict|recoveryRequired|damaged|offlineOnly|Quota|Abort|integrity/i.test(error.name+' '+error.message)) blocked=true;
         display();
-        if (error.message==='w1Conflict') await load();
+        if (['revisionConflict','profileChanged'].includes(error.message)) feedback('stale');
+        else if (error.message==='wrongOwner') feedback('owner');
+        else if (error.message==='w1Conflict') await load();
         else if (['unknownMount','inactiveMount','dependentService'].includes(error.message)) host.toast(t('dependency'));
         else if (['unlinkedBaselineNeedsReview','missingW1Fallback','wouldLoseW1Entry','scopeCorrectionNeedsReview'].includes(error.message)) host.toast(t('anchor'));
         else fail();
@@ -138,7 +159,7 @@ export function editor(host) {
       panel.append(node);
     }
     button('crW1',t('download')+' W1',()=>download('W1',data.raw));
-    button('crW2',t('download')+' W2',()=>download('W2',json(data.file)));
+    button('crW2',t('download')+' W2',()=>exportBackup(data.pin));
     if (data.allowed) button('crAccept',t('accept'),async()=>{
       if (!await host.confirm(t('accept')+'?\n'+summary) || session!==current) return;
       await run(async()=>{
@@ -165,28 +186,73 @@ export function editor(host) {
     } catch { if (current===session) host.toast(t('dependency')); }
   }
 
+  function feedback(key) {
+    el('adrMessage').textContent=t(key);
+    host.toast(t(key));
+  }
+
+  el('adrCopy').onclick=async()=>{
+    try {
+      await navigator.clipboard.writeText(el('adrReceipt').value);
+      feedback('copied');
+    } catch {el('adrReceipt').select();}
+  };
+  el('adrSave').onclick=()=>{
+    const receipt=el('adrReceipt').value;
+    if (!receipt) return;
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([receipt],{type:'text/plain'}));
+    link.download='BS-W2-'+receipt.split(':')[2]+'.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+  el('adrVerify').onclick=()=>{
+    if (!el('adrInput').value.trim()) return feedback('missing');
+    el('adrFile').click();
+  };
+  el('adrFile').onchange=async e=>{
+    const current=session;
+    const file=e.target.files[0];
+    e.target.value='';
+    if (!file) return;
+    const receipt=el('adrInput').value.trim();
+    if (!receipt) return feedback('missing');
+    if (file.size>64*1024*1024) return feedback('failed');
+    try {
+      const bytes=new Uint8Array(await file.arrayBuffer());
+      if (current!==session) return feedback('stale');
+      await restore({file:{bytes,receipt}});
+    } catch {feedback('failed');}
+  };
+
   async function restore(input) {
     const current=session;
-    let summary='';
+    let summary='',targetPin;
+    el('adrMessage').textContent='';
     try {
       checkOffline();
       const preview=input.file?await store.previewFile(input.file):{garage:input.garage};
       if (current!==session) return;
+      targetPin=preview.targetPin;
       if (preview.garage) {
         host.validate(preview.garage);
         const bikes=Object.values(preview.garage.bikes);
-        summary=[window.bsProfiles.uid??window.bsText('Gość'),preview.revision?'W2 · '+preview.revision:'W1',
+        summary=[t('summary'),window.bsProfiles.uid??t('guest'),preview.revision?'W2 · '+preview.revision:'W1',
           ...bikes.map(b=>b.name+' · '+b.hours+' h / '+b.km+' km · '+b.history.length+' × '+window.bsText('Historia'))].join('\n');
       }
     } catch (e) {
-      if (current===session) host.toast(t(e.message==='noReceipt'?'receipt':e.message==='wrongOwner'?'owner':'failed'));
+      const reasons={noReceipt:input.file?.receipt===undefined?'receipt':'missing',wrongOwner:'owner',
+        badHash:'badHash',badId:'badId',unknownSchema:'schema',profileChanged:'stale',w1Conflict:'stale'};
+      if (current===session) feedback(reasons[e.message]??'failed');
       return;
     }
-    if (!await host.confirm(summary+'\n'+t('replace')) || current!==session) return;
+    const agreed=await host.confirm(summary+'\n'+t('hold')+'\n'+t('replace'));
+    if (current!==session) return feedback('stale');
+    if (!agreed) return;
     await run(async()=>{
       checkOffline();
-      check(!blocked && head);
-      await store.restore({...input,confirmed:true,expectedRevision:head.revision,epoch:head.epoch});
+      check(!blocked && (head||input.file));
+      await store.restore({...input,targetPin,confirmed:true,expectedRevision:head?.revision??0,epoch:head?.epoch});
       location.reload();
     });
   }
@@ -220,11 +286,18 @@ export function editor(host) {
     });
   };
   el('crUndo').onclick=()=>restore({previous:true});
-  el('crExport').onclick=()=>run(async()=>{
+  const exportBackup=pin=>run(async()=>{
     checkOffline();
-    const file=await store.exportFull();
-    download('139.1-W2',json(file));
+    const current=session;
+    const {bytes,receipt}=await store.exportFull(pin);
+    check(current===session,'profileChanged');
+    el('adrReceipt').value=receipt;
+    el('adrOutput').hidden=false;
+    el('adrMessage').textContent=t('instructions');
+    download('139.1-W2-'+receipt.split(':')[2],bytes);
   });
+
+  el('crExport').onclick=()=>exportBackup();
 
   // Translate a B form edit into one replayable command. Discard B's
   // optimistic ride totals and service offsets in favour of C-R.1.
@@ -316,6 +389,7 @@ export function editor(host) {
       if (!local) return window.bsProfiles.saveData(data);
       return store.saveLegacy(before,data,archive);
     },
+    get session(){return session;},
     get active(){return !!head;},get blocked(){return blocked;},
     get currency(){return editing && regional.entryCurrency(editing);},
     today(){return civilDate(localDay(Date.now(),head.model.timeZone));},
