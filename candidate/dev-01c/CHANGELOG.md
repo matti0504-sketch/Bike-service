@@ -1,3 +1,9 @@
+# C-R.4A
+
+P01, P03, P05 i P11 zaliczone lokalnie. Dodano powiązanie W2 z istniejącym mechanizmem powiadomień, wyliczenie przyszłych zmian faz przez evaluate, negocjację wersji i trwały licznik prób z identyfikatorem zdarzenia. W P07 wycofanie przez kandydata jest zabezpieczone, niezmienny odbiorca 138.0 nadal akceptuje obcy schemat w bezpośrednim wywołaniu. [Pliki](CHANGES.CR4A.txt) · [Dowody](CR4.md).
+
+## Archiwum C-R.4 i wcześniejszych etapów
+
 # C-R.4
 
 Ograniczenie wyprzedzenia, odrzucanie starszych rewizji i nieznanego schematu w workerze kandydata, odrzucanie pól zaufania i opis pochodzenia 138.0. [Wpływ, dowody i błędy](CR4.md).

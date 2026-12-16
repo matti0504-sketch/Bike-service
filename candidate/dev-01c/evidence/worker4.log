@@ -6,8 +6,14 @@ P08 simulated abort before/after display and retry [3, 1]
 P04 registrations 2
 P04 closed tab repeated CDP push, latest phase once after language change
 P08 worker states ['stopping', 'stopped', 'starting', 'starting', 'starting', 'running']
+P08 stable event id, one retry maximum
 P08 CDP stop after display False attempts 1 one tag
 P08 worker states ['stopping', 'stopped', 'starting', 'starting', 'starting', 'running']
+P08 stable event id, one retry maximum
 P08 CDP stop after display True attempts 2 one tag
-P11 legacy stub due offsets / fields ANY then ALL [[60000, ['id', 'endpoint', 'due', 'enrollment']]]
+P08 repeated interruption, four invocations, two displays maximum, one event
+P11 legacy and W2 timelines, stub due offsets ANY, ALL, cancel [[60000, ['id', 'endpoint', 'due', 'enrollment']], [120000, ['id', 'endpoint', 'due', 'enrollment']], [None, ['id', 'endpoint', 'due', 'enrollment']], [60000, ['id', 'endpoint', 'due', 'enrollment']], [120000, ['id', 'endpoint', 'due', 'enrollment']], [None, ['id', 'endpoint', 'due', 'enrollment']]]
+P07 bound handshake, disabled legacy slot, stale sequence and unknown schema refused
+P07 P12 incompatible item, engine, revision and epoch refused
+P07 real rollback via candidate: W1 disabled without W2 fields
 P07 after rollback to immutable 138 worker unknown payload enabled True

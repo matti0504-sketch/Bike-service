@@ -16,7 +16,7 @@ if [ "${1:-}" = "CR3A" ]; then
     exec python3 -u tests/recovery_3a.py
 fi
 if [ "${1:-}" = CR4 ] || [ "${1:-}" = CR4A ]; then
-    exec bash tests/run4.sh node worker4 offline storage_browser adr001 local_service_core mount cr_integration local_history_browser browser_i18n catalog4 views4 channels4
+    exec bash tests/run4.sh node worker4 notice_bridge notice_calendar offline storage_browser adr001 local_service_core mount cr_integration local_history_browser browser_i18n catalog4 views4 channels4
 fi
 for test in local_history_browser local_service_core browser_i18n cr_integration; do
     python3 -u "tests/$test.py"

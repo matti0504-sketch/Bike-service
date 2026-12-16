@@ -1,20 +1,22 @@
 {
-  "input": "c27ddf76264d39b44ff0b13ce2a03a5d98b332b5",
-  "tested": "d59e852f3e8684fa16f844b0193f8e87d080859f",
+  "input": "5b4a68f4f5efe262d3a9dd2da73bd4406232cf84",
+  "tested": "c8d0463b6254ebcb23a2e2563c0c4dd2a18c1c13",
   "branch": "feature/dev-01c-reconstruction",
-  "build_sha256": "3cb6a9cde50677e1f68a697670893de6c3a8ef78bee2336b3b7d03ed1c64d984",
-  "bytes": 3518775,
-  "files": 25,
+  "build_sha256": "9865aa62dfcfe921e2bddc2f488701139afc05e6ac4ffc91aab67547961ec749",
+  "bytes": 3529761,
+  "files": 26,
   "matrix": {
-    "PASS": 61,
+    "PASS": 65,
     "BLOCKED": 21,
-    "FAIL": 5
+    "FAIL": 1
   },
   "criteria_sha256": "33a9bb60554c54aaa92cd5a4d8b99884bafef97031ed70f76bed8fd13a65bbb7",
   "autoApply": false,
   "status": "FAIL",
   "production": false,
-  "manifest": "SHA256SUMS.CR4",
+  "manifest": "SHA256SUMS.CR4A",
   "origin": "B + DEV-01C reconstruction",
-  "adr": "TEST_REPORT.md"
+  "adr": "TEST_REPORT.md",
+  "phase": "C-R.4A",
+  "old_evidence": "evidence/cr4/"
 }

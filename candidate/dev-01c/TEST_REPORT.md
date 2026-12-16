@@ -1,3 +1,13 @@
+# C-R.4A • FAIL
+
+[Podsumowanie i kryteria](CR4.md) · [Macierz](matrix.csv) · [Logi sprzed napraw](evidence/cr4/)
+
+Rewizja public c8d0463b6254ebcb23a2e2563c0c4dd2a18c1c13. Node 73/73. 9 PASS, 1 FAIL i 2 BLOCKED w P01–P12. Próby strony, workera i ich połączenia zapisano w evidence/channels4.log, worker4.log, notice_bridge.log i notice_calendar.log. Szczegóły P07 i P08 w raporcie.
+
+ADR-001 powtórzono według tabeli poniżej. T01–T19 i T22 w [adr001.log](evidence/adr001.log), T20 i T21 w [local_service_core.log](evidence/local_service_core.log). 22/22 PASS lokalnie. T10, T11, T16 i T18 z symulacją. M06 i M08 PASS. Testy profili nie używają Firebase. Scenariusze wymagające Androida, instalacji, rzeczywistej dostawy i emulatora nadal zablokowane.
+
+## Archiwum C-R.4 i wcześniejszych etapów
+
 # C-R.4 • FAIL
 
 [Raport i wyniki według kryteriów](CR4.md) · [Macierz](matrix.csv) · [Oględziny](evidence/visual.md)

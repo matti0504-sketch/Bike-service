@@ -1,3 +1,25 @@
+# BikeService 139.1 C-R • C-R.4A • FAIL
+
+[Raport](CR4.md) · [Aktualna macierz](matrix.csv) · [Manifest](SHA256SUMS.CR4A) · [Pliki](CHANGES.CR4A.txt)
+
+Linux, Node 24, Python 3.12 z Playwright, Chromium pod /usr/bin/chromium lub CHROMIUM_PATH. Rozpakuj ZIP, zachowując strukturę. Używaj wyłącznie danych syntetycznych.
+
+```sh
+cd candidate/dev-01c
+sha256sum -c SHA256SUMS.CR4A
+python3 tests/verify4.py
+work=$(mktemp -d)
+export CR_BUILD="$work/public"
+python3 -m zipfile -e ../../build/BikeService-139.1-CR.zip "$CR_BUILD"
+python3 offline.py
+```
+
+W checkout Git wygeneruj ZIP poleceniem `python3 build_local_139_1.py "$work/app.zip"` i rozpakuj do CR_BUILD zamiast używać gotowego ZIP. Tryb z oknem wymaga ekranu i `python3 offline.py --interactive`. Regresję uruchamiaj na świeżej kopii, gdyż nadpisuje logi i PNG. `sh check.sh CR4A` uruchamia lokalne próby po sprawdzeniu manifestu. Pojedyncze polecenia z matrix.csv wymagają CR_BUILD. Kod wyjścia testów pomiarowych nie zastępuje weryfikacji P07.
+
+Kandydat zachowuje tryb offline. W2 używa harmonogramu lokalnego, bez zdalnej wysyłki. Testy workera otwierają wyłącznie izolowany adres 127.0.0.1. Status C-R.4 w starszych dokumentach dotyczy poprzedniej rewizji.
+
+## Archiwum C-R.4 i wcześniejszych etapów
+
 # BikeService 139.1 C-R • C-R.4 • FAIL
 
 [Raport](CR4.md) · [Macierz](matrix.csv) · [Manifest](SHA256SUMS.CR4) · [Pliki](CHANGES.CR4.txt)

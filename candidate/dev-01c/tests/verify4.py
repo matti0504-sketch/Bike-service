@@ -21,7 +21,7 @@ for row in rows:
 counts=Counter(r[8] for r in rows)
 assert sum(counts.values())==87 and counts==release['matrix']
 print('87 unique, columns 1-8 preserved, evidence and blockers checked',dict(counts))
-for f in ['adr001','local_service_core','node','mount','storage_browser','offline','cr_integration','browser_i18n','local_history_browser','worker4','views4','channels4','catalog4']:
+for f in ['adr001','local_service_core','node','mount','storage_browser','offline','cr_integration','browser_i18n','local_history_browser','worker4','views4','channels4','catalog4','notice_bridge','notice_calendar']:
     log=Path('evidence/'+f+'.log').read_text()
     assert log and 'Traceback' not in log and 'FAIL' not in log,f
     if f=='node':assert 'ℹ pass 73' in log and 'ℹ fail 0' in log

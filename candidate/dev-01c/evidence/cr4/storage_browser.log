@@ -1,0 +1,14 @@
+Chromium 156.0.8078.79
+PASS M01 D07: dry-run, backup, repeat, browser restart, zone revision
+PASS M02: injected quota before backup, before intent and at IDB finalization
+PASS M03: restart after intent, aborted final transaction after W1, committed; replay once
+PASS M04: stale tab rejected, explicit retry, older W1 and pending W2 retained
+PASS local repair, missing/forged/damaged/foreign copy, unknown schema preserved
+PASS guest, two UIDs, profile switch and identical bike IDs
+PASS U05: own days, additional km ANY, restore without changing readings
+PASS changed W1 protected from stale restore (module only, not M08)
+PASS explicit cancellation with archived intent, migration mirror
+PASS abort after head and stamp, resume, tombstone and durable revisions
+PASS simultaneous two-tab commits serialized by Web Locks
+PASS actual localStorage exhaustion and resume
+PASS Chromium-enforced IndexedDB quota and retry after quota reset

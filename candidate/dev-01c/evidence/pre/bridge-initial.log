@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/dev-01c/candidate/dev-01c/tests/notice_bridge.py", line 64, in <module>
+    check(1)
+  File "/workspace/dev-01c/candidate/dev-01c/tests/notice_bridge.py", line 59, in check
+    assert worker.evaluate('calls.length')==count
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -10,6 +10,7 @@ run_suite(){
 }
 for name in "$@"; do
  case "$name" in
+ notice_calendar) run_suite notice_calendar python3 -u tests/notice_bridge.py calendar ;;
  node) run_suite node node --test --test-isolation=none fixtures.test.mjs tests/*.test.mjs tests/service_history.mjs ;;
  offline) run_suite offline python3 offline.py ;;
  mount) run_suite mount python3 -u -c 'from recovery_3a import *

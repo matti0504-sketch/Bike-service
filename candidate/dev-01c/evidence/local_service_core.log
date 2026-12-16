@@ -9,4 +9,6 @@ M07 overlap + archive PASS
 M08 confirm, abort, reload, replay, further ride PASS
 ambiguous legacy correction locked PASS
 stale consent refused, W1 expense confirmed PASS
+Initial partial profile change timed out waiting for dispatch (evidence/pre/profile-identity.log). profiles rerun via bsSyncAccount plus negative control:
+stale profile identity suppressed PASS
 guest, A, B PASS

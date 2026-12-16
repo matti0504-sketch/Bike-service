@@ -1,0 +1,10 @@
+E07 unknown excluded from green garage
+E06 rendered ALL due then overdue
+P01 garage and schedule due on km
+P05 10 warn
+P05 20 due
+P05 new service changes cycle
+P03 ALL yesterday +1d before ride warn
+P03 after ride due
+P01 P03 P05 P11 no dispatch for active W2. W1 worker probes separate.
+P07 legacy accepts unknown schema without version gate True

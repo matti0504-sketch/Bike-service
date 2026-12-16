@@ -1,0 +1,7 @@
+E07 unknown excluded from green garage
+E06 rendered ALL due then overdue
+Traceback (most recent call last):
+  File "/workspace/dev-01c/candidate/dev-01c/tests/channels4.py", line 88, in <module>
+    assert sample()['fresh'][0]['phase']==2 and sample()['snapshot']['items'][0]['reasons']==['km']
+           ~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

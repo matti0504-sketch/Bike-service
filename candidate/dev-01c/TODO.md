@@ -1,3 +1,11 @@
+# C-R.4A • do decyzji PM-00
+
+- Nie zamykać P07. Zatwierdzić sposób weryfikacji formatu po stronie odbiorcy przy wycofaniu, zgodnie z [propozycją](CR4.md).
+- Zachować blokady M09, P09, P10, R02, R03 oraz S01–S16 do uzyskania środowisk określonych w matrix.csv.
+- Utrzymać blokadę wysyłki po odzyskaniu, autoApply=false i odrębność DEV-02.
+
+## Archiwum C-R.4 i wcześniejszych etapów
+
 # C-R.4 • otwarte
 
 - Nadzór techniczny ocenia P01, P03, P05, P07 i P11 oraz zakres wymaganej zmiany protokołu. Nie włączać W2 w chmurze.

@@ -237,15 +237,23 @@ def profiles(browser):
     p=app.p
     for uid in ['A','B']:
         p.evaluate("""uid=>{bsProfiles.select(uid);bsProfiles.saveData(localStorage.bikeservice_public_v1);
-                   bsSyncHost.select(uid)}""",uid)
+                   bsSyncAccount({uid},async()=>{throw Error("offline")})}""",uid)
         app.ready('w1')
         app.migrate()
         assert app.w2()['profileId']=='uid:'+uid
         if uid=='A':service(app)
+    # A partial switch must not deliver using the prior account's identity.
     p.evaluate('bsSyncHost.select("A")')
+    app.ready()
+    app.w2()
+    assert p.evaluate("!document.body.dataset.noticeRevision")
+    print('stale profile identity suppressed PASS')
+    p.evaluate('bsSyncAccount({uid:"A"},async()=>{throw Error("offline")})')
+    app.ready()
+    app.notice()
     wait(p,'document.body.dataset.revision==="2"')
     assert app.w2()['revision']==2
-    p.evaluate('bsSyncHost.select(null)')
+    p.evaluate('bsSyncAccount(null,null)')
     wait(p,'document.body.dataset.revision==="1"')
     app.notice()
     assert app.w2()['profileId']=='guest'

@@ -1,3 +1,9 @@
+# DEV-01C • C-R.4A • FAIL
+
+[Raport](candidate/dev-01c/CR4.md) • 65 PASS, 1 FAIL P0 (P07), 21 BLOCKED. Nadzór dopuścił C-R.4A po przyjęciu raportu C-R.4. Pozostaje decyzja PM-00 o zgodnym pakiecie wycofania. Zatrzymano do niezależnego odbioru. Bez zmian usług, merge, pilotażu i wdrożenia. DEV-02 otwarte.
+
+## Archiwum C-R.4 i wcześniejszych etapów
+
 # DEV-01C • C-R.4 • FAIL
 
 PM-00 zatwierdził zamknięcie C-R.3 i ADR-001 oraz dopuścił C-R.4.
