@@ -1,6 +1,6 @@
 /** C-R.2 local only. A Web Lock covers all cooperating tabs. The intent
  * bridges the two independent transaction domains (W1 and IndexedDB). */
-import {check, checkJSON, materialize} from './migration-local.mjs';
+import {check, checkJSON, materialize, validateImport} from './migration-local.mjs';
 import {isTimeZone} from './units-calendar.mjs';
 
 const garageKey='bikeservice_public_v1';
@@ -120,6 +120,10 @@ export function localStore(uid,currentUid) {
       try {
         guard();
         const result=await action(db);
+        if (result?.model && result.revision) {
+          const epoch=await get(db,'epoch');
+          if (epoch) result.epoch=epoch;
+        }
         guard();
         return result;
       } finally { db.close(); }
@@ -150,9 +154,9 @@ export function localStore(uid,currentUid) {
     return source;
   }
 
-  async function verify(db,box) {
+  async function verify(db,box,external) {
     const value=await unpack(box);
-    const source=await sourceFor(db);
+    const source=external??await sourceFor(db);
     check(operationId(value.firstId) && Array.isArray(value.ops),'invalidHistory');
     const seen=new Set([value.firstId]);
     for (const op of value.ops) {
@@ -165,6 +169,7 @@ export function localStore(uid,currentUid) {
   }
 
   async function journalFor(db) {
+    check(!await get(db,'swap') && !await get(db,'swapStamp'),'recoveryRequired');
     const [journal,pin]=await batch(db,[['get','pending'],['get','pendingStamp']]);
     if (journal===undefined && pin===undefined) return null;
     check(pin && journal?.sha256===pin,'damagedIntent');
@@ -184,7 +189,7 @@ export function localStore(uid,currentUid) {
   }
 
   function view(head) {
-    return head && {profileId,revision:head.revision,model:head.model,records:head.records};
+    return head && {profileId,garage:head.w1.data,revision:head.revision,model:head.model,records:head.records};
   }
 
   async function finish(db,journal) {
@@ -198,16 +203,16 @@ export function localStore(uid,currentUid) {
     if (head) check(head.zone===next.zone && head.firstId===next.firstId &&
       same(head.ops,next.ops.slice(0,-1)),'journalFork');
     const current=live();
-    if (!same(current,next.w1)) {
-      check(same(current,previous),'w1Conflict');
+    if (!matches(current,next.w1)) {
+      check(matches(current,previous),'w1Conflict');
       // One synchronous W1 write. Preferences and the account sync envelope stay intact.
       writeGarage(uid,next.w1.data);
     }
-    check(same(live(),next.w1),'w1Conflict');
+    check(matches(live(),next.w1),'w1Conflict');
     const writes=[['put','head',intent.next],['put','stamp',intent.next.sha256],
       ['put','lastGood',intent.next],['delete','pending'],['delete','pendingStamp']];
     await batch(db,writes);
-    check(same(live(),next.w1),'w1Conflict');
+    check(matches(live(),next.w1),'w1Conflict');
     return view(next);
   }
 
@@ -215,12 +220,135 @@ export function localStore(uid,currentUid) {
     const box=await seal(next);
     const journal=await seal({schema:2,profileId,baseRevision:next.revision-1,
       before:await digest(previous),after:await digest(next.w1),next:box});
-    check(same(live(),previous),'w1Conflict');
+    check(matches(live(),previous),'w1Conflict');
     await batch(db,[['add','pending',journal],['add','pendingStamp',journal.sha256]]);
     return finish(db,journal);
   }
 
+  // Preferences can be changed independently by the original settings UI.
+  // Never silently accept a changed garage, observation or cloud session.
+  function matches(a,b) {
+    return a.data===b.data && same(a.distance,b.distance) && a.syncEnabled===b.syncEnabled;
+  }
+
+  async function snapshot(db) {
+    check(!await journalFor(db),'recoveryRequired');
+    const head=await active(db);
+    const current=live();
+    check(head && matches(current,head.w1) && !current.syncEnabled,'w1Conflict');
+    const migration=await migrationCopy(db);
+    const copy=await get(db,'head');
+    return seal({schema:2,profileId,migration,copy,current});
+  }
+
+  async function inspect(db,box) {
+    const data=await unpack(box);
+    const source=await unpack(data.migration);
+    const head=await verify(db,data.copy,source);
+    check(matches(data.current,head.w1) && !data.current.syncEnabled,'w1Conflict');
+    return data;
+  }
+
+  function replaceW1(before,after) {
+    const current=live();
+    check(!current.syncEnabled,'w1Conflict');
+    const allowed=(a,b,c)=>check(same(a,b)||same(a,c),'w1Conflict');
+    for (const k of ['data','distance','lead']) allowed(current[k],before[k],after[k]);
+    for (const k of preferenceKeys) allowed(current.prefs[k],before.prefs[k],after.prefs[k]);
+    const optionsKey='bikeservice_service_notice_options_v1:'+(uid??'guest');
+    const options=JSON.parse(localStorage.getItem(optionsKey)??'{}');
+    if (!same(current.distance,after.distance)||!same(current.lead,after.lead))
+      localStorage.setItem(optionsKey,json({...options,distance:after.distance,lead:after.lead}));
+    if (uid===null) {
+      for (const k of preferenceKeys) {
+        if (after.prefs[k]===null) localStorage.removeItem(k);
+        else localStorage.setItem(k,after.prefs[k]);
+      }
+      writeGarage(uid,after.data);
+    } else {
+      const key='bikeservice_profile_v2:'+uid;
+      const p=JSON.parse(localStorage.getItem(key));
+      for (const k of preferenceKeys) {
+        if (after.prefs[k]===null) delete p.prefs[k];
+        else p.prefs[k]=after.prefs[k];
+      }
+      p.data=after.data;
+      localStorage.setItem(key,json(p));
+    }
+    check(same(live(),after),'w1Conflict');
+  }
+
+  async function finishSwap(db,swap) {
+    check(swap.sha256===await get(db,'swapStamp'),'damagedIntent');
+    const {prior,target}=await unpack(swap);
+    const archive=await get(db,'archive:'+prior);
+    check(archive?.sha256===prior,'damagedCopy');
+    const before=await inspect(db,archive);
+    const {migration,copy,current}=await inspect(db,target);
+    check(before.copy.sha256===await get(db,'stamp'),'revisionConflict');
+    replaceW1(before.current,current);
+    const epoch=crypto.randomUUID();
+    await batch(db,[['put','migration',migration],['put','migrationMirror',migration],
+      ['put','migrationStamp',migration.sha256],['put','head',copy],['put','lastGood',copy],
+      ['put','stamp',copy.sha256],['put','previous',prior],['put','epoch',epoch],
+      ['delete','swap'],['delete','swapStamp']]);
+    check(same(live(),current),'w1Conflict');
+    return view(copy.payload);
+  }
+
   return Object.freeze({
+    saveLegacy(before,data,archive=false) {
+      return locked(async db=>{
+        check(!await journalFor(db) && !await active(db) && !await migrationCopy(db),'w1Conflict');
+        if (archive && before!==null) {
+          check(live().data===before,'w1Conflict');
+          const backup=await seal({schema:2,profileId,w1:live()});
+          await batch(db,[['put','legacy:'+backup.sha256,backup]]);
+        }
+        check(live().data===before,'w1Conflict');
+        writeGarage(uid,data);
+      });
+    },
+    exportFull() {
+      return locked(async db=>{
+        const file=await snapshot(db);
+        // Receipt is local and profile-specific. Never trust a receipt in a file.
+        await batch(db,[['put','issued:'+file.sha256,true]]);
+        return file;
+      });
+    },
+    restore({file,garage,previous,confirmed,expectedRevision,epoch}) {
+      const input=structuredClone({file,garage,previous});
+      return locked(async db=>{
+        check(confirmed===true && Object.values(input).filter(Boolean).length===1,'confirmRestore');
+        const prior=await snapshot(db);
+        const {current,copy}=prior.payload;
+        check(copy.payload.revision===expectedRevision && epoch===await get(db,'epoch'),'revisionConflict');
+        let target;
+        if (input.previous) {
+          const pin=await get(db,'previous');
+          target=await get(db,'archive:'+pin);
+          check(pin && target?.sha256===pin,'damagedCopy');
+        } else if (input.file) {
+          target=input.file;
+          check(target.sha256===await digest(target.payload),'untrustedCopy');
+          check(typeof target.sha256==='string' && await get(db,'issued:'+target.sha256),'untrustedCopy');
+        } else {
+          // W1 has no proof of identity for old extension records.
+          validateImport(input.garage);
+          const w1={...current,data:json(input.garage),distance:{},lead:{}};
+          const migration=await seal({schema:2,profileId,w1});
+          const next=assemble(migration.payload,copy.payload.model.timeZone,[],crypto.randomUUID());
+          target=await seal({schema:2,profileId,migration,copy:await seal(next),current:w1});
+        }
+        await inspect(db,target);
+        const intent=await seal({schema:2,profileId,prior:prior.sha256,target});
+        check(same(live(),current),'w1Conflict');
+        await batch(db,[['put','archive:'+prior.sha256,prior],['add','swap',intent],['add','swapStamp',intent.sha256]]);
+        return finishSwap(db,intent);
+      });
+    },
+
     preview(timeZone) {
       const w1=live();
       const {model}=materialize(profileId,w1,timeZone);
@@ -233,7 +361,7 @@ export function localStore(uid,currentUid) {
         const head=await active(db);
         const w1=live();
         if (head) {
-          check(same(head.w1,w1),'w1Conflict');
+          check(matches(head.w1,w1),'w1Conflict');
           check(head.model.timeZone===timeZone,'zoneChangeRequired');
           return view(head);
         }
@@ -255,7 +383,7 @@ export function localStore(uid,currentUid) {
       return locked(async db=>{
         check(!await journalFor(db),'recoveryRequired');
         const head=await active(db);
-        if (head) check(same(live(),head.w1),'w1Conflict');
+        if (head) check(matches(live(),head.w1),'w1Conflict');
         return view(head);
       });
     },
@@ -263,11 +391,12 @@ export function localStore(uid,currentUid) {
       const input=structuredClone(request);
       return locked(async db=>{
         checkJSON(input);
+        check(input.epoch===await get(db,'epoch'),'revisionConflict');
         const {id,expectedRevision,change}=input;
         check(input.profileId===profileId && operationId(id) && Number.isSafeInteger(expectedRevision),'operation');
         check(!await journalFor(db),'recoveryRequired');
         const head=await active(db);
-        check(head && same(live(),head.w1),'w1Conflict');
+        check(head && matches(live(),head.w1),'w1Conflict');
         const existing=head.ops.find(op=>op.id===id);
         if (existing) {
           check(same(existing.change,change),'operationCollision');
@@ -280,10 +409,12 @@ export function localStore(uid,currentUid) {
     },
     resume() {
       return locked(async db=>{
+        const swap=await get(db,'swap');
+        if (swap) return finishSwap(db,swap);
         const pending=await journalFor(db);
         if (pending) return finish(db,pending);
         const head=await active(db);
-        if (head) check(same(live(),head.w1),'w1Conflict');
+        if (head) check(matches(live(),head.w1),'w1Conflict');
         return view(head);
       });
     },
@@ -296,7 +427,7 @@ export function localStore(uid,currentUid) {
         check(pending.sha256===confirmedDigest && confirmedDigest===await get(db,'pendingStamp'),'confirmIntent');
         const head=await active(db);
         const before=head?.w1??(await sourceFor(db)).w1;
-        check(await digest(before)===intent.before && same(live(),before),'w1Conflict');
+        check(await digest(before)===intent.before && matches(live(),before),'w1Conflict');
         await batch(db,[['put','abandoned:'+confirmedDigest,pending],['delete','pending'],['delete','pendingStamp']]);
         return view(head);
       });
@@ -337,7 +468,7 @@ export function localStore(uid,currentUid) {
         const state=await verify(db,box);
         const old=await get(db,'head');
         if (old?.payload?.schema!=null) check(old.payload.schema===2,'unknownSchema');
-        check(same(live(),state.w1),'w1Conflict');
+        check(matches(live(),state.w1),'w1Conflict');
         await batch(db,[['put','head',box],['put','lastGood',box]]);
         return view(state);
       });

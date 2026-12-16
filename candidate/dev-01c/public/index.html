@@ -1291,6 +1291,17 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 #guideDetails h3 { margin: 4px 0 0; }
 #guideModal [hidden] { display: none !important; }
 </style>
+<style>
+#crPanel:not([hidden]),#crService:not([hidden]){display:grid;gap:10px;overflow-wrap:anywhere}
+#crPanel button,#crSave,#crService label,#scPreview :is(input,select),#serviceModalForm :is(input,button){min-height:44px}
+#crPanel button,#crSave{white-space:normal;height:auto;width:100%;overflow-wrap:anywhere}
+#crService label{display:flex;align-items:center;gap:10px}
+#crConfirm,#crExtra input{flex:0 0 24px;width:24px;accent-color:var(--primary)}
+#crKm{min-width:0;flex:1}
+#crSave{position:sticky;bottom:0}
+#scPreview :is(input,select),#serviceModalForm input,#crPanel input{min-width:0;max-width:100%}
+#scPreview .row-2>*,#serviceModalForm .row-2>*{min-width:0;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -1481,6 +1492,10 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
             <input type="text" inputmode="decimal" id="svcModalHours" required />
           </div>
         </div>
+        <div id="crService" hidden data-bs-i18n-rendered>
+          <label><span data-cr="original"></span> <span id="crUnit"></span><input id="crKm" inputmode="decimal" type="text"></label>
+          <label><input type="checkbox" id="crConfirm"><span id="crScope"></span></label><div id="crExtra"></div>
+        </div>
         <div>
           <label data-bs-i18n="Sposób wykonania serwisu">Sposób wykonania serwisu</label>
           <div class="row-2" role="group" aria-label="Sposób wykonania serwisu">
@@ -1529,6 +1544,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
           </div>
           <p class="hint" id="scDistanceHelp" hidden></p>
           <div id="scPreviewResult" aria-live="polite"></div>
+          <button type="button" hidden id="crSave" class="btn-ok" data-cr="save"></button>
         </details>
         <div id="guideDetails" class="form-stack" style="gap:10px;"></div>
         <ol class="guide-steps" id="guideSteps"></ol>
@@ -1636,6 +1652,16 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 <div class="settings-line"><label for="settingSpeed">Jednostka prędkości</label><select id="settingSpeed"></select></div>
 <div class="settings-line"><label for="settingPressure">Jednostka ciśnienia</label><select id="settingPressure"></select></div>
 <details><summary>Przelicznik ciśnienia</summary><label for="pressureValue" id="pressureLabel">Ciśnienie (bar)</label><input id="pressureValue" type="text" inputmode="decimal" autocomplete="off" /><output id="pressureResult" for="pressureValue" role="status"></output></details><div class="settings-line">Motyw <span data-bs-i18n="Ciemny">Ciemny</span></div><button type="button" id="installBtn" class="btn-primary btn-sm" data-bs-i18n="Zainstaluj">Zainstaluj</button></section>
+<section id="crPanel" hidden class="settings-card" data-bs-i18n-rendered>
+<h4>Service Core 139.1 C-R · <span id="crStatus" role="status"></span></h4>
+<p class="hint" data-cr="local"></p>
+<label for="crZone" data-cr="zone"></label><input id="crZone" type="text" autocomplete="off">
+<button type="button" class="btn-primary" id="crStart"></button>
+<button type="button" id="crExport" data-cr="export"></button>
+<button type="button" id="crUndo" data-cr="undo"></button>
+<button type="button" id="crRecover" data-cr="recover"></button>
+<p class="hint" data-cr="legacy"></p>
+</section>
 <details class="settings-card"><summary data-bs-i18n="Ustawienia zaawansowane">Ustawienia zaawansowane</summary><p class="hint">Lokalna kopia danych i przywracanie ustawień.</p><button type="button" id="exportBtn" data-bs-i18n="Utwórz kopię zapasową">Utwórz kopię zapasową</button><button type="button" id="importBtn" data-bs-i18n="Przywróć kopię zapasową">Przywróć kopię zapasową</button><button type="button" id="resetDataBtn" style="color:#f87171;" data-bs-i18n="Przywróć dane startowe">Przywróć dane startowe</button></details>
 <section class="settings-card"><h4 data-bs-i18n="Informacje o aplikacji">Informacje o aplikacji</h4><div class="settings-line">BikeService <span>139.1</span></div><p class="hint" data-bs-i18n="Twoje narzędzie do serwisu roweru.">Twoje narzędzie do serwisu roweru.</p><p class="hint" id="appIndependence"></p><p class="hint" id="appDocsPriority"></p></section></div>
     </div>
@@ -2920,7 +2946,9 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         return toLocalISODate(d);
       }
 
+      let cr=null;
       function today() {
+        if (cr?.active) return cr.today();
         return toLocalISODate(new Date());
       }
 
@@ -3051,7 +3079,14 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       let loadedData = recoveryRaw;
 
       let committedState = JSON.stringify(state);
-      function saveState() {
+      async function saveState(mounts=[],archive=false) {
+        if (!cr || cr.blocked || cr.active) {
+          if (cr?.active && !cr.blocked && await cr.save(loadedData,state,mounts)) return true;
+          if (!cr || cr.blocked) cr?.fail();
+          state=JSON.parse(committedState);
+          render(false);
+          return false;
+        }
         try {
           if (storageReadError) throw new Error('Recovery required');
           if (window.bsProfiles.uid && window.bsProfiles.getData() !== loadedData) {
@@ -3060,7 +3095,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
             return false;
           }
           const next = JSON.stringify(state);
-          window.bsProfiles.saveData(next);
+          await cr.saveLegacy(loadedData,next,archive);
           loadedData = next;
           committedState = next;
           return true;
@@ -3556,11 +3591,11 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       customModal.addEventListener('click',e=>{if(e.target===customModal)customModal.classList.remove('open');});
       document.getElementById('customServiceAll').addEventListener('click',()=>customChoices.querySelectorAll('input').forEach(x=>x.checked=true));
       document.getElementById('customServiceNone').addEventListener('click',()=>customChoices.querySelectorAll('input').forEach(x=>x.checked=false));
-      document.getElementById('customServiceSave').addEventListener('click',()=>{
+      document.getElementById('customServiceSave').addEventListener('click',async()=>{
         const bike=state.bikes[customBikeId]; if(!bike)return;
         const previous=bike.hiddenServiceIds;
         bike.hiddenServiceIds=[...customChoices.querySelectorAll('input:not(:checked)')].map(x=>bike.services[Number(x.dataset.monitorIndex)]?.id).filter(Boolean);
-        if (!saveState()) return;
+        if (!await saveState()) return;
         customModal.classList.remove('open'); render(); toast('Zapisano wybór przeglądów');
       });
       const interfaceIcons = Object.freeze({
@@ -3579,7 +3614,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         const {text, unit, date} = window.bsI18n;
         const format = {text, translate: window.bsText, unit, date, distanceUnit: regional.get('distance'), region: regional.region};
         if (!localCore) return {level: 'unknown', title: text('scUnavailable'), reason: '', pct: null, conditions: [], source: 'missing'};
-        const {adapted, result} = localCore.assessmentAt(bike, service, noticeOptions, serviceTimeZone, now);
+        const {adapted, result} = cr?.assessment(bike.id,service.id,now) ?? localCore.assessmentAt(bike, service, noticeOptions, serviceTimeZone, now);
         const evidence = localCore.evidenceFor(bike, service.id);
         return {...localCore.formatAssessment(result, format), adapted, evidence, format,
           source: localCore.sourceClass(evidence, adapted, result)};
@@ -3705,12 +3740,12 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         ` : '');
         tabsEl.querySelector('[data-open-schedule]').addEventListener('click', () => navigateScreen('service'));
         tabsEl.querySelectorAll('[data-monitor-bike]').forEach(btn => btn.addEventListener('click', () => openCustomService(state.bikes[btn.dataset.monitorBike])));
-        tabsEl.querySelectorAll('[data-edit-bike]').forEach(btn => btn.addEventListener('click', () => { state.activeBike = btn.dataset.editBike; if (!saveState()) return; render(); document.getElementById('editBikeBtn').click(); }));
+        tabsEl.querySelectorAll('[data-edit-bike]').forEach(btn => btn.addEventListener('click', async () => { state.activeBike = btn.dataset.editBike; if (!await saveState()) return; render(); document.getElementById('editBikeBtn').click(); }));
 
         tabsEl.querySelectorAll('[data-bike]').forEach((btn) => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             state.activeBike = btn.getAttribute('data-bike');
-            if (!saveState()) return;
+            if (!await saveState()) return;
             render();
           });
         });
@@ -3823,15 +3858,17 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       function entryActions(item,costOnly) {
         return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn-sm" data-entry-edit="${esc(item.id)}" data-cost-only="${costOnly}">${costOnly?'Edytuj koszt':'Edytuj wpis'}</button><button type="button" class="btn-sm" style="color:#ff8585;border-color:#805050" data-entry-delete="${esc(item.id)}" data-cost-only="${costOnly}">${costOnly?'Usuń koszt':'Usuń wpis'}</button></div>`;
       }
-      function commitEntryChange(bike, backup) {
-        if (!saveState()) return;
+      async function commitEntryChange(bike, backup) {
+        if (!await saveState()) return;
         render(); toast('Zapisano zmianę');
       }
       document.addEventListener('click', async e=>{
         const btn=e.target.closest('[data-entry-edit],[data-entry-delete]'); if(!btn)return;
         const bike=activeBike(), id=btn.dataset.entryEdit||btn.dataset.entryDelete;
-        const item=bike?.history.find(x=>x.id===id); if(!item||item.kind==='ride')return;
+        const item=bike && (cr?.entries(bike)??bike.history).find(x=>x.id===id); if(!item||item.kind==='ride')return;
         const costOnly=btn.dataset.costOnly==='true', backup=JSON.parse(JSON.stringify(bike));
+        if(cr?.active && item.kind==='service') return cr.entry(bike,item,btn.hasAttribute('data-entry-delete'),costOnly);
+        if(cr?.active && item.kind==='replacement' && !costOnly && btn.hasAttribute('data-entry-delete')) return cr.fail();
         if(btn.hasAttribute('data-entry-delete')){
           if(costOnly && item.kind!=='cost'){
             if(!await bikeConfirm('Usunąć koszt? Zdarzenie serwisowe pozostanie w historii.'))return;
@@ -3876,7 +3913,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 
       function renderCosts() {
         const bike = activeBike();
-        const all = bike.history.flatMap(item => {
+        const all = (cr?.entries(bike)??bike.history).flatMap(item => {
           if (item.kind === 'cost') return [{...item, costType: 'extra', category: 3}];
           if (item.costRemoved) return [];
           if (item.kind === 'replacement') return [{...item, costType: 'replacement', category: 2}];
@@ -4076,12 +4113,12 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         if (!match || !noticeIdentity || !noticeAvailable()) return;
         const owner = noticeIdentity;
         history.replaceState(history.state, '', location.pathname + location.search);
-        noticeWorker.target(match[1]).then(target => {
+        noticeWorker.target(match[1]).then(async target => {
           if (!target || target.profile !== noticeProfile() || noticeIdentity !== owner) return;
           const bike = Object.hasOwn(state.bikes, target.bike) ? state.bikes[target.bike] : null;
           if (!bike) return;
           state.activeBike = bike.id;
-          if (!saveState()) return;
+          if (!await saveState()) return;
           document.getElementById('serviceFilter').value = 'all';
           navigateScreen('service');
           render();
@@ -4113,6 +4150,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       });
 
       function checkServiceReminders(forceSystem = false, finish) {
+        if (!cr || cr.active || cr.blocked) {finish?.(false);return;}
         const messages = [], scheduled = [];
         for (const bike of Object.values(state.bikes)) {
           const items = noticePlan ? noticeItems(bike) : [];
@@ -4198,6 +4236,14 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       });
 
       document.getElementById('guideDistanceReminder').addEventListener('click', async () => {
+        if (cr?.active) {
+          preview.open=true;
+          el('scMetric').value='km';
+          el('scKind').value='add';
+          updateIntervalPreview();
+          el('scValue').focus();
+          return;
+        }
         const bike = activeBike(), options = noticeOptions, profile = noticeProfile();
         const svc = monitoredServices(bike).find(item => item.id === currentGuideServiceId);
         if (!svc || !noticePlan) return;
@@ -4231,7 +4277,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         const kind = document.getElementById('historyKind').value;
         const list = document.getElementById('historyList');
 
-        const rows = bike.history.filter((item) => {
+        const rows = (cr?.entries(bike)??bike.history).filter((item) => {
           if (kind !== 'all' && item.kind !== kind) return false;
           if (!q) return true;
           const searchable = [
@@ -4263,7 +4309,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
             const currency = i18n.currency(amount, regional.entryCurrency(item));
             const money = `<strong class="hist-value hist-money">${esc(currency)}</strong>`;
             const method = item.method ? ' • ' + esc(window.bsText(item.method)) : '';
-            const hours = esc(i18n.unit(Number(item.atHours ?? (item.kind === 'replacement' ? 0 : bike.hours)), 'hour', 1));
+            const hours = cr?.active && item.kind==='service' ? esc(cr.details(bike,item.id)) : esc(i18n.unit(Number(item.atHours ?? (item.kind === 'replacement' ? 0 : bike.hours)), 'hour', 1));
             if (item.kind === 'cost') {
               meta = `${esc(window.bsText('Dodatkowy koszt'))} • ${money}`;
             } else if (item.kind === 'replacement') {
@@ -4291,6 +4337,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 
       // Same-day rides are treated as occurring after service unless entered earlier.
       function adjustServiceBaselines(bike, oldRide, newRide) {
+        if(cr?.active) return;
         const before = (ride, date, eventId) => ride && (ride.date < date || (ride.date === date && eventId && Number.parseInt(String(ride.id).slice(2), 10) < Number.parseInt(String(eventId).slice(2), 10))) ? Number(ride.h || 0) : 0;
         for (const svc of bike.services) {
           const delta = before(newRide, svc.lastDate, svc.lastEventId) - before(oldRide, svc.lastDate, svc.lastEventId);
@@ -4315,7 +4362,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         bike.hours = Math.max(0, Number((Number(bike.hours || 0) - Number(ride.h || 0)).toFixed(1)));
         adjustServiceBaselines(bike, ride, null);
         bike.history.splice(index, 1);
-        if (!saveState()) return;
+        if (!await saveState()) return;
         render();
         toast('Usunięto przejazd i zaktualizowano liczniki');
       }
@@ -4349,13 +4396,13 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         }
       }
       document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => navigateScreen(btn.dataset.view)));
-      document.getElementById('screenBikeSelect').addEventListener('change', (event) => {
+      document.getElementById('screenBikeSelect').addEventListener('change', async (event) => {
         const picker = event.currentTarget;
         const next = picker.value;
         if (!Object.prototype.hasOwnProperty.call(state.bikes,next) || next === state.activeBike) return;
         const previous = state.activeBike;
         state.activeBike = next;
-        if (!saveState()) return;
+        if (!await saveState()) return;
         updateRideEstimate();
         render();
       });
@@ -4374,7 +4421,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         }
         updateRegionalLabels();
       });
-      document.getElementById('extraCostForm').addEventListener('submit', (e) => {
+      document.getElementById('extraCostForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const bike = activeBike();
         const title = document.getElementById('extraCostName').value.trim();
@@ -4384,7 +4431,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         const note = document.getElementById('extraCostNote').value.trim();
         if (!title || !Number.isFinite(amount) || amount <= 0) { toast('Wpisz nazwę i prawidłową kwotę.'); return; }
         bike.history.unshift({id:makeId('c'), kind:'cost', date, title, amount, currency: extraCostAmount.dataset.currency || regional.get('currency'), note});
-        if (!saveState()) return;
+        if (!await saveState()) return;
         document.getElementById('extraCostForm').reset();
         delete extraCostAmount.dataset.currency;
         updateRegionalLabels();
@@ -4443,7 +4490,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 
       document.getElementById('rideDate').value = today();
       for (const id of ['rideDate','editRideDate','extraCostDate','svcModalDate']) { const field = document.getElementById(id); field.max = today(); field.addEventListener('focus', () => field.max = today()); }
-      document.getElementById('rideForm').addEventListener('submit', (e) => {
+      document.getElementById('rideForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const bike = activeBike();
         const km = readDistanceInput(rideKmInput);
@@ -4468,7 +4515,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         adjustServiceBaselines(bike, null, newRide);
         bike.history.unshift(newRide);
 
-        if (!saveState()) return;
+        if (!await saveState()) return;
         rideKmInput.value = '';
         delete rideKmInput.dataset.originalDisplay;
         delete rideKmInput.dataset.originalKm;
@@ -4497,7 +4544,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       document.getElementById('closeEditRideModal').addEventListener('click', closeEditRide);
       document.getElementById('cancelEditRide').addEventListener('click', closeEditRide);
       editRideModal.addEventListener('click', (e) => { if (e.target === editRideModal) closeEditRide(); });
-      document.getElementById('editRideForm').addEventListener('submit', (e) => {
+      document.getElementById('editRideForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const bike = activeBike();
         const ride = bike.history.find((item) => item.id === document.getElementById('editRideId').value && item.kind === 'ride');
@@ -4515,7 +4562,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         ride.date = document.getElementById('editRideDate').value || today();
         ride.note = document.getElementById('editRideNote').value.trim();
         adjustServiceBaselines(bike, oldRide, ride);
-        if (!saveState()) return; closeEditRide(); render(); toast('Zapisano zmiany przejazdu');
+        if (!await saveState()) return; closeEditRide(); render(); toast('Zapisano zmiany przejazdu');
       });
 
       const manufacturerHosts = new Set([
@@ -4593,7 +4640,8 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         preview.open = false;
         previewFields.Value.value = '';
         previewFields.Kind.value = 'replace';
-        previewFields.Mode.value = 'ANY';
+        previewFields.Mode.value = service.adapted?.plan.override?.mode??service.adapted?.plan.mode??'ANY';
+        document.getElementById('scPreviewOnly').hidden=!!cr?.active;
         previewFields.Metric.value = 'h';
         if (preview.hidden) return;
         for (const id of ['PreviewTitle','PreviewOnly','How','When','Amount','Unit']) {
@@ -4607,7 +4655,18 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         updateIntervalPreview();
       }
 
+      let proposed=null;
+      document.getElementById('crSave').onclick=async()=>{
+        updateIntervalPreview();
+        if (!cr?.active || !proposed?.result.valid || !proposed.conditions.length) return toast(window.bsI18n.text('scInvalidValue'));
+        const change={kind:'rules',bikeId:activeBike().id,planId:currentGuideServiceId,confirmed:true,
+          conditions:proposed.conditions,observe:proposed.startsNow,mode:previewFields.Mode.value};
+        const question=[el('guideTitle').textContent,el('scPreviewResult').innerText].join(' · ');
+        if (!await bikeConfirm(question)) return;
+        if (await cr.commit(change)) closeGuideModal();
+      };
       function updateIntervalPreview() {
+        proposed=null;
         if (!previewState?.adapted) return;
         const {text} = window.bsI18n;
         const mode = previewFields.Mode.value;
@@ -4623,6 +4682,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
           const proposal = amount === null ? {error:'scInvalidValue'} : localCore.previewInterval(previewState.adapted, {
             amount, unit, mode, kind: previewFields.Kind.value, distanceUnit: regional.get('distance')
           }, Date.now());
+          proposed=proposal.error?null:proposal;
           if (proposal.error) html += `<p class="hint">${esc(text(proposal.error))}</p>`;
           else {
             const result = localCore.formatAssessment(proposal.result, previewState.format);
@@ -4694,7 +4754,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         const cleanName = updatedName.trim();
         if (!cleanName) { toast('Nazwa nie może być pusta'); return; }
         svc.name = cleanName.slice(0, 100);
-        if (!saveState()) return; render();
+        if (!await saveState()) return; render();
         document.getElementById('guideTitle').innerHTML = serviceIcon(svc) + `<span>${esc(svc.name)}</span>`;
         toast('Zmieniono nazwę kafelka');
       });
@@ -4710,11 +4770,11 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         document.getElementById('svcMethod').value = method;
         document.getElementById('svcCostGroup').style.display = method ? '' : 'none';
         setRegionalLabel(document.getElementById('svcCostLabel'),
-          method === 'W serwisie' ? 'serviceTotalInput' : 'servicePartsInput', {currency: regional.get('currency')});
+          method === 'W serwisie' ? 'serviceTotalInput' : 'servicePartsInput', {currency: cr?.currency||regional.get('currency')});
         svcModal.querySelectorAll('[data-method]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.method === method)));
       }
       svcModal.querySelectorAll('[data-method]').forEach(btn => btn.addEventListener('click', () => selectServiceMethod(btn.dataset.method)));
-      function openServiceModal(id) {
+      function openServiceModal(id,entry) {
         const bike = activeBike();
         const svc = bike.services.find((x) => x.id === id);
         if (!svc) return;
@@ -4730,12 +4790,18 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         });
         selectServiceMethod('');
         document.getElementById('svcPartsCost').value = '0';
+        if (cr?.active) cr.open(bike,id,entry);
         svcModal.classList.add('open');
       }
       document.getElementById('svcModalDate').addEventListener('change', () => {
         const bike = activeBike();
         const date = document.getElementById('svcModalDate').value;
         if (!bike || !date) return;
+        if (cr?.active) {
+          el('svcModalDate').dataset.last=date;
+          el('svcModalHours').value=el('crKm').value='';
+          return;
+        }
         const laterHours = bike.history.filter(x => x.kind === 'ride' && x.date > date).reduce((sum,x) => sum + Number(x.h || 0), 0);
         document.getElementById('svcModalHours').value = regional.inputNumber(Math.max(0, Number(bike.hours) - laterHours));
       });
@@ -4743,13 +4809,13 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       document.getElementById('closeServiceModal').addEventListener('click', closeSvcModal);
       document.getElementById('cancelServiceModal').addEventListener('click', closeSvcModal);
 
-      document.getElementById('serviceModalForm').addEventListener('submit', (e) => {
+      document.getElementById('serviceModalForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const bike = activeBike();
         const svc = bike.services.find((x) => x.id === document.getElementById('svcModalId').value);
         if (!svc) return;
         const date = document.getElementById('svcModalDate').value || today();
-        const rawHours = document.getElementById('svcModalHours').value;
+        const rawHours = document.getElementById('svcModalHours').value.trim();
         const atHours = rawHours === '' ? Number(bike.hours) : regional.parseNumber(rawHours);
         if (!Number.isFinite(atHours) || atHours < 0 || date > today()) { toast('Sprawdź datę i godziny serwisu'); return; }
         const note = document.getElementById('svcModalNote').value.trim();
@@ -4763,6 +4829,13 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         const partsCost = method === 'Samodzielnie' ? enteredCost : 0;
         const laborCost = method === 'W serwisie' ? enteredCost : 0;
         if (atHours > Number(bike.hours)) { toast('Stan licznika serwisu nie może przekraczać aktualnego czasu jazdy'); return; }
+        if (cr?.active) {
+          const km=el('crKm').value.trim()?readDistanceInput(el('crKm')):null;
+          if (km!=null && (!Number.isFinite(km)||km<0||km>bike.km)) return cr.fail();
+          if (el('svcModalDate').dataset.last!==date) return cr.fail();
+          if (await cr.service(bike,svc,{date,h:rawHours===''?null:atHours,km,note,method,amount:enteredCost})) closeSvcModal();
+          return;
+        }
         const eventId = makeId('s');
         if (!svc.lastDate || date >= svc.lastDate) {
           svc.lastDate = date;
@@ -4771,7 +4844,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         }
 
         bike.history.unshift({ id: eventId, serviceId: svc.id, kind: 'service', date, atHours, title: svc.name, component: serviceComponent(bike,svc), note, partsCost, laborCost, currency: regional.get('currency'), method });
-        if (!saveState()) return;
+        if (!await saveState()) return;
         closeSvcModal();
         render();
         toast('Zapisano serwis');
@@ -4782,15 +4855,17 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       let replacementMode = false;
       let pendingArt, pendingPhoto, photoBusy = false, photoSession = 0;
       const replacementLabels={fork:'Widelec',shock:'Damper',drive:'Napęd (kompletny)',brake:'Hamulce (komplet)',tire:'Opony',post:'Sztyca regulowana',motor:'Silnik',battery:'Bateria'};
-      function replacementKeys(k){return k==='tire'?['tire','milk']:[k];}
+      function replacementKeys(k){return !cr?.active && k==='tire'?['tire','milk']:[k];}
       function resetReplacedServices(bike, keys, oldEquipment, costs={}){
-        const stamp=Date.now();
+        const stamp=Date.now(),mounts=[];
         keys.forEach((k,i)=>{
           const id=makeId('s', stamp+i);
+          mounts.push({id,slotId:k});
           const affected=bike.services.filter(s=>replacementKeys(k).includes(s.id.replace(/^cfg-/,'').split('-')[0]));
           for(const svc of affected){svc.lastDate=today();svc.lastHours=bike.hours;svc.lastEventId=id;}
           bike.history.unshift({id,kind:'replacement',date:today(),atHours:bike.hours,title:'Wymiana: '+replacementLabels[k],partsCost:costs[k]?.parts||0,laborCost:costs[k]?.labor||0,currency:costs[k]?.currency||regional.get('currency'),method:costs[k]?.method||undefined,note:(oldEquipment?.[k]?.model||'Nieokreślony model')+' → '+(bike.equipment?.[k]?.model||'Nieokreślony model')+(costs[k]?.note?' • '+costs[k].note:'')});
         });
+        return mounts;
       }
       const eqKeys = ["fork", "shock", "drive", "brake", "tire", "post", "motor", "battery"];
       const el = id => document.getElementById(id);
@@ -5069,7 +5144,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       document.getElementById('closeBikeModal').addEventListener('click', closeBikeModal);
       document.getElementById('cancelBikeModal').addEventListener('click', closeBikeModal);
 
-      function saveBikeNameOnly() {
+      async function saveBikeNameOnly() {
         const bike = activeBike();
         const name = document.getElementById('editBikeName').value.trim();
         if (!name) {
@@ -5079,7 +5154,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         }
         if (photoBusy) return toast('Poczekaj na wczytanie zdjęcia');
         bike.name = name.slice(0, 40);
-        if (!saveState()) return;
+        if (!await saveState()) return;
         closeBikeModal();
         render();
         toast('Zapisano nazwę roweru');
@@ -5210,10 +5285,10 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         if(replacementMode) for(const k of eqKeys) if(!replacements.includes(k)&&oldEquipment?.[k]) bike.equipment[k]=oldEquipment[k];
         const previous=bike.services;
         bike.services=[...previous.filter(s=>!s.id.startsWith('cfg-')), ...automaticTemplates().map(({k,name,cat,days,hours,source,manual,annual,calendarMonths})=>{const old=previous.find(s=>s.id==='cfg-'+k);const raw=el('interval-'+k).value;const customInterval=raw===''||el('interval-'+k).dataset.custom!=='1'?null:Number(raw);const customUnit=customInterval===null?null:el('unit-'+k).value;if(customInterval!==null){hours=customUnit==='h'?customInterval:undefined;days=customUnit==='days'?customInterval:undefined;name=name.replace(/ \(orientacyjn[ya]\)/g,'')+' (własny interwał)';}return {...(old||{lastDate:today(),lastHours:bike.hours}),id:'cfg-'+k,name,cat,days,hours,customInterval,customUnit,source:customInterval!==null?'Własny':source||'Orientacyjny',manual:manual||null,annual:customInterval===null&&!!annual,calendarMonths:customInterval===null?calendarMonths:null};})];
-        resetReplacedServices(bike,replacements,oldEquipment,replacementCosts);
+        const mounts=resetReplacedServices(bike,replacements,oldEquipment,replacementCosts);
         if(draftBike){state.bikes[bike.id]=bike;state.activeBike=bike.id;}
 
-        if (!saveState()) return;
+        if (!await saveState(mounts)) return;
         closeBikeModal();
         render();
         toast('Zapisano zmiany');
@@ -5247,13 +5322,14 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       document.getElementById('resetDataBtn').addEventListener('click', async () => {
         if (!await bikeConfirm('Przywrócić dane startowe?')) return;
         state = migrateState(defaultState());
-        if (!saveState()) return;
+        if (!await saveState()) return;
         moreModal.classList.remove('open');
         render();
         toast('Zresetowano dane');
       });
 
-      document.getElementById('exportBtn').addEventListener('click', () => {
+      document.getElementById('exportBtn').addEventListener('click', async () => {
+        if (cr?.active && !await bikeConfirm(document.querySelector('[data-cr=legacy]').textContent+'?')) return;
         const blob = new Blob([(storageReadError && recoveryRaw !== null ? recoveryRaw : JSON.stringify(state, null, 2))], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -5273,13 +5349,18 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       impFile.addEventListener('change', (e) => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
+        if (!cr || cr.blocked || f.size>64*1024*1024) {impFile.value='';return cr?.fail();}
         const importUid = window.bsProfiles.uid;
         const r = new FileReader();
         r.onload = async () => {
           try {
             if (importUid !== window.bsProfiles.uid) return;
             const p = JSON.parse(String(r.result || ''));
+            impFile.value='';
+            if (cr.active && p?.payload) return cr.restore({file:p});
+            cr.validateImport(p);
             if (validateBackup(p)) {
+              if (cr.active) return cr.restore({garage:p});
               const imported = migrateState(p);
               validateBackup(imported);
               if (!await bikeConfirm("Import zastąpi cały aktualny garaż, historię i koszty. Kontynuować?")) { impFile.value = ""; return; }
@@ -5287,7 +5368,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
               const wasLocked = storageReadError;
               storageReadError = false;
               state = imported;
-              if (!saveState()) { storageReadError = wasLocked; impFile.value = ""; return; }
+              if (!await saveState([],true)) { storageReadError = wasLocked; impFile.value = ""; return; }
               recoveryRaw = null;
               document.getElementById("storageRecoveryWarning")?.remove();
               moreModal.classList.remove('open');
@@ -5442,6 +5523,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         updateRideEstimate();
         render();
         window.bsSelectProfileLanguage();
+        cr?.load();
       }
 
       window.bsSyncHost = Object.freeze({
@@ -5480,8 +5562,12 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       });
 
 
-      import('./service-core/local.mjs').then(module => {
+      Promise.all([import('./service-core/local.mjs'),import('./service-core/editor.mjs')]).then(async ([module,ui]) => {
         localCore = module;
+        cr=ui.editor({render,toast,confirm:bikeConfirm,validate:validateBackup,writeDistance:writeDistanceInput,
+          method:selectServiceMethod,amount:expenseAmount,id:makeId,open:openServiceModal,
+          install(raw){state=JSON.parse(raw);committedState=loadedData=raw;}});
+        await cr.load();
         document.body.dataset.serviceCore = 'ready';
         render(false);
         if (guideModal.classList.contains('open')) openGuideModal(currentGuideServiceId);
@@ -5491,7 +5577,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       const serviceDay = new Intl.DateTimeFormat('en-CA', {timeZone: serviceTimeZone, dateStyle: 'short'});
       let displayedDay = serviceDay.format(Date.now());
       setInterval(() => {
-        const day = serviceDay.format(Date.now());
+        const day = cr?.active ? cr.today() : serviceDay.format(Date.now());
         if (!document.hidden && day !== displayedDay) {
           displayedDay = day;
           render(false);

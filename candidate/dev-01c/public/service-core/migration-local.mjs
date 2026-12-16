@@ -72,7 +72,7 @@ function legacyBike(profileId,b,timeZone,options,issues) {
   }
   let history = startHistory({...owner,counters:pair(b.hours,b.km),sources:{h:'W1',km:'W1'},rides});
   for (const unit of ['h','km']) {
-    if (b[unit]==null || history.fixed[unit]===null) issue(b.id,'incomplete:'+unit);
+    if (b[unit==='h'?'hours':'km']==null || history.fixed[unit]===null) issue(b.id,'incomplete:'+unit);
   }
   const plans = b.services.map(s=>{
     if (!validId(s.id)) issue(s.id,'localIdOnly');
@@ -167,7 +167,10 @@ function updateHistory(bike,b,cmd,rev) {
   check(!old || prior,'occupiedId');
   if (event) {
     validateEvent(event,bike);
-    check(!prior?.legacy || prior.kind==='ride','legacyCorrectionNeedsReview');
+    if (prior?.legacy && prior.order==null && event.order===Number(id.split('-')[1])) {
+      event.legacy=true;
+      delete event.order;
+    }
     bike.history = recordEvent(bike.history,{...event,profileId,bikeId},cmd.expected);
   } else {
     check(validId(id) && prior,'unknownEvent');
@@ -178,8 +181,8 @@ function updateHistory(bike,b,cmd,rev) {
   if (ride) {
     for (const unit of ['h','km']) {
       const current = fromTicks(projection.reading.counters[unit],unit);
-      if (current==null) check(b[unit]==null,'unknownCurrent');
-      else b[unit]=current;
+      if (current==null) check(b[unit==='h'?'hours':'km']==null,'unknownCurrent');
+      else b[unit==='h'?'hours':'km']=current;
     }
   }
   if (old) b.history.splice(b.history.indexOf(old),1);
@@ -192,6 +195,8 @@ function updateHistory(bike,b,cmd,rev) {
     const serviceId=event.scopes[0].planId;
     const entry={id,kind:'service',serviceId,date:event.date,atHours:fromTicks(event.counters.h,'h'),
       title:event.title ?? b.services.find(s=>s.id===serviceId).name, note:event.note ?? ''};
+    if (old?.component) entry.component=old.component;
+    if (!event.cost) entry.costRemoved=true;
     if (event.method) entry.method=event.method;
     if (event.cost) {
       check(/^\d+(?:\.\d{1,2})?$/.test(event.cost.amount),'costPrecision');
@@ -208,23 +213,27 @@ function updateHistory(bike,b,cmd,rev) {
   }
   for (const item of bike.plans) {
     const {plan,anchors} = item;
-    if (plan.mountId) continue;
-    const matches = e=>e?.scopes?.some(s=>s.planId===plan.planId);
+    if (plan.mountId && !b.services.some(s=>s.id===plan.planId)) continue;
+    const matches = e=>e?.mountId===plan.mountId && e?.scopes?.some(s=>s.planId===plan.planId);
     const affected = matches(prior) || matches(event);
     if (!affected && !ride) continue;
     const base=anchors['service-baseline'];
     const last=projection.rows.findLast(r=>matches(r.original));
     const s=b.services.find(s=>s.id===plan.planId);
     // Never guess that an orphaned W1 baseline belongs to a different service.
-    if (s && !item.linked && base?.date && (!affected || !event || event.date <= base.date)) {
+    if (!plan.mountId && s && !item.linked && base?.date && (!affected || !event || (event.date < base.date || (event.date===base.date && !!prior)))) {
       if (ride && base.counters.h!=null && (event?.date<=base.date || prior?.date<=base.date))
         throw Error('unlinkedBaselineNeedsReview');
       continue;
     }
-    if (item.originalBaseline && (!last || last.original.date<=item.originalBaseline.date)) {
+    if (item.originalBaseline && (!last || (!plan.mountId && (last.original.date<item.originalBaseline.date || (last.original.date===item.originalBaseline.date && last.original.legacy))))) {
       // No trustworthy link between this plan's original W1 anchor and an older row.
-      if (ride && (event?.date<=item.originalBaseline.date || prior?.date<=item.originalBaseline.date))
+      if (!plan.mountId && ride && (event?.date<=item.originalBaseline.date || prior?.date<=item.originalBaseline.date))
         throw Error('unlinkedBaselineNeedsReview');
+      if (plan.mountId) {
+        const mount=projection.rows.find(r=>r.original.id===plan.mountId);
+        item.originalBaseline.counters=mount.projected;
+      }
       anchors['service-baseline']=structuredClone(item.originalBaseline);
       plan.cycleAnchorId=item.originalBaseline.eventId ?? item.originalBaseline.date;
       if (s) {
@@ -237,6 +246,8 @@ function updateHistory(bike,b,cmd,rev) {
       if (item.observation?.cycle===plan.cycleAnchorId) {
         anchors['distance-start']=structuredClone(item.observation.anchor);
         item.distanceFromService=false;
+      } else if (plan.mountId) {
+        anchors['distance-start']={id:'distance-start',eventId:plan.mountId,counters:{km:item.originalBaseline.counters.km}};
       } else delete anchors['distance-start'];
     } else if (!last) {
       if (!affected) continue;
@@ -266,8 +277,110 @@ function updateHistory(bike,b,cmd,rev) {
   }
 }
 
+/** Restrict all identifiers interpolated in older W1 templates, including
+ * history buttons. Only raster data URLs are accepted as bike photos. */
+export function validateImport(g) {
+  checkJSON(g);
+  validateGarage(JSON.stringify(g));
+  keys(g,['activeBike','bikes']);
+  for (const b of Object.values(g.bikes)) {
+    check([b,...b.services,...b.history].every(x=>validId(x.id)),'unsafeId');
+    check(!b.photo || (typeof b.photo==='string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(b.photo)),'unsafePhoto');
+    for (const e of b.history) {
+      check(!e.serviceId||validId(e.serviceId),'unsafeId');
+      check(typeof e.title==='string' && e.title.length<=400 && (e.note==null ||
+        (typeof e.note==='string' && e.note.length<=12000)),'invalidEntry');
+    }
+    for (const s of b.services) {
+      check(!s.lastEventId||validId(s.lastEventId),'unsafeId');
+      check(typeof s.name==='string' && s.name.length<=400 && dayIndex(s.lastDate)!==null,'invalidService');
+      for (const k of ['lastHours','hours','days','calendarMonths','customInterval']) if (s[k]!=null) number(s[k]);
+    }
+  }
+}
+
+// Only shell-owned metadata and separate expenses travel through this path.
+// History, service corrections and rides use updateHistory exclusively.
+function shell(model,g,cmd,revision) {
+  const {bikeId,fields={},entries=[],mounts=[],removed=[]}=cmd;
+  check(validId(bikeId),'unknownBike');
+  const b=g.bikes[bikeId];
+  if (!b) {
+    check(cmd.create?.id===bikeId && !cmd.create.history.length,'newBike');
+    g.bikes[bikeId]=cmd.create;
+    g.activeBike=bikeId;
+    const added=legacyBike(model.profileId,cmd.create,model.timeZone,{},model.issues);
+    for (const item of added.plans) {
+      item.plan.revision=revision;
+      item.originalBaseline=structuredClone(item.anchors['service-baseline']);
+    }
+    model.bikes.push(added);
+    return;
+  }
+  const bike=model.bikes.find(x=>x.bikeId===bikeId);
+  keys(fields,['name','type','electric','photo','art','equipment','hiddenServiceIds','services']);
+  const old=b.services;
+  Object.assign(b,fields);
+  for (const id of removed) {
+    check(b.history.some(e=>e.id===id && e.kind==='cost'),'protectedEntry');
+    b.history=b.history.filter(e=>e.id!==id);
+  }
+  for (const e of entries) {
+    const index=b.history.findIndex(x=>x.id===e.id);
+    check(['cost','replacement'].includes(e.kind) && (index<0 || b.history[index].kind===e.kind),'protectedEntry');
+    if (index>=0) b.history[index]=e;
+    else b.history.unshift(e);
+  }
+  if (fields.services) {
+    for (const s of b.services) {
+      const previous=old.find(x=>x.id===s.id);
+      let item=bike.plans.find(x=>x.plan.planId===s.id);
+      if (!item) {
+        const added=legacyBike(model.profileId,{...b,services:[s],history:[]},model.timeZone,{},model.issues);
+        item=added.plans[0];
+        item.originalBaseline=structuredClone(item.anchors['service-baseline']);
+        item.plan.revision=revision;
+        bike.plans.push(item);
+      } else if (previous && (previous.customInterval!==s.customInterval || previous.customUnit!==s.customUnit)
+                 && (previous.customInterval || s.customInterval)) {
+        const adapted=adaptLegacyService(b,s,{timeZone:model.timeZone});
+        const km=item.plan.override?.conditions.find(c=>c.unit==='km');
+        item.plan.conditions=adapted.plan.conditions;
+        item.plan.override=adapted.plan.override;
+        if (km) (item.plan.override??={kind:'add',conditions:[]}).conditions.push(km);
+        item.plan.revision=revision;
+      }
+    }
+  }
+  for (const {id,slotId} of mounts) {
+    const row=entries.find(x=>x.id===id && x.kind==='replacement');
+    check(row && validId(slotId),'mount');
+    const event={id,slotId,mountId:id,kind:'mount',date:row.date,confirmed:true,
+      counters:pair(row.atHours,b.km),sources:{h:'manual',km:'manual'},order:Number(id.split('-')[1])};
+    validateEvent(event,bike);
+    bike.history=recordEvent(bike.history,{...event,bikeId,profileId:model.profileId});
+    for (const s of b.services.filter(s=>s.lastEventId===id)) {
+      check(s.id.replace(/^cfg-/,'').split('-')[0]===slotId,'scopeMismatch');
+      const item=bike.plans.find(x=>x.plan.planId===s.id);
+      item.originalBaseline={id:'service-baseline',eventId:id,date:row.date,counters:event.counters};
+      item.anchors={'service-baseline':structuredClone(item.originalBaseline),
+        'distance-start':{id:'distance-start',eventId:id,counters:{km:event.counters.km}}};
+      item.linked=false;
+      item.distanceFromService=true;
+      delete item.observation;
+      Object.assign(item.plan,{revision,cycleAnchorId:id,slotId,mountId:id});
+    }
+  }
+}
+
 function apply(model,g,op,revision) {
-  const cmd=op.change;
+  const cmd=structuredClone(op.change);
+  if (cmd.kind==='shell') return shell(model,g,cmd,revision);
+  if (cmd.kind==='select') {
+    check(Object.hasOwn(g.bikes,cmd.bikeId),'unknownBike');
+    g.activeBike=cmd.bikeId;
+    return;
+  }
   check(fits(op),'recordLimit');
   if (cmd.kind==='zone') {
     keys(cmd,['kind','timeZone','confirmed']);
@@ -279,6 +392,16 @@ function apply(model,g,op,revision) {
   const bike=model.bikes.find(x=>x.bikeId===cmd.bikeId);
   check(bike && validId(cmd.bikeId),'unknownBike');
   const b=g.bikes[cmd.bikeId];
+  if (cmd.kind==='removeCost') {
+    const prior=bike.history.revisions.findLast(e=>e.id===cmd.id);
+    check(prior?.kind==='service' && !prior.deleted,'unknownService');
+    const event=structuredClone(prior);
+    delete event.cost;
+    bike.history=recordEvent(bike.history,event,cmd.expected);
+    const entry=b.history.find(e=>e.id===cmd.id);
+    if (entry) Object.assign(entry,{partsCost:0,laborCost:0,costRemoved:true});
+    return;
+  }
   if (cmd.kind==='history') {
     keys(cmd,['kind','bikeId','event','remove','expected','confirmedMountId']);
     check(Number.isSafeInteger(cmd.expected) && cmd.expected>=0 && Boolean(cmd.event)!==Boolean(cmd.remove));
@@ -288,6 +411,36 @@ function apply(model,g,op,revision) {
   }
   const item=bike.plans.find(x=>x.plan.planId===cmd.planId);
   check(validId(cmd.planId),'planId');
+  if (cmd.kind==='rules') {
+    const {conditions,mode,observe}=cmd;
+    check(item && cmd.confirmed && conditions.length && conditions.length<=4,'rules');
+    const {plan,anchors}=item;
+    if (observe) {
+      const km=projectHistory(bike.history).reading.counters.km;
+      check(km!=null,'missingKm');
+      anchors['distance-start']={id:'distance-start',kind:'observation',settingId:op.id,counters:{km}};
+      item.observation={cycle:plan.cycleAnchorId,anchor:structuredClone(anchors['distance-start'])};
+      item.distanceFromService=false;
+    }
+    const next=conditions.map(c=>{
+      check(c.origin!=='user'||isCustomInterval(readTicks(c.interval,c.unit),c.unit),'interval');
+      return {...c,anchorId:c.unit==='km'?'distance-start':'service-baseline'};
+    });
+    plan.override={kind:'replace',conditions:next,mode};
+    plan.revision=revision;
+    item.sourceClass='user';
+    check(evaluate(plan,anchors,null,0).valid,'invalidPlan');
+    const primary=next.find(c=>c.origin==='user' && ['h','d'].includes(c.unit));
+    if (primary) {
+      const s=b.services.find(s=>s.id===cmd.planId);
+      const h=primary.unit==='h';
+      const value=h?fromTicks(primary.interval,'h'):Number(primary.interval);
+      delete s.hours; delete s.days;
+      Object.assign(s,{[h?'hours':'days']:value,customUnit:h?'h':'days',customInterval:value,
+        annual:false,calendarMonths:null,source:'Własny'});
+    }
+    return;
+  }
   if (cmd.kind==='interval') {
     keys(cmd,['kind','bikeId','planId','unit','interval','confirmed']);
     const s=b.services.find(s=>s.id===cmd.planId);

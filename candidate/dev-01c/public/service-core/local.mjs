@@ -92,5 +92,5 @@ export function previewInterval(adapted, {amount, unit, distanceUnit, kind, mode
     next.push({id: unit, unit, interval, anchorId, origin: 'user'});
   }
   const plan = {...adapted.plan, conditions: next, mode, override: undefined};
-  return {result: evaluate(plan, anchors, adapted.reading, now), startsNow};
+  return {result: evaluate(plan, anchors, adapted.reading, now), startsNow, conditions:next};
 }

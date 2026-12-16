@@ -1,4 +1,4 @@
-"""Run the unmodified B candidate entirely from disk in an ephemeral context."""
+"""Run the C-R.3 candidate entirely from disk in an ephemeral context."""
 import json
 import mimetypes
 import os
@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parent
-public = root / "public"
+public = Path(os.environ.get("CR_BUILD",root / "public")).resolve()
 fixture = (root / "../../recovery/dev-01b/stage-b/przykladowy-garaz.json").read_text()
 origin = "http://127.0.0.1:8765/"
 policy = ("default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; "
