@@ -1,0 +1,32 @@
+"""Run from candidate/dev-01c. In a release ZIP use the frozen criteria digest."""
+import csv,hashlib,io,json,subprocess
+from collections import Counter
+from pathlib import Path
+import sys
+release=json.loads(Path('RELEASE.json').read_text())
+rows=list(csv.reader(open('matrix.csv')))[1:]
+assert len(rows)==len(set(r[0] for r in rows))==87
+immutable=[r[:8] for r in rows]
+assert hashlib.sha256(json.dumps(immutable,ensure_ascii=False).encode()).hexdigest()==release['criteria_sha256']
+if '--git' in sys.argv:
+    git=subprocess.check_output(['git','show',release['input']+':candidate/dev-01c/matrix.csv']).decode()
+    assert immutable==[r[:8] for r in list(csv.reader(io.StringIO(git)))[1:]]
+for row in rows:
+    assert len(row)==17 and all(row[:16]),row[0]
+    assert row[11]==release['tested'] and row[12]==release['build_sha256']
+    assert bool(row[16])==(row[8]=='BLOCKED')
+    for f in row[10].split(' '):
+        assert Path(f).is_file() and Path(f).stat().st_size>0,f
+    assert row[8] in ('PASS','FAIL','BLOCKED')
+counts=Counter(r[8] for r in rows)
+assert sum(counts.values())==87 and counts==release['matrix']
+print('87 unique, columns 1-8 preserved, evidence and blockers checked',dict(counts))
+for f in ['adr001','local_service_core','node','mount','storage_browser','offline','cr_integration','browser_i18n','local_history_browser','worker4','views4','channels4','catalog4']:
+    log=Path('evidence/'+f+'.log').read_text()
+    assert log and 'Traceback' not in log and 'FAIL' not in log,f
+    if f=='node':assert 'ℹ pass 70' in log and 'ℹ fail 0' in log
+    if f=='adr001':assert all(f'T{i:02}' in log for i in [*range(1,20),22]) and log.count('T22 ')==7
+    if f=='local_service_core':assert all(k in log for k in ['M05','M06','M07','M08','guest, A, B'])
+    if f=='views4':assert log.count('6 x 7 PASS')==7
+    if f=='browser_i18n':assert log.count('2 x 7 layouts PASS')==7
+print('ADR T01–19 and T22 + T20/21 via transfer and conflict, 7 languages')

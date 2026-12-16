@@ -1,0 +1,77 @@
+FAIL pl
+Traceback (most recent call last):
+  File "/workspace/dev-01c/candidate/dev-01c/tests/views4.py", line 108, in <module>
+    try:test(browser,*args)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dev-01c/candidate/dev-01c/tests/views4.py", line 15, in views
+    app.migrate()
+playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator("body[data-service-core=ready][data-storage=w2]") to be visible
+
+U02 en pl-PL km Ridge Enduro · test
+Up to date · Custom interval
+RIDE TIME · In 40,0 h
+FAIL enPL
+Traceback (most recent call last):
+  File "/workspace/dev-01c/candidate/dev-01c/tests/views4.py", line 108, in <module>
+    try:test(browser,*args)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dev-01c/candidate/dev-01c/tests/views4.py", line 53, in units
+    assert unit in meta and 'h' in meta and (value in meta if unit=='km' else value[1] in meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+U02 pl en-US km Ridge Enduro · test
+Aktualne · Interwał własny
+CZAS JAZDY · Za 40.0 h
+FAIL plUS
+Traceback (most recent call last):
+  File "/workspace/dev-01c/candidate/dev-01c/tests/views4.py", line 108, in <module>
+    try:test(browser,*args)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dev-01c/candidate/dev-01c/tests/views4.py", line 53, in units
+    assert unit in meta and 'h' in meta and (value in meta if unit=='km' else value[1] in meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Z05 Z09 fork Ridge Enduro · test
+Po terminie · Orientacyjne zalecenie BikeService
+Miesiące · Po terminie (281 d) · 10 mar 2 Brak zweryfikowanej instrukcji dla tego wariantu i zakresu.
+Z05 Z09 c-sd-50 Ridge Enduro
+Aktualne · Orientacyjne zalecenie BikeService
+
+CZAS JAZDY · Za 40,0 h Brak zweryfikowanej instrukcji dla tego wariantu i zakresu.
+
+Katalog dokumentacji producen
+Z05 Z09 c-sd-200 Ridge Enduro
+Aktualne · Orientacyjne zalecenie BikeService
+
+CZAS JAZDY · Za 190,0 h Brak zweryfikowanej instrukcji dla tego wariantu i zakresu.
+
+Katalog dokumentacji producen
+Z05 Z09 custom Ridge Enduro
+Po terminie · Interwał własny
+
+Dni · Po terminie (616 d) · 9 kwi 2025 Brak zweryfikowanej instrukcji dla tego wariantu i zakresu.
+P01 after 20 km RockShox Lyrik
+Po terminie
+test
+
+ZAWIESZENIE · Interwał własny
+
+Miesiące · Po terminie (281 d) · 10 mar 2026
+Instrukcja
+Wykonane
+FAIL safety
+Traceback (most recent call last):
+  File "/workspace/dev-01c/candidate/dev-01c/tests/views4.py", line 108, in <module>
+    try:test(browser,*args)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dev-01c/candidate/dev-01c/tests/views4.py", line 68, in safety
+    app.changed(1)
+playwright._impl._errors.Error: Page.wait_for_function: TypeError: Cannot read properties of null (reading 'dataset')
+    at eval (eval at predicate (eval at evaluate (:311:30)), <anonymous>:1:25)
+    at predicate (eval at evaluate (:311:30), <anonymous>:13:29)
+    at next (eval at evaluate (:311:30), <anonymous>:29:33)
+    at eval (eval at evaluate (:311:30), <anonymous>:42:13)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

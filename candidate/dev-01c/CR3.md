@@ -1,3 +1,7 @@
+# C-R.3 • zamknięty przez PM-00 wraz z ADR-001
+
+[Regresja końcowa C-R.4](CR4.md) ma osobną bramkę FAIL. Wyniki wcześniejszych etapów poniżej dotyczą ich własnych rewizji.
+
 # C-R.3B • ADR-001 • PASS lokalnie, do odbioru
 
 Decyzja PM-00 usuwa ograniczenie architektoniczne C-R.3A.

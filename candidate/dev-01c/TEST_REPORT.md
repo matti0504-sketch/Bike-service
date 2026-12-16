@@ -1,3 +1,14 @@
+# C-R.4 • FAIL
+
+[Raport i wyniki według kryteriów](CR4.md) · [Macierz](matrix.csv) · [Oględziny](evidence/visual.md)
+
+Ponowienie ADR na d59e852f3e8684fa16f844b0193f8e87d080859f.
+Wszystkie 22 wiersze z tabeli poniżej powtórzono lokalnie z wynikiem PASS.
+T01–T19 i T22 w [adr001.log](evidence/adr001.log), T20 i T21 w [local_service_core.log](evidence/local_service_core.log) przez transfer i conflict.
+T10, T11, T16 i T18 korzystają z symulacji. Rzeczywiste uwierzytelnienie i wysyłka niepotwierdzone.
+
+## Kontrakt testów i wyniki wejściowe
+
 # C-R.3B • Zestaw odbiorowy ADR-001
 
 **22/22 PASS w badanym zakresie lokalnym, w tym 4 z symulacją kont lub chmury.**

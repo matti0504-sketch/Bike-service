@@ -1,0 +1,9 @@
+Z05 local synthetic small-only proof PASS
+Traceback (most recent call last):
+  File "/workspace/dev-01c/candidate/dev-01c/tests/catalog4.py", line 68, in <module>
+    title=guide('cfg-tire')[1]
+          ^^^^^^^^^^^^^^^^^
+  File "/workspace/dev-01c/candidate/dev-01c/tests/catalog4.py", line 41, in guide
+    assert not p.locator('#guideDetails .guide-meta').count()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

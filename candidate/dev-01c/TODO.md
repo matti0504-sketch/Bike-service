@@ -1,3 +1,11 @@
+# C-R.4 • otwarte
+
+- Nadzór techniczny ocenia P01, P03, P05, P07 i P11 oraz zakres wymaganej zmiany protokołu. Nie włączać W2 w chmurze.
+- Uzupełnić 21 prób po udostępnieniu izolowanego środowiska wskazanego w [raporcie](CR4.md).
+- DEV-02 pozostaje otwarte. C-R.3 i ADR-001 odebrane przez PM-00.
+
+## Archiwum
+
 # Pozostałe decyzje i kontrole
 
 - Nadzór techniczny ocenia lokalny zakres C-R.3B i zamknięcie C-R.3.

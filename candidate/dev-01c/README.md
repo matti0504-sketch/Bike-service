@@ -1,3 +1,31 @@
+# BikeService 139.1 C-R • C-R.4 • FAIL
+
+[Raport](CR4.md) · [Macierz](matrix.csv) · [Manifest](SHA256SUMS.CR4) · [Pliki](CHANGES.CR4.txt)
+
+W rozpakowanym pakiecie zachowaj układ katalogów. Linux z Python 3.12,
+Playwright, Chromium pod /usr/bin/chromium oraz Node 24. W razie potrzeby
+ustaw CHROMIUM_PATH. Pracuj na kopii roboczej. Testy nadpisują logi i PNG.
+
+```sh
+cd candidate/dev-01c
+sha256sum -c SHA256SUMS.CR4
+python3 tests/verify4.py
+work=$(mktemp -d)
+export CR_BUILD="$work/public"
+python3 -m zipfile -e ../../build/BikeService-139.1-CR.zip "$CR_BUILD"
+python3 offline.py
+# Opcjonalnie na komputerze z ekranem
+python3 offline.py --interactive
+```
+
+W checkout Git zamiast rozpakowania gotowego ZIP utwórz go przez
+`python3 build_local_139_1.py "$work/app.zip"` i rozpakuj do CR_BUILD.
+Pełna lokalna procedura na świeżej kopii to `sh check.sh CR4`.
+Pojedyncze polecenia z matrix.csv wymagają eksportu CR_BUILD jak powyżej.
+Dostęp do sieci produkcyjnej jest wykluczony. Worker4 używa wyłącznie loopback.
+
+## Dokumentacja wcześniejszych etapów
+
 # BikeService 139.1 C-R • C-R.3B
 
 [ADR-001](ADR-001.md) · [Testy](TEST_REPORT.md) · [Zmiany](CHANGELOG.md) ·

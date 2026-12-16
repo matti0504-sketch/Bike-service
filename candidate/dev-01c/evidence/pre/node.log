@@ -1,0 +1,100 @@
+P02 legacy lead days 5 5
+P02 legacy lead days 12 12
+✔ empty (6.546664ms)
+✔ two bikes with shared service IDs (3.448269ms)
+✔ W1 hours 0 → 0 (35.263335ms)
+✔ W1 hours 45 → 1 (0.266463ms)
+✔ W1 hours 50 → 2 (0.708133ms)
+✔ W1 hours 51 → 3 (0.213018ms)
+✔ missing hour reading does not become green (0.601854ms)
+✔ ANY / ALL return different urgency for same snapshot (1.661624ms)
+✔ matching distance cycle keeps recorded anchor (2.308485ms)
+✔ mismatched cycle preserves raw data and leaves anchor unknown (1.956176ms)
+✔ custom W1 days replaces reference hours (8.495243ms)
+✔ preview is read-only and records starts-now in km simulation (1.049409ms)
+✔ preview rejects duplicate unit and bad value (1.05407ms)
+✔ legacy label and user-supplied evidence do not certify interval (1.199784ms)
+✔ distance conversion and 0 disable exact (1.287892ms)
+✔ calendar months preserve original anchor on shorter months (0.202102ms)
+✔ synthetic recovered garage all plans evaluate without modifying history or input (7.137119ms)
+✔ D04 local date phase boundaries (8.143928ms)
+✔ D05 independent device zone (4.408774ms)
+✔ D06 Apia / Sao Paulo (3.725479ms)
+✔ E06 minimum ALL, UI formatter (7.679755ms)
+✔ E07 incomplete ANY (0.623312ms)
+✔ E08 incomplete ALL (1.445412ms)
+✔ E09 invalid and unknown (1.045893ms)
+✔ U01 U03 distance and limits (0.472964ms)
+✔ U04 W1 roundtrip, W2 micro-km difference (0.509141ms)
+✔ Z01 Z03 Z06 exact synthetic proof and missing materials (3.487532ms)
+✔ Z02 Z04 Z07 Z09 no self certification, withdrawal retains anchor (0.728226ms)
+✖ P02 legacy channel lead vs visible 10 days (3.624203ms)
+✔ B garage fixture: no invented service events or W1 changes (8.600731ms)
+✔ E10 parity with the original legacy-138 adapter, annual and hour boundaries (10.855897ms)
+✔ U07 matching distance remains an observation; mismatch retains raw data (1.778367ms)
+✔ H06 original hours without km, confirmed observation from current km (8.656183ms)
+✔ legacy custom days retained with independent km; W1 hours and W2 updated together (8.887444ms)
+✔ CR1 dependency: service, revised ride, tombstone, restore original projection (19.607906ms)
+✔ W2-only mounted plan ALL, qualified mount and missing hours, cost absent from W1 (11.025729ms)
+✔ reject malformed, excessive or unsafe commands without mutation (8.766316ms)
+✔ unusual legacy ID and missing counters retained for review, no zero (0.658611ms)
+✔ undo restores the matching W1 observation rather than inventing service km (5.277445ms)
+✔ missing or duplicate identities, cross-bike links and unsafe extensions rejected (4.856481ms)
+✔ H02 backfill preserves readings and corrects bases independently (3.203056ms)
+✔ H03 crossing the boundary and undo (1.278625ms)
+✔ H04 remove existing rides on both sides and rebuild from revisions (380.777156ms)
+✔ H05 same-day order, replay and ambiguous W1 distance (2.01117ms)
+✔ H08 rollback only within the installed instance and qualified condition (2.978323ms)
+✔ H09 EUR cost correction and explicit tyre reversal (4.779968ms)
+✔ H10 no implicit covers, one cost for explicitly confirmed scopes (3.80084ms)
+✔ H13 tyre replacement does not perform Tubeless or reset another slot (2.086316ms)
+✔ E01 projected counter thresholds (0.601259ms)
+✔ E02 projected counter thresholds (0.37473ms)
+✔ E04 projected counter thresholds (1.368816ms)
+✔ E03 civil dates across Warsaw DST (1.030547ms)
+✔ E05 all four units with identical projected inputs (0.701108ms)
+✔ D01 original January anchor independently for both intervals (0.921285ms)
+✔ D02 leap year (0.728372ms)
+✔ D03 leap year (0.517394ms)
+✔ profile, bike, action and plan isolation with coincident IDs (1.140035ms)
+✔ append-only correction, late service, deletion and stale replay (4.567019ms)
+✔ missing km has no fallback to current counters or prior service (0.815361ms)
+✔ invalid inputs, absent confirmation and incoherent readings fail closed (1.395227ms)
+✔ legacy B evaluation matches h projection on the same recorded ride correction (0.368808ms)
+✔ correction of a single measurement preserves the other offset and original evidence (1.1206ms)
+✔ same-day keys precede lexical ID, duplicate seeds, amount edits and deletion replay (2.594225ms)
+✔ mount identity survives metadata corrections and cannot be reused (1.273922ms)
+✔ synthetic B garage remains intact after projecting and removing a ride (1.543726ms)
+✔ opening reading remains separate from projections, unknown installation cannot reset (0.659462ms)
+✔ missing km and unrecoverable legacy order never trigger a false green (0.640079ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 66
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 732.27715
+
+✖ failing tests:
+
+test at tests/cr4.test.mjs:101:1
+✖ P02 legacy channel lead vs visible 10 days (3.624203ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  12 !== 10
+
+      at TestContext.<anonymous> (file:///workspace/dev-01c/candidate/dev-01c/tests/cr4.test.mjs:108:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 12,
+    expected: 10,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,3 +1,11 @@
+# DEV-01C • C-R.4 • FAIL
+
+PM-00 zatwierdził zamknięcie C-R.3 i ADR-001 oraz dopuścił C-R.4.
+[Raport](candidate/dev-01c/CR4.md) • 61 PASS, 5 FAIL P0, 21 BLOCKED. ADR-001 lokalnie 22/22.
+Zatrzymano do niezależnego odbioru. Bez zgody na merge, deploy, pilotaż i DEV-02.
+
+## Poprzednie checkpointy
+
 # DEV-01C • C-R.3B • PASS lokalnie, do odbioru technicznego
 
 PM-00 zatwierdził [ADR-001](candidate/dev-01c/ADR-001.md). Baza C-R.3A

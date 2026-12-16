@@ -1,3 +1,7 @@
+# C-R.4
+
+Ograniczenie wyprzedzenia, odrzucanie starszych rewizji i nieznanego schematu w workerze kandydata, odrzucanie pól zaufania i opis pochodzenia 138.0. [Wpływ, dowody i błędy](CR4.md).
+
 # Historia zmian kandydata
 
 ## DEV-01C • C-R.3B

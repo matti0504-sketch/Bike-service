@@ -108,15 +108,17 @@ def large(browser):
     a['history']+=[dict(kind='ride',date='2025-03-13',h=0.1,km=1,id=f'r-{n+100}',title='Trail') for n in range(500)]
     start=perf_counter()
     app=App(browser,data=data)
+    startup=perf_counter()-start
     app.migrate()
-    elapsed=perf_counter()-start
+    elapsed=perf_counter()-start-startup
     p=app.p
     p.click('[data-view=history]')
     assert p.locator('#historyList .hist-item').count()==503
     size=p.evaluate("""async()=>{const db=(await import('/service-core/storage-local.mjs')).localStore(null,()=>null);
-        const box=await db.exportFull();return [new Blob([bsProfiles.getData()]).size,
-        new Blob([JSON.stringify(box)]).size,(await navigator.storage.estimate()).usage]}""")
-    print('503 rows, startup+migration s',round(elapsed,2),'W1/export/origin bytes',size)
+        const t=performance.now();await db.read();const t1=performance.now();
+        const box=await db.exportFull();return [t1-t,performance.now()-t1,new Blob([bsProfiles.getData()]).size,
+        box.bytes.byteLength,(await navigator.storage.estimate()).usage]}""")
+    print('503 rows, startup/migration s',round(startup,3),round(elapsed,3),'read+validation/export ms then','W1/export/origin bytes',size)
     app.close()
 
 if __name__=='__main__':

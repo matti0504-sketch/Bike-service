@@ -1,0 +1,20 @@
+{
+  "input": "c27ddf76264d39b44ff0b13ce2a03a5d98b332b5",
+  "tested": "d59e852f3e8684fa16f844b0193f8e87d080859f",
+  "branch": "feature/dev-01c-reconstruction",
+  "build_sha256": "3cb6a9cde50677e1f68a697670893de6c3a8ef78bee2336b3b7d03ed1c64d984",
+  "bytes": 3518775,
+  "files": 25,
+  "matrix": {
+    "PASS": 61,
+    "BLOCKED": 21,
+    "FAIL": 5
+  },
+  "criteria_sha256": "33a9bb60554c54aaa92cd5a4d8b99884bafef97031ed70f76bed8fd13a65bbb7",
+  "autoApply": false,
+  "status": "FAIL",
+  "production": false,
+  "manifest": "SHA256SUMS.CR4",
+  "origin": "B + DEV-01C reconstruction",
+  "adr": "TEST_REPORT.md"
+}

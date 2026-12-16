@@ -1,0 +1,7 @@
+P05 helper phase 2,0,2 and distinct cycle => two displays
+P06 stale A after B, old ticket null, no foreign notification
+P12 same epoch 2 then 1, stored 1
+P07 unknown schema stored 999
+P08 simulated abort before/after display and retry [3, 1]
+P04 registrations 2
+P04 closed tab repeated CDP push, latest phase once after language change

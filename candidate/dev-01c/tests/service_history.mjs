@@ -325,3 +325,19 @@ test('missing km and unrecoverable legacy order never trigger a false green',()=
   assert.equal(assess(state).assessment.status,null);
   assert.equal(assess(state,{mode:'ALL',conditions:[hours,km]}).assessment.complete,false);
 });
+
+test('H11 confirmed covers, replay and obsolete evidence isolated',()=>{
+  const initial=recordEvent(start(),mount('new'));
+  const scopes=['full','small'].map(k=>({...scope(k),evidenceRef:'accepted-v2'}));
+  const performed=service({mountId:'new',scopes,cost:{amount:'13',currency:'PLN'}});
+  const state=recordEvent(initial,performed);
+  const replay={...state,revisions:[...state.revisions,...restored(state.revisions)]};
+  assert.deepEqual(projectHistory(replay),projectHistory(state));
+  assert.equal(projectHistory(replay).rows.filter(r=>r.original.cost).length,1);
+  for(const name of ['full','small'])
+    assert.equal(assess(replay,{...part,...scope(name)}).plan.cycleAnchorId,'s');
+  const stale=recordEvent(initial,service({mountId:'new',covers:['small'],
+    scopes:[{...scope('full'),evidenceRef:'obsolete-v1'}]}));
+  assert.deepEqual(assess(stale,part),assess(initial,part));
+  assert.deepEqual(assess(replay,{...part,...scope('other')}),assess(initial,{...part,...scope('other')}));
+});
