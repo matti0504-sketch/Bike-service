@@ -1,4 +1,90 @@
-# DEV-01C • Integracja 139.1 C-R • WIP/BLOCKED
+# DEV-01C • C-R.3A • WIP/BLOCKED
+
+Nadzór zaakceptował wykonany zakres C-R.3 i zabezpieczenie zapisu przy
+konflikcie. Bazą jest `d623876611e5f84ccd2d4702f531e47c789569c1`.
+[Testowana rewizja](https://github.com/matti0504-sketch/Bike-service/commit/fb519a3833aa2469bc3d363a9894a951d8694fde)
+obejmuje zmiany w kandydacie. C-R.4 nie rozpoczęto.
+
+## M08 i odzyskiwanie
+
+Po zapisie w 138.0 aplikacja wstrzymuje edycję i w ustawieniach pokazuje
+zmienione rowery, liczniki, daty i wpisy. Zabezpiecza odczytany W1 oraz
+ostatni zweryfikowany W2 w IndexedDB. Umożliwia pobranie obu plików.
+Wznowienie dotyczy nowych jazd i wydatków dopisanych na początku historii
+w formacie 138.0. Odtworzenie przez ten sam silnik musi dać identyczny
+garaż W1 z zachowaniem powiązań i ustawień odległości. Wymagana jest
+jawna zgoda przypisana do konkretnej pary stanów i epoki profilu.
+
+Rozstrzygnięcie zapisuje wyłącznie W2 w jednej transakcji IndexedDB.
+Zmiana W1 po podglądzie unieważnia zgodę. Po przerwaniu transakcji należy
+odświeżyć widok i ponownie potwierdzić. Nie ma gwarancji atomowości między
+magazynami. Nie używać jednocześnie starszego klienta. Edycja istniejącego
+wpisu, usunięcie, niepełna podstawa i niezgodność projekcji zatrzymują
+uzgodnienie. Zachować obie kopie i przekazać taki przypadek do wyjaśnienia.
+
+## Montaż i niejednoznaczne odczyty
+
+Historia pokazuje przed potwierdzeniem sprzęt wynikowy z dziennika
+sprzed montażu. Wycofać można bieżącą wymianę o znanej podstawie.
+Identyfikacja przebiega po profilu, rowerze, slocie i ID montażu.
+Zachowane są wcześniejsze wersje, odczyty, poprzedni plan i osobny koszt
+W1 z dotychczasowym ID i walutą. Oryginał pozostaje w operacji wymiany.
+Przy zależnym serwisie, zmienionej rewizji planu lub niepewnym egzemplarzu
+operacja zostaje odrzucona. Nie przenosimy serwisu na inny egzemplarz.
+Brak wcześniejszej podstawy W1 skutkuje komunikatem i anulowaniem bez
+zmian. Należy sprawdzić dane źródłowe w historii przed kolejną korektą.
+
+## M06 i decyzja architektoniczna PM-00
+
+Rozdział 5 projektu technicznego 139.1 wymaga sumy w manifeście,
+walidacji, potwierdzenia profilu i zabezpieczenia stanu. Nie wskazuje
+niezależnego mechanizmu uwierzytelnienia źródła na nowym urządzeniu.
+Obowiązują osobne kontrole integralności SHA-256, zgodności właściciela,
+pochodzenia z lokalnego rejestru wydań i zgody po podsumowaniu.
+Odczyt weryfikuje schemat, dopuszczalne pola, identyfikatory, limity,
+unikalność operacji i wynik odtworzenia modelu z rewizjami i projekcjami.
+Import ponawia weryfikację i archiwizuje dotychczasowy stan.
+Rejestr eksportów jest lokalnym źródłem zaufania przy założeniu
+nienaruszonego magazynu przeglądarki. Nie zabezpiecza przed przejęciem urządzenia.
+
+**Wniosek do PM-00.** Czy dopuścić niezależne potwierdzenie skrótu
+konkretnej kopii, utrwalone przez właściciela w chwili eksportu w osobnym
+zaufanym kanale, z ponowną weryfikacją właściciela na urządzeniu docelowym?
+Decyzja powinna wskazać dopuszczalny kanał, sposób potwierdzenia tożsamości
+dla UID i odrębną procedurę dla gościa. Bez tego sam skrót, pole w pliku,
+plik towarzyszący z tego samego źródła i zgoda na zastąpienie danych nie
+dowodzą pochodzenia. Przy utracie niezależnego potwierdzenia import pozostaje
+zablokowany. Propozycja nie została aktywowana. Brak nowych usług i kluczy.
+
+## Weryfikacja C-R.3A
+
+Uruchomiono w Chromium offline trzy funkcje zestawu tests/recovery_3a.py
+na rozpakowanym buildzie, oddzielnie w tymczasowych profilach. Polecenie
+odtwarzające tylko ten zakres to `sh check.sh CR3A` w candidate/dev-01c.
+Dwa buildy porównano poleceniem cmp. Wspólny SHA-256 ZIP
+`3d24c5963794fcf3b19640e900e9d9834b7456ce8159891ab6bbda3d235e9e0c`.
+Aktualny manifest to [SHA256SUMS.CR3A](SHA256SUMS.CR3A).
+
+| Próba | Wynik |
+|---|---|
+| conflict, M08 | PASS. Po korekcie kosztu na 63 i jeździe 20 km w oryginalnym 138.0 sprawdzono dwa eksporty, anulowanie, abort zapisu head, restart, powtórzenie i następną jazdę do 1040 km. Zachowane poprzednie rewizje i kotwice. |
+| Dalsze konflikty | PASS. Zmieniony odczyt zablokowany. Zmiana wydatku z 42 na 43 CHF po podglądzie wymagała kolejnej decyzji. |
+| backup, M06 | PASS w profilu eksportującym. Sprawdzono anulowanie, odtworzenie, powrót do nowszej jazdy i pięć odrzuconych wariantów pliku, w tym przeliczoną sumę. |
+| Świeży profil | Odrzucenie bez potwierdzenia pochodzenia przed i po migracji oraz przy obcym UID. Test zabezpieczenia PASS. Przenośne odtworzenie BLOCKED. |
+| mount | PASS. Dwie kolejne wymiany opony, anulowanie i potwierdzenie, powrót do pierwszego montażu po restarcie, jedna pozycja 17 PLN, rewizje 1 i 2, Tubeless bez zmian. Zablokowano cofnięcie przy późniejszym serwisie i usunięcie serwisu bez podstawy W1. |
+| Nowy interfejs | Panel konfliktu bez poziomego przepełnienia przy 320 px, testy dialogów i komunikatów PL. Kontrola statyczna 23 kluczy po 7 niepustych wersji. Bez powtórki pełnych testów układu. |
+
+Macierz po zmianie dwóch wyników obejmuje 33 PASS i 54 NIEWYKONANY.
+Przenośność pozostaje osobną blokadą bramki. Kryteria macierzy bez zmian.
+Zmieniono public/index.html, public/service-core/{ETAP-C.md,editor-text.mjs,
+editor.mjs,migration-local.mjs,storage-local.mjs}, tests/local_service_core.py,
+check.sh, CR3.md, README.md, matrix.csv i główny PROJECT_STATUS.md.
+Dodano tests/recovery_3a.py i SHA256SUMS.CR3A. Bez modyfikacji produkcji.
+
+---
+
+
+# Archiwum C-R.3 • Integracja 139.1 C-R • WIP/BLOCKED
 
 Bazą jest zamknięty przez nadzór C-R.2 `58bc8bd7a608852e99f5d14c1c5db5115d257b08`.
 [Kod i testy](https://github.com/matti0504-sketch/Bike-service/commit/d4a976968191fcb314e979fe3a0857f4082efbd3)

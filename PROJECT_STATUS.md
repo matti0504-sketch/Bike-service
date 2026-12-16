@@ -1,4 +1,16 @@
-# DEV-01C • C-R.3 • WIP/BLOCKED
+# DEV-01C • C-R.3A • WIP/BLOCKED
+
+Nadzór zaakceptował zakres C-R.3 i blokadę zapisu po konflikcie. Zweryfikowany
+punkt wejścia `d623876611e5f84ccd2d4702f531e47c789569c1`.
+[Raport C-R.3A](candidate/dev-01c/CR3.md) dokumentuje wznowienie po M08,
+cofanie wymiany i ochronę oryginalnych odczytów. Testowana rewizja
+`fb519a3833aa2469bc3d363a9894a951d8694fde`. M08 PASS, M06 PASS lokalnie.
+[Macierz](candidate/dev-01c/matrix.csv) obejmuje 33 PASS i 54 NIEWYKONANY.
+Otwarta decyzja PM-00 dotyczy uwierzytelnienia pochodzenia kopii na nowym
+urządzeniu. Odtworzenie przenośne pozostaje zablokowane. C-R.4 nie rozpoczęto.
+
+## C-R.3 • poprzedni checkpoint
+
 
 Nadzór techniczny zatwierdził i zamknął C-R.2 po niezależnej kontroli
 `58bc8bd7a608852e99f5d14c1c5db5115d257b08`. Ten checkpoint jest bazą C-R.3.
