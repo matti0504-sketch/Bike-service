@@ -23,3 +23,6 @@ Weryfikacja 10 załączników: 5 identycznych oryginałów, RC1 jako osobny kont
 
 ## Kolejne materiały z telefonu — rewizja 3
 Pięć pełnych duplikatów wykluczono, 11/14 wpisów przedfinalnej paczki UX było już odzyskanych. Odnotowano trzy unikatowe elementy UX (raport tylko raz), prototyp Garażu, raport logo/PWA i oryginalny ZIP 20 par zrzutów przed/po. W Git zapisujemy tylko nowe raporty i manifest `evidence/phone-138-2026-12-15/`; surowe HTML z konfiguracją klienta Firebase oraz materiały wizualne pozostają w prywatnym pakiecie. Różnice względem finalnej 138.0 to CSS i prezentacja historii; kod Google/Firebase i powiadomień jest już zabezpieczony. Nie odzyskano C, nie zmieniono main ani nie wdrożono aplikacji.
+
+## Aktualizacja 16.12.2026 — DEV-02
+Użytkownik potwierdził pozytywny rzeczywisty test kalendarzowego PUSH przy zamkniętej od wieczora aplikacji w nocy 15/16.12.2026. Wynik wcześniej nieznany jest teraz **zaliczony**; raporty z 15.12 odzwierciedlają historyczny stan. Nie ponawiać naprawy, zachować działające Cloudflare/Firebase/PUSH. DEV-02 pozostaje otwarte tylko na stabilność, zabezpieczenie aktualnej konfiguracji i przyszłą integrację W2. Brak kopii aktywnej konfiguracji i brak C nadal wymagają osobnego działania, nie zaś podmiany działających usług. Aktualny rejestr: `PROJECT_STATUS.md`, dowód: `evidence/DEV-02-PUSH-test-2026-12-16.md`.
