@@ -1,0 +1,63 @@
+# C-R.3B • Zestaw odbiorowy ADR-001
+
+**22/22 PASS w badanym zakresie lokalnym, w tym 4 z symulacją kont lub chmury.**
+Rzeczywiste uwierzytelnienie Firebase i synchronizacja Firestore NIEWYKONANE.
+Chromium 156.0.8078.79, Python 3.12.14, Node 24.22.3, Playwright, Linux.
+Tylko dane syntetyczne. Aplikacja działała w odizolowanych kontekstach offline.
+Użyto faktycznych plików pobranych z Chromium, IndexedDB i localStorage.
+Nowe urządzenie reprezentuje pusty kontekst przeglądarki bez rejestru źródła.
+
+Kod aplikacji `ee4539fd52943991c7e7b84afbe43efa9f3d0eeb`.
+[Zestaw testowy](tests/adr001.py) po doprecyzowaniu T22
+`ce90d9d5fc7762bfad868229fcf450f3e2c144ac`.
+W T22 początkowy pomiar obejmował ukryty przycisk anulowania awarii.
+Poprawiono selekcję widocznych kontrolek i dodano pomiar ośmiu komunikatów.
+Ponowiono T22. Kod aplikacji pozostawał taki sam.
+
+## Macierz odbiorowa ADR-001
+
+| ID | Wynik | Funkcja i dowód |
+|---|---|---|
+| T01 | PASS | source, export. Python hashlib potwierdził SHA-256 pobranych bajtów. Dwa różne UUID v4. Schowek i pobrany TXT zgodne, potwierdzenie poza JSON. |
+| T02 | PASS | recovery. Pusty profil bez W1, W2 i rejestru źródła. Import zakończony odczytem po przeładowaniu. |
+| T03 | PASS | recovery. Gość z niezależnym potwierdzeniem, nazwa garażu i zgoda w dialogu. |
+| T04 | PASS | recovery. Import bez wklejania potwierdzenia w dotychczasowym profilu. Odtworzono wcześniejszy model. |
+| T05 | PASS | recovery. Dodatkowa spacja na końcu pliku powoduje odrzucenie mimo zgodnej treści JSON. |
+| T06 | PASS | recovery. Zmienione ustawienie i przeliczona wewnętrzna suma zostały odrzucone. Osobno sprawdzono odrzucenie osadzonego potwierdzenia. |
+| T07 | PASS | recovery. Brak rejestru, brak lub puste potwierdzenie. Bez zapisu W2. |
+| T08 | PASS | recovery. Obcy poprawnie sformatowany UUID przy prawidłowym skrócie odrzucony. |
+| T09 | PASS | recovery. Nieznana wersja w potwierdzeniu i osobno w pliku z pasującym skrótem odrzucone. |
+| T10 | PASS, symulacja | auth. Profil B nie odtwarza kopii A. Niezgodny identyfikator podmiotu sesji również odrzucony. |
+| T11 | PASS, symulacja | auth. Gość nie odtwarza kopii konta A z atrapy SDK. |
+| T12 | PASS | recovery. Anulowanie pozostawiło pusty garaż i brak aktywnego W2. |
+| T13 | PASS | faults. Przerwano transakcje zamiaru i zatwierdzenia head. Wymuszono brak miejsca przy zapisie preferencji i garażu. |
+| T14 | PASS | faults. Po przeładowaniu sprawdzono brak zmian po pierwszym abort, wznowienie po częściowym zapisie, cofnięcie po sukcesie oraz wycofanie wciąż przerwanego importu. |
+| T15 | PASS | recovery. Dwukrotny import dał identyczne rekordy, liczbę rewizji, model i W1. |
+| T16 | PASS, symulacja | auth. Zmiana A → B podczas podsumowania i powrót do A bez nieuprawnionego zapisu. |
+| T17 | PASS | recovery. Zmieniono nazwę roweru w celu podczas dialogu. Stara zgoda odrzucona, nowa nazwa zachowana. |
+| T18 | PASS, symulacja | auth. Po imporcie A zasymulowano nowszą bazę synchronizacji, ponowne włączenie sync i zdarzenie online. Zero wywołań atrapy transportu. Lokalny garaż bez zmian. |
+| T19 | PASS | recovery. Porównanie całego modelu i rekordów z wymianą opony, kosztami, walutami, oryginałami, rewizją serwisu, zdjęciem, kotwicami i projekcjami. Osobne odrzucenie niespójnej rewizji i projekcji. |
+| T20 | PASS | transfer w tests/local_service_core.py. W1 z ostrzeżeniem otwarto w niezmienionym 138.0, następnie import W1 przy zbieżnym ID i odzysk archiwum. |
+| T21 | PASS | transfer, conflict. M06 lokalnie, pięć błędnych wariantów. M08 z 138.0, przerwanie, ponowne potwierdzenie, dalsza jazda do 1040 km, kontrola starych odczytów i kosztu. |
+| T22 | PASS | layout. 40 kluczy edytora po siedem wersji. 49 kombinacji języka i szerokości. Panel, modal, widoczne kontrolki od 44 px i osiem komunikatów. |
+
+W T10, T11, T16 i T18 test lokalnie podstawił sesję i transport w pamięci
+przeglądarki. Aplikacja nie zawiera ścieżki logowania testowego.
+T18 bada blokadę przed wywołaniem transportu. Nie pobiera danych z serwera.
+Próby błędów w T13–T14 wykonano przez wstrzyknięcie wyjątków i abort w
+rzeczywistym magazynie przeglądarki. Restart oznacza przeładowanie strony.
+Nie badano utraty zasilania ani fizycznego Androida.
+
+## Powtórzenie
+
+W katalogu candidate/dev-01c uruchom `sh check.sh ADR-001`. Podczas prac
+wykonano składowe tego polecenia. Po rozpakowaniu buildu do CR_BUILD
+wywołano `python3 tests/adr001.py` z argumentami recovery, auth, faults,
+layout, transfer oraz conflict. Weryfikacja obejmuje oddzielne konteksty.
+Pliki testowe i potwierdzenia pozostają poza repozytorium.
+
+Dwa osobne wywołania build_local_139_1.py i cmp potwierdziły identyczność
+ZIP (3 517 338 B). SHA-256
+`3bbf505d1a5aae90a504c950eec97366e3b915c5ae9b2fd185f71160a37db588`.
+Sprawdzono składnię modułów JS, skryptów osadzonych, testów Python i check.sh.
+[Manifest integralności](SHA256SUMS.CR3B) dotyczy kandydata.

@@ -1,3 +1,18 @@
+# C-R.3B • ADR-001 • PASS lokalnie, do odbioru
+
+Decyzja PM-00 usuwa ograniczenie architektoniczne C-R.3A.
+[Zasady odzyskiwania](ADR-001.md) i [wyniki T01–T22](TEST_REPORT.md).
+Pełna kopia i osobne potwierdzenie działają na świeżym profilu gościa.
+Zachowano rejestr lokalny i import W1. Sprawdzono blokadę pośredniej
+wysyłki do chmury na atrapie. Nie uruchomiono usług.
+Nadzór techniczny decyduje o zamknięciu C-R.3.
+
+Zmiany obejmują public/index.html, public/service-core/{ETAP-C.md,
+editor-text.mjs,editor.mjs,portable.mjs,storage-local.mjs}, check.sh,
+tests/{adr001.py,local_service_core.py}, ADR-001.md, PROJECT_STATUS.md,
+CHANGELOG.md, TODO.md, TEST_REPORT.md, README.md, CR3.md, matrix.csv
+i SHA256SUMS.CR3B. Poniżej pozostają historyczne wyniki poprzednich bramek.
+
 # DEV-01C • C-R.3A • WIP/BLOCKED
 
 Nadzór zaakceptował wykonany zakres C-R.3 i zabezpieczenie zapisu przy

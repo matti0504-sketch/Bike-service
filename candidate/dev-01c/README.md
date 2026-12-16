@@ -1,3 +1,24 @@
+# BikeService 139.1 C-R • C-R.3B
+
+[ADR-001](ADR-001.md) · [Testy](TEST_REPORT.md) · [Zmiany](CHANGELOG.md) ·
+[Otwarte sprawy](TODO.md) · [Manifest](SHA256SUMS.CR3B).
+
+W katalogu candidate/dev-01c wykonaj `sh check.sh ADR-001` dla testów
+odbiorowych. Potrzebne Python z Playwright, Chromium i Node. Do uruchomienia
+z oknem użyj `python3 offline.py --interactive` w środowisku z ekranem.
+To tymczasowy profil z danymi syntetycznymi. Nie używaj prawdziwych danych.
+
+W ustawieniach Service Core aktywuj W2 po potwierdzeniu strefy. Wyeksportuj
+pełną kopię. Skopiuj lub zapisz potwierdzenie poza miejscem przechowywania
+kopii. Na świeżym profilu wybierz odzyskiwanie W2 z potwierdzeniem,
+wklej je, wskaż niezmieniony plik i sprawdź podsumowanie przed zgodą.
+Import lokalny z rejestru oraz import 138.0 są w ustawieniach zaawansowanych.
+Po przerwaniu odśwież stronę i wybierz wznowienie lub wycofanie.
+Kopie nie są szyfrowane. Bez źródła zaufania pełna kopia jest bezużyteczna.
+Po imporcie wysyłka do chmury jest zablokowana.
+
+## Poprzednie checkpointy
+
 # DEV-01C • lokalny kandydat 139.1 C-R
 
 Aktualne [uruchomienie i wyniki C-R.3A](CR3.md), [11 ścieżek](CR1.md)

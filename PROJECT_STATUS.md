@@ -1,3 +1,16 @@
+# DEV-01C • C-R.3B • PASS lokalnie, do odbioru technicznego
+
+PM-00 zatwierdził [ADR-001](candidate/dev-01c/ADR-001.md). Baza C-R.3A
+`62d633d81b05ed93a2e980c44d6057830200730c`. Kandydat umożliwia przenośne
+odtworzenie W2 z niezależnym potwierdzeniem oraz odzysk lokalny.
+[Raport T01–T22](candidate/dev-01c/TEST_REPORT.md) obejmuje 22 pozytywne
+wyniki lokalne, w tym 4 z symulacją. Prawdziwe Firebase i Firestore
+niewykonane. [Macierz pierwotna](candidate/dev-01c/matrix.csv) zachowuje
+33 PASS i 54 NIEWYKONANY. Uzupełniono dowód M06. DEV-02 otwarte.
+Oczekujemy na odbiór C-R.3. C-R.4 nie rozpoczęto.
+
+## Archiwum C-R.3A
+
 # DEV-01C • C-R.3A • WIP/BLOCKED
 
 Nadzór zaakceptował zakres C-R.3 i blokadę zapisu po konflikcie. Zweryfikowany
