@@ -309,9 +309,19 @@ def layout(browser):
           return Object.keys(labels).every(k=>labels[k].split('|').length===7 && label(k)?.trim())}""")
         for w in [320,340,360,375,390,412,430]:
             p.set_viewport_size({'width':w,'height':844})
+            assert p.eval_on_selector('#adrMessage',"""async node=>{
+              const {label}=await import('/service-core/editor-text.mjs');
+              const text=node.textContent;
+              for(const k of ['badHash','badId','schema','owner','missing','stale','interrupted','receipt']){
+                node.textContent=label(k);
+                if (node.scrollWidth>node.clientWidth+1)return false;
+              }
+              node.textContent=text;
+              return true;
+            }"""),(lang,w)
             assert p.eval_on_selector('#adrPanel',"""e=>e.scrollWidth<=e.clientWidth+1 &&
               e.closest('.modal-box').scrollWidth<=e.closest('.modal-box').clientWidth+1 &&
-              [...e.querySelectorAll('button,textarea,summary')].every(x=>x.offsetHeight>=44)"""),(lang,w)
+              [...e.querySelectorAll('button,textarea,summary')].filter(x=>!x.hidden).every(x=>x.offsetHeight>=44)"""),(lang,w)
         app.close()
         print('T22',lang,'7 widths PASS')
 
