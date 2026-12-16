@@ -1,4 +1,14 @@
-# DEV-01C • C-R.0 • Gotowy do odbioru technicznego
+# DEV-01C • C-R.1 • PASS w zakresie modułu, do odbioru
+
+Nadzór techniczny zatwierdził i zamknął C-R.0 po niezależnej kontroli
+`1e49834b75fe974f308df66b08df5bed7d38e531`. To punkt wejścia C-R.1.
+[Raport C-R.1 i 11 ścieżek](candidate/dev-01c/CR1.md) opisuje rekonstrukcję
+historii oraz integrację obliczeń z silnikiem B. Testowana rewizja
+`7662d8a741d9e2716fe2d1d41b5e1613b3a79ecb` przeszła 27/27 testów celowanych. W macierzy 16 PASS
+i 71 NIEWYKONANY. Brak podłączenia do UI, trwałych zapisów i usług.
+C-R.2 pozostaje wstrzymany do decyzji nadzoru.
+
+## C-R.0 • zamknięty
 
 Baza recovery/dev-01b `88209f70fe2075e09d3e255c5612ac458d8705ac`.
 main `7acc4d8337bf16b26ddbe38406de2b5dff6bdad4`.
@@ -64,16 +74,12 @@ Jeden przypadek może obejmować kilka kryteriów. Podział z „Jak czytać” 
 zgodny z planem (30 integracyjnych, 23 jednostkowe, 16 w emulatorze Firestore,
 15 przeglądarkowych i 3 na rzeczywistym Androidzie).
 
-Wszystkie statusy C-R to NIEWYKONANY. Pola wyników, dowodów, SHA, buildów reguł
-i rodzaju uruchomienia pozostają puste. Przy przyszłym wykonaniu P0 zapisać
+Na zakończenie C-R.0 wszystkie statusy miały wartość NIEWYKONANY. Pola wyników, dowodów, SHA, buildów reguł
+i rodzaju uruchomienia były wówczas puste. Przy przyszłym wykonaniu P0 zapisać
 rewizję aplikacji, build reguł, ID i rodzaj uruchomienia. Dla regresji zachować
 zanonimizowany stan przed i po operacji. Nie przypisano wcześniejszych wyników B ani C.
 
-## Decyzja dla nadzoru
-
-Wszystkie trzy wymagane dokumenty dostarczono. Rekomendujemy zamknięcie C-R.0
-na podstawie lokalnego porównania i zewnętrznej kontroli ZIP. Decyzję podejmuje
-nadzór techniczny. C-R.1 pozostaje wstrzymany do jego wyraźnej zgody.
+## Źródła wyników C-R.0
 
 Wyniki bazowe pochodzą z `dcc406a308754db3e0507fc3a2852a93e9ca2c29`,
 a rejestr macierzy z `02b4374d0b1e9fc14637b9d9a097abf883afb83e`.

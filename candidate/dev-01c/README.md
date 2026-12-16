@@ -1,4 +1,8 @@
-# DEV-01C • C-R.0
+# DEV-01C • kandydat lokalny
+
+[Historia i projekcje C-R.1](CR1.md) są osobnym modułem bez połączenia z UI.
+Manifest SHA256SUMS.CR1 obejmuje nowy moduł, testy i zmianę check.sh.
+Poniżej zachowano opis bazy C-R.0. Kopiowanie B dotyczy jedynie odtworzenia bazy.
 
 Gałąź `feature/dev-01c-reconstruction`, rodzic `88209f70fe2075e09d3e255c5612ac458d8705ac`.
 Decyzja i braki w [PROJECT_STATUS.md](../../PROJECT_STATUS.md). Źródła poniżej względem
@@ -12,7 +16,7 @@ Odtworzenie w świeżym katalogu kandydata z katalogu głównego repozytorium
 przez `cp -R recovery/dev-01b/stage-b/public candidate/dev-01c/` przy **nieistniejącym** celu public.
 Brak kompilacji, instalacji npm i zmian w aplikacji. B zawiera lokalne moduły ES.
 Projekt techniczny, raporty A i B oraz przekazanie Codexa w `evidence/` rozdzielają
-silnik A, integrację lokalną B i niedostępne C. Nie odtworzono funkcji C.
+silnik A, integrację lokalną B i niedostępne C. W C-R.0 nie odtwarzano funkcji C.
 
 Z katalogu głównego uruchom `sh candidate/dev-01c/check.sh`.
 Sesja z oknem na komputerze z wyświetlaczem przez `python3 candidate/dev-01c/offline.py --interactive`.
