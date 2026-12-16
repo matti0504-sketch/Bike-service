@@ -1,0 +1,81 @@
+# DEV-01C • C-R.0
+
+Gałąź `feature/dev-01c-reconstruction`, rodzic `88209f70fe2075e09d3e255c5612ac458d8705ac`.
+Decyzja i braki w [PROJECT_STATUS.md](../../PROJECT_STATUS.md). Źródła poniżej względem
+`recovery/dev-01b/`. Oryginały pozostają w tym katalogu.
+
+## Pochodzenie i uruchomienie
+
+Każdy wpis `public/X` w [SHA256SUMS](SHA256SUMS) pochodzi z `stage-b/public/X`.
+Manifest jest podzbiorem `stage-b/SHA256SUMS`. Wszystkie 18 kopii identyczne bajtowo.
+Odtworzenie w świeżym katalogu kandydata z katalogu głównego repozytorium
+przez `cp -R recovery/dev-01b/stage-b/public candidate/dev-01c/` przy **nieistniejącym** celu public.
+Brak kompilacji, instalacji npm i zmian w aplikacji. B zawiera lokalne moduły ES.
+Projekt techniczny, raporty A i B oraz przekazanie Codexa w `evidence/` rozdzielają
+silnik A, integrację lokalną B i niedostępne C. Nie odtworzono funkcji C.
+
+Z katalogu głównego uruchom `sh candidate/dev-01c/check.sh`.
+Sesja z oknem na komputerze z wyświetlaczem przez `python3 candidate/dev-01c/offline.py --interactive`.
+Używaj tylko tego programu do lokalnej sesji. Playwright obsługuje żądania z dysku bez
+nasłuchu na porcie, z osobnym profilem, offline, blokadą SW i zewnętrznych żądań,
+CSP i syntetycznym garażem B. Zewnętrzne fonty niedostępne. Nie testuje usług, PUSH ani SW.
+Chromium można wskazać przez CHROMIUM_PATH.
+
+Środowisko Node 24.22.3, npm 11.19.1, Python 3.12.14, Playwright 1.62.0,
+Chromium 156.0.8078.79, OpenJDK 21.0.13. Brak Firebase CLI i JAR emulatora
+Firestore w środowisku. Emulator nieuruchomiony.
+
+- check.sh porównuje drzewa, weryfikuje sumy i tymczasowo kieruje importy
+  z tests/stage-b.test.mjs na kandydata. Wynik bazowy 18/18 plików i 15/15 testów Node.
+- offline.py wykorzystuje scenariusz tests/stage-b-browser.py. Po blokadzie startu
+  Chromium przez sandbox oraz zastąpieniu eval selektorem zgodnym z CSP uzyskano
+  ready, wczytanie garażu i kliknięcie Serwis w 390 i 320 px, zero błędów strony.
+  Sprawdzono tryb bez okna. Nie oceniano wyglądu.
+- Dodane następnie `node --test --test-isolation=none candidate/dev-01c/fixtures.test.mjs`
+  dało 2/2. Kopie stage-b/przykladowy-garaz.json z pustą listą serwisów oraz
+  dwoma rowerami o wspólnych ID serwisów. Sprawdzono liczbę planów i brak mutacji.
+  Polecenie włączono do check.sh. Wyniki dotyczą oddzielnie uruchomionych części.
+
+## Mapa różnic i ryzyk
+
+SHA-256 plików index.html zamrożonych w Git
+
+| Źródło | SHA-256 |
+|---|---|
+| main | d8650f7dcca94df70a1723780341285b4bfeda217628e8ea450d9d3c92a89240 |
+| historical/138.0/public | 2478a6da8e34e36463b91b18e52d76bbe26d9c6a72bbede2eb2c23743b228711 |
+| stage-b/public | a2773cae653400faf2bb5c3982bdf7073e298e360bf4cf2810059d78497bac7e |
+
+Porównanie statyczne deklaracji i plików. Proponowane testy w ostatniej kolumnie pozostają otwarte.
+
+| Obszar | Obserwacja i decyzja | Test przed integracją |
+|---|---|---|
+| Powłoka i serwis | 138.0 ma Hybrid Premium. B zmienia HTML i dodaje sześć modułów Service Core, pozostałe 11 plików bez różnic. Zachować wspólną ocenę B i układ 138.0. | Cztery statusy, Garaż i Harmonogram, porównanie wizualne |
+| Dane | W trzech wersjach bikeservice_public_v1. 138/B dodają obsługę dziennika i rozdzielenia profili. Zachować import, historię, waluty i klucze W1 dla zgodności. | Import i eksport starszego garażu, gość i dwa UID na atrapach |
+| i18n | Wpisy wierszowe z pl w catalog odpowiednio 796, 853, 888. Zachowane klucze main, zmieniony accountLocalData, B dodaje 35 względem 138. Utrzymać siedem języków i sprawdzić opis konta przed pilotem. | Przełączenie języków i walut, kompletność etykiet |
+| Katalog | Deklaracja componentCatalog identyczna. Zachować dane, bez nakładania Quality A ani RC. | Wybór komponentów i import, dalsza integracja wymaga PM-00 |
+| Auth i sync | main zawiera konfigurację klienta, 138/B mają obsługę Firestore i scalania. Nie przenosić konfiguracji main, chronić istniejące mechanizmy separacji. | Konflikt wersji i izolacja kont w emulatorze |
+| PWA | main zawiera buildPngIconDataUrl, 138/B mają pliki ikon, manifest i obsługę SW. Zachować oba źródła do oceny równoważności. | Ikony i instalacja offline, rozbieżności funkcjonalne do PM-00 |
+
+## Blokada przed zmianami usług i pilotażem • zgłoszenie dla nadzoru
+
+Brak autoryzowanego eksportu, podłączonych narzędzi dostawców i dostępu API
+do aktywnych projektów. Nie wykonano kopii serwerowej. Wymagany odczyt przez
+uprawnionego operatora lub zminimalizowany eksport do prywatnego szyfrowanego magazynu.
+
+| Zakres tylko do odczytu | Brakujące potwierdzenie |
+|---|---|
+| Firebase Hosting Viewer | Wydanie, wersja, lista i hashe plików, wersja SW i poprzednie wydanie |
+| Firebase Auth, odczyt konfiguracji projektu | Dozwolone domeny i metody bez list użytkowników |
+| Firestore i Firebase Rules, metadane oraz odczyt wydań i zestawów reguł | Baza, indeksy, obowiązujące reguły i poprzednia wersja |
+| Cloudflare Workers Scripts Read, Routes Read | Wersja i kod, konfiguracja bez wartości poufnych, trasy, Cron i nazwy bindingów usług |
+| D1 Read ograniczone przez operatora do schematu | Powiązanie bazy, DDL i wersje migracji bez rekordów |
+| Web Push, dostęp operatora do metadanych | Wersja SW, zgodność publicznego VAPID i endpointu w prywatnym rejestrze, wyłącznie zbiorczy stan subskrypcji |
+
+Historyczne reguły 136.1, Worker i przykładowy wrangler 137.0 oraz test PUSH z 16.12
+nie potwierdzają stanu aktywnego. Do sprawdzenia fetch_redirect_error, diagnostyka
+Workera i usunięcie powiadomienia tymczasowego. Nie eksportować kluczy ani subskrypcji.
+Przed pilotem operator powinien zapisać czas, uprawnienia, wersje i zweryfikować
+możliwość powrotu do wcześniejszych wydań Hosting, reguł, Auth, Workera i Cron
+oraz zgodność schematu D1. Rollback serwerowy niezweryfikowany.
+Lokalny powrót przez nowy worktree z bazowego SHA bez resetowania prac.
