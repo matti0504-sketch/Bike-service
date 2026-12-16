@@ -23,7 +23,7 @@ export function checkJSON(value, depth = 0) {
     check(Array.isArray(value) || Object.getPrototypeOf(value) === Object.prototype);
     for (const [k,v] of Object.entries(value)) {
       if (k==='autoApply') check(v===false,'unsafeField');
-      check(!forbidden.has(k) && !/^(?:accessToken|refreshToken|token|password|privateKey|apiKey|subscription|vapid|auth|endpoint|verified|isPro)$/i.test(k), 'unsafeField');
+      check(!forbidden.has(k) && !/^(?:accessToken|refreshToken|token|password|privateKey|apiKey|subscription|vapid|auth|endpoint|verified|approved|trusted|isPro)$/i.test(k), 'unsafeField');
       checkJSON(v,depth+1);
     }
   } else check(value === null || ['string','boolean'].includes(typeof value));

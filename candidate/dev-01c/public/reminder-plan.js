@@ -34,11 +34,12 @@
       consume(hours, Number(bike.hours) - Number(service.lastHours),
         lead.hours ?? Math.min(hours / 2, Math.max(5, hours * 0.15)), 1);
       if ((service.annual || service.calendarMonths) && service.customInterval == null) {
-        addCalendar(calendar(service.lastDate, 0, service.calendarMonths || 12), lead.days ?? 30);
+        addCalendar(calendar(service.lastDate, 0, service.calendarMonths || 12), Math.min(lead.days ?? 30, 30));
       }
     } else {
       const days = Number(service.days || 90);
-      const warning = lead.days ?? Math.floor(Math.min(days / 2, Math.max(5, Math.round(days * 0.15))));
+      const visible = Math.floor(Math.min(days / 2, Math.max(5, Math.round(days * 0.15))));
+      const warning = Math.min(lead.days ?? visible, visible);
       if (service.lastDate) addCalendar(calendar(service.lastDate, Math.ceil(days)), warning);
       else consume(days, 999, warning, 0); // Legacy service records without a date.
     }

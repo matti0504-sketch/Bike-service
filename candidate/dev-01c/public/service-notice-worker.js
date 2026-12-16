@@ -95,6 +95,15 @@ async function update(snapshot) {
   const previous = await store('snapshot');
   if (!Number.isSafeInteger(snapshot?.epoch) || snapshot.epoch < (previous?.epoch || 0) ||
       snapshot.epoch === previous?.epoch && snapshot.profile !== previous.profile) return false;
+  // W1 has no schema tag. Never interpret an unknown payload as W1.
+  if ('schema' in snapshot || 'schemaVersion' in snapshot) {
+    await store('snapshot', {epoch:snapshot.epoch, profile:snapshot.profile, enabled:false});
+    for (const notice of await self.registration.getNotifications()) notice.close();
+    return false;
+  }
+  if ('revision' in snapshot && (!Number.isSafeInteger(snapshot.revision) || snapshot.revision < 0)) return false;
+  if (snapshot.epoch === previous?.epoch && previous.revision != null &&
+      (snapshot.revision == null || snapshot.revision <= previous.revision)) return false;
   if (previous?.profile !== snapshot.profile || !snapshot.enabled) {
     for (const notice of await self.registration.getNotifications()) notice.close();
   }

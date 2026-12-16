@@ -1756,6 +1756,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
     "scDays": {"pl": "Dni", "en": "Days", "de": "Tage", "fr": "Jours", "it": "Giorni", "es": "Días", "cs": "Dny"},
     "scMonths": {"pl": "Miesiące", "en": "Months", "de": "Monate", "fr": "Mois", "it": "Mesi", "es": "Meses", "cs": "Měsíce"},
     "scSourceVerified": {"pl": "Zweryfikowane zalecenie producenta", "en": "Verified manufacturer recommendation", "de": "Geprüfte Herstellerempfehlung", "fr": "Recommandation du fabricant vérifiée", "it": "Raccomandazione del produttore verificata", "es": "Recomendación del fabricante verificada", "cs": "Ověřené doporučení výrobce"},
+    "scLegacyEstimate": {"pl":"Wartość orientacyjna z 138.0","en":"Estimate from 138.0","de":"Richtwert aus 138.0","fr":"Estimation issue de 138.0","it":"Stima da 138.0","es":"Estimación de 138.0","cs":"Orientační údaj z 138.0"},
     "scSourceEstimate": {"pl": "Orientacyjne zalecenie BikeService", "en": "BikeService estimate", "de": "BikeService-Richtwert", "fr": "Estimation BikeService", "it": "Stima BikeService", "es": "Estimación de BikeService", "cs": "Orientační doporučení BikeService"},
     "scSourceOwn": {"pl": "Interwał własny", "en": "Custom interval", "de": "Eigenes Intervall", "fr": "Intervalle personnalisé", "it": "Intervallo personalizzato", "es": "Intervalo personalizado", "cs": "Vlastní interval"},
     "scSourceMissing": {"pl": "Brak danych o interwale", "en": "No interval data", "de": "Keine Intervalldaten", "fr": "Aucune donnée d’intervalle", "it": "Nessun dato sull’intervallo", "es": "Sin datos del intervalo", "cs": "Chybí údaje o intervalu"},
@@ -3644,7 +3645,8 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
           source: localCore.sourceClass(evidence, adapted, result)};
       }
 
-      function serviceSource(source) {
+      function serviceSource({source, adapted}) {
+        if (source === 'estimate' && adapted?.legacy?.originalSource === 'Producent') return window.bsI18n.text('scLegacyEstimate');
         return window.bsI18n.text({verified:'scSourceVerified', estimate:'scSourceEstimate', own:'scSourceOwn', missing:'scSourceMissing'}[source]);
       }
 
@@ -3820,7 +3822,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
                 <span class="svc-badge ${e.level}" data-bs-i18n-rendered>${esc(e.title)}</span>
               </div>
               ${component ? `<div class="svc-component">${esc(component)}</div>` : ""}
-              <p class="svc-hint" data-bs-i18n-rendered>${esc(window.bsText(categoryLabel))} · ${esc(serviceSource(e.source))}${e.incomplete ? ' · ' + esc(text('scIncomplete')) : ''}</p>
+              <p class="svc-hint" data-bs-i18n-rendered>${esc(window.bsText(categoryLabel))} · ${esc(serviceSource(e))}${e.incomplete ? ' · ' + esc(text('scIncomplete')) : ''}</p>
               ${serviceConditions(e)}
               ${serviceProgress(e)}
               <div class="svc-bottom">
@@ -4737,7 +4739,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         const component = serviceComponent(bike, svc, true);
         currentGuideServiceId = svc.id;
         document.getElementById('guideTitle').innerHTML = serviceIcon(svc) + `<span>${esc(svc.name)}</span>`;
-        document.getElementById('guideMeta').innerHTML = `<div data-bs-i18n-rendered><strong>${esc(bike.name)}</strong>${component ? ' · ' + esc(component) : ''}<br>${esc(ev.title)} · ${esc(serviceSource(ev.source))}</div>${serviceConditions(ev)}`;
+        document.getElementById('guideMeta').innerHTML = `<div data-bs-i18n-rendered><strong>${esc(bike.name)}</strong>${component ? ' · ' + esc(component) : ''}<br>${esc(ev.title)} · ${esc(serviceSource(ev))}</div>${serviceConditions(ev)}`;
         const manualBox = document.getElementById('guideManual');
         manualBox.setAttribute('data-bs-i18n-rendered', '');
         manualBox.innerHTML = manualUrl ? link(manualUrl, text('scOpenGuide')) : `

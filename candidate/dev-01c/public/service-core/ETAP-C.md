@@ -64,3 +64,11 @@ zabezpieczany jest również stan bez aktywnego W2. Nowsza wersja docelowa
 unieważnia zgodę. Po imporcie obowiązuje trwała blokada wysyłania W1 i
 kopiowania przywróconego garażu gościa na konto. Nie usuwaj blokady ręcznie.
 Rozstrzygnięcie stanu chmury wymaga odrębnej procedury.
+
+## C-R.4
+
+Oznaczenie źródła z 138.0 dotyczy wartości bez potwierdzonego dowodu.
+Przyznawanie uprawnień przez approved, trusted lub verified w JSON jest niedozwolone.
+Lokalna ocena W2 pozostaje odłączona od dostaw. Kontrole wejścia workera W1
+i testy DevTools nie ustanawiają protokołu W2 ani gwarancji dostarczenia.
+Dowody końcowe są w CR4.md i matrix.csv kandydata.
