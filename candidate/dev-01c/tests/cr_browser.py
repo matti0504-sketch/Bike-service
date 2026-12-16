@@ -53,18 +53,22 @@ class App:
     def ready(self,state='w2'):
         self.p.locator(f'body[data-service-core=ready][data-storage={state}]').wait_for()
         assert not self.errors,self.errors
+    def notice(self):
+        self.p.wait_for_function('()=>document.body.dataset.noticeRevision===document.body.dataset.revision')
     def migrate(self):
         p=self.p
         p.click('#moreBtn')
         p.click('#crStart')
         p.click('.dialogAccept')
         self.ready()
+        self.notice()
         p.click('#closeMoreModal')
     def rev(self):
         return int(self.p.get_attribute('body','data-revision'))
     def changed(self,n):
         self.p.wait_for_function('n=>Number(document.body.dataset.revision)>n && !document.body.inert',arg=n)
         assert not self.errors,self.errors
+        self.notice()
     def w1(self):
         return self.p.evaluate('JSON.parse(bsProfiles.getData())')
     def w2(self):

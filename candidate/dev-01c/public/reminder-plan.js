@@ -48,12 +48,13 @@
   }
 
   function current(item, now) {
-    let phase = item.counter;
-    for (const dates of item.dates) {
-      for (let index = 0; index < dates.length; index++) {
-        if (dates[index] <= now) phase = Math.max(phase, index + 1);
-      }
-    }
+    if (item.timeline) return item.timeline.findLast(step => step.at <= now)?.phase ?? 0;
+    // Compatibility input: W1 dates already encode the phase boundaries.
+    // W2 always uses the evaluator's compiled timeline above.
+    const phases = item.dates.map(dates => dates.reduce((value,at,index) =>
+      at <= now ? index+1 : value, 0));
+    if(item.mode==='ALL' && phases.length)return Math.min(...phases);
+    const phase = Math.max(item.counter,...phases);
     return phase;
   }
 
@@ -61,10 +62,15 @@
     let date = Infinity;
     for (const item of items) {
       const phase = current(item, now);
-      for (const dates of item.dates) {
-        for (let index = phase; index < dates.length; index++) {
-          if (item.allowed[index] && dates[index] > now) date = Math.min(date, dates[index]);
-        }
+      if (item.timeline) {
+        const change = item.timeline.find(step => step.at > now && step.phase > phase && item.allowed[step.phase - 1]);
+        if (change) date = Math.min(date, change.at);
+        continue;
+      }
+      for (const at of item.dates.flat()) {
+        if (at<=now || at>=date)continue;
+        const candidate=current(item,at);
+        if(candidate>phase && item.allowed[candidate-1])date=at;
       }
     }
     return Number.isFinite(date) ? date : null;

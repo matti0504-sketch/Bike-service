@@ -9,6 +9,20 @@ from pathlib import Path
 site=Path(os.environ['CR_BUILD'])
 with sync_playwright() as pw:
     browser=launch(pw)
+    original=App.route
+    def spy(self,r):
+        if r.request.url.endswith('/service-notices.js'):
+            return r.fulfill(content_type='text/javascript',body=(site/'service-notices.js').read_text()+"""
+              window.trace=[];
+              const actual=window.bsServiceNotices;
+              window.bsServiceNotices={...actual,local(snapshot,now){
+                const fresh=actual.local(snapshot,now);
+                trace.push({snapshot,fresh,phase:bsReminderPlan.current(snapshot.items[0],now)});
+                return fresh;
+              }};
+            """)
+        return original(self,r)
+    App.route=spy
     d=deepcopy(garage)
     d['bikes'].pop('b')
     a=d['bikes']['a']
@@ -30,6 +44,18 @@ with sync_playwright() as pw:
         app=App(browser,data=d)
         app.migrate()
         p=app.p
+        def sample():
+            rev=app.rev()
+            for _ in range(150):
+                value=p.evaluate("window.trace?.at(-1)")
+                if value and value['snapshot']['revision']==rev:return value
+                p.wait_for_timeout(50)
+            raise AssertionError((rev,value,p.evaluate("document.body.dataset.noticeRevision")))
+        def phase(expected):
+            latest=sample()
+            assert latest['phase']==expected,(mode,latest)
+            assert latest['snapshot']['background']==False
+            return latest['snapshot']['items'][0]['cycle']
         if mode=='calendar':rule(app,'d','1')
         else:rule(app,'km','20',mode=mode)
         def badge():
@@ -40,8 +66,11 @@ with sync_playwright() as pw:
             ride(p)
             app.changed(n)
         if mode=='calendar':
+            phase(1)
             print('P03 ALL yesterday +1d before ride',badge())
             add()
+            phase(2)
+            assert p.evaluate('trace.flatMap(t=>t.fresh).filter(x=>x.phase===2).length')==1
             print('P03 after ride',badge())
         elif mode=='ALL':
             # h is already due and calendar overdue. Reach the km condition then exceed all.
@@ -55,6 +84,8 @@ with sync_playwright() as pw:
             assert badge()=='due'
             p.click('[data-view=garage]')
             assert p.inner_text('.service-overview-item.due strong:visible')=='1'
+            cycle=phase(2)
+            assert p.evaluate('trace.flatMap(t=>t.fresh).filter(x=>x.phase===2).length')==1 and sample()['snapshot']['items'][0]['reasons']==['km']
             print('P01 garage and schedule due on km')
             key=app.w1()['bikes']['a']['history'][0]['id']
             def anchor():return app.w2()['model']['bikes'][0]['plans'][0]['plan']['cycleAnchorId']
@@ -67,13 +98,13 @@ with sync_playwright() as pw:
                 p.click('#editRideForm [type=submit]')
                 app.changed(n)
                 assert anchor()==old
+                assert phase(1 if v=='10' else 2)==cycle and not sample()['fresh']
+                assert p.evaluate('trace.flatMap(t=>t.fresh).filter(x=>x.phase===2).length')==1
                 print('P05',v,badge())
             service(app)
             assert anchor()!=old
+            assert sample()['snapshot']['items'][0]['cycle']!=cycle
             print('P05 new service changes cycle')
         app.close()
-    guard='if (!cr || cr.active || cr.blocked) {finish?.(false);return;}'
-    assert guard in (site/'index.html').read_text()
-    print('P01 P03 P05 P11 no dispatch for active W2. W1 worker probes separate.')
-    print('P07 legacy accepts unknown schema without version gate', 'schema' not in (legacy/'service-notice-worker.js').read_text())
+    print('P01 P03 P05 local delivery, W2 external traffic disabled')
     browser.close()

@@ -24,9 +24,11 @@ print('87 unique, columns 1-8 preserved, evidence and blockers checked',dict(cou
 for f in ['adr001','local_service_core','node','mount','storage_browser','offline','cr_integration','browser_i18n','local_history_browser','worker4','views4','channels4','catalog4']:
     log=Path('evidence/'+f+'.log').read_text()
     assert log and 'Traceback' not in log and 'FAIL' not in log,f
-    if f=='node':assert 'ℹ pass 70' in log and 'ℹ fail 0' in log
+    if f=='node':assert 'ℹ pass 73' in log and 'ℹ fail 0' in log
     if f=='adr001':assert all(f'T{i:02}' in log for i in [*range(1,20),22]) and log.count('T22 ')==7
     if f=='local_service_core':assert all(k in log for k in ['M05','M06','M07','M08','guest, A, B'])
+    if f=='channels4':assert 'P05 new service' in log and 'P03 after ride due' in log
+    if f=='worker4':assert 'P08 repeated interruption' in log and 'P07 real rollback' in log and 'P11 legacy and W2 timelines' in log
     if f=='views4':assert log.count('6 x 7 PASS')==7
     if f=='browser_i18n':assert log.count('2 x 7 layouts PASS')==7
 print('ADR T01–19 and T22 + T20/21 via transfer and conflict, 7 languages')

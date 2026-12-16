@@ -3873,7 +3873,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 
         if (document.body.dataset.screen === "history") renderHistory();
         if (document.body.dataset.screen === "costs") renderCosts();
-        if (updateReminders) checkServiceReminders();
+        if (updateReminders || cr?.active) checkServiceReminders();
       }
 
       function expenseAmount(item) {
@@ -4162,10 +4162,13 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       window.bsNoticeSuspend = value => {
         noticesSuspended = value;
         if (value) {
+          delete document.body.dataset.noticeRevision;
+          delete document.body.dataset.noticeDue;
           backgroundSwitch.disabled = true;
           setNoticeIdentity(null);
         } else window.bsNoticeIdentity();
       };
+      navigator.serviceWorker?.addEventListener('controllerchange',()=>checkServiceReminders());
       window.addEventListener('hashchange', openNoticeTarget);
       window.addEventListener('online', () => checkServiceReminders());
       window.addEventListener('storage', event => {
@@ -4176,7 +4179,35 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       });
 
       function checkServiceReminders(forceSystem = false, finish) {
-        if (!cr || cr.active || cr.blocked) {finish?.(false);return;}
+        if (!cr || cr.blocked || noticesSuspended || !noticeOptions) {finish?.(false);return;}
+        if (cr.active) {
+          const owner=noticeIdentity ?? {profile:noticeProfile(),epoch:0};
+          const session=cr.session;
+          const live=()=>cr.active && !cr.blocked && !noticesSuspended && session===cr.session &&
+            owner.profile===noticeProfile() && (owner.epoch===0 ? !noticeAvailable() :
+            owner.epoch===readNoticeIdentity()?.epoch && owner.profile===readNoticeIdentity()?.profile);
+          const phases=['noticePhaseSoon','noticePhaseDue','noticePhaseOver'].map(notificationText);
+          const monitored=(id,key)=>state.bikes[id] && monitoredServices(state.bikes[id]).some(s=>s.id===key);
+          cr.notices(owner,{...noticePrefs,system:noticePrefs.system && window.Notification?.permission==='granted'},
+            noticeOptions.lead,phases,monitored,async snapshot=>{
+              if (!live())return;
+              const now=Date.now();
+              const next=noticePlan.next(snapshot.items,now);
+              const fresh=noticeWorker.local(snapshot,now);
+              document.body.dataset.noticeRevision=String(snapshot.revision);
+              document.body.dataset.noticeDue=next==null?'':String(next);
+              if(fresh.length)showToast(phases[Math.max(...fresh.map(x=>x.phase))-1]);
+              if(noticeAvailable()) {
+                const result=await noticeWorker.core(snapshot,live);
+                if(live() && result===false)backgroundStatus('noticeBackgroundUnavailable');
+              }
+            }).catch(()=>{if(live())backgroundStatus('noticeBackgroundUnavailable');}).finally(()=>finish?.(false));
+          return;
+        }
+        if(localStorage.getItem('bikeservice_recovery_hold:'+(window.bsProfiles.uid?'uid:'+window.bsProfiles.uid:'guest'))!==null){
+          finish?.(false);
+          return;
+        }
         const messages = [], scheduled = [];
         for (const bike of Object.values(state.bikes)) {
           const items = noticePlan ? noticeItems(bike) : [];

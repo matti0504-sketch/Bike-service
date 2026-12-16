@@ -547,6 +547,16 @@ export function localStore(uid,currentUid,verifyOwner=async()=>false) {
         return stage(db,w1,assemble(source,timeZone,[],id));
       });
     },
+    withNoticeHead(expected,deliver) {
+      return locked(async db=>{
+        if(await journalFor(db))return;
+        const head=await active(db);
+        if(!head || head.revision!==expected.revision ||
+           (await get(db,'epoch'))!==expected.epoch || !matches(live(),head.w1))return;
+        guard();
+        await deliver();
+      });
+    },
     read() {
       return locked(async db=>{
         check(!await journalFor(db),'recoveryRequired');

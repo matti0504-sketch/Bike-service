@@ -199,6 +199,7 @@ def conflict(browser):
     app.ready()
     live=app.w1()['bikes']['a']
     assert live['km']==1040 and live['history'][1:]==before['bikes']['a']['history']
+    app.notice()
     print('M08 confirm, abort, reload, replay, further ride PASS')
     app_state=app.w1()
     # A changed historical reading with the same ID cannot be replayed as an insertion.
@@ -246,6 +247,7 @@ def profiles(browser):
     assert app.w2()['revision']==2
     p.evaluate('bsSyncHost.select(null)')
     wait(p,'document.body.dataset.revision==="1"')
+    app.notice()
     assert app.w2()['profileId']=='guest'
     print('guest, A, B PASS')
     app.close()

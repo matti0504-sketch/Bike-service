@@ -109,6 +109,7 @@ def recovery(browser):
         begin(p,raw,receipt)
         accept(p)
         app.ready()
+        app.notice()
         state=app.w2()
         for k in ['model','records','garage','revision','profileId']:assert state[k]==expected[k],k
         assert app.w1()==json.loads(expected['garage'])

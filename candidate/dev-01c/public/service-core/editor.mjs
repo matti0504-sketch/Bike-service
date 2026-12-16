@@ -1,3 +1,4 @@
+import {noticeSnapshot} from './notification-policy.mjs';
 import {localStore} from './storage-local.mjs';
 import {check,validateImport} from './migration-local.mjs';
 import {evaluate} from './evaluate.mjs';
@@ -42,6 +43,8 @@ export function editor(host) {
 
   async function load() {
     const current=++session;
+    delete document.body.dataset.noticeRevision;
+    delete document.body.dataset.noticeDue;
     document.body.dataset.storage='loading';
     blocked=true;
     head=editing=null;
@@ -388,6 +391,14 @@ export function editor(host) {
     saveLegacy(before,data,archive) {
       if (!local) return window.bsProfiles.saveData(data);
       return store.saveLegacy(before,data,archive);
+    },
+    notices(identity,prefs,lead,phases,monitored,send) {
+      const current=head,owner=session;
+      return store.withNoticeHead(current,async()=>{
+        if(current!==head || owner!==session || blocked)return;
+        checkOffline();
+        await send(noticeSnapshot(head,identity,prefs,lead,phases,Date.now(),monitored));
+      });
     },
     get session(){return session;},
     get active(){return !!head;},get blocked(){return blocked;},

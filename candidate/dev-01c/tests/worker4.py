@@ -1,12 +1,12 @@
 """Loopback only. Real worker and IDB, synthetic events and notification display."""
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-import os, threading
+import os, threading, json, subprocess
 from pathlib import Path
 from cr_browser import sync_playwright,legacy
 class Site(BaseHTTPRequestHandler):
     def log_message(self,*a):pass
     def do_GET(self):
-        if self.path not in ['/','/reminder-plan.js','/service-notice-worker.js']:
+        if self.path not in ['/','/service-notices.js','/reminder-plan.js','/service-notice-worker.js']:
             return self.send_error(404)
         self.send_response(200)
         self.send_header('Content-Type','text/html' if self.path=='/' else 'text/javascript')
@@ -100,7 +100,7 @@ with sync_playwright() as pw:
             await store('snapshot',s)
             await store('probe',[])
             self.registration.showNotification=async(_,x)=>{
-              await store('probe',after?[x.tag]:[]);await store('started',s.items[0].cycle)
+              await store('attemptId',x.data.events[0]);await store('probe',after?[x.tag]:[]);await store('started',s.items[0].cycle)
               return new Promise(()=>{})
             }
             show(s)
@@ -116,14 +116,27 @@ with sync_playwright() as pw:
         print('P08 worker states', [v['runningStatus'] for v in versions][-6:])
         assert 'stopped' in [v['runningStatus'] for v in versions]
         worker=ctx.service_workers[-1]
-        worker.evaluate("""()=>{self.registration.showNotification=async(_,x)=>store('probe',[...await store('probe'),x.tag])}""")
+        worker.evaluate("""()=>{self.registration.showNotification=async(_,x)=>{await store('retryId',x.data.events[0]);await store('probe',[...await store('probe'),x.tag])}}""")
         for _ in range(2):
             control.send('ServiceWorker.deliverPushMessage',dict(origin=url[:-1],registrationId=reg,data=''))
             tab.wait_for_timeout(500)
         tags=worker.evaluate("()=>store('probe')")
         assert len(tags)==1+int(after) and len(set(tags))==1,tags
+        assert worker.evaluate("async()=> (await store('attemptId'))===(await store('retryId'))")
+        print('P08 stable event id, one retry maximum')
         print('P08 CDP stop after display',after,'attempts',len(tags),'one tag')
-    result=worker.evaluate("""async()=>{
+    attempts=worker.evaluate("""async()=>{
+      const s=await store('snapshot');s.items[0].cycle='repeat-interrupt'
+      const deliveries=[]
+      self.registration.showNotification=async(_,x)=>{deliveries.push(x.data.events[0]);throw Error('interrupt')}
+      for(let i=0;i<4;i++){try{await show(s)}catch{}}
+      return [deliveries.length,new Set(deliveries).size]
+    }""")
+    assert attempts==[2,1]
+    print('P08 repeated interruption, four invocations, two displays maximum, one event')
+    vectors=json.loads(subprocess.check_output(['node','--input-type=module','-e',
+        "import {compressed} from './tests/notice-cases.mjs';console.log(JSON.stringify(['ANY','ALL'].map(compressed)))"]))
+    result=worker.evaluate("""async vectors=>{
       const s=await store('snapshot'), now=Date.now()
       const request=[]
       self.fetch=async(_,o)=>{request.push(JSON.parse(o.body));return {ok:true}}
@@ -133,16 +146,43 @@ with sync_playwright() as pw:
         s.items=[{counter:0,mode,allowed:[false,true,true],dates:[[now+30000,now+60000,now+70000],[now+90000,now+120000,now+130000]]}]
         await reschedule(s)
       }
-      return request.map(r=>[r.due-now,Object.keys(r)])
-    }""")
-    print('P11 legacy stub due offsets / fields ANY then ALL',result)
+      s.items[0].allowed=[false,false,false];await reschedule(s)
+      for(const item of vectors){
+        item.timeline.forEach(step=>step.at+=now)
+        s.items=[item];await reschedule(s)
+      }
+      s.items=[];await reschedule(s)
+      return request.map(r=>[r.due===null?null:r.due-now,Object.keys(r)])
+    }""",vectors)
+    assert [r[0] for r in result]==[60000,120000,None]*2,result
+    assert all(set(r[1])=={'id','endpoint','due','enrollment'} for r in result)
+    print('P11 legacy and W2 timelines, stub due offsets ANY, ALL, cancel',result)
     # Roll back the actual script, activate it, and submit a future payload in a test profile.
     worker.evaluate("()=>store('device',null)")
+    tab.add_script_tag(url=url+'service-notices.js')
+    tab.evaluate('''()=>{window.msg={epoch:4,profile:'B',schema:2,engine:1,sequence:1,generation:'g',
+      revision:1,background:false,enabled:false,phases:['w','d','o'],items:[{bike:'b',service:'s',cycle:'c',
+      allowed:[true,true,true],timeline:[{at:1,phase:2,status:2}]}]}}''')
+    assert tab.evaluate("bsServiceNotices.core(msg,()=>true)")
+    assert not tab.evaluate("bsServiceNotices.core(msg,()=>true)")
+    assert not tab.evaluate("bsServiceNotices.core({...msg,sequence:2,schema:999},()=>true)")
+    assert worker.evaluate("async()=>!(await store('snapshot')).enabled")
+    assert tab.evaluate("bsServiceNotices.core({...msg,sequence:3},()=>true)")
+    print('P07 bound handshake, disabled legacy slot, stale sequence and unknown schema refused')
+    assert not tab.evaluate("bsServiceNotices.core({...msg,sequence:4,items:[{}]},()=>true)")
+    assert not tab.evaluate("bsServiceNotices.core({...msg,sequence:5,engine:99},()=>true)")
+    assert tab.evaluate("bsServiceNotices.core({...msg,sequence:6,revision:2},()=>true)")
+    assert not tab.evaluate("bsServiceNotices.core({...msg,sequence:7,revision:1},()=>true)")
+    assert not tab.evaluate("bsServiceNotices.core({...msg,sequence:8,epoch:3},()=>true)")
+    print('P07 P12 incompatible item, engine, revision and epoch refused')
     server.base=legacy
     tab.evaluate("""async()=>{const r=await navigator.serviceWorker.ready;await r.update()}""")
     tab.wait_for_timeout(900)
     old=ctx.service_workers[-1]
     assert old.evaluate("!update.toString().includes('schemaVersion')")
+    assert not tab.evaluate("bsServiceNotices.core({...msg,sequence:4},()=>true)")
+    assert old.evaluate("async()=>{const s=await store('snapshot');return !s.enabled&&!s.schema&&!s.items.length}")
+    print('P07 real rollback via candidate: W1 disabled without W2 fields')
     enabled=old.evaluate("""async()=>{
       await update({epoch:8,profile:'B',enabled:true,background:false,schema:999,items:[]})
       return (await store('snapshot')).enabled
