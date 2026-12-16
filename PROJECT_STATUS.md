@@ -14,25 +14,43 @@ załącznikach. Wymagane potwierdzenie rewizji 4 poza publicznym repozytorium
 111 sum i 88 wpisów Git). Drzewo bazowe ma 88 wpisów typu blob.
 Zgodność z manifestem ZIP pozostaje niezweryfikowana.
 
-Macierz oczekiwana w DEV-01B/recovery/evidence/phone-2026-12-15/BikeService-139.1-Service-Core-macierz-testow.xlsx.
-Według phone-artifact-manifest.json 23 471 bajtów, SHA-256
-`0f95e5602044ac514aec2082a1893b486bd8e406d54f4ee70b7c0140117b7d23`.
-PM-00 podaje 79 P0, 8 P1 i 9 kryteriów. Po weryfikacji przenieść oryginalne
-ID, priorytet, scenariusz, kryterium i oczekiwanie. Rozpocząć z niewykonanym
-statusem, pustym wynikiem i dowodem. Bez arkusza nie nadano ID ani wyników.
+## Macierz Service Core 139.1 • weryfikacja PASS
+
+Oryginalny plik `BikeService-139.1-Service-Core-macierz-testow.xlsx` dostarczono
+osobno. Rozmiar 23 471 bajtów i SHA-256
+`0f95e5602044ac514aec2082a1893b486bd8e406d54f4ee70b7c0140117b7d23`
+są zgodne z [manifestem telefonu](recovery/dev-01b/evidence/phone-2026-12-15/phone-artifact-manifest.json).
+Kontrola CRC arkusza bez błędów. Oryginał pozostaje poza repozytorium.
+
+[Rejestr](candidate/dev-01c/matrix.csv) zachowuje wszystkie osiem kolumn
+arkusza „Przypadki” oraz kolejność 87 wierszy. Sprawdzono zgodność po ponownym
+odczycie CSV. ID są unikalne, bez luk w seriach D01–D07, E01–E10, H01–H14,
+M01–M09, P01–P12, R01–R03, S01–S16, U01–U07 i Z01–Z09.
+P1 mają D06, H14, P08, P10, R03, S07, U04 i Z08. Pozostałe 79 ma P0.
+
+Liczby przypadków i priorytety w 15 obszarach zgadzają się z arkuszem „Pokrycie”.
+Sprawdzono przypisania i liczebności [KA1–KA9](candidate/dev-01c/criteria.csv).
+Jeden przypadek może obejmować kilka kryteriów. Podział z „Jak czytać” jest
+zgodny z planem (30 integracyjnych, 23 jednostkowe, 16 w emulatorze Firestore,
+15 przeglądarkowych i 3 na rzeczywistym Androidzie).
+
+Wszystkie statusy C-R to NIEWYKONANY. Pola wyników, dowodów, SHA, buildów reguł
+i rodzaju uruchomienia pozostają puste. Przy przyszłym wykonaniu P0 zapisać
+rewizję aplikacji, build reguł, ID i rodzaj uruchomienia. Dla regresji zachować
+zanonimizowany stan przed i po operacji. Nie przypisano wcześniejszych wyników B ani C.
 
 Plan checkpointów według PM-00
 
 1. C-R.0 WIP obejmuje bazę B i testy offline. Zamknięcie osobnym commitem po
-   potwierdzeniu ZIP, przygotowaniu macierzy i weryfikacji technicznej.
+   potwierdzeniu ZIP i weryfikacji technicznej.
 2. C-R.1 dopiero po odbiorze. Dalsze C-R.2, C-R.3 i C-R.4 poza tym zleceniem.
    Brak zmian usług i wdrożeń. Kopia aktywnej konfiguracji pozostaje otwarta w DEV-02.
 
 ## Uzupełnienie C-R.0 • WIP/BLOCKED
 
 Checkpoint wykonawczy `dcc406a308754db3e0507fc3a2852a93e9ca2c29` pozostaje
-źródłem wyników. Po zgłoszeniu błędu wysyłki mobilnej uzupełniono jedynie
-dokumentację i [pusty rejestr wyników](candidate/dev-01c/matrix-template.csv).
+źródłem wyników bazowych. Pusty szablon z checkpointu
+`db3bfd4382c96b8a2d174cd2e7f5056c45bd2a0d` zastąpiono pełnym rejestrem.
 Bez ponownego uruchamiania testów. C-R.1 wstrzymany.
 
 Porównanie z sekcją I instrukcji PM-00 potwierdza w Git drzewo bazowe
@@ -42,24 +60,18 @@ integralność rewizji 4. Niezależna kontrola archiwum w tej sesji pozostaje ot
 
 ### Materiały do przekazania poza publicznym repozytorium
 
-1. Do przygotowania macierzy wystarczy wyłącznie XLSX wskazany powyżej.
-   Sprawdzić rozmiar i sumę według [manifestu telefonu](recovery/dev-01b/evidence/phone-2026-12-15/phone-artifact-manifest.json).
-   Odczytać oryginalne ID jako tekst, zachować priorytety i treść. Sprawdzić
-   unikalność 87 ID, podział 79/8 i pokrycie 9 kryteriów. Rozbieżności zgłosić.
-   Rejestr ma obecnie tylko nagłówek. Przy imporcie pozostawić wynik, dowód
-   i SHA wykonania puste. Nie mapować automatycznie wykonanych testów B.
-2. Do częściowego porównania zawartości wystarczą `SHA256SUMS.txt` z 111 wpisami
+1. Do częściowego porównania zawartości wystarczą `SHA256SUMS.txt` z 111 wpisami
    oraz manifest Git z 88 blobami rewizji 4. Dokładna nazwa tego drugiego
    pliku nie występuje w instrukcji. Odczytać ją ze spisu SHA. Nie używać
    manifestu stage-b jako manifestu całego pakietu.
-3. Do uzupełnienia źródeł PM-00 potrzebny jest główny `DEV-01B-raport-PM-00.md`.
+2. Do uzupełnienia źródeł PM-00 potrzebny jest główny `DEV-01B-raport-PM-00.md`.
    Pomocnicze źródła wymagań z katalogu macierzy to
    `BikeService-139.0-audyt-Service-Intelligence.html` (59 136 B) oraz
    `BikeService-139.0-statystyki-katalogu.xlsx` (75 752 B). Nie są wymagane
    do przepisania macierzy. Sumy w manifeście telefonu.
-4. Do potwierdzenia SHA-256 samego ZIP, CRC, pełnego zestawu plików i wszystkich
+3. Do potwierdzenia SHA-256 samego ZIP, CRC, pełnego zestawu plików i wszystkich
    sum potrzebny jest oryginalny ZIP rewizji 4 lub jego identyczna bajtowo kopia.
-   Po udostępnieniu całego ZIP osobna wysyłka pozycji 1–3 jest zbędna.
+   Po udostępnieniu całego ZIP osobna wysyłka pozycji 1–2 jest zbędna.
 
 W Git są już B, raporty A/B, projekt techniczny, raport przekazania Codexa,
 uzupełnienie PM-00, status historyczny, dowód testu PUSH oraz mapa pochodzenia HTML.
