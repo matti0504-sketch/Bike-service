@@ -1,0 +1,11 @@
+{
+  "name": "bikeservice-local-r21",
+  "private": true,
+  "engines": {
+    "node": "24.22.3"
+  },
+  "dependencies": {
+    "miniflare": "4.20260730.0",
+    "workerd": "1.20260730.1"
+  }
+}

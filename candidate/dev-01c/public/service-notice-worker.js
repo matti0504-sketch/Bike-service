@@ -260,6 +260,12 @@ self.addEventListener('message', event => {
     }
     if(returning)return false;
     if(loopback && type==='rb-stop'){
+      // A paired R2 laboratory cannot enter RB1 on a local stop alone.
+      // No page message installs the laboratory transport.
+      if(await store('r2Bound') || await store('r2') || await store('r2Transition')){
+        if(!await store('r2Transition'))await store('r2Transition',{phase:'stop'});
+        if(await self.bsLocalScheduler?.cancelForRB?.()!==true)return false;
+      }
       await store('rollback',true);
       await store('rbClients',(await clients.matchAll({includeUncontrolled:true})).map(c=>c.id));
       const prior=await store('snapshot');
@@ -268,7 +274,7 @@ self.addEventListener('message', event => {
       await store('links',{});
       return true;
     }
-    if(loopback && (await store('rollback') || (await store('rbClients'))?.includes(event.source.id)))return false;
+    if(loopback && (await store('r2Transition') || await store('rollback') || (await store('rbClients'))?.includes(event.source.id)))return false;
     if(type==='notice-schedule-version')return self.bsLocalScheduler ? 1 : false;
     if(type==='notice-local')return localUpdate(snapshot,event.data.handoff);
     if (type === 'update') return update(snapshot);
@@ -322,7 +328,7 @@ self.addEventListener('message', event => {
 
 self.addEventListener('push', event => event.waitUntil(enqueue(async () => {
   const snapshot = await store('snapshot');
-  if (await store('rollback'))return;
+  if (await store('rollback') || await store('r2Transition'))return;
   const version=await store('localVersion');
   if(version){
     const s=version.projection;

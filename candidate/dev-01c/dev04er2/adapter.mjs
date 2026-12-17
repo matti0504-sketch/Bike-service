@@ -27,7 +27,7 @@ export function ordered(store,dispatch,permit=null){
       }
     }
     const record={owner,key,sequence,body,confirmed:false};
-    await store('r2',record);
+    await store('r2',record,{r2Bound:true});
     const response=await dispatch(url,{...options,body:JSON.stringify(body)});
     if(response.status!==200)throw Error('not confirmed');
     const ack=await response.json();
@@ -36,7 +36,7 @@ export function ordered(store,dispatch,permit=null){
     const hash=btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/=/g,'').replaceAll('+','-').replaceAll('/','_');
     if(ack.epoch!==body.epoch || ack.revision!==body.revision || ack.op_hash!==hash ||
        !['applied','replay'].includes(ack.result))throw Error('wrong receipt');
-    await store('r2',{...record,confirmed:true});
+    await store('r2',{...record,confirmed:true,hash});
     return response;
   };
 }
