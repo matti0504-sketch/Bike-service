@@ -1,25 +1,24 @@
-# DEV-03 WIP • BikeService 139.1 C-R
+# DEV-03R WIP • BikeService 139.1 C-R
 
-[Raport](DEV-03-raport-koncowy.md) · [Katalog](DEV-03-raport-jakosci-katalogu.md) · [Kontrakt](DEV-03-kontrakt-integracji.md) · [Wydanie](RELEASE_MANIFEST.md) · [Rollback](rollback/README.md)
+[Raport](DEV-03R-raport.md) · [Katalog](DEV-03R-jakosc.md) · [Kontrakt](DEV-03-kontrakt-integracji.md) · [Wydanie](RELEASE_MANIFEST.md) · [Rollback](rollback/README.md)
 
 W rozpakowanym pakiecie uruchom z katalogu głównego poniższe polecenia. Wymagane są Python 3, Node 24, Chromium i Python Playwright. Użyj świeżego profilu bez rzeczywistych danych. Weryfikacja manifestów przed uruchomieniem.
 
 ```bash
 sha256sum -c --quiet SHA256SUMS
 cd candidate/dev-01c
-sha256sum -c --quiet SHA256SUMS.DEV03
-python3 catalogue/build.py
+sha256sum -c --quiet SHA256SUMS.DEV03R
 D=$(mktemp -d)
 python3 build_local_139_1.py "$D/app.zip"
-cmp "$D/app.zip" ../../build/BikeService-DEV-03-WIP.zip
+cmp "$D/app.zip" ../../build/BikeService-DEV-03R-WIP.zip
 python3 -m zipfile -e "$D/app.zip" "$D/app"
 python3 -m zipfile -e ../../build/BikeService-138-RB1.zip "$D/rb"
 export CR_BUILD="$D/app" RB_BUILD="$D/rb" D1_OLD_ZIP="$PWD/../../fixtures/57adb3b.zip"
-OUT="$D/results" bash tests/dev03.sh
+OUT="$D/results" bash tests/dev03r.sh
 python3 -m http.server 8765 --bind 127.0.0.1 --directory "$D/app"
 ```
 
-Otwórz http://127.0.0.1:8765 w osobnym profilu. W edycji wyposażenia wybierz producenta, filtruj modele po nazwie lub kodzie i zapisz. Ewentualna akceptacja planu po ponownym otwarciu jest osobną decyzją. Procedura wycofania w rollback/README.md ma własne wymagania dotyczące kontrolera i kopii. Poniżej historyczne instrukcje.
+Otwórz http://127.0.0.1:8765 w osobnym profilu. W edycji wyposażenia wybierz producenta, filtruj modele po nazwie lub kodzie i zapisz. Ewentualna akceptacja planu po ponownym otwarciu jest osobną decyzją. Procedura wycofania w rollback/README.md ma własne wymagania dotyczące kontrolera i kopii. Dla DEV-03R stosuj doprecyzowanie z DEV-03R-jakosc.md. Akceptacja wymaga osiągalnego znacznika na localhost bez kontrolera SW. Poniżej historyczne instrukcje.
 
 # DEV-02B-R • lokalny kandydat do odbioru
 

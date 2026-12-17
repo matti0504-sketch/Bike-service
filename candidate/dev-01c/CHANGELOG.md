@@ -1,3 +1,7 @@
+# DEV-03R • WIP
+
+[Zmiany, ograniczenia i wyniki DEV-03R](DEV-03R-raport.md). Korekty identyfikacji, rocznika i aktualności znacznika. Aktualne pliki BikeService-DEV-03R-WIP.zip oraz SHA256SUMS.DEV03R. Wcześniejsze wyniki poniżej.
+
 # DEV-03 • WIP
 
 Odzyskano cztery treści słownika, wyodrębniono Quality A, dodano ledger, kompilator, filtr, zapis ID po wyborze, kontrolę edycji i testy dwóch kart. Ograniczono dostępność wygasłych i wycofanych dowodów. Lista plików w CHANGES.DEV03.txt.

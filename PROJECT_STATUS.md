@@ -1,3 +1,7 @@
+# DEV-03R • WIP
+
+[Zmiany, ograniczenia i wyniki DEV-03R](candidate/dev-01c/DEV-03R-raport.md). Korekty identyfikacji, rocznika i aktualności znacznika. Aktualne pliki BikeService-DEV-03R-WIP.zip oraz SHA256SUMS.DEV03R. Wcześniejsze wyniki poniżej.
+
 # DEV-03 • WIP
 
 [Stan do niezależnego odbioru](candidate/dev-01c/DEV-03-raport-koncowy.md). DEV-02 zakończony. DEV-03 autoryzowany, odbiór źródeł i zasad identyfikacji otwarty. P07 pozostaje FAIL z zatwierdzonym odstępstwem. DEV-04, merge, deploy i pilotaż bez zgody.

@@ -1,0 +1,3 @@
+QA-03-01/04 PASS offline failed marker, W2 unchanged, subsequent offline edit works without false ID
+QA-03-04 PASS real local HTTP marker, no worker
+QA-03-04 PASS real controlling worker served cached matching marker offline, acceptance refused

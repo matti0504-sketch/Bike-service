@@ -1,3 +1,7 @@
+# DEV-03R • WIP
+
+[Zmiany, ograniczenia i wyniki DEV-03R](DEV-03R-raport.md). Korekty identyfikacji, rocznika i aktualności znacznika. Aktualne pliki BikeService-DEV-03R-WIP.zip oraz SHA256SUMS.DEV03R. Wcześniejsze wyniki poniżej.
+
 # DEV-03 • WIP
 
 [Macierz](DEV-03-macierz-testow.csv), dowody evidence/dev03, testowany kod 7b09e3740b454e17ff868bdbbfc648ecd288ee59. Instrukcja w README.md. W pierwszej próbie edycji FOX po ZEB kontrola zgodności przyszłego progu z dotychczasowym modelem zgłaszała revisionConflict podczas rysowania formularza. Przeniesiono ją do currentBinding pod blokadą zapisu. Ponowiono edycję i zapis w d1_browser oraz d1_storage. Wyniki starszych etapów poniżej.

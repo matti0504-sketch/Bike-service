@@ -1,0 +1,22 @@
+✔ D1-R09 template changes are read-only and replay never consults current templates (20.298294ms)
+✔ D1-R07 R10 stale proposal after override, model, or mount is refused (22.019811ms)
+✔ D1-R06 R09 R19 calendar day and month, two profiles of bike, independent cycles (11.084151ms)
+✔ DEV02-Z1 explicit conflicting or malformed code defeats matching name (1.39939ms)
+✔ DEV02-Z2 exact code and legacy absent code still match only a unique variant (0.462541ms)
+✔ DEV02-Z3 mismatch stays estimated, override keeps precedence (0.37811ms)
+✔ A1 release digest, reversible origins, aliases, codes and non-reuse (14.40379ms)
+✔ A2 canonical units, mode, zone, limits and duplicates (0.964764ms)
+✔ B1 blocked overlay never feeds proposals, generation and user labels cannot grant authority (4.072557ms)
+✔ B2 expiry, withdrawal and trust boundary independent from approved values (1.477536ms)
+✔ C1 binding changes with profile, epoch, rule and scope (0.314376ms)
+✔ QA-03-01 no persistent ID for arbitrary suffixes or qualifiers (0.391158ms)
+✔ QA-03-02 explicit variant disambiguates siblings independent of order (0.437986ms)
+✔ QA-03-03 year is independent from display text and fallback (0.517959ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.359405

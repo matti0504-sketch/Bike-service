@@ -1,3 +1,7 @@
+# DEV-03R • WIP
+
+[Zmiany, ograniczenia i wyniki DEV-03R](DEV-03R-raport.md). Korekty identyfikacji, rocznika i aktualności znacznika. Aktualne pliki BikeService-DEV-03R-WIP.zip oraz SHA256SUMS.DEV03R. Wcześniejsze wyniki poniżej.
+
 # DEV-03 WIP • wydanie do niezależnego odbioru
 
 Gałąź feature/dev-03-component-database, baza 360b4e4dbb2e795f9f6815b11670d0c3908a427e, testowany kod 7b09e3740b454e17ff868bdbbfc648ecd288ee59. CHECKPOINT.txt jest dodawany po zapisie dokumentacji. SHA256SUMS w katalogu głównym ZIP obejmuje wszystkie pliki poza sobą. SHA256SUMS.DEV03 w candidate/dev-01c obejmuje bieżący katalog kandydata poza samym manifestem. Starsze manifesty i RELEASE.json dotyczą poprzednich wydań.
