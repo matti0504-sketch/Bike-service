@@ -1,0 +1,7 @@
+JS/MJS, inline scripts, Python and check.sh syntax OK
+app 30 3551232 1f310593f37b38cbf8443521f9606798d10dfc8c09463a9e3f0b5446ed341d4c
+rb 17 3354811 d2b4fdbf56ce4f84b26e523ce967cd28f7a85f69d291eeaa32ff1f8cc1bd915e
+no diff ADR-001, ADR-002, rollback, D2, matrix, protected files. No workflow or pre-push hook.
+DEV-02 Counter({'IMPLEMENTED AND VERIFIED': 11, 'PARTIAL': 2, 'IMPLEMENTED – VERIFICATION REQUIRED': 2})
+D1-R 23/23, Node 79/79, T01-22 local, RB01-20 local
+Frozen matrix Counter({'PASS': 65, 'BLOCKED': 21, 'FAIL': 1})

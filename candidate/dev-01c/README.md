@@ -1,3 +1,7 @@
+# DEV-02B-R • lokalny kandydat do odbioru
+
+[Raport, uruchomienie i procedury](DEV-02-raport-koncowy.md) · [Macierz D1-R](DEV-02-D1-R.csv) · [15 wymagań](DEV-02-macierz-15.csv) · [DEV-02C](DEV-02C.md). Bieżący manifest SHA256SUMS.DEV02BR. Opisy i wyniki poniżej są archiwalne.
+
 # DEV-02 • BLOCKED
 
 [Aktualny raport techniczny](DEV-02-raport-techniczny.md) · [Manifest DEV-02](SHA256SUMS.DEV02). Uruchom w katalogu kandydata `sha256sum -c SHA256SUMS.DEV02`. W archiwum rozpakuj `../../build/BikeService-DEV-02.zip` do CR_BUILD i użyj poleceń z raportu. Poniższe instrukcje i sumy CR4B odnoszą się do historycznego checkpointu.
