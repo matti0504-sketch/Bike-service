@@ -1,0 +1,17 @@
+{
+  "worker": "bikeservice-push-test",
+  "active": "2207febe-1d80-44d7-8c37-98d0cbdd324a",
+  "previous": "f87a3ae7-8a29-4bc4-ba96-7f0daafa507c",
+  "traffic": 100,
+  "binding": "NOTICE_DB",
+  "database_name": "bikeservice-test-reminders",
+  "database_id": "3e38f5f7-91cc-42a2-8bbf-088c34a87ca9",
+  "origin": "https://bikeservice-test.firebaseapp.com",
+  "date": "2026-03-01",
+  "flags": ["fetch_redirect_error"],
+  "cron_minutes": 5,
+  "read_replication": false,
+  "region": "Western Europe",
+  "logging_sampling": 1,
+  "go": false
+}

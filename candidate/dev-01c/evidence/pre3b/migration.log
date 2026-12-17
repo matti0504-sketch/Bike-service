@@ -1,0 +1,15 @@
+SQLite logical copy integrity_check ok
+D1 quick_check ok
+A active / 6 columns: synthetic W1 204, 4 indexes
+Interrupted D1 batch after steps 1..5: complete rollback PASS
+SQLite logical copy integrity_check ok
+D1 quick_check ok
+B 11 columns, 4 indexes, 6/6 original values preserved; repeat no-op PASS
+SQLite logical copy integrity_check ok
+D1 quick_check ok
+C R09 W1 before takeover 204, rotate 200, cancel 200, late rotate and legacy 409 PASS
+SQLite logical copy integrity_check ok
+D1 quick_check ok
+Isolated restore of A into separate D1: original 6 columns, 4 indexes, 1 row identical PASS
+Negative pairing R09 / 6 columns failed as expected, no mutation
+Negative pairing active / protected: late W1 overwrites null with unchanged watermark. Downgrade STOP. Disposable fixture discarded

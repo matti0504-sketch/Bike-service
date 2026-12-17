@@ -1,0 +1,1 @@
+STOP template workerd: GET/PUT/OPTIONS/POST 503 no-store, two scheduled calls with no bindings or egress PASS

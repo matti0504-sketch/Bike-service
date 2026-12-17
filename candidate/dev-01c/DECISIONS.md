@@ -1,0 +1,5 @@
+# DEV-04E.3B-PRE • WIP • STOP dla usług
+
+PM-00 przyjął DEV-04E.3A jako ACCEPTED WITH LIMITATIONS – READ-ONLY INFRASTRUCTURE VERIFICATION. R2-10-R PASS lokalnie, R2-10 BLOCKED. Zestaw dowodów bez zmian aplikacji i bez nowego buildu. Do rozliczenia flaga, izolacja, kontrola tras i Cron, atomowość ścieżki zdalnej, zgoda na pojedynczy odbiornik i odbiór niezależny.
+
+[Raport](pre3b/Raport.md) · [Dowody](pre3b/macierz.csv) · [Ryzyka i blokady](pre3b/STOP-GO.csv) · [Okno](pre3b/Wdrozenie.md) · [Powrót](pre3b/Powrot.md) · [Telefon](pre3b/Telefon.md)

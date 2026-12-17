@@ -1,0 +1,10 @@
+57c810c8f5f870b213aae46b45f6c713c03f6862
+c9495b0504bb42a34b0f05d8c049b886110e6b62
+v24.22.3
+11.19.1
+d1101e348aced83e31ac50e07e7850a7e841a1c948d17efbcc165e247608d1d4  /workspace/shared/downloads/DEV-04E-R2.1/BikeService-DEV-04E-R2.1-WIP.zip
+1aedd0f856ca75f2595d2799251a57f468ea6ca17a1bd9d661efdbebff5418d5  /workspace/scratch/r21/app1.zip
+d2b4fdbf56ce4f84b26e523ce967cd28f7a85f69d291eeaa32ff1f8cc1bd915e  /workspace/scratch/r21/rb1.zip
+package-lock.json: OK
+package.json: OK
+node_modules/@cloudflare/workerd-linux-64/bin/workerd: OK

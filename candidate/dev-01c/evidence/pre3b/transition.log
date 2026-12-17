@@ -1,0 +1,15 @@
+▶ ADR-003 • local workerd + D1
+  ✔ 01/02 stop, ACK fields, offline, timeout, conflict, exact retry (1151.377137ms)
+  ✔ 01/04 restart after each committed write including final state (1239.950438ms)
+  ✔ 02/04 missing counter, exhaustion, profile, controller, M08, hold, consent, projection and lost rotation ACK (691.291108ms)
+  ✔ 03/04 Cron in flight, tokens and subscription unchanged, RB1 denial, return (264.59593ms)
+  ✔ 05 404/410, null, age, 50 retained, 51 denied without eviction (2196.075494ms)
+✔ ADR-003 • local workerd + D1 (9402.043091ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9411.772082

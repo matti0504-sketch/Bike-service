@@ -1,0 +1,12 @@
+ID;Ryzyko i blokada;Status;Właściciel;Warunek GO;Dowód lub procedura
+G1;Niezgodne wejście lub narzędzia;GO LOCAL;Wykonawca;SHA i wersje zgodne;input.log runtime.log git.log
+G2;Nierozpoznana flaga fetch_redirect_error;STOP;Nadzór Cloudflare;Potwierdzony zgodny runtime i zachowanie redirect bez samodzielnej zmiany flagi;flag.log
+G3;Obcy klient lub subskrypcja i nieznany Vercel;STOP;Właściciel;Dowód domen projektów reguł klientów VAPID oraz jedynego odbiorcy;Izolacja.md config.log
+G4;Równoległe trasy i Cron oraz sygnały w locie;STOP;Operator;Przećwiczona przerwa na wszystkich trasach i potwierdzony brak wysyłek;stop.log Wdrozenie.md
+G5;Utrata danych D1;STOP;Właściciel D1;Świeży eksport odtworzenie i aktualny bookmark w oknie;compare.log Powrot.md
+G6;Częściowy import i nieodpowiedni schemat;STOP;Operator D1;Weryfikacja dokładnej ścieżki zdalnej i rollbacku transakcji;migration.log
+G7;Stara wersja serwera po przejęciu;STOP;Operator;Wyłącznie chroniona wersja awaryjna i rozliczone operacje;Powrot.md migration.log
+G8;Nieautoryzowany transport i niewłaściwy profil;STOP;PM-00;Odrębna zgoda i przetestowany adapter z kontrolą jednego urządzenia i hold;ADR-003.md full-cycle.log
+G9;Realna dostawa i P08;STOP;PM-00 i właściciel;Osobna zgoda na próby telefonu i rejestr alertów;Telefon.md Android.csv
+G10;Retencja 50 i koszty;STOP;Właściciel;Potwierdzenie pojemności kosztów limitu i odcięcia;transition.log Wdrozenie.md
+G11;Brak niezależnego odbioru PRE;STOP;Nadzór;Oddzielny podpis i ustalony zakres okna;macierz.csv

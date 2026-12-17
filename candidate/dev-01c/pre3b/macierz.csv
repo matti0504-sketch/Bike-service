@@ -1,0 +1,18 @@
+ID;Status;Zakres;Dowody wykonawcy lub dokument;Warunek pozostały
+PRE-01;PASS;Wersje dokładne i istniejące środowisko bez npm ci;input.log runtime.log README.md;Niezależna weryfikacja nadzoru
+PRE-02;PASS;8/8 R2 i 6/6 ADR-003 w lokalnym runtime;original.log transition.log r09.log;Flaga osobno
+PRE-02-F;FAIL;Start z fetch_redirect_error, 2 PASS 1 FAIL;flag.log;Równoważność runtime BLOCKED
+R2-10;BLOCKED;Historyczny wynik bez zmian;DEV-04E-R2-wznowienie-macierz.csv;Nie zastępować przez R2-10-R
+R2-10-R;PASS;ADR-003 lokalnie;transition.log full-cycle.log rb1.log;Bez oceny zdalnej
+PRE-03;PASS;404/410 rok null rotacja stara rewizja 50 i odmowa 51;original.log transition.log;Bez zmian retencji
+PRE-04;PASS;Chromium W2 RB1 W2 z hold i osobna rotacja na czystym profilu;full-cycle.log bridge.log restart.log rb1.log;Tylko syntetyczny transport na loopback
+PRE-04-REMOTE;NOT RUN;Rzeczywista rejestracja i transport;STOP-GO.csv;Brak autoryzacji
+PRE-05;PASS;Wejście, historia i porównanie chronionych refów;git.log CHECKPOINT.txt;Bez merge
+PRE-06;BLOCKED;Izolacja częściowa i brak odczytu obu domen;config.log Izolacja.md;Dowód właściciela
+PRE-07;PASS;Migracja syntetyczna, przerwanie, odtworzenie i test niezgodnych wersji;migration.log compare.log;D1 quick_check i SQLite integrity_check
+PRE-07-PRAGMA;BLOCKED;Bezpośredni integrity_check przez D1 niedostępny;pragma-first.log;SQLITE_AUTH
+PRE-08;PASS;Cztery procedury przywracania przygotowane;Powrot.md;Zdalne wykonanie NOT RUN
+PRE-09;PASS;Procedura i artefakty przygotowane, odcięcie sprawdzone lokalnie;Wdrozenie.md stop.log guard.log;Zdalne GO zablokowane
+PRE-09-REMOTE;BLOCKED;Ścieżka migracji CLI i izolacja jednego urządzenia niepotwierdzone;STOP-GO.csv;Odrębne zgody i dowód
+PRE-10;PASS;20/20 mapowań do 16/16 grup Android;Android.csv Telefon.md phone.log;20 NOT RUN na telefonie
+PRE-11;PASS;Dokumentacja i rejestr dowodów;Raport.md STOP-GO.csv;Niezależna decyzja nadzoru
