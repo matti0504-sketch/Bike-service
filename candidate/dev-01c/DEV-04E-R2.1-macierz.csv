@@ -1,0 +1,13 @@
+ID,Wynik,Zakres,Dowody lub odniesienie,Rewizja
+R2-10,BLOCKED,Historyczny wynik zachowany,DEV-04E-R2-wznowienie-macierz.csv,c9495b0504bb42a34b0f05d8c049b886110e6b62
+R2-10-R.1,PASS,"SW i IDB, dwie karty, restart i CDP wake blokowane",evidence/dev04er21/rb1.log evidence/dev04er21/restart.log,c9495b0504bb42a34b0f05d8c049b886110e6b62
+R2-10-R.2,PASS,"workerd D1, STOP i ponowienie, wadliwe ACK oraz późniejsze zapisy",evidence/dev04er21/transition.log evidence/dev04er21/rb1.log,c9495b0504bb42a34b0f05d8c049b886110e6b62
+R2-10-R.3,PASS,"Chromium RB1, zgodne dane, symulowana subskrypcja i Cron w locie",evidence/dev04er21/rb1.log evidence/dev04er21/transition.log,c9495b0504bb42a34b0f05d8c049b886110e6b62
+R2-10-R.4,PASS,"Chromium M08 z hold, rotacja oddzielnie w lokalnym workerd, granice zapisu",evidence/dev04er21/transition.log evidence/dev04er21/rb1.log,c9495b0504bb42a34b0f05d8c049b886110e6b62
+R2-10-R.5,PASS,"D1 retencja, anulowanie, 404/410, 50 rekordów i 409 dla 51",evidence/dev04er21/transition.log,c9495b0504bb42a34b0f05d8c049b886110e6b62
+R2-10-R.6,PASS,"Celowana regresja bez usług, R09 i niezależne buildy",evidence/dev04er21/suite.log evidence/dev04er21/original.log evidence/dev04er21/r09.log evidence/dev04er21/check.log evidence/dev04er21/catalogue.log evidence/dev04er21/handoff.log evidence/dev04er21/worker.log evidence/dev04er21/offline.log,c9495b0504bb42a34b0f05d8c049b886110e6b62
+R2-10-R,PASS,"Zakres lokalny ADR-003, bez potwierdzenia usług",evidence/dev04er21/rb1.log evidence/dev04er21/transition.log,c9495b0504bb42a34b0f05d8c049b886110e6b62
+P07,FAIL,"Historyczny, odstępstwo PM-00",evidence/dev04er21/worker.log,c9495b0504bb42a34b0f05d8c049b886110e6b62
+P07-R,PASS,RB01–20 lokalnie,evidence/dev04er21/rb1.log,c9495b0504bb42a34b0f05d8c049b886110e6b62
+RUNTIME,BLOCKED,"Nierozpoznana flaga fetch_redirect_error, bez flagi 3/3",evidence/dev04er21/flag.log evidence/dev04er21/preflight.log evidence/dev04er21/runtime.log,c9495b0504bb42a34b0f05d8c049b886110e6b62
+ANDROID,NOT RUN,Brak autoryzacji prób zdalnych i fizycznych,DEV-04E-plan-E3-E5.md,c9495b0504bb42a34b0f05d8c049b886110e6b62

@@ -1,0 +1,11 @@
+original PASS
+preflight PASS
+flag unsupported BLOCKED
+r09 PASS
+transition PASS
+rb1 PASS
+restart PASS
+worker PASS
+catalogue PASS
+offline PASS
+handoff PASS

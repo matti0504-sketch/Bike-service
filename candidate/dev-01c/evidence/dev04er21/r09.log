@@ -1,0 +1,4 @@
+workerd D1 active
+A timeout -> B 204 -> late A 204 -> stored A (R09 reproduced)
+workerd D1 worker
+A timeout -> B 200 -> late A 409 -> stored B (protected)

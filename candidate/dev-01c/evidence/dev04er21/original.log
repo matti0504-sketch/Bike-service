@@ -1,0 +1,18 @@
+▶ Local D1 4.20260730.0 • Worker handler in Node, synthetic delivery
+  ✔ R2-18 failed DDL batch, recovery, repeat, partial schema refusal, legacy rows and indexes (772.774786ms)
+A timeout -> B 200 -> late A 409 -> stored B (protected)
+  ✔ R2-01..05 delayed A, concurrent writers, replay and collision (679.360403ms)
+  ✔ R2-06..10 cancellation survives cleanup, rotation CAS, RB1 denial, W2 return, counter loss (683.086373ms)
+  ✔ R2-11..12 claim, lease retry, before-send change, ABA same time, late 2xx/404/410 and expiry (2381.956246ms)
+  ✔ R2-13..14 local adapter timeout, durable reservation, restart, duplicate, stale tab, hold, profile and rollback (288.071589ms)
+  ✔ R2-19 CORS, enrollment, endpoint, bearer, version, size, isolation and capacity (3372.453868ms)
+  ✔ R2-18 restore protected rows into separate binding and reject stale request (1289.881967ms)
+✔ Local D1 4.20260730.0 • Worker handler in Node, synthetic delivery (10556.601356ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10565.79994

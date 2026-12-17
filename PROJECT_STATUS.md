@@ -1,3 +1,11 @@
+# DEV-04E-R2.1 • WIP • ADR-003
+
+PM-00 odebrał R2 lokalnie i zatwierdził ADR-003. R2-10 pozostaje BLOCKED. R2-10-R PASS w laboratorium, do niezależnego odbioru. Trwała blokada, anulowanie z kontrolą state, RB1 tylko lokalnie i jawna rotacja. Bez aktywacji transportu. Do wyjaśnienia flaga runtime, izolacja, kopia D1, poprzedni kod i retencja. Manifest SHA256SUMS.DEV04ER21.
+
+[Raport](candidate/dev-01c/DEV-04E-R2.1-raport.md) · [Laboratorium](candidate/dev-01c/dev04er21/README.md) · [Plan do autoryzacji](candidate/dev-01c/DEV-04E-plan-E3-E5.md)
+
+Poniżej historia wydań.
+
 # DEV-04E-R2 • wznowienie • WIP
 
 [Raport](candidate/dev-01c/DEV-04E-R2-wznowienie.md) · [20 kryteriów](candidate/dev-01c/DEV-04E-R2-wznowienie-macierz.csv) · [Migracja i powrót](candidate/dev-01c/dev04er2/RESTORE-R2.md)

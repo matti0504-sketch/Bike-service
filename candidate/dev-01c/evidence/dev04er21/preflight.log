@@ -1,0 +1,12 @@
+✔ Input DDL vs historical 137.0: columns, constraints, two user and two automatic indexes (5.500245ms)
+✔ SQLite: synthetic snapshot and restoration into a new database (1.568608ms)
+✔ Miniflare D1: synthetic baseline, failed batch rollback, copy to separate binding (1275.655197ms)
+ℹ Miniflare 4.20260730.0
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1293.909051
