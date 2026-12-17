@@ -1,0 +1,197 @@
+{
+  "sources": [
+    {
+      "commit": "7acc4d8337bf16b26ddbe38406de2b5dff6bdad4",
+      "path": "index.html",
+      "sha256": "d8650f7dcca94df70a1723780341285b4bfeda217628e8ea450d9d3c92a89240",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "c19ad864fd4a9e264cc2de44f92909efa7b1b3cc",
+      "path": "index.html",
+      "sha256": "a29bf4e78d575dee548fcc1cbd54bb8df8cc180ab293eda12670bbbe2c286e96",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "360b4e4dbb2e795f9f6815b11670d0c3908a427e",
+      "path": "candidate/dev-01c/public/index.html",
+      "sha256": "efbcaf267bdc6f05b0bbe9cda881bb1eb312efc46701e8801071af2ab0ab3279",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "360b4e4dbb2e795f9f6815b11670d0c3908a427e",
+      "path": "index.html",
+      "sha256": "d8650f7dcca94df70a1723780341285b4bfeda217628e8ea450d9d3c92a89240",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "360b4e4dbb2e795f9f6815b11670d0c3908a427e",
+      "path": "recovery/dev-01b/historical/136.1/public/index.html",
+      "sha256": "4a5bbc3cd5100cf79abe633eddd017708e6db4a3b229085b2f49d6fef6cad6a7",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "360b4e4dbb2e795f9f6815b11670d0c3908a427e",
+      "path": "recovery/dev-01b/historical/137.0/public/index.html",
+      "sha256": "959d2b09cbc6f6b899a8bc26f812e0b4b1df59346867e955d3635859ea3d757a",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "360b4e4dbb2e795f9f6815b11670d0c3908a427e",
+      "path": "recovery/dev-01b/historical/138.0/public/index.html",
+      "sha256": "2478a6da8e34e36463b91b18e52d76bbe26d9c6a72bbede2eb2c23743b228711",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "360b4e4dbb2e795f9f6815b11670d0c3908a427e",
+      "path": "recovery/dev-01b/stage-b/public/index.html",
+      "sha256": "a2773cae653400faf2bb5c3982bdf7073e298e360bf4cf2810059d78497bac7e",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "88209f70fe2075e09d3e255c5612ac458d8705ac",
+      "path": "index.html",
+      "sha256": "d8650f7dcca94df70a1723780341285b4bfeda217628e8ea450d9d3c92a89240",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "88209f70fe2075e09d3e255c5612ac458d8705ac",
+      "path": "recovery/dev-01b/historical/136.1/public/index.html",
+      "sha256": "4a5bbc3cd5100cf79abe633eddd017708e6db4a3b229085b2f49d6fef6cad6a7",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "88209f70fe2075e09d3e255c5612ac458d8705ac",
+      "path": "recovery/dev-01b/historical/137.0/public/index.html",
+      "sha256": "959d2b09cbc6f6b899a8bc26f812e0b4b1df59346867e955d3635859ea3d757a",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "88209f70fe2075e09d3e255c5612ac458d8705ac",
+      "path": "recovery/dev-01b/historical/138.0/public/index.html",
+      "sha256": "2478a6da8e34e36463b91b18e52d76bbe26d9c6a72bbede2eb2c23743b228711",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "88209f70fe2075e09d3e255c5612ac458d8705ac",
+      "path": "recovery/dev-01b/stage-b/public/index.html",
+      "sha256": "a2773cae653400faf2bb5c3982bdf7073e298e360bf4cf2810059d78497bac7e",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "f73a803a7aa5ede066d18f7beef4fb020db90568",
+      "path": "index.html",
+      "sha256": "17cd736b7624314a5c52044e6722cd1a2afda9f59f0eb19ab29e84bce9502a71",
+      "extract": "catalogue/raw/f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3.json",
+      "sha256Extract": "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 218
+    },
+    {
+      "commit": "d1344253e34f73e8ddfe2573014694f2f28911c8",
+      "path": "index.html",
+      "sha256": "f164361ad8407f48b34870282c51933ad76dd7be206696184c22c20b62746c9f",
+      "extract": "catalogue/raw/e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c.json",
+      "sha256Extract": "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 208
+    },
+    {
+      "commit": "a59572a8db7bf2c38b817bf8e8fc8102b7e409a3",
+      "path": "index.html",
+      "sha256": "86dba2d8ccb1a637731deef2810d41ca38d6c620612d931b56028ca80b49bfdc",
+      "extract": "catalogue/raw/155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0.json",
+      "sha256Extract": "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 190
+    },
+    {
+      "commit": "cfa5b30f671cc92dce46e1a7dd570fe61ab374d9",
+      "path": "index.html",
+      "sha256": "aec2b34ee473ec6cbd5529d62addb3e2852f4b5d451bf57f59b64f328f98d82e",
+      "extract": "catalogue/raw/4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e.json",
+      "sha256Extract": "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+      "status": "recovered",
+      "type": "family labels",
+      "count": 113
+    }
+  ],
+  "missing": [
+    "BikeService-DEV-01B-Recovery.zip rev4",
+    "BikeService-139.2-Master-v1.5-manifest.json",
+    "BikeService-139.2-Master-v1.5.json",
+    "BikeService-139.2-RockShox-v0.4.xlsx",
+    "Master 3.1",
+    "Master 3.0 Final",
+    "R48",
+    "R49",
+    "R22",
+    "BikeService-139.2-Master-3.0-RC1-Codex.zip",
+    "Quality A",
+    "Review Checkpoint"
+  ],
+  "expectedOnly": {
+    "v1.5": {
+      "sha256": "583fb994f6ec2b5866e954f0a6bdcc2fa995d5255e30459ada4183706e0bcfa1",
+      "bytes": 2673011,
+      "activationAllowed": false,
+      "status": "research_only"
+    },
+    "rev4": "6d906582efbf8aab84ea9ce6793ec9f6ca8c201a8921e1badbfbfaee46512e4b"
+  }
+}
