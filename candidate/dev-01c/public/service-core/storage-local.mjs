@@ -228,10 +228,13 @@ export function localStore(uid,currentUid,verifyOwner=async()=>false) {
     return view(next);
   }
 
-  async function stage(db,previous,next) {
+  async function stage(db,previous,next,request) {
     const box=await seal(next);
     const journal=await seal({schema:2,profileId,baseRevision:next.revision-1,
       before:await digest(previous),after:await digest(next.w1),next:box});
+    // Check at the journal boundary, after replay and hashing, under the W2 lock.
+    if(request?.change.kind==='planV1')
+      check(await currentBinding(request.change,profileId,request.epoch),'catalogueUnavailable');
     check(matches(live(),previous),'w1Conflict');
     await batch(db,[['add','pending',journal],['add','pendingStamp',journal.sha256]]);
     return finish(db,journal);
@@ -596,12 +599,11 @@ export function localStore(uid,currentUid,verifyOwner=async()=>false) {
         const source=await sourceFor(db);
         if(change.kind==='planV1'){
           check(change.catalogue===binding(change.planId,change.component,change.rule,profileId,input.epoch),'revisionConflict');
-          check(await currentBinding(change,profileId,input.epoch),'catalogueUnavailable');
         }
         if(change.kind!=='reconcilePlansV1')check(!review(head,source).length,'planConflict');
         const next=assemble(source,head.zone,[...head.ops,{id,change}],head.firstId);
         check(!review(next,source).length,'planConflict');
-        return stage(db,head.w1,next);
+        return stage(db,head.w1,next,input);
       });
     },
     interruptedImport() {

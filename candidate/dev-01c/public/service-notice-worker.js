@@ -167,6 +167,20 @@ async function update(snapshot) {
   return reschedule(snapshot);
 }
 
+// Local catalogue only. A worker's own fetch bypasses its fetch event.
+// Never accept a URL, a release value or user records from the caller.
+async function catalogueMarker(nonce,scope){
+  if(typeof nonce!=='string' || !/^[a-f0-9-]{36}$/.test(nonce))return false;
+  const url=new URL('service-core/catalogue-release.mjs',scope);
+  url.searchParams.set('check',nonce);
+  const response=await fetch(url,{cache:'no-store',credentials:'omit',mode:'same-origin',
+    redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4000)});
+  if(response.status!==200 || response.url!==url.href || response.type!=='basic' ||
+     Number(response.headers.get('Age')??0)!==0)return false;
+  const match=/^export const release='([1-9][0-9]*-[a-f0-9]{64})';\n?$/.exec(await response.text());
+  return match && {policy:'catalogue-network-v1',nonce,release:match[1]};
+}
+
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('message', event => {
@@ -177,6 +191,14 @@ self.addEventListener('message', event => {
   const returning=loopback && sender.pathname==='/return.html';
   if (!returning && (sender.origin !== scope.origin || ![scope.pathname, scope.pathname + 'index.html'].includes(sender.pathname))) return;
   const {type, snapshot, config, code, profile, ticket} = event.data || {};
+  if(type==='catalogue-network-v1'){
+    if(returning || event.source.type!=='window' ||
+       !['localhost','127.0.0.1','[::1]'].includes(scope.hostname))return;
+    const port=event.ports[0];
+    event.waitUntil(catalogueMarker(event.data.nonce,scope).then(
+      result=>port.postMessage(result),()=>port.postMessage(false)));
+    return;
+  }
   const job = enqueue(async () => {
     if(type==='notice-version')return '139.1-CR4A/2/1';
     if(loopback && returning && type==='rb-resume'){

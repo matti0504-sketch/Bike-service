@@ -99,29 +99,61 @@ export function binding(id,part,rule,profileId,epoch){
   return JSON.stringify([1,release,templateRevision,profileId,epoch??null,id,
     hit?.id??null,hit?.variant?.id??null,entry?.id??null,entry?.revision??null,'estimate',rule]);
 }
+export function localCatalogue(url){
+  return ['http:','https:'].includes(url.protocol) &&
+    ['127.0.0.1','localhost','[::1]'].includes(url.hostname);
+}
+
+// Uncontrolled local pages use a direct module request under the offline CSP.
+// A controlled page must never fall back to this route after a failed challenge.
+async function directMarker(nonce){
+  const url=new URL('./catalogue-release.mjs',import.meta.url);
+  url.searchParams.set('check',nonce);
+  const marker=await import(url.href);
+  const [timing]=performance.getEntriesByName(url.href,'resource');
+  return marker.release===release && timing?.workerStart===0 &&
+    timing.transferSize>0 && !timing.redirectStart;
+}
+
 export async function currentBinding(change,profileId,epoch){
-  // W2 is offline-only. A reachable loopback marker is required even offline.
-  // Never rely on a response supplied by a controlling worker.
-  const sw=navigator.serviceWorker;
-  if(!['127.0.0.1','localhost','[::1]'].includes(location.hostname) || sw?.controller)return false;
-  let changed=false,timer;
+  if(!localCatalogue(location))return false;
+  const sw=navigator.serviceWorker, controller=sw?.controller;
+  let changed=false,timer,port,registration;
   const invalidate=()=>{changed=true;};
-  sw?.addEventListener('controllerchange',invalidate);
-  try{
+  const stable=()=>!changed && controller===sw?.controller && (!controller ||
+    (controller.state==='activated' && registration?.active===controller &&
+     !registration.installing && !registration.waiting));
+  async function verify(){
     const entry=estimate(change.component,change.planId);
     const rule=change.rule;
     if(entry && (entry.conditions[0].interval!==String(rule.hours*10) || rule.days!==null || rule.months!==null))
       return false;
-    const url=new URL('./catalogue-release.mjs',import.meta.url);
-    url.searchParams.set('check',crypto.randomUUID());
-    const marker=await Promise.race([
-      import(url.href), new Promise(resolve=>{timer=setTimeout(()=>resolve(null),5000);})
-    ]);
-    if(!marker)return false;
-    const [timing]=performance.getEntriesByName(url.href,'resource');
-    return marker.release===release && await intact() && !changed && !sw?.controller &&
-      timing?.workerStart===0 && timing.transferSize>0 && !timing.redirectStart &&
-      change.catalogue===binding(change.planId,change.component,change.rule,profileId,epoch);
+    if(change.catalogue!==binding(change.planId,change.component,rule,profileId,epoch) || !await intact())return false;
+    const nonce=crypto.randomUUID();
+    if(!controller)return await directMarker(nonce) && stable();
+    if(controller.scriptURL!==new URL('../service-notice-worker.js',import.meta.url).href)return false;
+    registration=await sw.getRegistration();
+    if(!stable())return false;
+    registration.addEventListener('updatefound',invalidate);
+    const channel=new MessageChannel();
+    port=channel.port1;
+    const policy='catalogue-network-v1';
+    const result=await new Promise(resolve=>{
+      port.onmessage=e=>resolve(e.data);
+      port.onmessageerror=()=>resolve(false);
+      controller.postMessage({type:policy,nonce},[channel.port2]);
+    });
+    return stable() && result?.policy===policy && result.nonce===nonce && result.release===release;
+  }
+  sw?.addEventListener('controllerchange',invalidate);
+  try{
+    return await Promise.race([verify(),new Promise(resolve=>{timer=setTimeout(()=>resolve(false),5000);})]);
   }catch{return false;}
-  finally{clearTimeout(timer);sw?.removeEventListener('controllerchange',invalidate);}
+  finally{
+    changed=true;
+    clearTimeout(timer);
+    port?.close();
+    registration?.removeEventListener('updatefound',invalidate);
+    sw?.removeEventListener('controllerchange',invalidate);
+  }
 }
