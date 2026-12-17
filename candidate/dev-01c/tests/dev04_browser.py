@@ -101,7 +101,11 @@ with sync_playwright() as pw:
         a.ready()
         a.notice()
         assert p.evaluate("Notification.permission!=='granted'")
-        assert not ev("async()=> (await store('localVersion')).enabled")
+        # The DOM revision is updated before the asynchronous SW transaction.
+        for _ in range(100):
+            if not ev("async()=> (await store('localVersion')).enabled"):break
+            p.wait_for_timeout(50)
+        else:raise AssertionError('worker still enabled after revocation')
         print('15 permission revoked: disabled local version')
         ctx.grant_permissions(['notifications'])
         p.reload()
