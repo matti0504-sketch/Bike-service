@@ -1,3 +1,9 @@
+# DEV-04E-R2 • wznowienie • WIP
+
+[Raport](DEV-04E-R2-wznowienie.md) · [20 kryteriów](DEV-04E-R2-wznowienie-macierz.csv) · [Migracja i powrót](dev04er2/RESTORE-R2.md)
+
+Eksport potwierdzony. R09 naprawiony lokalnie w dev04er2/worker.mjs przez wersjonowanie zapisów i dzierżaw. 19 PASS lokalnie, R2-10 BLOCKED do decyzji PM-00 o lokalnym RB1 po przejęciu. Do zamknięcia również retencja, kopia D1 i izolacja usług. Build offline bez aktywacji W2. Manifest SHA256SUMS.DEV04ER2FIX. Poniżej zapis historyczny.
+
 # DEV-04E-R2 • WIP / BLOCKED
 
 [Raport i macierz](DEV-04E-R2-raport.md). Brak eksportu aktywnego Workera. R09 pozostaje otwarty. Sprawdzono tylko schemat wejściowy i niezmieniony kod klienta. Manifest SHA256SUMS.DEV04ER2. Poniżej wcześniejsze wydania.

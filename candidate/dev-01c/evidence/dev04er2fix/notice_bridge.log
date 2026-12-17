@@ -1,0 +1,7 @@
+revision 1 display count 0 enabled True
+revision 2 display count 0 enabled True
+revision 3 display count 1 enabled True
+revision 4 display count 1 enabled True
+revision 5 display count 1 enabled True
+revision 6 display count 1 enabled True
+P01 P05 real page -> installed worker. Due, no repeated due after two edits, new cycle. Hold retained, network 0. Mock display only.

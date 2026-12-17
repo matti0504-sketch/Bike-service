@@ -1,0 +1,4 @@
+JS/MJS, inline scripts, Python and check.sh syntax OK
+app 33 3601840 4e421736b9a35692ba67a09cedf52f620ba50a5dd94f1350a8c237be1ea51d58
+rb 17 3354811 d2b4fdbf56ce4f84b26e523ce967cd28f7a85f69d291eeaa32ff1f8cc1bd915e
+no diff ADR-001, ADR-002, rollback, matrix, protected files. No workflow or pre-push hook.
