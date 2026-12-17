@@ -4153,15 +4153,17 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 
       function openNoticeTarget() {
         const match = /^#reminder=([a-f0-9-]{36})$/.exec(location.hash);
-        if (!match || !noticeIdentity || !noticeAvailable()) return;
+        if (!match || !cr || cr.blocked || !noticeIdentity || !noticeAvailable()) return;
         const owner = noticeIdentity;
         history.replaceState(history.state, '', location.pathname + location.search);
         noticeWorker.target(match[1]).then(async target => {
-          if (!target || target.profile !== noticeProfile() || noticeIdentity !== owner) return;
+          if (!target || target.profile !== noticeProfile() || noticeIdentity !== owner ||
+              owner.epoch !== target.epoch || owner.epoch !== readNoticeIdentity()?.epoch ||
+              cr.blocked || (target.generation ?? null) !== cr.noticeGeneration) return;
           const bike = Object.hasOwn(state.bikes, target.bike) ? state.bikes[target.bike] : null;
           if (!bike) return;
           state.activeBike = bike.id;
-          if (!await saveState()) return;
+          if (!await saveState() || owner !== noticeIdentity) return;
           document.getElementById('serviceFilter').value = 'all';
           navigateScreen('service');
           render();
@@ -5723,7 +5725,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         updateRideEstimate();
         render();
         window.bsSelectProfileLanguage();
-        cr?.load();
+        cr?.load().then(openNoticeTarget);
       }
 
       window.bsSyncHost = Object.freeze({
@@ -5772,6 +5774,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         await cr.load();
         document.body.dataset.serviceCore = 'ready';
         render(false);
+        openNoticeTarget();
         if (guideModal.classList.contains('open')) openGuideModal(currentGuideServiceId);
       }).catch(() => { document.body.dataset.serviceCore = 'unavailable'; });
       document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });

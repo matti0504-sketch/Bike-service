@@ -70,6 +70,17 @@
     core,local,
     update: snapshot => send({type: 'update', snapshot}),
     pair: (profile, code) => send({type: 'pair', profile, code, config: settings()}),
-    target: ticket => send({type: 'target', ticket})
+    // Reading a ticket must not try to register a worker under worker-src 'none'.
+    async target(ticket) {
+      const sw=navigator.serviceWorker;
+      const worker=sw?.controller;
+      if (!worker || window.bsRollbackBlocked?.() ||
+          worker.scriptURL!==new URL('./service-notice-worker.js',location.href).href) return null;
+      const reg=await sw.getRegistration('./');
+      const live=()=>reg?.active===worker && sw.controller===worker && !window.bsRollbackBlocked?.();
+      if (!live() || await request(worker,{type:'notice-version'})!=='139.1-CR4A/2/1' || !live()) return null;
+      const result=await request(worker,{type:'target',ticket});
+      return live()?result:null;
+    }
   });
 })();

@@ -7,8 +7,7 @@ from d1_browser import sample,edit,offer,hours
 
 site=Path(os.environ['CR_BUILD'])
 worker=(site/'service-notice-worker.js').read_text()
-legacy=worker[:worker.index('// Local catalogue only.')]+worker[worker.index("self.addEventListener('install'"):]
-legacy=legacy[:legacy.index("  if(type==='catalogue-network-v1')")]+legacy[legacy.index('  const job = enqueue'):]
+legacy=Path(__file__).with_name('legacy-qa06.js').read_text()
 assert hashlib.sha256(legacy.encode()).hexdigest()=='3475712724fc91083fbb7b74b2dff79f36de10015635b1bb43beed053ceba8cd'
 marker=(site/'service-core/catalogue-release.mjs').read_text()
 start=threading.Event()

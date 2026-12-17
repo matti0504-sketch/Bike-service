@@ -417,6 +417,7 @@ export function editor(host) {
 
   return {
     load,fail,commit,open,service,restore,validateImport,undoMount,
+    get noticeGeneration(){return head?(head.epoch??'initial'):null;},
     get planConflict(){return !!head?.planReview;},
     offer(b,template,input,live,close){
       if(blocked || !b || input.dataset.custom==='1')return;

@@ -86,6 +86,7 @@ async function show(snapshot) {
     }
     const phase = Math.max(...group.map(value => value.phase));
     links[ticket] = {profile: snapshot.profile, epoch:snapshot.epoch, bike,
+      generation:snapshot.schema===2?snapshot.generation:null,
       service: group.length === 1 ? group[0].item.service : null, at: now};
     const tag = JSON.stringify([snapshot.profile, bike]);
     await store('links', links);
@@ -121,12 +122,15 @@ async function localUpdate(s) {
   if(valid && same && (s.sequence<=previous.sequence ||
      (s.generation===previous.generation && s.revision<previous.revision)))return false;
   await store('snapshot',{epoch:s.epoch,profile:s.profile,enabled:false,background:false,items:[]});
-  if(!valid || !same || !s.enabled)for(const notice of await self.registration.getNotifications())notice.close();
+  const seed=!valid || !same || previous.generation!==s.generation;
+  if(seed || !s.enabled){
+    await store('links',{});
+    for(const notice of await self.registration.getNotifications())notice.close();
+  }
   if(!valid){
     if(previous)await store('localVersion',{...previous,enabled:false});
     return false;
   }
-  const seed=!same || previous.generation!==s.generation;
   if(seed){
     const seen=await store('seen')||{};
     for(const item of s.items){
@@ -158,7 +162,8 @@ async function update(snapshot) {
   if ('revision' in snapshot && (!Number.isSafeInteger(snapshot.revision) || snapshot.revision < 0)) return false;
   if (snapshot.epoch === previous?.epoch && previous.revision != null &&
       (snapshot.revision == null || snapshot.revision <= previous.revision)) return false;
-  if (previous?.profile !== snapshot.profile || !snapshot.enabled) {
+  if (local || previous?.profile !== snapshot.profile || !snapshot.enabled) {
+    await store('links',{});
     for (const notice of await self.registration.getNotifications()) notice.close();
   }
   await store('localVersion',null);
@@ -223,7 +228,7 @@ self.addEventListener('message', event => {
       const target = (await store('links') || {})[ticket];
       const local=await store('localVersion');
       const available=active?.enabled || (local?.enabled && active?.profile===local.profile && active.epoch===local.epoch);
-      return available && target?.profile === active.profile && target.epoch===active.epoch ? target : null;
+      return available && (target?.generation??null)===(local?.generation??null) && target?.profile === active.profile && target.epoch===active.epoch ? target : null;
     }
     if (type !== 'pair' || !active?.enabled || active.profile !== profile) return false;
     const url = new URL(config.url);
