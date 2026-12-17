@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "brands": 34,
+    "models": 218,
+    "variants": 3,
+    "aliases": 4,
+    "legacyIds": 755,
+    "rules": 23,
+    "estimates": 12,
+    "qualityRules": 11,
+    "documents": 12,
+    "technical": 0,
+    "approved": 0,
+    "pending": 23,
+    "duplicates": 511,
+    "conflicts": 21,
+    "missing": 11,
+    "dictionaries": 4
+  },
+  "categories": {
+    "fork": 55,
+    "shock": 33,
+    "drive": 34,
+    "brake": 31,
+    "tire": 0,
+    "post": 22,
+    "motor": 43,
+    "battery": 0
+  },
+  "overlayTypes": {
+    "rules": 184,
+    "serviceKitCandidates": 168,
+    "workshopParameters": 203,
+    "compatibility": 96,
+    "safetyAlerts": 7,
+    "upgradeEvidence": 14,
+    "safetyNotices": 1,
+    "parameters": 76,
+    "workshopParts": 6
+  },
+  "originalTypes": {
+    "rules": 11,
+    "serviceKitCandidates": 3,
+    "parameters": 7
+  },
+  "digest": "3de096b79644703da40f95256ed88d5470b546d5e86222b5b9dbaff298a5a8ff"
+}

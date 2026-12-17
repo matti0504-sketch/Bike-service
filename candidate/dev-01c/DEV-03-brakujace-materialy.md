@@ -12,5 +12,4 @@ Sprawdzono gałęzie GitHub, historię componentCatalog, pliki robocze, archiwa 
 - R49
 - R22
 - BikeService-139.2-Master-3.0-RC1-Codex.zip
-- Quality A
 - Review Checkpoint

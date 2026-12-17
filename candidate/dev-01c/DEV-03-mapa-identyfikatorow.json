@@ -1,0 +1,5598 @@
+{
+  "locations": {
+    "M0001": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "RockShox",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "RockShox",
+        0
+      ]
+    ],
+    "M0002": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "RockShox",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "RockShox",
+        1
+      ]
+    ],
+    "M0003": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "RockShox",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "RockShox",
+        2
+      ]
+    ],
+    "M0004": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "RockShox",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "RockShox",
+        3
+      ]
+    ],
+    "M0005": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "RockShox",
+        4
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "RockShox",
+        4
+      ]
+    ],
+    "M0006": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "RockShox",
+        5
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "RockShox",
+        5
+      ]
+    ],
+    "M0007": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        6
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        6
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "RockShox",
+        6
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "RockShox",
+        6
+      ]
+    ],
+    "M0008": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        7
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        7
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "RockShox",
+        7
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "RockShox",
+        7
+      ]
+    ],
+    "M0009": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        8
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        8
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "RockShox",
+        8
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "RockShox",
+        8
+      ]
+    ],
+    "M0010": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        9
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        9
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "RockShox",
+        9
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "RockShox",
+        9
+      ]
+    ],
+    "M0011": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        10
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        10
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "RockShox",
+        10
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "RockShox",
+        10
+      ]
+    ],
+    "M0012": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        11
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        11
+      ]
+    ],
+    "M0013": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        12
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        12
+      ]
+    ],
+    "M0014": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        13
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        13
+      ]
+    ],
+    "M0015": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "RockShox",
+        14
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "RockShox",
+        14
+      ]
+    ],
+    "M0016": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "FOX",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "FOX",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "FOX",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "FOX",
+        0
+      ]
+    ],
+    "M0017": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "FOX",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "FOX",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "FOX",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "FOX",
+        1
+      ]
+    ],
+    "M0018": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "FOX",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "FOX",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "FOX",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "FOX",
+        2
+      ]
+    ],
+    "M0019": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "FOX",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "FOX",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "FOX",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "FOX",
+        3
+      ]
+    ],
+    "M0020": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "FOX",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "FOX",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "FOX",
+        4
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "FOX",
+        4
+      ]
+    ],
+    "M0021": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "FOX",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "FOX",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "FOX",
+        5
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "FOX",
+        5
+      ]
+    ],
+    "M0022": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Marzocchi",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Marzocchi",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Marzocchi",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Marzocchi",
+        0
+      ]
+    ],
+    "M0023": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Marzocchi",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Marzocchi",
+        1
+      ]
+    ],
+    "M0024": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Marzocchi",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Marzocchi",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Marzocchi",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Marzocchi",
+        1
+      ]
+    ],
+    "M0025": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Marzocchi",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Marzocchi",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Marzocchi",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Marzocchi",
+        2
+      ]
+    ],
+    "M0026": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Marzocchi",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Marzocchi",
+        4
+      ]
+    ],
+    "M0027": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Marzocchi",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Marzocchi",
+        5
+      ]
+    ],
+    "M0028": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Marzocchi",
+        6
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Marzocchi",
+        6
+      ]
+    ],
+    "M0029": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Öhlins",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Öhlins",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Öhlins",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Öhlins",
+        0
+      ]
+    ],
+    "M0030": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Öhlins",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Öhlins",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Öhlins",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Öhlins",
+        1
+      ]
+    ],
+    "M0031": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Öhlins",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Öhlins",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Öhlins",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Öhlins",
+        2
+      ]
+    ],
+    "M0032": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Öhlins",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Öhlins",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Öhlins",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Öhlins",
+        3
+      ]
+    ],
+    "M0033": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "SR Suntour",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "SR Suntour",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "SR Suntour",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "SR Suntour",
+        0
+      ]
+    ],
+    "M0034": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "SR Suntour",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "SR Suntour",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "SR Suntour",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "SR Suntour",
+        1
+      ]
+    ],
+    "M0035": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "SR Suntour",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "SR Suntour",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "SR Suntour",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "SR Suntour",
+        2
+      ]
+    ],
+    "M0036": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "SR Suntour",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "SR Suntour",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "SR Suntour",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "SR Suntour",
+        3
+      ]
+    ],
+    "M0037": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "SR Suntour",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "SR Suntour",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "SR Suntour",
+        4
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "SR Suntour",
+        4
+      ]
+    ],
+    "M0038": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "SR Suntour",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "SR Suntour",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "SR Suntour",
+        5
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "SR Suntour",
+        5
+      ]
+    ],
+    "M0039": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "SR Suntour",
+        6
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "SR Suntour",
+        6
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "SR Suntour",
+        6
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "SR Suntour",
+        6
+      ]
+    ],
+    "M0040": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "SR Suntour",
+        7
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "SR Suntour",
+        7
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "SR Suntour",
+        7
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "SR Suntour",
+        7
+      ]
+    ],
+    "M0041": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "DVO",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "DVO",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "DVO",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "DVO",
+        0
+      ]
+    ],
+    "M0042": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "DVO",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "DVO",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "DVO",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "DVO",
+        1
+      ]
+    ],
+    "M0043": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "DVO",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "DVO",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "DVO",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "DVO",
+        2
+      ]
+    ],
+    "M0044": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Manitou",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Manitou",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Manitou",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Manitou",
+        0
+      ]
+    ],
+    "M0045": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Manitou",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Manitou",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Manitou",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Manitou",
+        1
+      ]
+    ],
+    "M0046": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Manitou",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Manitou",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Manitou",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Manitou",
+        2
+      ]
+    ],
+    "M0047": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Manitou",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Manitou",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Manitou",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Manitou",
+        3
+      ]
+    ],
+    "M0048": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Manitou",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Manitou",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Manitou",
+        4
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Manitou",
+        4
+      ]
+    ],
+    "M0049": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Manitou",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Manitou",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "fork",
+        "Manitou",
+        5
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "fork",
+        "Manitou",
+        5
+      ]
+    ],
+    "M0050": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Formula",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Formula",
+        0
+      ]
+    ],
+    "M0051": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Formula",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Formula",
+        1
+      ]
+    ],
+    "M0052": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Formula",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Formula",
+        2
+      ]
+    ],
+    "M0053": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Formula",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Formula",
+        3
+      ]
+    ],
+    "M0054": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Formula",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Formula",
+        4
+      ]
+    ],
+    "M0055": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "fork",
+        "Formula",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "fork",
+        "Formula",
+        5
+      ]
+    ],
+    "M0056": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "RockShox",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "RockShox",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "RockShox",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "RockShox",
+        0
+      ]
+    ],
+    "M0057": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "RockShox",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "RockShox",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "RockShox",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "RockShox",
+        1
+      ]
+    ],
+    "M0058": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "RockShox",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "RockShox",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "RockShox",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "RockShox",
+        2
+      ]
+    ],
+    "M0059": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "RockShox",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "RockShox",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "RockShox",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "RockShox",
+        3
+      ]
+    ],
+    "M0060": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "RockShox",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "RockShox",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "RockShox",
+        4
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "RockShox",
+        4
+      ]
+    ],
+    "M0061": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "RockShox",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "RockShox",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "RockShox",
+        5
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "RockShox",
+        5
+      ]
+    ],
+    "M0062": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "RockShox",
+        6
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "RockShox",
+        6
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "RockShox",
+        6
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "RockShox",
+        6
+      ]
+    ],
+    "M0063": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "RockShox",
+        7
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "RockShox",
+        7
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "RockShox",
+        7
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "RockShox",
+        7
+      ]
+    ],
+    "M0064": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "FOX",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "FOX",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "FOX",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "FOX",
+        0
+      ]
+    ],
+    "M0065": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "FOX",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "FOX",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "FOX",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "FOX",
+        1
+      ]
+    ],
+    "M0066": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "FOX",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "FOX",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "FOX",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "FOX",
+        2
+      ]
+    ],
+    "M0067": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "FOX",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "FOX",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "FOX",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "FOX",
+        3
+      ]
+    ],
+    "M0068": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "FOX",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "FOX",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "FOX",
+        4
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "FOX",
+        4
+      ]
+    ],
+    "M0069": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "FOX",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "FOX",
+        5
+      ]
+    ],
+    "M0070": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "FOX",
+        6
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "FOX",
+        6
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "FOX",
+        5
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "FOX",
+        5
+      ]
+    ],
+    "M0071": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "FOX",
+        7
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "FOX",
+        7
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "FOX",
+        6
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "FOX",
+        6
+      ]
+    ],
+    "M0072": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "Marzocchi",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "Marzocchi",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "Marzocchi",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "Marzocchi",
+        0
+      ]
+    ],
+    "M0073": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "Marzocchi",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "Marzocchi",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "Marzocchi",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "Marzocchi",
+        1
+      ]
+    ],
+    "M0074": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "Marzocchi",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "Marzocchi",
+        2
+      ]
+    ],
+    "M0075": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "Öhlins",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "Öhlins",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "Öhlins",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "Öhlins",
+        0
+      ]
+    ],
+    "M0076": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "Öhlins",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "Öhlins",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "Öhlins",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "Öhlins",
+        1
+      ]
+    ],
+    "M0077": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "Öhlins",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "Öhlins",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "Öhlins",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "Öhlins",
+        2
+      ]
+    ],
+    "M0078": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "Öhlins",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "Öhlins",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "Öhlins",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "Öhlins",
+        3
+      ]
+    ],
+    "M0079": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "DVO",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "DVO",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "DVO",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "DVO",
+        0
+      ]
+    ],
+    "M0080": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "DVO",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "DVO",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "DVO",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "DVO",
+        1
+      ]
+    ],
+    "M0081": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "DVO",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "DVO",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "DVO",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "DVO",
+        2
+      ]
+    ],
+    "M0082": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "Manitou",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "Manitou",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "Manitou",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "Manitou",
+        0
+      ]
+    ],
+    "M0083": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "Manitou",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "Manitou",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "Manitou",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "Manitou",
+        1
+      ]
+    ],
+    "M0084": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "Manitou",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "Manitou",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "Manitou",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "Manitou",
+        2
+      ]
+    ],
+    "M0085": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "SR Suntour",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "SR Suntour",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "SR Suntour",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "SR Suntour",
+        0
+      ]
+    ],
+    "M0086": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "SR Suntour",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "SR Suntour",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "shock",
+        "SR Suntour",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "shock",
+        "SR Suntour",
+        1
+      ]
+    ],
+    "M0087": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "Formula",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "Formula",
+        0
+      ]
+    ],
+    "M0088": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "shock",
+        "Formula",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "shock",
+        "Formula",
+        1
+      ]
+    ],
+    "M0089": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bosch",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bosch",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bosch",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bosch",
+        0
+      ]
+    ],
+    "M0090": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bosch",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bosch",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bosch",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bosch",
+        1
+      ]
+    ],
+    "M0091": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bosch",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bosch",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bosch",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bosch",
+        2
+      ]
+    ],
+    "M0092": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bosch",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bosch",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bosch",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bosch",
+        3
+      ]
+    ],
+    "M0093": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bosch",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bosch",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bosch",
+        4
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bosch",
+        4
+      ]
+    ],
+    "M0094": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bosch",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bosch",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bosch",
+        5
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bosch",
+        5
+      ]
+    ],
+    "M0095": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Shimano",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Shimano",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Shimano",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Shimano",
+        0
+      ]
+    ],
+    "M0096": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Shimano",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Shimano",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Shimano",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Shimano",
+        1
+      ]
+    ],
+    "M0097": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Shimano",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Shimano",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Shimano",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Shimano",
+        2
+      ]
+    ],
+    "M0098": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Shimano",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Shimano",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Shimano",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Shimano",
+        3
+      ]
+    ],
+    "M0099": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Shimano",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Shimano",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Shimano",
+        4
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Shimano",
+        4
+      ]
+    ],
+    "M0100": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Shimano",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Shimano",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Shimano",
+        5
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Shimano",
+        5
+      ]
+    ],
+    "M0101": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Shimano",
+        6
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Shimano",
+        6
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Shimano",
+        6
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Shimano",
+        6
+      ]
+    ],
+    "M0102": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Yamaha",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Yamaha",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Yamaha",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Yamaha",
+        0
+      ]
+    ],
+    "M0103": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Yamaha",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Yamaha",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Yamaha",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Yamaha",
+        1
+      ]
+    ],
+    "M0104": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Yamaha",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Yamaha",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Yamaha",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Yamaha",
+        2
+      ]
+    ],
+    "M0105": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Yamaha",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Yamaha",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Yamaha",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Yamaha",
+        3
+      ]
+    ],
+    "M0106": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Yamaha",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Yamaha",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Yamaha",
+        4
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Yamaha",
+        4
+      ]
+    ],
+    "M0107": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Giant",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Giant",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Giant",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Giant",
+        0
+      ]
+    ],
+    "M0108": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Giant",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Giant",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Giant",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Giant",
+        1
+      ]
+    ],
+    "M0109": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Giant",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Giant",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Giant",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Giant",
+        2
+      ]
+    ],
+    "M0110": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bafang",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bafang",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bafang",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bafang",
+        0
+      ]
+    ],
+    "M0111": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bafang",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bafang",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bafang",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bafang",
+        1
+      ]
+    ],
+    "M0112": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bafang",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bafang",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bafang",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bafang",
+        2
+      ]
+    ],
+    "M0113": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bafang",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bafang",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bafang",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bafang",
+        3
+      ]
+    ],
+    "M0114": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bafang",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bafang",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bafang",
+        4
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bafang",
+        4
+      ]
+    ],
+    "M0115": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bafang",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bafang",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bafang",
+        5
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bafang",
+        5
+      ]
+    ],
+    "M0116": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bafang",
+        6
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bafang",
+        6
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bafang",
+        6
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bafang",
+        6
+      ]
+    ],
+    "M0117": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Bafang",
+        7
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Bafang",
+        7
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Bafang",
+        7
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Bafang",
+        7
+      ]
+    ],
+    "M0118": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Brose",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Brose",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Brose",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Brose",
+        0
+      ]
+    ],
+    "M0119": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Brose",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Brose",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Brose",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Brose",
+        1
+      ]
+    ],
+    "M0120": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Brose",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Brose",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Brose",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Brose",
+        2
+      ]
+    ],
+    "M0121": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Specialized",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Specialized",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Specialized",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Specialized",
+        0
+      ]
+    ],
+    "M0122": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Specialized",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Specialized",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Specialized",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Specialized",
+        1
+      ]
+    ],
+    "M0123": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Specialized",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Specialized",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Specialized",
+        2
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Specialized",
+        2
+      ]
+    ],
+    "M0124": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Specialized",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Specialized",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Specialized",
+        3
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Specialized",
+        3
+      ]
+    ],
+    "M0125": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Specialized",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Specialized",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Specialized",
+        4
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Specialized",
+        4
+      ]
+    ],
+    "M0126": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Specialized",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Specialized",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Specialized",
+        5
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Specialized",
+        5
+      ]
+    ],
+    "M0127": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Avinox",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Avinox",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Avinox",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Avinox",
+        0
+      ]
+    ],
+    "M0128": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Fazua",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Fazua",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Fazua",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Fazua",
+        0
+      ]
+    ],
+    "M0129": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "Fazua",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "Fazua",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "Fazua",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "Fazua",
+        1
+      ]
+    ],
+    "M0130": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "TQ",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "TQ",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "TQ",
+        0
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "TQ",
+        0
+      ]
+    ],
+    "M0131": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "motor",
+        "TQ",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "motor",
+        "TQ",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "motor",
+        "TQ",
+        1
+      ],
+      [
+        "4c9a583b240d3cf6a80636f00d59d6021ac9aec7428b6be0b94b70515b1c472e",
+        "motor",
+        "TQ",
+        1
+      ]
+    ],
+    "M0132": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Shimano",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Shimano",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Shimano",
+        0
+      ]
+    ],
+    "M0133": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Shimano",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Shimano",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Shimano",
+        1
+      ]
+    ],
+    "M0134": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Shimano",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Shimano",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Shimano",
+        2
+      ]
+    ],
+    "M0135": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Shimano",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Shimano",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Shimano",
+        3
+      ]
+    ],
+    "M0136": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Shimano",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Shimano",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Shimano",
+        4
+      ]
+    ],
+    "M0137": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Shimano",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Shimano",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Shimano",
+        5
+      ]
+    ],
+    "M0138": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Shimano",
+        6
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Shimano",
+        6
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Shimano",
+        6
+      ]
+    ],
+    "M0139": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Shimano",
+        7
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Shimano",
+        7
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Shimano",
+        7
+      ]
+    ],
+    "M0140": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Shimano",
+        8
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Shimano",
+        8
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Shimano",
+        8
+      ]
+    ],
+    "M0141": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "SRAM",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "SRAM",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "SRAM",
+        0
+      ]
+    ],
+    "M0142": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "SRAM",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "SRAM",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "SRAM",
+        1
+      ]
+    ],
+    "M0143": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "SRAM",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "SRAM",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "SRAM",
+        2
+      ]
+    ],
+    "M0144": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "SRAM",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "SRAM",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "SRAM",
+        3
+      ]
+    ],
+    "M0145": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "SRAM",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "SRAM",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "SRAM",
+        4
+      ]
+    ],
+    "M0146": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "SRAM",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "SRAM",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "SRAM",
+        5
+      ]
+    ],
+    "M0147": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Magura",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Magura",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Magura",
+        0
+      ]
+    ],
+    "M0148": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Magura",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Magura",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Magura",
+        1
+      ]
+    ],
+    "M0149": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Magura",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Magura",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Magura",
+        2
+      ]
+    ],
+    "M0150": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Magura",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Magura",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Magura",
+        3
+      ]
+    ],
+    "M0151": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Magura",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Magura",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Magura",
+        4
+      ]
+    ],
+    "M0152": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Hope",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Hope",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Hope",
+        0
+      ]
+    ],
+    "M0153": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Hope",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Hope",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Hope",
+        1
+      ]
+    ],
+    "M0154": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Hope",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Hope",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Hope",
+        2
+      ]
+    ],
+    "M0155": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Hope",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Hope",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Hope",
+        3
+      ]
+    ],
+    "M0156": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Hope",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Hope",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Hope",
+        4
+      ]
+    ],
+    "M0157": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "TRP",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "TRP",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "TRP",
+        0
+      ]
+    ],
+    "M0158": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "TRP",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "TRP",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "TRP",
+        1
+      ]
+    ],
+    "M0159": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "TRP",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "TRP",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "TRP",
+        2
+      ]
+    ],
+    "M0160": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Tektro",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Tektro",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Tektro",
+        0
+      ]
+    ],
+    "M0161": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Tektro",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Tektro",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Tektro",
+        1
+      ]
+    ],
+    "M0162": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "brake",
+        "Tektro",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "brake",
+        "Tektro",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "brake",
+        "Tektro",
+        2
+      ]
+    ],
+    "M0163": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Shimano",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Shimano",
+        0
+      ]
+    ],
+    "M0164": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Shimano",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Shimano",
+        1
+      ]
+    ],
+    "M0165": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Shimano",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Shimano",
+        2
+      ]
+    ],
+    "M0166": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Shimano",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Shimano",
+        3
+      ]
+    ],
+    "M0167": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Shimano",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Shimano",
+        4
+      ]
+    ],
+    "M0168": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Shimano",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Shimano",
+        5
+      ]
+    ],
+    "M0169": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        6
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Shimano",
+        6
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Shimano",
+        6
+      ]
+    ],
+    "M0170": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        7
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Shimano",
+        7
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Shimano",
+        7
+      ]
+    ],
+    "M0171": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        8
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Shimano",
+        8
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Shimano",
+        8
+      ]
+    ],
+    "M0172": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        9
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Shimano",
+        9
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Shimano",
+        9
+      ]
+    ],
+    "M0173": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        10
+      ]
+    ],
+    "M0174": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        11
+      ]
+    ],
+    "M0175": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Shimano",
+        12
+      ]
+    ],
+    "M0176": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "SRAM",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "SRAM",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "SRAM",
+        0
+      ]
+    ],
+    "M0177": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "SRAM",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "SRAM",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "SRAM",
+        1
+      ]
+    ],
+    "M0178": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "SRAM",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "SRAM",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "SRAM",
+        2
+      ]
+    ],
+    "M0179": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "SRAM",
+        3
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "SRAM",
+        3
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "SRAM",
+        3
+      ]
+    ],
+    "M0180": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "SRAM",
+        4
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "SRAM",
+        4
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "SRAM",
+        4
+      ]
+    ],
+    "M0181": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "SRAM",
+        5
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "SRAM",
+        5
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "SRAM",
+        5
+      ]
+    ],
+    "M0182": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "SRAM",
+        6
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "SRAM",
+        6
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "SRAM",
+        6
+      ]
+    ],
+    "M0183": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "SRAM",
+        7
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "SRAM",
+        7
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "SRAM",
+        7
+      ]
+    ],
+    "M0184": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "SRAM",
+        8
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "SRAM",
+        8
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "SRAM",
+        8
+      ]
+    ],
+    "M0185": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "SRAM",
+        9
+      ]
+    ],
+    "M0186": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "SRAM",
+        10
+      ]
+    ],
+    "M0187": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "SRAM",
+        11
+      ]
+    ],
+    "M0188": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "microSHIFT",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "microSHIFT",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "microSHIFT",
+        0
+      ]
+    ],
+    "M0189": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "microSHIFT",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "microSHIFT",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "microSHIFT",
+        1
+      ]
+    ],
+    "M0190": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "microSHIFT",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "microSHIFT",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "microSHIFT",
+        2
+      ]
+    ],
+    "M0191": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Gates",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Gates",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Gates",
+        0
+      ]
+    ],
+    "M0192": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Gates",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Gates",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Gates",
+        1
+      ]
+    ],
+    "M0193": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Gates",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Gates",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Gates",
+        2
+      ]
+    ],
+    "M0194": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Pinion",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Pinion",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Pinion",
+        0
+      ]
+    ],
+    "M0195": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Pinion",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Pinion",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Pinion",
+        1
+      ]
+    ],
+    "M0196": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "drive",
+        "Pinion",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "drive",
+        "Pinion",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "drive",
+        "Pinion",
+        2
+      ]
+    ],
+    "M0197": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "RockShox",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "RockShox",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "RockShox",
+        0
+      ]
+    ],
+    "M0198": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "RockShox",
+        1
+      ]
+    ],
+    "M0199": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "RockShox",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "RockShox",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "RockShox",
+        1
+      ]
+    ],
+    "M0200": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "FOX",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "FOX",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "FOX",
+        0
+      ]
+    ],
+    "M0201": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "FOX",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "FOX",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "FOX",
+        1
+      ]
+    ],
+    "M0202": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "FOX",
+        2
+      ]
+    ],
+    "M0203": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "OneUp",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "OneUp",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "OneUp",
+        0
+      ]
+    ],
+    "M0204": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "OneUp",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "OneUp",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "OneUp",
+        1
+      ]
+    ],
+    "M0205": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "BikeYoke",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "BikeYoke",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "BikeYoke",
+        0
+      ]
+    ],
+    "M0206": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "BikeYoke",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "BikeYoke",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "BikeYoke",
+        1
+      ]
+    ],
+    "M0207": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "Brand-X",
+        0
+      ]
+    ],
+    "M0208": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "Brand-X",
+        1
+      ]
+    ],
+    "M0209": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "KS",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "KS",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "KS",
+        0
+      ]
+    ],
+    "M0210": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "KS",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "KS",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "KS",
+        1
+      ]
+    ],
+    "M0211": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "KS",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "KS",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "KS",
+        2
+      ]
+    ],
+    "M0212": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "PNW",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "PNW",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "PNW",
+        0
+      ]
+    ],
+    "M0213": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "PNW",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "PNW",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "PNW",
+        1
+      ]
+    ],
+    "M0214": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "PNW",
+        2
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "PNW",
+        2
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "PNW",
+        2
+      ]
+    ],
+    "M0215": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "TranzX",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "TranzX",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "TranzX",
+        0
+      ]
+    ],
+    "M0216": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "TranzX",
+        1
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "TranzX",
+        1
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "TranzX",
+        1
+      ]
+    ],
+    "M0217": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "PRO",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "PRO",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "PRO",
+        0
+      ]
+    ],
+    "M0218": [
+      [
+        "f74219b520f996a4339ae0979fd524f5495b82a23af66a111beead938be694d3",
+        "post",
+        "X-Fusion",
+        0
+      ],
+      [
+        "e17375e49949452a142b27449d94d31d8dfaacc8322f5858c4674e6ad709ba8c",
+        "post",
+        "X-Fusion",
+        0
+      ],
+      [
+        "155ca569b099dafc0a1a0670df7dfebfd43c9c7373f136873246ee91828534e0",
+        "post",
+        "X-Fusion",
+        0
+      ]
+    ]
+  },
+  "legacyQuality": {
+    "RockShox:rules:19": "blocked_pending_review",
+    "RockShox:rules:48": "blocked_pending_review",
+    "RockShox:rules:73": "blocked_pending_review",
+    "RockShox:rules:77": "blocked_pending_review",
+    "RockShox:rules:74": "blocked_pending_review",
+    "RockShox:rules:78": "blocked_pending_review",
+    "RockShox:rules:81": "blocked_pending_review",
+    "RockShox:rules:84": "blocked_pending_review",
+    "RockShox:rules:86": "blocked_pending_review",
+    "FOX:rules:1": "blocked_pending_review",
+    "FOX:rules:2": "blocked_pending_review",
+    "FOX:rules:3": "blocked_pending_review",
+    "FOX:rules:11": "blocked_pending_review",
+    "FOX:rules:12": "blocked_pending_review",
+    "FOX:rules:17": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:18": "blocked_pending_review",
+    "RockShox:workshopParameters:3": "blocked_pending_review",
+    "SRAM:rules:17": "blocked_pending_review",
+    "SRAM:rules:18": "blocked_pending_review",
+    "SRAM:rules:19": "blocked_pending_review",
+    "SRAM:rules:20": "blocked_pending_review",
+    "SRAM:rules:21": "blocked_pending_review",
+    "SRAM:rules:22": "blocked_pending_review",
+    "SRAM:rules:23": "blocked_pending_review",
+    "SRAM:rules:24": "blocked_pending_review",
+    "SRAM:rules:27": "blocked_pending_review",
+    "Shimano:rules:1": "blocked_pending_review",
+    "Shimano:rules:2": "blocked_pending_review",
+    "Shimano:rules:3": "blocked_pending_review",
+    "RockShox:rules:1": "blocked_pending_review",
+    "RockShox:rules:2": "blocked_pending_review",
+    "RockShox:rules:3": "blocked_pending_review",
+    "RockShox:rules:4": "blocked_pending_review",
+    "RockShox:rules:5": "blocked_pending_review",
+    "RockShox:rules:6": "blocked_pending_review",
+    "RockShox:rules:7": "blocked_pending_review",
+    "RockShox:rules:8": "blocked_pending_review",
+    "RockShox:rules:9": "blocked_pending_review",
+    "RockShox:rules:10": "blocked_pending_review",
+    "RockShox:rules:11": "blocked_pending_review",
+    "RockShox:rules:12": "blocked_pending_review",
+    "RockShox:rules:13": "blocked_pending_review",
+    "RockShox:rules:14": "blocked_pending_review",
+    "RockShox:rules:15": "blocked_pending_review",
+    "RockShox:rules:16": "blocked_pending_review",
+    "RockShox:rules:17": "blocked_pending_review",
+    "RockShox:rules:18": "blocked_pending_review",
+    "RockShox:rules:20": "blocked_pending_review",
+    "RockShox:rules:21": "blocked_pending_review",
+    "RockShox:rules:22": "blocked_pending_review",
+    "RockShox:rules:23": "blocked_pending_review",
+    "RockShox:rules:24": "blocked_pending_review",
+    "RockShox:rules:25": "blocked_pending_review",
+    "RockShox:rules:26": "blocked_pending_review",
+    "RockShox:rules:27": "blocked_pending_review",
+    "RockShox:rules:28": "blocked_pending_review",
+    "RockShox:rules:29": "blocked_pending_review",
+    "RockShox:rules:30": "blocked_pending_review",
+    "RockShox:rules:31": "blocked_pending_review",
+    "RockShox:rules:32": "blocked_pending_review",
+    "RockShox:rules:33": "blocked_pending_review",
+    "RockShox:rules:34": "blocked_pending_review",
+    "RockShox:rules:35": "blocked_pending_review",
+    "RockShox:rules:36": "blocked_pending_review",
+    "RockShox:rules:37": "blocked_pending_review",
+    "RockShox:rules:38": "blocked_pending_review",
+    "RockShox:rules:39": "blocked_pending_review",
+    "RockShox:rules:40": "blocked_pending_review",
+    "RockShox:rules:41": "blocked_pending_review",
+    "RockShox:rules:42": "blocked_pending_review",
+    "RockShox:rules:43": "blocked_pending_review",
+    "RockShox:rules:44": "blocked_pending_review",
+    "RockShox:rules:45": "blocked_pending_review",
+    "RockShox:rules:46": "blocked_pending_review",
+    "RockShox:rules:47": "blocked_pending_review",
+    "RockShox:rules:49": "blocked_pending_review",
+    "RockShox:rules:50": "blocked_pending_review",
+    "RockShox:rules:51": "blocked_pending_review",
+    "RockShox:rules:52": "blocked_pending_review",
+    "RockShox:rules:53": "blocked_pending_review",
+    "RockShox:rules:54": "blocked_pending_review",
+    "RockShox:rules:55": "blocked_pending_review",
+    "RockShox:rules:56": "blocked_pending_review",
+    "RockShox:rules:57": "blocked_pending_review",
+    "RockShox:rules:58": "blocked_pending_review",
+    "RockShox:rules:59": "blocked_pending_review",
+    "RockShox:rules:60": "blocked_pending_review",
+    "RockShox:rules:61": "blocked_pending_review",
+    "RockShox:rules:62": "blocked_pending_review",
+    "RockShox:rules:63": "blocked_pending_review",
+    "RockShox:rules:64": "blocked_pending_review",
+    "RockShox:rules:65": "blocked_pending_review",
+    "RockShox:rules:66": "blocked_pending_review",
+    "RockShox:rules:67": "blocked_pending_review",
+    "RockShox:rules:68": "blocked_pending_review",
+    "RockShox:rules:69": "blocked_pending_review",
+    "RockShox:rules:70": "blocked_pending_review",
+    "RockShox:rules:71": "blocked_pending_review",
+    "RockShox:rules:72": "blocked_pending_review",
+    "RockShox:rules:75": "blocked_pending_review",
+    "RockShox:rules:76": "blocked_pending_review",
+    "RockShox:rules:79": "blocked_pending_review",
+    "RockShox:rules:80": "blocked_pending_review",
+    "RockShox:rules:82": "blocked_pending_review",
+    "RockShox:rules:83": "blocked_pending_review",
+    "RockShox:rules:85": "blocked_pending_review",
+    "FOX:rules:4": "blocked_pending_review",
+    "FOX:rules:13": "blocked_pending_review",
+    "FOX:rules:14": "blocked_pending_review",
+    "FOX:rules:15": "blocked_pending_review",
+    "FOX:rules:16": "blocked_pending_review",
+    "FOX:rules:18": "blocked_pending_review",
+    "FOX:rules:19": "blocked_pending_review",
+    "FOX:rules:20": "blocked_pending_review",
+    "FOX:rules:32": "blocked_pending_review",
+    "FOX:rules:33": "blocked_pending_review",
+    "FOX:rules:8": "blocked_pending_review",
+    "FOX:rules:9": "blocked_pending_review",
+    "FOX:rules:10": "blocked_pending_review",
+    "FOX:rules:34": "blocked_pending_review",
+    "FOX:serviceKitCandidates:11": "blocked_pending_review",
+    "FOX:serviceKitCandidates:12": "blocked_pending_review",
+    "FOX:serviceKitCandidates:13": "blocked_pending_review",
+    "FOX:serviceKitCandidates:14": "blocked_pending_review",
+    "FOX:serviceKitCandidates:15": "blocked_pending_review",
+    "FOX:rules:5": "blocked_pending_review",
+    "FOX:rules:6": "blocked_pending_review",
+    "FOX:rules:26": "blocked_pending_review",
+    "FOX:rules:27": "blocked_pending_review",
+    "FOX:serviceKitCandidates:7": "blocked_pending_review",
+    "FOX:serviceKitCandidates:8": "blocked_pending_review",
+    "FOX:serviceKitCandidates:9": "blocked_pending_review",
+    "FOX:serviceKitCandidates:10": "blocked_pending_review",
+    "FOX:serviceKitCandidates:39": "blocked_pending_review",
+    "FOX:serviceKitCandidates:40": "blocked_pending_review",
+    "FOX:workshopParameters:53": "blocked_pending_review",
+    "FOX:compatibility:4": "blocked_pending_review",
+    "FOX:rules:21": "blocked_pending_review",
+    "FOX:rules:22": "blocked_pending_review",
+    "FOX:rules:23": "blocked_pending_review",
+    "FOX:rules:24": "blocked_pending_review",
+    "FOX:rules:25": "blocked_pending_review",
+    "FOX:rules:28": "blocked_pending_review",
+    "FOX:rules:29": "blocked_pending_review",
+    "FOX:serviceKitCandidates:35": "blocked_pending_review",
+    "FOX:serviceKitCandidates:36": "blocked_pending_review",
+    "FOX:serviceKitCandidates:37": "blocked_pending_review",
+    "FOX:serviceKitCandidates:38": "blocked_pending_review",
+    "FOX:serviceKitCandidates:41": "blocked_pending_review",
+    "FOX:serviceKitCandidates:42": "blocked_pending_review",
+    "FOX:serviceKitCandidates:43": "blocked_pending_review",
+    "FOX:serviceKitCandidates:44": "blocked_pending_review",
+    "FOX:serviceKitCandidates:45": "blocked_pending_review",
+    "FOX:serviceKitCandidates:47": "blocked_pending_review",
+    "FOX:workshopParameters:50": "blocked_pending_review",
+    "FOX:workshopParameters:51": "blocked_pending_review",
+    "FOX:workshopParameters:56": "blocked_pending_review",
+    "FOX:workshopParameters:57": "blocked_pending_review",
+    "FOX:workshopParameters:58": "blocked_pending_review",
+    "FOX:workshopParameters:4": "blocked_pending_review",
+    "FOX:workshopParameters:5": "blocked_pending_review",
+    "FOX:workshopParameters:6": "blocked_pending_review",
+    "FOX:workshopParameters:7": "blocked_pending_review",
+    "FOX:workshopParameters:8": "blocked_pending_review",
+    "FOX:workshopParameters:9": "blocked_pending_review",
+    "FOX:workshopParameters:10": "blocked_pending_review",
+    "FOX:workshopParameters:11": "blocked_pending_review",
+    "FOX:workshopParameters:12": "blocked_pending_review",
+    "FOX:workshopParameters:13": "blocked_pending_review",
+    "FOX:workshopParameters:14": "blocked_pending_review",
+    "FOX:workshopParameters:15": "blocked_pending_review",
+    "FOX:workshopParameters:16": "blocked_pending_review",
+    "FOX:workshopParameters:17": "blocked_pending_review",
+    "FOX:workshopParameters:18": "blocked_pending_review",
+    "FOX:workshopParameters:19": "blocked_pending_review",
+    "FOX:workshopParameters:20": "blocked_pending_review",
+    "FOX:workshopParameters:21": "blocked_pending_review",
+    "FOX:workshopParameters:22": "blocked_pending_review",
+    "FOX:workshopParameters:23": "blocked_pending_review",
+    "FOX:workshopParameters:24": "blocked_pending_review",
+    "FOX:workshopParameters:25": "blocked_pending_review",
+    "FOX:workshopParameters:26": "blocked_pending_review",
+    "FOX:workshopParameters:27": "blocked_pending_review",
+    "FOX:workshopParameters:28": "blocked_pending_review",
+    "FOX:workshopParameters:29": "blocked_pending_review",
+    "FOX:workshopParameters:30": "blocked_pending_review",
+    "FOX:workshopParameters:31": "blocked_pending_review",
+    "FOX:workshopParameters:32": "blocked_pending_review",
+    "FOX:workshopParameters:33": "blocked_pending_review",
+    "FOX:workshopParameters:34": "blocked_pending_review",
+    "FOX:workshopParameters:35": "blocked_pending_review",
+    "FOX:workshopParameters:36": "blocked_pending_review",
+    "FOX:workshopParameters:37": "blocked_pending_review",
+    "FOX:workshopParameters:38": "blocked_pending_review",
+    "FOX:workshopParameters:39": "blocked_pending_review",
+    "FOX:workshopParameters:40": "blocked_pending_review",
+    "FOX:workshopParameters:128": "blocked_pending_review",
+    "FOX:workshopParameters:129": "blocked_pending_review",
+    "FOX:workshopParameters:130": "blocked_pending_review",
+    "FOX:workshopParameters:131": "blocked_pending_review",
+    "FOX:workshopParameters:132": "blocked_pending_review",
+    "FOX:workshopParameters:133": "blocked_pending_review",
+    "FOX:workshopParameters:134": "blocked_pending_review",
+    "FOX:workshopParameters:135": "blocked_pending_review",
+    "FOX:workshopParameters:136": "blocked_pending_review",
+    "FOX:workshopParameters:137": "blocked_pending_review",
+    "FOX:workshopParameters:138": "blocked_pending_review",
+    "FOX:workshopParameters:139": "blocked_pending_review",
+    "FOX:workshopParameters:140": "blocked_pending_review",
+    "FOX:workshopParameters:141": "blocked_pending_review",
+    "FOX:workshopParameters:142": "blocked_pending_review",
+    "FOX:workshopParameters:143": "blocked_pending_review",
+    "FOX:workshopParameters:144": "blocked_pending_review",
+    "FOX:workshopParameters:145": "blocked_pending_review",
+    "FOX:workshopParameters:146": "blocked_pending_review",
+    "FOX:workshopParameters:147": "blocked_pending_review",
+    "FOX:workshopParameters:148": "blocked_pending_review",
+    "FOX:workshopParameters:149": "blocked_pending_review",
+    "FOX:workshopParameters:150": "blocked_pending_review",
+    "FOX:workshopParameters:151": "blocked_pending_review",
+    "FOX:workshopParameters:152": "blocked_pending_review",
+    "FOX:workshopParameters:153": "blocked_pending_review",
+    "FOX:workshopParameters:154": "blocked_pending_review",
+    "FOX:workshopParameters:155": "blocked_pending_review",
+    "FOX:workshopParameters:156": "blocked_pending_review",
+    "FOX:workshopParameters:157": "blocked_pending_review",
+    "FOX:workshopParameters:158": "blocked_pending_review",
+    "FOX:workshopParameters:159": "blocked_pending_review",
+    "FOX:workshopParameters:160": "blocked_pending_review",
+    "FOX:workshopParameters:161": "blocked_pending_review",
+    "FOX:workshopParameters:98": "blocked_pending_review",
+    "FOX:workshopParameters:99": "blocked_pending_review",
+    "FOX:workshopParameters:100": "blocked_pending_review",
+    "FOX:workshopParameters:101": "blocked_pending_review",
+    "FOX:workshopParameters:102": "blocked_pending_review",
+    "FOX:workshopParameters:103": "blocked_pending_review",
+    "FOX:workshopParameters:104": "blocked_pending_review",
+    "FOX:workshopParameters:105": "blocked_pending_review",
+    "FOX:workshopParameters:106": "blocked_pending_review",
+    "FOX:workshopParameters:107": "blocked_pending_review",
+    "FOX:workshopParameters:108": "blocked_pending_review",
+    "FOX:workshopParameters:109": "blocked_pending_review",
+    "FOX:workshopParameters:110": "blocked_pending_review",
+    "FOX:workshopParameters:111": "blocked_pending_review",
+    "FOX:workshopParameters:112": "blocked_pending_review",
+    "FOX:workshopParameters:113": "blocked_pending_review",
+    "FOX:workshopParameters:114": "blocked_pending_review",
+    "FOX:workshopParameters:115": "blocked_pending_review",
+    "FOX:workshopParameters:116": "blocked_pending_review",
+    "FOX:workshopParameters:117": "blocked_pending_review",
+    "FOX:workshopParameters:118": "blocked_pending_review",
+    "FOX:workshopParameters:119": "blocked_pending_review",
+    "FOX:workshopParameters:120": "blocked_pending_review",
+    "FOX:workshopParameters:121": "blocked_pending_review",
+    "FOX:workshopParameters:122": "blocked_pending_review",
+    "FOX:workshopParameters:123": "blocked_pending_review",
+    "FOX:workshopParameters:124": "blocked_pending_review",
+    "FOX:workshopParameters:125": "blocked_pending_review",
+    "FOX:workshopParameters:126": "blocked_pending_review",
+    "FOX:workshopParameters:127": "blocked_pending_review",
+    "FOX:serviceKitCandidates:17": "blocked_pending_review",
+    "FOX:serviceKitCandidates:18": "blocked_pending_review",
+    "FOX:serviceKitCandidates:19": "blocked_pending_review",
+    "FOX:compatibility:1": "blocked_pending_review",
+    "FOX:compatibility:2": "blocked_pending_review",
+    "FOX:workshopParameters:64": "blocked_pending_review",
+    "FOX:workshopParameters:65": "blocked_pending_review",
+    "FOX:workshopParameters:66": "blocked_pending_review",
+    "FOX:workshopParameters:67": "blocked_pending_review",
+    "FOX:workshopParameters:68": "blocked_pending_review",
+    "FOX:workshopParameters:69": "blocked_pending_review",
+    "FOX:workshopParameters:70": "blocked_pending_review",
+    "FOX:workshopParameters:71": "blocked_pending_review",
+    "FOX:workshopParameters:72": "blocked_pending_review",
+    "FOX:workshopParameters:73": "blocked_pending_review",
+    "FOX:workshopParameters:74": "blocked_pending_review",
+    "FOX:workshopParameters:75": "blocked_pending_review",
+    "FOX:workshopParameters:76": "blocked_pending_review",
+    "FOX:workshopParameters:77": "blocked_pending_review",
+    "FOX:workshopParameters:78": "blocked_pending_review",
+    "FOX:workshopParameters:79": "blocked_pending_review",
+    "FOX:workshopParameters:80": "blocked_pending_review",
+    "FOX:workshopParameters:81": "blocked_pending_review",
+    "FOX:workshopParameters:82": "blocked_pending_review",
+    "FOX:workshopParameters:83": "blocked_pending_review",
+    "FOX:workshopParameters:84": "blocked_pending_review",
+    "FOX:workshopParameters:85": "blocked_pending_review",
+    "FOX:workshopParameters:86": "blocked_pending_review",
+    "FOX:workshopParameters:87": "blocked_pending_review",
+    "FOX:workshopParameters:88": "blocked_pending_review",
+    "FOX:workshopParameters:89": "blocked_pending_review",
+    "FOX:workshopParameters:90": "blocked_pending_review",
+    "FOX:workshopParameters:91": "blocked_pending_review",
+    "FOX:workshopParameters:92": "blocked_pending_review",
+    "FOX:workshopParameters:93": "blocked_pending_review",
+    "FOX:workshopParameters:94": "blocked_pending_review",
+    "FOX:workshopParameters:95": "blocked_pending_review",
+    "FOX:workshopParameters:96": "blocked_pending_review",
+    "FOX:workshopParameters:97": "blocked_pending_review",
+    "FOX:safetyAlerts:3": "blocked_pending_review",
+    "FOX:serviceKitCandidates:1": "blocked_pending_review",
+    "FOX:serviceKitCandidates:2": "blocked_pending_review",
+    "FOX:serviceKitCandidates:3": "blocked_pending_review",
+    "FOX:serviceKitCandidates:4": "blocked_pending_review",
+    "FOX:serviceKitCandidates:5": "blocked_pending_review",
+    "FOX:serviceKitCandidates:6": "blocked_pending_review",
+    "FOX:workshopParameters:41": "blocked_pending_review",
+    "FOX:workshopParameters:42": "blocked_pending_review",
+    "FOX:workshopParameters:43": "blocked_pending_review",
+    "FOX:workshopParameters:44": "blocked_pending_review",
+    "FOX:workshopParameters:45": "blocked_pending_review",
+    "FOX:workshopParameters:46": "blocked_pending_review",
+    "FOX:workshopParameters:47": "blocked_pending_review",
+    "FOX:workshopParameters:48": "blocked_pending_review",
+    "FOX:safetyAlerts:2": "blocked_pending_review",
+    "FOX:rules:7": "blocked_pending_review",
+    "FOX:serviceKitCandidates:20": "blocked_pending_review",
+    "FOX:serviceKitCandidates:21": "blocked_pending_review",
+    "FOX:serviceKitCandidates:22": "blocked_pending_review",
+    "FOX:serviceKitCandidates:23": "blocked_pending_review",
+    "FOX:serviceKitCandidates:24": "blocked_pending_review",
+    "FOX:serviceKitCandidates:25": "blocked_pending_review",
+    "FOX:serviceKitCandidates:26": "blocked_pending_review",
+    "FOX:serviceKitCandidates:27": "blocked_pending_review",
+    "FOX:serviceKitCandidates:28": "blocked_pending_review",
+    "FOX:serviceKitCandidates:29": "blocked_pending_review",
+    "FOX:serviceKitCandidates:30": "blocked_pending_review",
+    "FOX:serviceKitCandidates:31": "blocked_pending_review",
+    "FOX:serviceKitCandidates:32": "blocked_pending_review",
+    "FOX:serviceKitCandidates:33": "blocked_pending_review",
+    "FOX:serviceKitCandidates:34": "blocked_pending_review",
+    "FOX:workshopParameters:1": "blocked_pending_review",
+    "FOX:workshopParameters:2": "blocked_pending_review",
+    "FOX:workshopParameters:3": "blocked_pending_review",
+    "FOX:compatibility:3": "blocked_pending_review",
+    "FOX:rules:30": "blocked_pending_review",
+    "FOX:rules:31": "blocked_pending_review",
+    "FOX:serviceKitCandidates:46": "blocked_pending_review",
+    "FOX:serviceKitCandidates:48": "blocked_pending_review",
+    "FOX:serviceKitCandidates:49": "blocked_pending_review",
+    "FOX:serviceKitCandidates:50": "blocked_pending_review",
+    "FOX:serviceKitCandidates:51": "blocked_pending_review",
+    "FOX:serviceKitCandidates:52": "blocked_pending_review",
+    "FOX:workshopParameters:54": "blocked_pending_review",
+    "FOX:workshopParameters:55": "blocked_pending_review",
+    "FOX:workshopParameters:59": "blocked_pending_review",
+    "FOX:workshopParameters:60": "blocked_pending_review",
+    "FOX:workshopParameters:61": "blocked_pending_review",
+    "FOX:workshopParameters:62": "blocked_pending_review",
+    "FOX:serviceKitCandidates:16": "blocked_pending_review",
+    "FOX:serviceKitCandidates:53": "blocked_pending_review",
+    "FOX:serviceKitCandidates:54": "blocked_pending_review",
+    "FOX:serviceKitCandidates:55": "blocked_pending_review",
+    "FOX:serviceKitCandidates:56": "blocked_pending_review",
+    "FOX:workshopParameters:49": "blocked_pending_review",
+    "FOX:workshopParameters:52": "blocked_pending_review",
+    "FOX:workshopParameters:63": "blocked_pending_review",
+    "FOX:compatibility:5": "blocked_pending_review",
+    "FOX:safetyAlerts:1": "blocked_pending_review",
+    "Shimano:compatibility:4": "blocked_pending_review",
+    "Shimano:compatibility:5": "blocked_pending_review",
+    "Shimano:compatibility:17": "blocked_pending_review",
+    "Shimano:compatibility:18": "blocked_pending_review",
+    "Shimano:compatibility:19": "blocked_pending_review",
+    "Shimano:compatibility:20": "blocked_pending_review",
+    "Shimano:compatibility:21": "blocked_pending_review",
+    "Shimano:rules:10": "blocked_pending_review",
+    "Shimano:rules:11": "blocked_pending_review",
+    "Shimano:compatibility:16": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:19": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:1": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:2": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:3": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:7": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:8": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:9": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:10": "blocked_pending_review",
+    "Shimano:workshopParameters:1": "blocked_pending_review",
+    "Shimano:workshopParameters:3": "blocked_pending_review",
+    "Shimano:workshopParameters:6": "blocked_pending_review",
+    "Shimano:workshopParameters:7": "blocked_pending_review",
+    "Shimano:workshopParameters:8": "blocked_pending_review",
+    "Shimano:workshopParameters:9": "blocked_pending_review",
+    "Shimano:workshopParameters:10": "blocked_pending_review",
+    "Shimano:compatibility:6": "blocked_pending_review",
+    "Shimano:compatibility:8": "blocked_pending_review",
+    "Shimano:compatibility:10": "blocked_pending_review",
+    "Shimano:compatibility:11": "blocked_pending_review",
+    "Shimano:compatibility:12": "blocked_pending_review",
+    "Shimano:compatibility:3": "blocked_pending_review",
+    "Shimano:rules:12": "blocked_pending_review",
+    "Shimano:workshopParameters:13": "blocked_pending_review",
+    "Shimano:workshopParameters:14": "blocked_pending_review",
+    "Shimano:workshopParameters:18": "blocked_pending_review",
+    "Shimano:workshopParameters:19": "blocked_pending_review",
+    "Shimano:compatibility:22": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:20": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:21": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:22": "blocked_pending_review",
+    "Shimano:safetyAlerts:1": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:4": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:5": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:6": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:11": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:12": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:13": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:14": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:15": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:16": "blocked_pending_review",
+    "Shimano:workshopParameters:4": "blocked_pending_review",
+    "Shimano:compatibility:27": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:33": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:34": "blocked_pending_review",
+    "Shimano:workshopParameters:15": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:36": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:37": "blocked_pending_review",
+    "Shimano:workshopParameters:16": "blocked_pending_review",
+    "Shimano:workshopParameters:17": "blocked_pending_review",
+    "Shimano:compatibility:23": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:23": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:24": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:25": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:26": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:27": "blocked_pending_review",
+    "Shimano:compatibility:24": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:28": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:29": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:30": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:31": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:32": "blocked_pending_review",
+    "Shimano:workshopParameters:12": "blocked_pending_review",
+    "Shimano:rules:4": "blocked_pending_review",
+    "Shimano:compatibility:1": "blocked_pending_review",
+    "Shimano:rules:5": "blocked_pending_review",
+    "Shimano:rules:6": "blocked_pending_review",
+    "Shimano:rules:7": "blocked_pending_review",
+    "Shimano:compatibility:25": "blocked_pending_review",
+    "Shimano:compatibility:26": "blocked_pending_review",
+    "Shimano:workshopParameters:11": "blocked_pending_review",
+    "Shimano:compatibility:29": "blocked_pending_review",
+    "Shimano:compatibility:30": "blocked_pending_review",
+    "Shimano:compatibility:31": "blocked_pending_review",
+    "Shimano:compatibility:32": "blocked_pending_review",
+    "Shimano:compatibility:7": "blocked_pending_review",
+    "Shimano:compatibility:9": "blocked_pending_review",
+    "Shimano:compatibility:13": "blocked_pending_review",
+    "Shimano:rules:8": "blocked_pending_review",
+    "Shimano:compatibility:14": "blocked_pending_review",
+    "Shimano:compatibility:15": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:17": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:18": "blocked_pending_review",
+    "Shimano:workshopParameters:5": "blocked_pending_review",
+    "Shimano:workshopParameters:2": "blocked_pending_review",
+    "Shimano:rules:13": "blocked_pending_review",
+    "Shimano:compatibility:35": "blocked_pending_review",
+    "Shimano:serviceKitCandidates:35": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:3": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:4": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:5": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:6": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:7": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:10": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:11": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:16": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:17": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:13": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:14": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:15": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:20": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:21": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:22": "blocked_pending_review",
+    "RockShox:upgradeEvidence:11": "blocked_pending_review",
+    "RockShox:upgradeEvidence:12": "blocked_pending_review",
+    "RockShox:upgradeEvidence:13": "blocked_pending_review",
+    "RockShox:upgradeEvidence:14": "blocked_pending_review",
+    "RockShox:upgradeEvidence:6": "blocked_pending_review",
+    "RockShox:upgradeEvidence:7": "blocked_pending_review",
+    "RockShox:upgradeEvidence:8": "blocked_pending_review",
+    "RockShox:upgradeEvidence:9": "blocked_pending_review",
+    "RockShox:upgradeEvidence:10": "blocked_pending_review",
+    "RockShox:upgradeEvidence:3": "blocked_pending_review",
+    "RockShox:upgradeEvidence:4": "blocked_pending_review",
+    "RockShox:upgradeEvidence:5": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:19": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:12": "blocked_pending_review",
+    "RockShox:workshopParameters:1": "blocked_pending_review",
+    "RockShox:workshopParameters:2": "blocked_pending_review",
+    "RockShox:workshopParameters:4": "blocked_pending_review",
+    "RockShox:workshopParameters:5": "blocked_pending_review",
+    "RockShox:workshopParameters:6": "blocked_pending_review",
+    "RockShox:safetyAlerts:1": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:1": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:2": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:8": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:9": "blocked_pending_review",
+    "RockShox:serviceKitCandidates:23": "blocked_pending_review",
+    "RockShox:workshopParameters:7": "blocked_pending_review",
+    "RockShox:workshopParameters:8": "blocked_pending_review",
+    "RockShox:upgradeEvidence:1": "blocked_pending_review",
+    "RockShox:upgradeEvidence:2": "blocked_pending_review",
+    "SRAM:rules:1": "blocked_pending_review",
+    "SRAM:rules:2": "blocked_pending_review",
+    "SRAM:rules:3": "blocked_pending_review",
+    "SRAM:rules:4": "blocked_pending_review",
+    "SRAM:rules:5": "blocked_pending_review",
+    "SRAM:rules:6": "blocked_pending_review",
+    "SRAM:rules:7": "blocked_pending_review",
+    "SRAM:rules:10": "blocked_pending_review",
+    "SRAM:rules:25": "blocked_pending_review",
+    "SRAM:rules:28": "blocked_pending_review",
+    "SRAM:rules:33": "blocked_pending_review",
+    "SRAM:rules:35": "blocked_pending_review",
+    "SRAM:rules:13": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:7": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:51": "blocked_pending_review",
+    "SRAM:compatibility:10": "blocked_pending_review",
+    "SRAM:compatibility:11": "blocked_pending_review",
+    "SRAM:compatibility:12": "blocked_pending_review",
+    "SRAM:compatibility:13": "blocked_pending_review",
+    "SRAM:compatibility:14": "blocked_pending_review",
+    "SRAM:compatibility:15": "blocked_pending_review",
+    "SRAM:compatibility:16": "blocked_pending_review",
+    "SRAM:compatibility:17": "blocked_pending_review",
+    "SRAM:compatibility:18": "blocked_pending_review",
+    "SRAM:compatibility:19": "blocked_pending_review",
+    "SRAM:compatibility:20": "blocked_pending_review",
+    "SRAM:compatibility:21": "blocked_pending_review",
+    "SRAM:compatibility:22": "blocked_pending_review",
+    "SRAM:compatibility:23": "blocked_pending_review",
+    "SRAM:compatibility:24": "blocked_pending_review",
+    "SRAM:compatibility:25": "blocked_pending_review",
+    "SRAM:compatibility:26": "blocked_pending_review",
+    "SRAM:compatibility:2": "blocked_pending_review",
+    "SRAM:compatibility:6": "blocked_pending_review",
+    "SRAM:compatibility:7": "blocked_pending_review",
+    "SRAM:compatibility:34": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:12": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:13": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:14": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:15": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:16": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:17": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:18": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:19": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:20": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:21": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:22": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:23": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:24": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:25": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:26": "blocked_pending_review",
+    "SRAM:compatibility:35": "blocked_pending_review",
+    "SRAM:workshopParameters:6": "blocked_pending_review",
+    "SRAM:workshopParameters:7": "blocked_pending_review",
+    "SRAM:workshopParameters:8": "blocked_pending_review",
+    "SRAM:workshopParameters:9": "blocked_pending_review",
+    "SRAM:rules:26": "blocked_pending_review",
+    "SRAM:rules:14": "blocked_pending_review",
+    "SRAM:rules:15": "blocked_pending_review",
+    "SRAM:rules:16": "blocked_pending_review",
+    "SRAM:workshopParameters:2": "blocked_pending_review",
+    "SRAM:workshopParameters:3": "blocked_pending_review",
+    "SRAM:workshopParameters:4": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:1": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:2": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:3": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:4": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:5": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:50": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:52": "blocked_pending_review",
+    "SRAM:rules:29": "blocked_pending_review",
+    "SRAM:rules:30": "blocked_pending_review",
+    "SRAM:rules:34": "blocked_pending_review",
+    "SRAM:compatibility:1": "blocked_pending_review",
+    "SRAM:compatibility:40": "blocked_pending_review",
+    "SRAM:workshopParameters:10": "blocked_pending_review",
+    "SRAM:workshopParameters:11": "blocked_pending_review",
+    "SRAM:workshopParameters:12": "blocked_pending_review",
+    "SRAM:workshopParameters:13": "blocked_pending_review",
+    "SRAM:workshopParameters:14": "blocked_pending_review",
+    "SRAM:workshopParameters:15": "blocked_pending_review",
+    "SRAM:compatibility:29": "blocked_pending_review",
+    "SRAM:compatibility:30": "blocked_pending_review",
+    "SRAM:compatibility:31": "blocked_pending_review",
+    "SRAM:compatibility:32": "blocked_pending_review",
+    "SRAM:compatibility:33": "blocked_pending_review",
+    "SRAM:compatibility:36": "blocked_pending_review",
+    "SRAM:compatibility:37": "blocked_pending_review",
+    "SRAM:rules:8": "blocked_pending_review",
+    "SRAM:rules:9": "blocked_pending_review",
+    "SRAM:rules:11": "blocked_pending_review",
+    "SRAM:rules:12": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:39": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:40": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:41": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:42": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:43": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:44": "blocked_pending_review",
+    "SRAM:workshopParameters:1": "blocked_pending_review",
+    "SRAM:rules:31": "blocked_pending_review",
+    "SRAM:compatibility:38": "blocked_pending_review",
+    "Shimano:rules:9": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:32": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:33": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:34": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:35": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:45": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:46": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:47": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:30": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:31": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:49": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:27": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:28": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:9": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:10": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:11": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:29": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:48": "blocked_pending_review",
+    "SRAM:safetyNotices:1": "blocked_pending_review",
+    "SRAM:rules:32": "blocked_pending_review",
+    "SRAM:compatibility:3": "blocked_pending_review",
+    "SRAM:compatibility:4": "blocked_pending_review",
+    "SRAM:compatibility:5": "blocked_pending_review",
+    "SRAM:compatibility:8": "blocked_pending_review",
+    "SRAM:compatibility:9": "blocked_pending_review",
+    "SRAM:compatibility:27": "blocked_pending_review",
+    "SRAM:compatibility:28": "blocked_pending_review",
+    "Shimano:compatibility:28": "blocked_pending_review",
+    "SRAM:compatibility:39": "blocked_pending_review",
+    "SRAM:safetyAlerts:1": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:36": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:37": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:38": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:6": "blocked_pending_review",
+    "SRAM:serviceKitCandidates:8": "blocked_pending_review",
+    "SRAM:workshopParameters:5": "blocked_pending_review",
+    "Shimano:compatibility:33": "blocked_pending_review",
+    "Shimano:compatibility:2": "blocked_pending_review",
+    "SRAM:compatibility:41": "blocked_pending_review",
+    "SRAM:compatibility:43": "blocked_pending_review",
+    "Bafang:rules:6": "blocked_pending_review",
+    "Bafang:rules:7": "blocked_pending_review",
+    "Bafang:rules:8": "blocked_pending_review",
+    "Bafang:rules:9": "blocked_pending_review",
+    "Bafang:rules:10": "blocked_pending_review",
+    "Bafang:parameters:1": "blocked_pending_review",
+    "Bafang:parameters:2": "blocked_pending_review",
+    "Bafang:parameters:3": "blocked_pending_review",
+    "Bafang:parameters:4": "blocked_pending_review",
+    "Bafang:parameters:7": "blocked_pending_review",
+    "Bafang:parameters:65": "blocked_pending_review",
+    "Bafang:parameters:66": "blocked_pending_review",
+    "Bafang:parameters:67": "blocked_pending_review",
+    "Bafang:parameters:68": "blocked_pending_review",
+    "Bafang:parameters:69": "blocked_pending_review",
+    "Bafang:parameters:70": "blocked_pending_review",
+    "Bafang:parameters:71": "blocked_pending_review",
+    "Bafang:parameters:72": "blocked_pending_review",
+    "Bafang:rules:11": "blocked_pending_review",
+    "Bafang:rules:12": "blocked_pending_review",
+    "Bafang:rules:13": "blocked_pending_review",
+    "Bafang:rules:14": "blocked_pending_review",
+    "Bafang:compatibility:9": "blocked_pending_review",
+    "Bafang:parameters:23": "blocked_pending_review",
+    "Bafang:parameters:24": "blocked_pending_review",
+    "Bafang:parameters:25": "blocked_pending_review",
+    "Bafang:compatibility:8": "blocked_pending_review",
+    "Bafang:compatibility:10": "blocked_pending_review",
+    "Bafang:parameters:26": "blocked_pending_review",
+    "Bafang:parameters:27": "blocked_pending_review",
+    "Bafang:parameters:28": "blocked_pending_review",
+    "Bafang:parameters:29": "blocked_pending_review",
+    "Bafang:parameters:30": "blocked_pending_review",
+    "Bafang:parameters:31": "blocked_pending_review",
+    "Bafang:parameters:32": "blocked_pending_review",
+    "Bafang:parameters:33": "blocked_pending_review",
+    "Bafang:parameters:34": "blocked_pending_review",
+    "Bafang:parameters:35": "blocked_pending_review",
+    "Bafang:parameters:36": "blocked_pending_review",
+    "Bafang:parameters:62": "blocked_pending_review",
+    "Bafang:parameters:63": "blocked_pending_review",
+    "Bafang:parameters:64": "blocked_pending_review",
+    "Bafang:parameters:73": "blocked_pending_review",
+    "Bafang:parameters:74": "blocked_pending_review",
+    "Bafang:parameters:75": "blocked_pending_review",
+    "Bafang:parameters:76": "blocked_pending_review",
+    "Bafang:workshopParts:1": "blocked_pending_review",
+    "Bafang:workshopParts:2": "blocked_pending_review",
+    "Bafang:workshopParts:3": "blocked_pending_review",
+    "Bafang:workshopParts:4": "blocked_pending_review",
+    "Bafang:workshopParts:5": "blocked_pending_review",
+    "Bafang:workshopParts:6": "blocked_pending_review",
+    "Bafang:parameters:37": "blocked_pending_review",
+    "Bafang:parameters:38": "blocked_pending_review",
+    "Bafang:parameters:39": "blocked_pending_review",
+    "Bafang:parameters:40": "blocked_pending_review",
+    "Bafang:parameters:41": "blocked_pending_review",
+    "Bafang:parameters:42": "blocked_pending_review",
+    "Bafang:parameters:43": "blocked_pending_review",
+    "Bafang:parameters:44": "blocked_pending_review",
+    "Bafang:parameters:45": "blocked_pending_review",
+    "Bafang:parameters:46": "blocked_pending_review",
+    "Bafang:parameters:47": "blocked_pending_review",
+    "Bafang:parameters:48": "blocked_pending_review",
+    "Bafang:parameters:49": "blocked_pending_review",
+    "Bafang:parameters:50": "blocked_pending_review",
+    "Bafang:parameters:51": "blocked_pending_review",
+    "Bafang:parameters:52": "blocked_pending_review",
+    "Bafang:parameters:53": "blocked_pending_review",
+    "Bafang:parameters:54": "blocked_pending_review",
+    "Bafang:parameters:55": "blocked_pending_review",
+    "Bafang:parameters:56": "blocked_pending_review",
+    "Bafang:parameters:57": "blocked_pending_review",
+    "Bafang:parameters:13": "blocked_pending_review",
+    "Bafang:parameters:14": "blocked_pending_review",
+    "Bafang:parameters:15": "blocked_pending_review",
+    "Bafang:parameters:16": "blocked_pending_review",
+    "Bafang:parameters:17": "blocked_pending_review",
+    "Bafang:parameters:18": "blocked_pending_review",
+    "Bafang:parameters:19": "blocked_pending_review",
+    "Bafang:parameters:20": "blocked_pending_review",
+    "Bafang:parameters:21": "blocked_pending_review",
+    "Bafang:parameters:22": "blocked_pending_review",
+    "Bafang:parameters:61": "blocked_pending_review",
+    "Bafang:rules:15": "blocked_pending_review",
+    "Bafang:rules:16": "blocked_pending_review",
+    "Bafang:parameters:8": "blocked_pending_review",
+    "Bafang:parameters:58": "blocked_pending_review",
+    "Bafang:parameters:59": "blocked_pending_review",
+    "Bafang:compatibility:1": "blocked_pending_review",
+    "Bafang:compatibility:2": "blocked_pending_review",
+    "Bafang:compatibility:3": "blocked_pending_review",
+    "Bafang:rules:1": "blocked_pending_review",
+    "Bafang:rules:2": "blocked_pending_review",
+    "Bafang:rules:3": "blocked_pending_review",
+    "Bafang:rules:4": "blocked_pending_review",
+    "Bafang:rules:5": "blocked_pending_review",
+    "Bafang:compatibility:4": "blocked_pending_review",
+    "Bafang:compatibility:11": "blocked_pending_review",
+    "Bafang:compatibility:12": "blocked_pending_review",
+    "Bafang:compatibility:13": "blocked_pending_review",
+    "Shimano:compatibility:34": "blocked_pending_review",
+    "Bafang:parameters:5": "blocked_pending_review",
+    "Bafang:parameters:6": "blocked_pending_review",
+    "Bafang:safetyAlerts:1": "blocked_pending_review",
+    "Bafang:compatibility:5": "blocked_pending_review",
+    "Bafang:compatibility:6": "blocked_pending_review",
+    "Bafang:compatibility:7": "blocked_pending_review",
+    "Bafang:parameters:11": "blocked_pending_review",
+    "Bafang:parameters:12": "blocked_pending_review",
+    "Bafang:parameters:60": "blocked_pending_review",
+    "Bafang:parameters:9": "blocked_pending_review",
+    "Bafang:parameters:10": "blocked_pending_review",
+    "SRAM:compatibility:42": "blocked_pending_review"
+  },
+  "aliases": [
+    {
+      "id": "A-M0099",
+      "target": "M0099",
+      "text": "DU-EP600",
+      "origin": "M0099"
+    },
+    {
+      "id": "A-M0100",
+      "target": "M0100",
+      "text": "DU-EP800",
+      "origin": "M0100"
+    },
+    {
+      "id": "A-M0101",
+      "target": "M0101",
+      "text": "DU-EP801",
+      "origin": "M0101"
+    },
+    {
+      "id": "A-OHL",
+      "target": "B004",
+      "text": "Ohlins",
+      "origin": "search transliteration"
+    }
+  ],
+  "retired": []
+}

@@ -171,6 +171,35 @@
       "count": 113
     }
   ],
+  "quality": [
+    {
+      "commit": "88209f70fe2075e09d3e255c5612ac458d8705ac",
+      "path": "recovery/dev-01b/quality-a/issue-worklist.json",
+      "version": "3.1 Quality A",
+      "sha256": "da6271daa91d90038220740376b15af835399488be4d2e7c49765cc62af69151",
+      "type": "issue-worklist",
+      "count": 21,
+      "status": "research_only"
+    },
+    {
+      "commit": "88209f70fe2075e09d3e255c5612ac458d8705ac",
+      "path": "recovery/dev-01b/quality-a/quality-overlay.json",
+      "version": "3.1 Quality A",
+      "sha256": "d5c428b6be1784efa4d1b34dbba23ca3ac583b65e54a817db3f0c985ef59f19c",
+      "type": "quality-overlay",
+      "count": 755,
+      "status": "research_only"
+    },
+    {
+      "commit": "88209f70fe2075e09d3e255c5612ac458d8705ac",
+      "path": "recovery/dev-01b/quality-a/quality-report.json",
+      "version": "3.1 Quality A",
+      "sha256": "57ed091ed745a108358fd270eca73d28d305953c6bd5571289b93032fd151bcc",
+      "type": "quality-report",
+      "count": 1,
+      "status": "research_only"
+    }
+  ],
   "missing": [
     "BikeService-DEV-01B-Recovery.zip rev4",
     "BikeService-139.2-Master-v1.5-manifest.json",
@@ -182,7 +211,6 @@
     "R49",
     "R22",
     "BikeService-139.2-Master-3.0-RC1-Codex.zip",
-    "Quality A",
     "Review Checkpoint"
   ],
   "expectedOnly": {

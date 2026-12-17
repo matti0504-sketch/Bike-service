@@ -1,0 +1,322 @@
+{
+  "autoApply": false,
+  "documents": [
+    {
+      "id": "D-8ee3e58ca110d7c7",
+      "url": "https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/front-suspension/2021-2022-zeb-service-manual.pdf#page=8",
+      "revision": null,
+      "language": null,
+      "checked": null,
+      "approvedBy": null,
+      "origins": [
+        "RockShox:rules:48"
+      ]
+    },
+    {
+      "id": "D-10180eb233c63e6a",
+      "url": "https://www.sram.com/globalassets/document-hierarchy/service-manuals/sramrockshox-service-interval-counter-mat.pdf#page=1",
+      "revision": null,
+      "language": null,
+      "checked": null,
+      "approvedBy": null,
+      "origins": [
+        "RockShox:rules:73",
+        "RockShox:rules:77",
+        "RockShox:rules:20",
+        "RockShox:rules:21",
+        "RockShox:rules:31",
+        "RockShox:rules:61",
+        "RockShox:rules:70"
+      ]
+    },
+    {
+      "id": "D-73c9f49d76702250",
+      "url": "https://tech.ridefox.com/bike/parts-drawings/1126/36mm-part-information",
+      "revision": null,
+      "language": null,
+      "checked": null,
+      "approvedBy": null,
+      "origins": [
+        "FOX:serviceKitCandidates:26"
+      ]
+    },
+    {
+      "id": "D-52d551111535750b",
+      "url": "https://www.sram.com/globalassets/document-hierarchy/spare-parts/spare-parts-catalog-archive/2018-rockshox-spare-part-catalog.pdf#page=143",
+      "revision": null,
+      "language": null,
+      "checked": null,
+      "approvedBy": null,
+      "origins": [
+        "RockShox:serviceKitCandidates:10",
+        "RockShox:serviceKitCandidates:11"
+      ]
+    },
+    {
+      "id": "D-636ee1a125313085",
+      "url": "https://support.sram.com/hc/en-us/articles/5928711817755-When-should-I-replace-my-SRAM-Eagle-chain",
+      "revision": null,
+      "language": null,
+      "checked": null,
+      "approvedBy": null,
+      "origins": [
+        "SRAM:rules:2"
+      ]
+    },
+    {
+      "id": "D-1dd49e1d7b8fd2af",
+      "url": "https://www.bafang-e.com/uploaded/manual/BF-UM-C-BT%20C01-EN.pdf#page=8",
+      "revision": null,
+      "language": null,
+      "checked": null,
+      "approvedBy": null,
+      "origins": [
+        "Bafang:parameters:28"
+      ]
+    },
+    {
+      "id": "D-e038a33d80010493",
+      "url": "https://www.bafang-e.com/uploaded/manual/BF-DM-C-SR%20SD021-EN.pdf#page=4",
+      "revision": null,
+      "language": null,
+      "checked": null,
+      "approvedBy": null,
+      "origins": [
+        "Bafang:parameters:62"
+      ]
+    },
+    {
+      "id": "D-c7471a6d1a6d99f8",
+      "url": "https://www.bafang-e.com/uploaded/manual/BF-DM-C-MM%20G522-EN.pdf#page=10",
+      "revision": null,
+      "language": null,
+      "checked": null,
+      "approvedBy": null,
+      "origins": [
+        "Bafang:parameters:64"
+      ]
+    },
+    {
+      "id": "D-68e7b301cd0072a0",
+      "url": "https://www.bafang-e.com/en/oem-area/components/component/hmi/dp-c241can",
+      "revision": null,
+      "language": null,
+      "checked": null,
+      "approvedBy": null,
+      "origins": [
+        "Bafang:parameters:46"
+      ]
+    },
+    {
+      "id": "D-85b35866dc7564a9",
+      "url": "https://www.bafang-e.com/en/oem-area/components/component/hmi/dp-c271can",
+      "revision": null,
+      "language": null,
+      "checked": null,
+      "approvedBy": null,
+      "origins": [
+        "Bafang:parameters:52",
+        "Bafang:parameters:53"
+      ]
+    },
+    {
+      "id": "D-94b10193f10ca27b",
+      "url": "https://www.bafang-e.com/uploaded/manual/BF-DM-C-BT%20F014-EN.pdf#page=3",
+      "revision": null,
+      "language": null,
+      "checked": null,
+      "approvedBy": null,
+      "origins": [
+        "Bafang:rules:15",
+        "Bafang:rules:16"
+      ]
+    },
+    {
+      "id": "D-f6236efbce65cd99",
+      "url": "https://www.bafang-e.com/Uploaded/Labels/BAFANG%20Workbook%20OEM%202025_EN.pdf#page=30",
+      "revision": null,
+      "language": null,
+      "checked": null,
+      "approvedBy": null,
+      "origins": [
+        "Bafang:parameters:60"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "RockShox:rules:48",
+      "revision": 1,
+      "brand": "B001",
+      "modelCandidate": "M0009",
+      "variant": null,
+      "scope": "ZEB A1 2021–2022",
+      "activity": "damper_spring",
+      "hours": 200,
+      "document": "D-8ee3e58ca110d7c7",
+      "section": "Recommended Service Intervals",
+      "status": "blocked_pending_review",
+      "origin": "RockShox:rules:48",
+      "activationAllowed": false
+    },
+    {
+      "id": "RockShox:rules:73",
+      "revision": 1,
+      "brand": "B001",
+      "modelCandidate": "M0199",
+      "variant": null,
+      "scope": "Reverb AXS A1",
+      "activity": "remote_bleed_or_lower",
+      "hours": 50,
+      "document": "D-10180eb233c63e6a",
+      "section": "Seatposts, Rev H",
+      "status": "blocked_pending_review",
+      "origin": "RockShox:rules:73",
+      "activationAllowed": false
+    },
+    {
+      "id": "RockShox:rules:77",
+      "revision": 1,
+      "brand": "B001",
+      "modelCandidate": "M0199",
+      "variant": null,
+      "scope": "Reverb AXS A1",
+      "activity": "remote_bleed_or_lower",
+      "hours": 200,
+      "document": "D-10180eb233c63e6a",
+      "section": "Seatposts, Rev H",
+      "status": "blocked_pending_review",
+      "origin": "RockShox:rules:77",
+      "activationAllowed": false
+    },
+    {
+      "id": "RockShox:rules:20",
+      "revision": 1,
+      "brand": "B001",
+      "modelCandidate": "M0011",
+      "variant": null,
+      "scope": "BoXXer — Zakres tabeli producenta",
+      "activity": "lower_leg",
+      "hours": 50,
+      "document": "D-10180eb233c63e6a",
+      "section": "Rev H, str. 1",
+      "status": "blocked_pending_review",
+      "origin": "RockShox:rules:20",
+      "activationAllowed": false
+    },
+    {
+      "id": "RockShox:rules:21",
+      "revision": 1,
+      "brand": "B001",
+      "modelCandidate": null,
+      "variant": null,
+      "scope": "Paragon — Zakres tabeli",
+      "activity": "damper_spring",
+      "hours": 100,
+      "document": "D-10180eb233c63e6a",
+      "section": "Rev H, str. 1",
+      "status": "blocked_pending_review",
+      "origin": "RockShox:rules:21",
+      "activationAllowed": false
+    },
+    {
+      "id": "RockShox:rules:31",
+      "revision": 1,
+      "brand": "B001",
+      "modelCandidate": null,
+      "variant": null,
+      "scope": "RS-1 — ≤2017",
+      "activity": "damper_spring",
+      "hours": 100,
+      "document": "D-10180eb233c63e6a",
+      "section": "Rev H, str. 1",
+      "status": "blocked_pending_review",
+      "origin": "RockShox:rules:31",
+      "activationAllowed": false
+    },
+    {
+      "id": "RockShox:rules:61",
+      "revision": 1,
+      "brand": "B001",
+      "modelCandidate": "M0060",
+      "variant": null,
+      "scope": "Vivid Coil — 2008–2025",
+      "activity": "full_service_scope_check",
+      "hours": 100,
+      "document": "D-10180eb233c63e6a",
+      "section": "Rev H, str. 1",
+      "status": "blocked_pending_review",
+      "origin": "RockShox:rules:61",
+      "activationAllowed": false
+    },
+    {
+      "id": "RockShox:rules:70",
+      "revision": 1,
+      "brand": "B001",
+      "modelCandidate": "M0060",
+      "variant": null,
+      "scope": "Vivid Coil — 2025+",
+      "activity": "full_service_scope_check",
+      "hours": 200,
+      "document": "D-10180eb233c63e6a",
+      "section": "Rev H, str. 1",
+      "status": "blocked_pending_review",
+      "origin": "RockShox:rules:70",
+      "activationAllowed": false
+    },
+    {
+      "id": "SRAM:rules:2",
+      "revision": 1,
+      "brand": "B019",
+      "modelCandidate": null,
+      "variant": null,
+      "scope": "Eagle klasyczny",
+      "activity": "Wymiana przed 0,8% wydłużenia",
+      "hours": null,
+      "document": "D-636ee1a125313085",
+      "section": "Answer",
+      "status": "blocked_pending_review",
+      "origin": "SRAM:rules:2",
+      "activationAllowed": false
+    },
+    {
+      "id": "Bafang:rules:15",
+      "revision": 1,
+      "brand": "B013",
+      "modelCandidate": null,
+      "variant": null,
+      "scope": "BT F014.410.C",
+      "activity": "Przechowywanie 60–80% SOC, -10 do 35°C",
+      "hours": null,
+      "document": "D-94b10193f10ca27b",
+      "section": "8.1.1.2, p.3",
+      "status": "blocked_pending_review",
+      "origin": "Bafang:rules:15",
+      "activationAllowed": false
+    },
+    {
+      "id": "Bafang:rules:16",
+      "revision": 1,
+      "brand": "B013",
+      "modelCandidate": null,
+      "variant": null,
+      "scope": "BT F014.410.C",
+      "activity": "Przerwać użytkowanie przy nietypowym zapachu, nagrzewaniu lub zmianie wyglądu",
+      "hours": null,
+      "document": "D-94b10193f10ca27b",
+      "section": "8.1.1.2, p.3",
+      "status": "blocked_pending_review",
+      "origin": "Bafang:rules:16",
+      "activationAllowed": false
+    }
+  ],
+  "domains": [
+    "interval",
+    "procedure",
+    "tools",
+    "materials",
+    "parts",
+    "torque"
+  ],
+  "approved": []
+}
