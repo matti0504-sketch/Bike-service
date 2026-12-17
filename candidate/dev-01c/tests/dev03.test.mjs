@@ -40,7 +40,7 @@ test('B1 blocked overlay never feeds proposals, generation and user labels canno
   assert.equal(Object.keys(map.legacyQuality).length,755);
   for(const x of read('DEV-03-rejestr-konfliktow.json'))assert(!x.activationAllowed && map.legacyQuality[x.id]);
   for(const r of research.rules)assert(!r.activationAllowed && research.documents.some(d=>d.id===r.document));
-  const part={type:'Amortyzowany',model:'FOX 36 2024',approved:true,source:'Producent'};
+  const part={type:'Amortyzowany',model:'FOX 36 2024',year:2024,approved:true,source:'Producent'};
   assert.equal(estimate(part,'cfg-fork-full').status,'estimate');
   for(const field of ['modelCode','year','generation','market','spring','catalogModel'])
     assert.equal(estimate({...part,[field]:'unknown'},'cfg-fork-full'),null);

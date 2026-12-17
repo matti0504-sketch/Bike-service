@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     before=app.w2()
     assert 'E-M' in p.evaluate(make)
     app.second=True
-    assert p.evaluate("applyPlan('stale')")=='revisionConflict'
+    assert p.evaluate("applyPlan('stale')")=='catalogueUnavailable'
     assert app.w2()==before
     other=app.ctx.new_page()
     other.goto(origin)

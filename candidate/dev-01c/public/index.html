@@ -4960,6 +4960,16 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
           note.id='variant_'+k;
           family.before(input);
           family.after(note);
+          const detail=el('detail_'+k);
+          detail.addEventListener('input',()=>{
+            detail.dataset.typed='1';
+            delete detail.dataset.year;
+            if(/^[1-9]\d{3}$/.test(detail.value))detail.dataset.year=detail.value;
+          },true);
+          for(const field of [brand,family])field.addEventListener('change',()=>{
+            delete detail.dataset.typed;
+            delete detail.dataset.year;
+          },true);
           input.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();});
           input.addEventListener('input',()=>{
             const selected=family.value;
@@ -4980,11 +4990,25 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
             if(matches.has(r.id)||r.name===selected){
               const option=new Option(r.name,r.name);
               option.dataset.modelId=r.id;
+              const codes=r.variants.filter(v=>r.name.endsWith('('+v.code+')'));
+              if(codes.length===1)option.dataset.code=codes[0].code;
               f.add(option);
             }
           }
         }else for(const m of (componentCatalog[k][b]||'').split('|').filter(Boolean)) f.add(new Option(m,m));
         f.add(new Option('Inny model','__other')); f.value=selected;
+      }
+      function selectedComponent(k,value){
+        const option=el('family_'+k)?.selectedOptions[0];
+        const part={...value};
+        if(option?.dataset.code && !Object.hasOwn(part,'modelCode'))part.modelCode=option.dataset.code;
+        const detail=el('detail_'+k);
+        if(detail?.dataset.typed && option?.dataset.modelId && !Object.hasOwn(part,'modelCode')){
+          const row=directory.search(k,'',el('brand_'+k).value).find(r=>r.id===option.dataset.modelId);
+          if(row?.variants.some(v=>v.code===detail.value))part.modelCode=detail.value;
+        }
+        if(detail?.dataset.year && detail.value===detail.dataset.year)part.year=Number(detail.value);
+        return part;
       }
       function catalogSync(k){
         const b=el('brand_'+k).value,f=el('family_'+k).value,d=el('detail_'+k),m=el('model_'+k);
@@ -4994,12 +5018,13 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         if(!custom)m.value=b&&f?[b,f,d.value.trim()].filter(Boolean).join(' '):'';
         if(directory){
           const prior=(draftBike||activeBike())?.equipment?.[k];
-          const row=custom?null:directory.identify(k,prior?.model===m.value?prior:{model:m.value});
+          const selected=selectedComponent(k,{model:m.value});
+          const row=custom?null:directory.identify(k,prior?.model===m.value?prior:selected);
           el('variant_'+k).textContent=row?.variant?.code||window.bsI18n.text('dbUnknown');
         }
       }
       function catalogFill(k,value){
-        if(directory){el('filter_'+k).value='';delete el('family_'+k).dataset.chosen;}
+        if(directory){el('filter_'+k).value='';delete el('family_'+k).dataset.chosen;delete el('detail_'+k).dataset.year;delete el('detail_'+k).dataset.typed;}
         const b=el('brand_'+k),d=el('detail_'+k),m=el('model_'+k);
         b.value='';d.value='';catalogModels(k);
         for(const brand of Object.keys(componentCatalog[k])){
@@ -5152,7 +5177,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         for (const t of list) {
           t.name = cleanServiceName(t.name);
           const prior=(draftBike||activeBike())?.equipment?.fork;
-          const part=prior?.model===e.fork.model && prior.type===e.fork.type?prior:e.fork;
+          const part=selectedComponent('fork',prior?.model===e.fork.model && prior.type===e.fork.type?prior:e.fork);
           const entry=directory?.estimate(part,'cfg-'+t.k);
           if(entry && t.hours*10===Number(entry.conditions[0].interval)){
             t.hours=Number(entry.conditions[0].interval)/10;
@@ -5435,10 +5460,11 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
           const prior=oldEquipment?.[k];
           if(!replacements.includes(k) && prior?.model===value.model && prior?.type===value.type)
             bike.equipment[k]={...prior,...value};
-          if(directory && el('family_'+k)?.dataset.chosen && el('model_'+k).hidden){
-            const part=bike.equipment[k];
+          if(directory && (el('family_'+k)?.dataset.chosen || el('detail_'+k)?.dataset.typed) && el('model_'+k).hidden){
+            const part=selectedComponent(k,bike.equipment[k]);
             const row=directory.identify(k,part);
             if(row && row.id===el('family_'+k).selectedOptions[0]?.dataset.modelId){
+              bike.equipment[k]=part;
               part.catalogModel=row.id;
               if(row.variant){part.catalogVariant=row.variant.id;part.modelCode=row.variant.code;}
             }

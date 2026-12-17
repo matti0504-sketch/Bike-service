@@ -134,6 +134,7 @@ export function editor(host) {
         if (/Conflict|recoveryRequired|damaged|offlineOnly|Quota|Abort|integrity/i.test(error.name+' '+error.message)) blocked=true;
         display();
         if (['revisionConflict','profileChanged'].includes(error.message)) feedback('stale');
+        else if (error.message==='catalogueUnavailable') host.toast(t('catalogueUnavailable'));
         else if (error.message==='wrongOwner') feedback('owner');
         else if (error.message==='w1Conflict') await load();
         else if (['unknownMount','inactiveMount','dependentService'].includes(error.message)) host.toast(t('dependency'));

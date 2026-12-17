@@ -11,30 +11,61 @@ function freeze(value){
 }
 freeze(data);
 const norm=s=>s.normalize('NFKC').trim().replace(/\s+/gu,' ').toLowerCase();
-const names=new Map(Object.entries(data.brands).map(([name,id])=>[id,name]));
-const rows=data.models.map(model=>{
-  const brand=names.get(model.brand);
-  const variant=data.variants.find(v=>v.model===model.id);
-  const alias=data.aliases.filter(a=>[model.id,model.brand].includes(a.target)).map(a=>a.text);
-  return freeze({...model,manufacturer:brand,variant:variant??null,
-    search:norm([brand,model.name,...alias].join(' '))});
-});
-export function search(category,text='',brand=''){
-  const tokens=norm(text).split(' ');
-  return rows.filter(r=>r.category===category && (!brand || brand===r.manufacturer) &&
-    tokens.every(t=>r.search.includes(t)));
+const owns=(obj,key)=>Object.hasOwn(obj,key);
+const yearOf=value=>typeof value==='number' || typeof value==='string'
+  ? (/^[1-9]\d{3}$/.test(String(value))?Number(value):null) : null;
+
+// No prefix, token or ordering of the source rows may resolve an identity.
+export function directory(source){
+  const names=new Map(Object.entries(source.brands).map(([name,id])=>[id,name]));
+  const rows=source.models.map(model=>{
+    const manufacturer=names.get(model.brand);
+    const variants=source.variants.filter(v=>v.model===model.id);
+    const alias=source.aliases.filter(a=>[model.id,model.brand].includes(a.target)).map(a=>a.text);
+    return freeze({...model,manufacturer,variants,
+      search:norm([manufacturer,model.name,...alias,...variants.map(v=>v.code)].join(' '))});
+  });
+  function search(category,text='',brand=''){
+    const tokens=norm(text).split(' ');
+    return rows.filter(r=>r.category===category && (!brand || brand===r.manufacturer) &&
+      tokens.every(t=>r.search.includes(t)));
+  }
+  function resolve(slot,part){
+    if(typeof part?.model!=='string' || !part.model)return {status:'unknown'};
+    const year=yearOf(part.year);
+    const candidates=rows.filter(r=>r.category===slot &&
+      (part.model===r.manufacturer+' '+r.name || part.model.startsWith(r.manufacturer+' '+r.name+' ')));
+    const exact=candidates.filter(r=>{
+      const name=r.manufacturer+' '+r.name;
+      return part.model===name ||
+        (owns(part,'modelCode') && r.variants.some(v=>v.code===part.modelCode && part.model===name+' '+v.code)) ||
+        (year && part.model===name+' '+year &&
+        source.estimates.some(e=>e.model===r.id && e.year===year && e.match===part.model && e.type===part.type));
+    });
+    if(!exact.length)return {status:candidates.length?'candidate':'unknown'};
+    if(exact.length!==1)return {status:'ambiguous'};
+    const row=exact[0];
+    if(owns(part,'catalogModel') && part.catalogModel!==row.id)return {status:'conflict'};
+    const coded=owns(part,'modelCode');
+    if(coded && (typeof part.modelCode!=='string'||!part.modelCode.trim()))return {status:'conflict'};
+    const options=row.variants.filter(v=>!coded || v.code===part.modelCode);
+    if(coded && !options.length)return {status:'conflict'};
+    if(options.length>1)return {status:'ambiguous'};
+    if(options.length && !coded)return {status:'candidate'};
+    const variant=options[0]??null;
+    if(owns(part,'catalogVariant') && (!variant || part.catalogVariant!==variant.id))return {status:'conflict'};
+    for(const key of ['generation','market','spring','year','type']){
+      const required=variant?.[key]??row[key];
+      if(required!=null && (key==='year'?year!==yearOf(required):part[key]!==required))return {status:'conflict'};
+      if(key!=='type' && owns(part,key) && required==null &&
+        !(key==='year' && year && source.estimates.some(e=>e.model===row.id && e.year===year &&
+          e.match===part.model && e.type===part.type)))return {status:'candidate'};
+    }
+    return {status:'exact',row:{...row,variant}};
+  }
+  return {search,resolve,identify:(slot,part)=>resolve(slot,part).row??null};
 }
-export function identify(slot,part){
-  if(!part?.model)return null;
-  const matches=rows.filter(r=>r.category===slot &&
-    (part.model===r.manufacturer+' '+r.name || part.model.startsWith(r.manufacturer+' '+r.name+' ')));
-  const hit=matches.sort((a,b)=>b.name.length-a.name.length)[0];
-  if(!hit || matches[1]?.name.length===hit.name.length)return null;
-  if(Object.hasOwn(part,'modelCode') && (!hit.variant || part.modelCode!==hit.variant.code))return null;
-  if(part.catalogModel && part.catalogModel!==hit.id)return null;
-  if(part.catalogVariant && part.catalogVariant!==hit.variant?.id)return null;
-  return hit;
-}
+export const {search,identify,resolve}=directory(data);
 export function conditions(items,mode,zone){
   if(!Array.isArray(items)||!items.length||items.length>4||!['ANY','ALL'].includes(mode)||!isTimeZone(zone))throw Error('catalogue');
   const ids=new Set(),units=new Set();
@@ -49,8 +80,11 @@ export function conditions(items,mode,zone){
 export function estimate(part,activity){
   const hit=identify('fork',part);
   if(!hit || ['generation','spring','market','modelCode'].some(k=>Object.hasOwn(part,k)))return null;
-  return data.estimates.find(r=>r.model===hit.id && r.match===part.model && r.type===part.type &&
-    (part.year==null || String(part.year)===String(r.year)) && r.activity===activity)??null;
+  const year=yearOf(part.year);
+  if(!year)return null;
+  const matches=data.estimates.filter(r=>r.model===hit.id && r.match===part.model &&
+    r.type===part.type && r.year===year && r.activity===activity && r.variant===null);
+  return matches.length===1?matches[0]:null;
 }
 export async function intact(){
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(data)));
@@ -66,14 +100,28 @@ export function binding(id,part,rule,profileId,epoch){
     hit?.id??null,hit?.variant?.id??null,entry?.id??null,entry?.revision??null,'estimate',rule]);
 }
 export async function currentBinding(change,profileId,epoch){
-  // Read a fresh, small same-origin release marker even in an older open tab.
+  // W2 is offline-only. A reachable loopback marker is required even offline.
+  // Never rely on a response supplied by a controlling worker.
+  const sw=navigator.serviceWorker;
+  if(!['127.0.0.1','localhost','[::1]'].includes(location.hostname) || sw?.controller)return false;
+  let changed=false,timer;
+  const invalidate=()=>{changed=true;};
+  sw?.addEventListener('controllerchange',invalidate);
   try{
     const entry=estimate(change.component,change.planId);
     const rule=change.rule;
     if(entry && (entry.conditions[0].interval!==String(rule.hours*10) || rule.days!==null || rule.months!==null))
       return false;
-    const marker=await import('./catalogue-release.mjs?check='+crypto.randomUUID());
-    return marker.release===release && await intact() &&
+    const url=new URL('./catalogue-release.mjs',import.meta.url);
+    url.searchParams.set('check',crypto.randomUUID());
+    const marker=await Promise.race([
+      import(url.href), new Promise(resolve=>{timer=setTimeout(()=>resolve(null),5000);})
+    ]);
+    if(!marker)return false;
+    const [timing]=performance.getEntriesByName(url.href,'resource');
+    return marker.release===release && await intact() && !changed && !sw?.controller &&
+      timing?.workerStart===0 && timing.transferSize>0 && !timing.redirectStart &&
       change.catalogue===binding(change.planId,change.component,change.rule,profileId,epoch);
   }catch{return false;}
+  finally{clearTimeout(timer);sw?.removeEventListener('controllerchange',invalidate);}
 }

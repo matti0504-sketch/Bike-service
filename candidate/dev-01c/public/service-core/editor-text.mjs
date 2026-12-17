@@ -1,4 +1,5 @@
 export const labels={
+ catalogueUnavailable:'Nie potwierdzono wydania katalogu. Plan bez zmian. Odśwież aplikację.|Catalogue version unconfirmed. Plan unchanged. Reload the app.|Katalogversion unbestätigt. Plan unverändert. App neu laden.|Version du catalogue non confirmée. Plan inchangé. Rechargez l’application.|Versione catalogo non confermata. Piano invariato. Ricarica l’app.|Versión del catálogo sin confirmar. Plan sin cambios. Recarga la aplicación.|Verze katalogu nepotvrzena. Plán beze změny. Obnovte aplikaci.',
  planOffer:'Propozycja|Proposal|Vorschlag|Proposition|Proposta|Propuesta|Návrh',
  planKeep:'Aktywny plan|Active plan|Aktiver Plan|Plan actif|Piano attivo|Plan activo|Aktivní plán',
  planAccept:'Zastosuj bez resetu cyklu|Apply without resetting cycle|Ohne Zyklusreset übernehmen|Appliquer sans réinitialiser le cycle|Applica senza azzerare il ciclo|Aplicar sin reiniciar el ciclo|Použít bez resetu cyklu',
