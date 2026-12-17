@@ -1,0 +1,15 @@
+✔ legacy label and user-supplied evidence do not certify interval (74.06141ms)
+✔ Z01 Z03 Z06 exact synthetic proof and missing materials (1.571505ms)
+✔ Z02 Z04 Z07 Z09 no self certification, withdrawal retains anchor (0.886354ms)
+✔ Z04 imported grant rejected, labels alone cannot prove origin (5.037648ms)
+✔ DEV02-Z1 explicit conflicting or malformed code defeats matching name (0.480226ms)
+✔ DEV02-Z2 exact code and legacy absent code still match only a unique variant (0.242058ms)
+✔ DEV02-Z3 mismatch stays estimated, override keeps precedence (0.224966ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.537483

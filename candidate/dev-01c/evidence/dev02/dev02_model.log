@@ -1,0 +1,9 @@
+1 RockShox ZEB 2024 200 [{'id': 'h', 'unit': 'h', 'interval': '2000', 'anchorId': 'service-baseline', 'origin': 'legacy-estimate'}] None 1 {'service-baseline': {'id': 'service-baseline', 'date': '2025-03-10', 'counters': {'h': '900'}}}
+preview 125
+3 FOX 36 2024 125 [{'id': 'h', 'unit': 'h', 'interval': '2000', 'anchorId': 'service-baseline', 'origin': 'legacy-estimate'}] None 1 {'service-baseline': {'id': 'service-baseline', 'date': '2025-03-10', 'counters': {'h': '900'}}}
+3 FOX 36 2024 125 [{'id': 'h', 'unit': 'h', 'interval': '2000', 'anchorId': 'service-baseline', 'origin': 'legacy-estimate'}] None 1 {'service-baseline': {'id': 'service-baseline', 'date': '2025-03-10', 'counters': {'h': '900'}}}
+Traceback (most recent call last):
+  File "/workspace/dev-02/candidate/dev-01c/tests/dev02_model.py", line 33, in <module>
+    assert h1==h2, f"model change after restart: W1={h1} h W2={h2} h"
+           ^^^^^^
+AssertionError: model change after restart: W1=125 h W2=200.0 h

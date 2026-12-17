@@ -1,0 +1,79 @@
+✖ DEV02-Z1 explicit conflicting or malformed code defeats matching name (6.127811ms)
+✔ DEV02-Z2 exact code and legacy absent code still match only a unique variant (0.635149ms)
+✖ DEV02-Z3 mismatch stays estimated, override keeps precedence (0.768342ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51.873113
+
+✖ failing tests:
+
+test at tests/dev02.test.mjs:12:1
+✖ DEV02-Z1 explicit conflicting or malformed code defeats matching name (6.127811ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   interval: {
+  +     approved: true,
+  +     conditions: [
+  +       {
+  +         interval: '2000',
+  +         unit: 'h'
+  +       }
+  +     ],
+  +     documentId: 'D',
+  +     revision: '1',
+  +     section: 'ABC',
+  +     url: 'https://example.invalid/'
+  +   },
+  +   part: 'fork',
+  +   serviceId: 'cfg-fork-full',
+  +   variant: {
+  +     code: 'X',
+  +     id: 'V',
+  +     model: 'Test X',
+  +     type: 'air'
+  +   }
+  + }
+  - null
+
+      at TestContext.<anonymous> (file:///workspace/dev-02/candidate/dev-01c/tests/dev02.test.mjs:14:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/dev02.test.mjs:24:1
+✖ DEV02-Z3 mismatch stays estimated, override keeps precedence (0.768342ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'verified'
+  - 'estimate'
+
+      at TestContext.<anonymous> (file:///workspace/dev-02/candidate/dev-01c/tests/dev02.test.mjs:27:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'verified',
+    expected: 'estimate',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

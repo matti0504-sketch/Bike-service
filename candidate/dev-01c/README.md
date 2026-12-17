@@ -1,3 +1,7 @@
+# DEV-02 • BLOCKED
+
+[Aktualny raport techniczny](DEV-02-raport-techniczny.md) · [Manifest DEV-02](SHA256SUMS.DEV02). Uruchom w katalogu kandydata `sha256sum -c SHA256SUMS.DEV02`. W archiwum rozpakuj `../../build/BikeService-DEV-02.zip` do CR_BUILD i użyj poleceń z raportu. Poniższe instrukcje i sumy CR4B odnoszą się do historycznego checkpointu.
+
 # BikeService 139.1 C-R • C-R.4B
 
 [Raport](CR4.md) · [ADR-002 i projekt odstępstwa](ADR-002.md) · [Instrukcja RB1](rollback/README.md) · [Manifest](SHA256SUMS.CR4B) · [Zmiany](CHANGES.CR4B.txt)
