@@ -1,3 +1,7 @@
+# DEV-04E.1–E.2 • WIP
+
+Node 89/89, kontrakt 7/7, P07-R 20/20. Firestore emulator BLOCKED. [Macierz](DEV-04E-macierz.csv) [Raport](DEV-04E-raport.md). Wcześniejsze wpisy poniżej.
+
 # DEV-04 • WIP
 
 [20 scenariuszy](DEV-04-macierz.csv) i [logi](evidence/dev04). 19 lokalnych PASS, 04 BLOCKED. Node 89/89, RB1 20/20. P07 FAIL i ograniczenie P08 pozostają. Wpisy poniżej są historyczne.

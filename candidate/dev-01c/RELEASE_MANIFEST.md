@@ -1,3 +1,7 @@
+# DEV-04E.1–E.2 • WIP
+
+Kod aplikacji 8958ec2 bez zmian. Badany zestaw c5d7e5e. SHA256SUMS.DEV04E i manifest ZIP. [Raport](DEV-04E-raport.md). Wcześniejsze wpisy poniżej.
+
 # DEV-04 • WIP
 
 Kod 8958ec286a9956855d6b971df2e4a8bbc4e50c98, test po korekcie oczekiwania 901525db936f517d29986108e2874a3294e06761. SHA256SUMS.DEV04 obejmuje śledzone pliki kandydata poza sobą. CHECKPOINT.txt i SHA256SUMS w ZIP obejmują końcową rewizję i pakiet. [Buildy](evidence/dev04/check.log). Wpisy poniżej są historyczne.

@@ -1,0 +1,13 @@
+--- 136.1/firestore.rules
++++ local-only/deny-w2.rules
+@@ -97,6 +97,8 @@
+     }
+     match /users/{uid}/entitlements/current { allow get: if owns(uid); }
+     match /users/{uid}/integrations/{provider} { allow get: if owns(uid) && provider in ['strava', 'garmin']; }
++    // Emulator only. No W2 collection in the approved cloud contract.
++    match /users/{uid}/w2/{document=**} { allow read, write: if false; }
+     match /{document=**} { allow read, write: if false; }
+   }
+ }
+
+BLOCKED: local FIRESTORE_EMULATOR_JAR unavailable. No emulator tests executed.

@@ -1,0 +1,7 @@
+D1-R13 PASS unchanged old model and W1, revision 3
+D1-R15 PASS confirmed migration + single metadata correction; appended revision; unchanged model
+D1-R13 PASS unchanged old model and W1, revision 7
+D1-R16 PASS multiple edits blocked, no automatic choice, forced repair refused
+D1-R10 PASS stale catalogue, garage, plan, equipment, mount and missing consent rejected
+D1-R11 PASS identical operation retry no extra revision
+D1-R12 PASS abort after W1, journal blocked, resume after reload, stale competing commit refused

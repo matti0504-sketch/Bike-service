@@ -1,3 +1,7 @@
+# DEV-04E.1–E.2 • WIP
+
+Procedury lokalne i bramki PM-00 [Raport](DEV-04E-raport.md). Wcześniejsze wpisy poniżej.
+
 # DEV-04 • WIP
 
 [Instrukcja, zakres i dowody](DEV-04-raport.md). Do prób tylko lokalny build offline i syntetyczne profile. Nie rejestruj subskrypcji. Wpisy poniżej są historyczne.
