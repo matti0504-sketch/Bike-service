@@ -1,0 +1,12 @@
+# DEV-04 — nadzór techniczny WIP
+Baza b7ddd9fbe5c4db03bd5c4b290f9421fd4ce7734b; kod deklarowany c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34.
+Odczytano DEV-03R2-raport.md, TEST_REPORT.md, evidence/dev03r2/notice_bridge.log i calendar.log. Wyniki odziedziczone, nie nowe testy.
+P01/P05: rzeczywista lokalna strona i worker, mock display, network 0. P03: termin kalendarzowy sam nie wyzwala ALL, po jeździe jeden alert; mock display. P11 ANY +60s ALL +120s i anulowanie. P07 FAIL zachowany; P07-R PASS RB1; P08 możliwa powtórka. QA-03-06 lokalnie PASS; CSP worker-src none wymaga zachowania granicy lokalnego buildu.
+Firebase/Firestore rzeczywiste, Cloudflare Worker/D1/Cron, subskrypcje i fizyczna dostawa: niepotwierdzone. Archiwum wejściowe niezweryfikowane fizycznie.
+## DEV-04B
+Potrzebne odczyty: Firebase identyfikatory projektów, publiczna konfiguracja Web, reguły i indeksy, Auth providers i domeny; Cloudflare wersja aktywna i poprzednia, kod, bindings, compatibility flags, Cron, D1 schema/migrations, metadane sekretów bez wartości, zanonimizowane logi. VAPID public key i procedura odtworzenia prywatnego klucza przez właściciela, bez eksportu do czatu. Nie pobierać danych klientów.
+Izolacja: emulator Firebase, lokalny D1/Worker, atrapowy transport Push bez egress. Osobny projekt testowy, baza, origin, klucze i syntetyczne profile dopiero po autoryzacji PM-00. Bez zmian produkcji.
+## Pakiet Codex
+Checkout wyłącznie feature/dev-04-push-notifications. Sprawdź SHA archiwum i diff kodu do checkpointu. Zidentyfikuj istniejące ścieżki push, scheduler, SW, W1/W2, D1/D2, ADR. Uruchom baseline offline, następnie testy celowane 01–20: otwarta, tło, zamknięta, ekran off, restart, offline/reconnect, kalendarz, godziny, km, ANY/ALL, wiele rowerów, deep link, zmiana planu, profil, uprawnienia, wygasła subskrypcja, retry, aktualizacja SW, RB1, odzysk. Każdy wynik z poziomem dowodu i logiem. Fizyczne i zdalne testy BLOCKED do autoryzacji. Napraw wyłącznie reprodukowalne błędy; nie zmieniaj ADR/D1/D2/autoApply=false/cloud hold/Hybrid Premium/katalogu. Sprawdź brak wysyłki propozycji i danych odzyskanych, zachowanie interwałów, izolację i P08. Dwa czyste buildy, porównanie hash, regresja RB1. Zapis checkpointu i WIP ZIP z manifestem. Bez merge/deploy/pilot/DEV-05. Raport z diff, komendami, logami i blokadami.
+## Stan
+Nie wykonano nowych testów ani zmian kodu aplikacji. Brak autoryzacji usług zdalnych. Nie zamykać DEV-04A/B ani oznaczać Final.
