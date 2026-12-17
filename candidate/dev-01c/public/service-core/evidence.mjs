@@ -30,7 +30,9 @@ export function evidenceFor(bike, serviceId, catalogue = APPROVED_EVIDENCE) {
       variant.model === component.model && (variant.type ?? '') === (component.type ?? '') &&
       ['year', 'generation', 'market', 'spring'].every(field =>
         variant[field] === undefined || variant[field] === component[field]) &&
-      (component.modelCode === variant.code || component.model.split(/[\s()[\],;/]+/).includes(variant.code));
+      // Only legacy equipment without a code may use an exact token from the name.
+      (Object.hasOwn(component,'modelCode') ? component.modelCode === variant.code :
+        component.model.split(/[\s()[\],;/]+/).includes(variant.code));
   });
   return matches.length === 1 ? matches[0] : null;
 }

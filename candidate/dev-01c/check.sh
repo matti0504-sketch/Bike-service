@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-sha256sum -c SHA256SUMS.CR4B
+sha256sum -c SHA256SUMS.DEV02
 export PYTHONDONTWRITEBYTECODE=1
 work=$(mktemp -d)
 python3 build_local_139_1.py "$work/a.zip"
