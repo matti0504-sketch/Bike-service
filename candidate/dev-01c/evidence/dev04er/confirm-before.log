@@ -1,0 +1,32 @@
+✖ R01 W1 -> W2 SQLite successor replaces original without intermediate cancellation (263.993207ms)
+ℹ W1=2053897200000 expected W2=2053983600000 SQLite=2053897200000
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 330.792625
+
+✖ failing tests:
+
+test at dev04e/handoff.mjs:85:1
+✖ R01 W1 -> W2 SQLite successor replaces original without intermediate cancellation (263.993207ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 2053897200000
+  - 2053983600000
+        ^
+
+      at TestContext.<anonymous> (file:///workspace/scratch/e4r/pre/candidate/dev-01c/dev04e/handoff.mjs:89:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2053897200000,
+    expected: 2053983600000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

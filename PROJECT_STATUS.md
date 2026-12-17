@@ -1,3 +1,7 @@
+# DEV-04E-R • WIP
+
+Naprawa lokalna W1/W2 przekazana do odbioru. E.1 pozostaje otwarty. Decyzja PM-00 o kolejności zapisów wymagana przed wyjściem poza lokalną próbę. [Raport](candidate/dev-01c/DEV-04E-R-raport.md). Wcześniejsze wpisy poniżej.
+
 # DEV-04E.1–E.2 • WIP
 
 Testy lokalne powtórzone. Dostawa zdalna i wybudzenie fizyczne pozostają niepotwierdzone. [Raport](candidate/dev-01c/DEV-04E-raport.md). Wcześniejsze wpisy poniżej.

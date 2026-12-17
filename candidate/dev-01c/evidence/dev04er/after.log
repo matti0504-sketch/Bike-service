@@ -1,0 +1,25 @@
+✔ R01 W1 -> W2 SQLite successor replaces original without intermediate cancellation (92.303027ms)
+ℹ W1=2053897200000 expected W2=2053983600000 SQLite=2053983600000
+✔ R02 cancel when empty, disabled, or background switched off (21.686675ms)
+✔ R03 month end and leap day through the Service Core timeline (11.188211ms)
+✔ R04 R07 earliest of all bikes, no forecast for counters (9.090149ms)
+✔ R08 concurrent tabs, high water, retired generation, invalid successor (15.490487ms)
+✔ R09 offline -> newer intent -> restart -> retry exact latest only (9.618352ms)
+✔ R09 lost response after commit, return to old ACK and pending cancellation (13.708825ms)
+✔ R09 server ordering counterexample: late PUT overwrites a newer ACK (7.226224ms)
+ℹ BLOCKED server ordering: acknowledged 2054070000000 then delayed PUT persisted 2053983600000
+✔ R10 recovery and permission changes discard pending work, logout clears binding (16.908388ms)
+✔ R11 W2 pair, restart, early wake repairs lost due, due push, stale link (26.074846ms)
+✔ R03 SQLite receives local midnight on 23/24/25-hour days (12.647202ms)
+ℹ 2035-02-01 SQLite 2035-02-01T23:00:00.000Z
+ℹ 2035-03-25 SQLite 2035-03-25T22:00:00.000Z
+ℹ 2035-10-28 SQLite 2035-10-28T23:00:00.000Z
+✔ R05 SQLite, custom calendar replaces or combines with missing/known hours (17.935834ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 284.237184

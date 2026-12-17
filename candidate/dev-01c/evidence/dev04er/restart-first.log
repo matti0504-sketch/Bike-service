@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/dev-04/candidate/dev-01c/dev04e/browser.py", line 69, in <module>
+    else:raise AssertionError('no stop confirmation')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: no stop confirmation

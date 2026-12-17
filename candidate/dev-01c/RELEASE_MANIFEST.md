@@ -1,3 +1,7 @@
+# DEV-04E-R • WIP
+
+Kod a186d4f, rozszerzenie próby Chromium f90d321. SHA256SUMS.DEV04ER dla kandydata, CHECKPOINT.txt i SHA256SUMS w pakiecie. RB1 bez zmian. [Raport](DEV-04E-R-raport.md). Wcześniejsze wpisy poniżej.
+
 # DEV-04E.1–E.2 • WIP
 
 Kod aplikacji 8958ec2 bez zmian. Badany zestaw c5d7e5e. SHA256SUMS.DEV04E i manifest ZIP. [Raport](DEV-04E-raport.md). Wcześniejsze wpisy poniżej.

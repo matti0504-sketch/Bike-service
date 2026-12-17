@@ -1,3 +1,7 @@
+# DEV-04E-R • WIP
+
+Procedura odtworzenia w raporcie. Wydanie wyłącznie offline, adapter testowy bez transportu usługowego. [Raport](DEV-04E-R-raport.md). Wcześniejsze wpisy poniżej.
+
 # DEV-04E.1–E.2 • WIP
 
 Procedury lokalne i bramki PM-00 [Raport](DEV-04E-raport.md). Wcześniejsze wpisy poniżej.

@@ -1,3 +1,7 @@
+# DEV-04E-R • WIP
+
+Node 108/108, [macierz lokalna](DEV-04E-R-macierz.csv) R01–16. R09 ujawnia blokadę kolejności na serwerze. P07 FAIL i P08 zachowane. [Raport](DEV-04E-R-raport.md). Wcześniejsze wpisy poniżej.
+
 # DEV-04E.1–E.2 • WIP
 
 Node 89/89, kontrakt 7/7, P07-R 20/20. Firestore emulator BLOCKED. [Macierz](DEV-04E-macierz.csv) [Raport](DEV-04E-raport.md). Wcześniejsze wpisy poniżej.
