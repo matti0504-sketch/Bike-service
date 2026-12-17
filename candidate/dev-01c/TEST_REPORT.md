@@ -1,3 +1,7 @@
+# DEV-04E-R2 • WIP / BLOCKED
+
+[Raport i macierz](DEV-04E-R2-raport.md). Brak eksportu aktywnego Workera. R09 pozostaje otwarty. Sprawdzono tylko schemat wejściowy i niezmieniony kod klienta. Manifest SHA256SUMS.DEV04ER2. Poniżej wcześniejsze wydania.
+
 # DEV-04E-R • WIP
 
 Node 108/108, [macierz lokalna](DEV-04E-R-macierz.csv) R01–16. R09 ujawnia blokadę kolejności na serwerze. P07 FAIL i P08 zachowane. [Raport](DEV-04E-R-raport.md). Wcześniejsze wpisy poniżej.

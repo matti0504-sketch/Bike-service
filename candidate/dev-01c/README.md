@@ -1,3 +1,7 @@
+# DEV-04E-R2 • WIP / BLOCKED
+
+[Raport i macierz](DEV-04E-R2-raport.md). Brak eksportu aktywnego Workera. R09 pozostaje otwarty. Sprawdzono tylko schemat wejściowy i niezmieniony kod klienta. Manifest SHA256SUMS.DEV04ER2. Poniżej wcześniejsze wydania.
+
 # DEV-04E-R • WIP
 
 Procedura odtworzenia w raporcie. Wydanie wyłącznie offline, adapter testowy bez transportu usługowego. [Raport](DEV-04E-R-raport.md). Wcześniejsze wpisy poniżej.

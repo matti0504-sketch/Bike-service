@@ -1,0 +1,2 @@
+BLOCKED expected SHA-256 has 61 characters, require 64 hexadecimal digits
+BLOCKED missing Cloudflare-Worker-active.txt

@@ -1,3 +1,7 @@
+# DEV-04E-R2 • WIP / BLOCKED
+
+[Raport i macierz](candidate/dev-01c/DEV-04E-R2-raport.md). Brak eksportu aktywnego Workera. R09 pozostaje otwarty. Sprawdzono tylko schemat wejściowy i niezmieniony kod klienta. Manifest SHA256SUMS.DEV04ER2. Poniżej wcześniejsze wydania.
+
 # DEV-04E-R • WIP
 
 Naprawa lokalna W1/W2 przekazana do odbioru. E.1 pozostaje otwarty. Decyzja PM-00 o kolejności zapisów wymagana przed wyjściem poza lokalną próbę. [Raport](candidate/dev-01c/DEV-04E-R-raport.md). Wcześniejsze wpisy poniżej.

@@ -1,3 +1,7 @@
+# DEV-04E-R2 • WIP / BLOCKED
+
+[Raport i macierz](DEV-04E-R2-raport.md). Brak eksportu aktywnego Workera. R09 pozostaje otwarty. Sprawdzono tylko schemat wejściowy i niezmieniony kod klienta. Manifest SHA256SUMS.DEV04ER2. Poniżej wcześniejsze wydania.
+
 # DEV-04E-R • WIP
 
 Kod a186d4f, rozszerzenie próby Chromium f90d321. SHA256SUMS.DEV04ER dla kandydata, CHECKPOINT.txt i SHA256SUMS w pakiecie. RB1 bez zmian. [Raport](DEV-04E-R-raport.md). Wcześniejsze wpisy poniżej.
