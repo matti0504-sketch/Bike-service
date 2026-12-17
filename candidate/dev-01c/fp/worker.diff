@@ -1,0 +1,105 @@
+--- dev04er2/worker.mjs
++++ fp/worker-lab.mjs
+@@ -38 +38 @@
+-async function api(request, env) {
++async function api(request, env, p) {
+@@ -77,0 +78,3 @@
++  if(id!==p.id || v!==2)return reply(403);
++  const pair=await approved(env,p);
++  if(!pair || hash!==pair.token_hash || (op!=="state" && endpoint!==pair.endpoint))return reply(403);
+@@ -79,2 +82,2 @@
+-    "SELECT epoch,revision,op_hash,expired FROM device WHERE id=? AND token_hash=?"
+-  ).bind(id,hash).first();
++    "SELECT epoch,revision,op_hash,expired FROM device WHERE id=? AND token_hash=? AND endpoint=?"+gateExists(openGate)
++  ).bind(id,hash,pair.endpoint,...p.args).first();
+@@ -89,14 +91,0 @@
+-  if (v === undefined) {
+-    if (past || !fields(["id","endpoint","due","enrollment"])) return reply(400);
+-    const mark = crypto.randomUUID();
+-    const updated = await db.prepare(
+-      "UPDATE OR IGNORE device SET endpoint=?,due=?,next_try=?,touched=?,op_hash=?,lease=NULL WHERE id=? AND token_hash=? AND epoch=0"
+-    ).bind(endpoint,due,due,now,mark,id,hash).run();
+-    if (updated.meta.changes) return reply(204);
+-    if (await state()) return reply(409);
+-    if (typeof enrollment !== "string" || !env.ENROLLMENT || await digest(enrollment) !== await digest(env.ENROLLMENT)) return reply(403);
+-    const inserted = await db.prepare(
+-      "INSERT OR IGNORE INTO device (id,token_hash,endpoint,due,next_try,touched,op_hash) SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM device)<50"
+-    ).bind(id,hash,endpoint,due,due,now,mark).run();
+-    return reply(inserted.meta.changes ? 204 : 409);
+-  }
+@@ -114,2 +103,2 @@
+-      "UPDATE OR IGNORE device SET endpoint=?,due=?,next_try=?,touched=?,epoch=?,revision=?,op_hash=?,lease=NULL,expired=0 WHERE id=? AND token_hash=? AND "+guard
+-    ).bind(endpoint,due,due,now,epoch,revision,mark,id,hash,rotate ? epoch-1 : epoch,rotate ? previous : revision).run();
++      "UPDATE OR IGNORE device SET endpoint=?,due=?,next_try=?,touched=?,epoch=?,revision=?,op_hash=?,lease=NULL,expired=0 WHERE id=? AND token_hash=? AND "+guard+" AND endpoint=?"+gateExists(openGate)
++    ).bind(endpoint,due,due,now,epoch,revision,mark,id,hash,rotate ? epoch-1 : epoch,rotate ? previous : revision,pair.endpoint,...p.args).run();
+@@ -126,5 +115,4 @@
+-async function sendDue(env, now = Date.now(), send = fetch, sign = authorization) {
+-  const db = env.NOTICE_DB;
+-  await db.prepare("DELETE FROM device WHERE epoch=0 AND revision=0 AND lease IS NULL AND next_try IS NULL AND due IS NULL AND touched<?").bind(now-90*864e5).run();
+-  const due = await db.prepare("SELECT id,endpoint,due,next_try,epoch,revision,op_hash,lease FROM device WHERE next_try<=? AND expired=0 ORDER BY next_try LIMIT 10").bind(now).all();
+-  const jwk = JSON.parse(env.VAPID_JWK);
++async function sendDue(env,now,p,pair) {
++  const db=env.NOTICE_DB;
++  const due=await db.prepare("SELECT id,endpoint,due,next_try,epoch,revision,op_hash,lease FROM device WHERE id=? AND token_hash=? AND endpoint=? AND epoch>0 AND expired=0 AND next_try<=?"+gateExists(sendGate))
++    .bind(p.id,pair.token_hash,pair.endpoint,now,...p.args).all();
+@@ -134,2 +122,2 @@
+-    const claim = await db.prepare("UPDATE device SET next_try=?,lease=? WHERE "+match)
+-      .bind(deadline,attempt,...key,row.next_try,row.lease).run();
++    const claim = await db.prepare("UPDATE device SET next_try=?,lease=? WHERE "+match+" AND token_hash=?"+gateExists(sendGate))
++      .bind(deadline,attempt,...key,row.next_try,row.lease,pair.token_hash,...p.args).run();
+@@ -142,5 +130,9 @@
+-      const auth = await sign(endpoint,jwk,env.VAPID_SUBJECT,now);
+-      if (!await owned("SELECT 1 FROM device").first()) continue;
+-      const response = await send(endpoint, {
+-        method:"POST",redirect:"error",signal:AbortSignal.timeout(6000),
+-        headers:{Authorization:auth,TTL:"3600",Urgency:"normal",Topic:"bikeservice-service"}
++      // Charge attempts, not successes. No refund on failure or interruption.
++      const permit=await db.prepare("UPDATE fp_gate SET used=used+1 WHERE "+sendGate+
++        " AND EXISTS (SELECT 1 FROM device WHERE "+match+" AND token_hash=?)")
++        .bind(...p.args,...key,deadline,attempt,pair.token_hash).run();
++      if(permit.meta.changes!==1 || !policy(env))continue;
++      if(!await db.prepare("SELECT 1 FROM device WHERE "+match+" AND token_hash=?"+
++        gateExists(openGate+" AND delivery=1")).bind(...key,deadline,attempt,pair.token_hash,...p.args).first())continue;
++      const response=await env.LAB_SINK.fetch("https://sink.invalid/attempt",{
++        method:"POST",redirect:"error",signal:AbortSignal.timeout(6000)
+@@ -158,2 +150,38 @@
+-export {api,authorization,pushEndpoint,sendDue};
+-export default {fetch:api,scheduled(_event,env,context){context.waitUntil(sendDue(env))}};
++// ADR-004 local overlay. No global fetch or real signing in this artifact.
++const openGate = "slot=1 AND window_id=? AND binding=? AND enabled=1 AND hold=0 AND typeof(used)='integer' AND used BETWEEN 0 AND 3";
++const sendGate = openGate+" AND delivery=1 AND used<3";
++const gateExists = sql => " AND EXISTS (SELECT 1 FROM fp_gate WHERE "+sql+")";
++function policy(env) {
++  const x=env.ADR004;
++  if(env.STOP!=="off" || !x || Object.keys(x).sort().join()!=="devices,mode,window" ||
++    x.mode!=="local" || typeof x.window!=="string" || !/^[a-f0-9]{32}$/.test(x.window) ||
++    !Array.isArray(x.devices) || x.devices.length!==1) return null;
++  const d=x.devices[0];
++  if(!d || Object.keys(d).sort().join()!=="binding,id,profile" || d.profile!=="guest" ||
++    typeof d.id!=="string" || !deviceId.test(d.id) ||
++    typeof d.binding!=="string" || !/^[A-Za-z0-9_-]{43}$/.test(d.binding))return null;
++  return {id:d.id,args:[x.window,d.binding]};
++}
++async function approved(env,p){
++  const row=await env.NOTICE_DB.prepare(
++    "SELECT token_hash,endpoint FROM device WHERE id=?"+gateExists(openGate)
++  ).bind(p.id,...p.args).first();
++  if(!row || !pushEndpoint(row.endpoint))return null;
++  const fingerprint=await digest(JSON.stringify(["guest",p.id,row.token_hash,row.endpoint]));
++  return fingerprint===p.args[1]?row:null;
++}
++async function guarded(request,env){
++  try{
++    const p=policy(env);
++    if(p)return await api(request,env,p);
++  }catch{}
++  return new Response(null,{status:503,headers:{"Cache-Control":"no-store"}});
++}
++async function tick(env){
++  const p=policy(env);
++  if(!p || typeof env.LAB_SINK?.fetch!=="function")return;
++  const pair=await approved(env,p);
++  if(!pair)return;
++  await sendDue(env,Date.now(),p,pair);
++}
++export default {fetch:guarded,scheduled(_event,env,context){context.waitUntil(tick(env))}};
