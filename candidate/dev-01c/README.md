@@ -1,24 +1,29 @@
-# DEV-03R WIP • BikeService 139.1 C-R
+# DEV-03R2 WIP • BikeService 139.1 C-R
 
-[Raport](DEV-03R-raport.md) · [Katalog](DEV-03R-jakosc.md) · [Kontrakt](DEV-03-kontrakt-integracji.md) · [Wydanie](RELEASE_MANIFEST.md) · [Rollback](rollback/README.md)
+[Raport](DEV-03R2-raport.md) · [Katalog](DEV-03R-jakosc.md) · [Kontrakt](DEV-03-kontrakt-integracji.md) · [Wydanie](RELEASE_MANIFEST.md) · [Rollback](rollback/README.md)
 
 W rozpakowanym pakiecie uruchom z katalogu głównego poniższe polecenia. Wymagane są Python 3, Node 24, Chromium i Python Playwright. Użyj świeżego profilu bez rzeczywistych danych. Weryfikacja manifestów przed uruchomieniem.
 
 ```bash
 sha256sum -c --quiet SHA256SUMS
 cd candidate/dev-01c
-sha256sum -c --quiet SHA256SUMS.DEV03R
+sha256sum -c --quiet SHA256SUMS.DEV03R2
 D=$(mktemp -d)
 python3 build_local_139_1.py "$D/app.zip"
-cmp "$D/app.zip" ../../build/BikeService-DEV-03R-WIP.zip
+cmp "$D/app.zip" ../../build/BikeService-DEV-03R2-WIP.zip
 python3 -m zipfile -e "$D/app.zip" "$D/app"
 python3 -m zipfile -e ../../build/BikeService-138-RB1.zip "$D/rb"
 export CR_BUILD="$D/app" RB_BUILD="$D/rb" D1_OLD_ZIP="$PWD/../../fixtures/57adb3b.zip"
-OUT="$D/results" bash tests/dev03r.sh
+OUT="$D/results" bash tests/dev03r2.sh
+python3 evidence/dev03r2/pwa.py
 python3 -m http.server 8765 --bind 127.0.0.1 --directory "$D/app"
 ```
 
-Otwórz http://127.0.0.1:8765 w osobnym profilu. W edycji wyposażenia wybierz producenta, filtruj modele po nazwie lub kodzie i zapisz. Ewentualna akceptacja planu po ponownym otwarciu jest osobną decyzją. Procedura wycofania w rollback/README.md ma własne wymagania dotyczące kontrolera i kopii. Dla DEV-03R stosuj doprecyzowanie z DEV-03R-jakosc.md. Akceptacja wymaga osiągalnego znacznika na localhost bez kontrolera SW. Poniżej historyczne instrukcje.
+Otwórz http://127.0.0.1:8765 w osobnym profilu. W edycji wyposażenia wybierz producenta, filtruj modele po nazwie lub kodzie i zapisz. Ewentualna akceptacja planu po ponownym otwarciu jest osobną decyzją. Procedura wycofania w rollback/README.md ma własne wymagania dotyczące kontrolera i kopii. Dla DEV-03R stosuj doprecyzowanie z DEV-03R-jakosc.md. Do akceptacji potrzebny jest lokalny serwer plików osiągalny podczas pracy bez internetu. W2 wymaga trybu offline i wyłączonej synchronizacji. Otwórz aplikację na 127.0.0.1, localhost lub [::1]. Na świeżym profilu bez kontrolera aplikacja odczyta znacznik bezpośrednio. Pod aktywnym kontrolerem konieczna jest wersja obsługująca catalogue-network-v1. Build zachowuje CSP blokujące rejestrację workera z samej strony aplikacji. Test aktywnego kontrolera używa osobnej strony startowej localhost i rzeczywistej rejestracji. Nie wyłączaj CSP ani nie usuwaj danych profilu.
+
+Jeśli wersji nie potwierdzono, pozostaw plan bez zmian. Przywróć lokalny serwer, zakończ zmianę kontrolera, odśwież kartę, otwórz ponownie formularz i sprawdź nową propozycję. Przy konflikcie W1/W2 obowiązuje dotychczasowe M08. Bez zmian w procedurze kontrolowanego powrotu RB1.
+
+Poniżej historyczne instrukcje.
 
 # DEV-02B-R • lokalny kandydat do odbioru
 

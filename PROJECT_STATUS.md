@@ -1,3 +1,7 @@
+# DEV-03R2 • WIP
+
+[Raport DEV-03R2](candidate/dev-01c/DEV-03R2-raport.md). Zakres lokalny do niezależnego odbioru. Bez zgody na DEV-04 lub wdrożenie. Wcześniejsze wpisy poniżej.
+
 # DEV-03R • WIP
 
 [Zmiany, ograniczenia i wyniki DEV-03R](candidate/dev-01c/DEV-03R-raport.md). Korekty identyfikacji, rocznika i aktualności znacznika. Aktualne pliki BikeService-DEV-03R-WIP.zip oraz SHA256SUMS.DEV03R. Wcześniejsze wyniki poniżej.

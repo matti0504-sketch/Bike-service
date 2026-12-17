@@ -1,0 +1,16 @@
+ID,Scenariusz,Status,Środowisko,Procedura,Dowód,Zapis,Rewizja
+QA06-01,Bez kontrolera,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/marker.log,"QA-03-04 PASS real local HTTP marker, no worker",c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-02,Bieżący kontroler,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/qa06.log,QA06 ok accepted PASS,c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-03,Stary kontroler pod tym samym URL,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/qa06.log,QA06 legacy refused W1/W2 unchanged PASS,c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-04,Wymiana kontrolera w trakcie,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/qa06.log,QA06 update refused W1/W2 unchanged PASS,c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-05,Stary znacznik,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/qa06.log,QA06 old refused W1/W2 unchanged PASS,c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-06,Zmiana wydania w drugiej karcie,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/dev03.log,"C3 PASS second page commits D1 fallback, first conflicts, replay on release 1 unchanged",c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-07,Utrata połączenia,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/qa06.log,QA06 drop refused W1/W2 unchanged PASS,c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-08,HTTP 503,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/qa06.log,QA06 down refused W1/W2 unchanged PASS,c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-09,Timeout,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/qa06.log,QA06 timeout refused W1/W2 unchanged PASS,c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-10,Powrót połączenia,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/qa06.log,"QA06 PASS reconnect, regenerated offer, controller active, W2 persisted after reload",c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-11,Nowa propozycja,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/qa06.log,"QA06 PASS reconnect, regenerated offer, controller active, W2 persisted after reload",c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-12,Zachowany plan po odmowie,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/qa06.log,QA06 legacy refused W1/W2 unchanged PASS,c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-13,Inna edycja offline,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/marker.log,"QA-03-01/04 PASS offline failed marker, W2 unchanged, subsequent offline edit works without false ID",c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-14,Ograniczenie lokalne,PASS,Node.js,bash tests/dev03r2.sh,evidence/dev03r2/node.log,✔ QA06 W2 catalogue only on HTTP(S) loopback origins (0.389827ms),c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34
+QA06-15,Age > 0 dla zgodnego identyfikatora,PASS,Chromium 156,bash tests/dev03r2.sh,evidence/dev03r2/qa06.log,QA06 cached refused W1/W2 unchanged PASS,c496e7f2fdcda7d5c7d4d5ee82930dbf29d67f34

@@ -1,3 +1,7 @@
+# DEV-03R2 • WIP
+
+[Raport DEV-03R2](DEV-03R2-raport.md). BikeService-DEV-03R2-WIP.zip, SHA256SUMS.DEV03R2 w katalogu kandydata, SHA256SUMS i CHECKPOINT.txt w katalogu głównym ZIP. Parametry obu buildów w raporcie. Wcześniejsze wpisy poniżej.
+
 # DEV-03R • WIP
 
 [Zmiany, ograniczenia i wyniki DEV-03R](DEV-03R-raport.md). Korekty identyfikacji, rocznika i aktualności znacznika. Aktualne pliki BikeService-DEV-03R-WIP.zip oraz SHA256SUMS.DEV03R. Wcześniejsze wyniki poniżej.

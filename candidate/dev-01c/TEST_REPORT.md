@@ -1,3 +1,7 @@
+# DEV-03R2 • WIP
+
+[Raport DEV-03R2](DEV-03R2-raport.md). Procedura w README.md, dowody w evidence/dev03r2 i DEV-03R2-macierz-testow.csv. Wcześniejsze wpisy poniżej.
+
 # DEV-03R • WIP
 
 [Zmiany, ograniczenia i wyniki DEV-03R](DEV-03R-raport.md). Korekty identyfikacji, rocznika i aktualności znacznika. Aktualne pliki BikeService-DEV-03R-WIP.zip oraz SHA256SUMS.DEV03R. Wcześniejsze wyniki poniżej.

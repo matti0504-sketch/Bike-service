@@ -1,0 +1,4 @@
+revision 1 display count 0 enabled True
+revision 2 display count 0 enabled True
+revision 3 display count 1 enabled True
+P03 calendar due alone suppressed, then one due after ride. Hold retained, network 0. Mock display only.

@@ -1,3 +1,7 @@
+# DEV-03R2 • WIP
+
+[Raport DEV-03R2](DEV-03R2-raport.md). Nadzór powinien potwierdzić kryterium QA-03-05. Nadal otwarte 11 braków i 21 spraw Quality A. Wcześniejsze wpisy poniżej.
+
 # DEV-03 • otwarte
 
 Właściciel danych dostarcza materiały z DEV-03-brakujace-materialy.md, słowniki tire/battery, słownik generacji, dokumenty i próby pozytywne oraz ujemne. Kontrola jakości rozstrzyga osobno 21 spraw i wadliwe odsyłacze FOX. PM-00 zatwierdza mapę i politykę wydania. Bez aktywacji badań. Poniżej archiwum.

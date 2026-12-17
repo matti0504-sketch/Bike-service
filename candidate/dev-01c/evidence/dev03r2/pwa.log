@@ -1,0 +1,5 @@
+156.0.8078.79 manifest.webmanifest []
+./pwa-192.png 192x192 any
+./pwa-512.png 512x512 any
+./pwa-maskable-512.png 512x512 maskable
+PASS local manifest, scope, standalone declaration, 3 icons. No installation.
