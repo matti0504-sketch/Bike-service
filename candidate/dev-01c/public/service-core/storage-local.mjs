@@ -1,5 +1,6 @@
 /** C-R.2 local only. A Web Lock covers all cooperating tabs. The intent
  * bridges the two independent transaction domains (W1 and IndexedDB). */
+import {templateRevision,reviewPlans} from './plan-change.mjs';
 import {check, checkJSON, materialize, validateImport, priorMount} from './migration-local.mjs';
 import {decodeBackup,serializeExport,validateData} from './portable.mjs';
 import {isTimeZone} from './units-calendar.mjs';
@@ -192,6 +193,10 @@ export function localStore(uid,currentUid,verifyOwner=async()=>false) {
     }
     check(stamp && box?.sha256===stamp,'damagedHead');
     return verify(db,box);
+  }
+
+  function review(head,source) {
+    return reviewPlans(head.model,JSON.parse(head.w1.data),JSON.parse(source.w1.data),head.ops);
   }
 
   function view(head) {
@@ -554,6 +559,8 @@ export function localStore(uid,currentUid,verifyOwner=async()=>false) {
         if(!head || head.revision!==expected.revision ||
            (await get(db,'epoch'))!==expected.epoch || !matches(live(),head.w1))return;
         guard();
+        if(review(head,await sourceFor(db)).length || !matches(live(),head.w1))return;
+        guard();
         await deliver();
       });
     },
@@ -561,8 +568,12 @@ export function localStore(uid,currentUid,verifyOwner=async()=>false) {
       return locked(async db=>{
         check(!await journalFor(db),'recoveryRequired');
         const head=await active(db);
-        if (head) check(matches(live(),head.w1),'w1Conflict');
-        return view(head);
+        if (!head)return null;
+        const issues=review(head,await sourceFor(db));
+        check(matches(live(),head.w1),'w1Conflict');
+        const result=view(head);
+        if(issues.length)result.planReview=issues;
+        return result;
       });
     },
     commit(request) {
@@ -581,7 +592,11 @@ export function localStore(uid,currentUid,verifyOwner=async()=>false) {
           return view(head);
         }
         check(id!==head.firstId && expectedRevision===head.revision,'revisionConflict');
-        const next=assemble(await sourceFor(db),head.zone,[...head.ops,{id,change}],head.firstId);
+        const source=await sourceFor(db);
+        if(change.kind==='planV1')check(change.catalogue===templateRevision,'revisionConflict');
+        if(change.kind!=='reconcilePlansV1')check(!review(head,source).length,'planConflict');
+        const next=assemble(source,head.zone,[...head.ops,{id,change}],head.firstId);
+        check(!review(next,source).length,'planConflict');
         return stage(db,head.w1,next);
       });
     },

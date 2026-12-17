@@ -1,3 +1,4 @@
+import {proposal,ruleOf} from './plan-change.mjs';
 import {noticeSnapshot} from './notification-policy.mjs';
 import {localStore} from './storage-local.mjs';
 import {check,validateImport} from './migration-local.mjs';
@@ -41,6 +42,32 @@ export function editor(host) {
     document.body.dataset.revision=head?.revision??0;
   }
 
+  const describe=r=>[r.hours && r.hours+' h',r.days && r.days+' d',r.months && r.months+' mo'].filter(Boolean).join(' / ');
+  function reviewPanel(result,current) {
+    const panel=el('crConflict'),issues=result.planReview;
+    const known=issues.every(i=>i.restore);
+    const summary=[t('planReview'),...issues.map(i=>i.bikeId+' · '+i.planId+' · '+describe(i.from)+
+      ' → '+(i.restore?describe(i.restore):'?'))].join('\n');
+    panel.textContent=summary+'\n'+(known?'':t('review'));
+    panel.style.whiteSpace='pre-line';
+    panel.hidden=false;
+    if(!known)return;
+    const button=document.createElement('button');
+    button.type='button';
+    button.id='crPlanRepair';
+    button.textContent=t('planRepair');
+    button.onclick=async()=>{
+      if(!await host.confirm(summary+'\n'+t('planRepair')+'?') || session!==current)return;
+      await run(async()=>{
+        checkOffline();
+        await store.commit({profileId:result.profileId,id:uuid(),...(result.epoch?{epoch:result.epoch}:{}),expectedRevision:result.revision,
+          change:{kind:'reconcilePlansV1',revision:result.revision,issues,confirmed:true}});
+        await load();
+      });
+    };
+    panel.append(button);
+  }
+
   async function load() {
     const current=++session;
     delete document.body.dataset.noticeRevision;
@@ -63,7 +90,8 @@ export function editor(host) {
         host.install(result.garage);
       }
       head=result;
-      blocked=false;
+      blocked=!!head?.planReview;
+      if(blocked)reviewPanel(head,current);
     } catch (error) {
       if (current!==session) return;
       if (error.message==='recoveryRequired') {
@@ -388,6 +416,41 @@ export function editor(host) {
 
   return {
     load,fail,commit,open,service,restore,validateImport,undoMount,
+    get planConflict(){return !!head?.planReview;},
+    offer(b,template,input,live,close){
+      if(blocked || !b || input.dataset.custom==='1')return;
+      const id='cfg-'+template.k;
+      const s=b.services.find(x=>x.id===id);
+      if(!s || s.customInterval!=null || s.source==='Własny' || !(s.hours || s.days))return;
+      const from=ruleOf(s),rule=ruleOf(template);
+      if(json(from)===json(rule))return;
+      const hint=input.parentNode.nextElementSibling;
+      input.value=from.hours??from.days;
+      el('unit-'+template.k).value=from.hours!=null?'h':'days';
+      const text=t('planKeep')+': '+describe(from)+' · '+t('planOffer')+': '+describe(rule);
+      hint.textContent=text+' · '+hint.textContent;
+      const p=plan(b.id,id)?.plan;
+      if(!head || !p){hint.append(' · W2');return;}
+      const offer=proposal(b,p,template,head.revision);
+      if(!offer)return;
+      const saved=head,owner=session;
+      const current=()=>input.isConnected && saved===head && owner===session && !blocked &&
+        input.dataset.custom==='0' && live(offer.component,ruleOf);
+      if(!current()){hint.append(' · '+t('planReopen'));return;}
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='btn';
+      button.dataset.acceptPlan=id;
+      button.style.whiteSpace='normal';
+      button.textContent=t('planAccept');
+      button.onclick=async()=>{
+        if(!current())return fail();
+        if(!await host.confirm(window.bsText(template.name)+'\n'+text+'\n'+t('planAccept')+'?'))return;
+        if(!current())return fail();
+        if(await commit({...offer,confirmed:true}))close();
+      };
+      hint.after(button);
+    },
     saveLegacy(before,data,archive) {
       if (!local) return window.bsProfiles.saveData(data);
       return store.saveLegacy(before,data,archive);

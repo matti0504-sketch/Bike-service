@@ -1,4 +1,5 @@
 /** C-R.2. Deterministic reconstruction from an unchanged W1 seed and local commands. */
+import {acceptPlan,reconcilePlans} from './plan-change.mjs';
 import {adaptLegacyService} from './legacy-138.mjs';
 import {startHistory, recordEvent, removeEvent, projectHistory} from './history-projection.mjs';
 import {dayIndex, isTimeZone, toTicks, readTicks, isCustomInterval} from './units-calendar.mjs';
@@ -568,7 +569,7 @@ function undoMount(model,g,cmd,revision,prior) {
   } else b.history.splice(b.history.indexOf(entry),1);
 }
 
-function replay(model,g,ops) {
+function replay(model,g,ops,seed) {
   const undo=new Map();
   for (const {change:c} of ops) if (c.kind==='undoMount') {
     const index=priorMount(ops,c.bikeId,c.id);
@@ -586,7 +587,13 @@ function replay(model,g,ops) {
       const plans=bike.plans.filter(x=>services.some(s=>s.id===x.plan.planId));
       snapshots.set(key(c.bikeId,id),structuredClone({equipment:b.equipment?.[slot],services,plans,revision:index+2}));
     }
-    if (c.kind==='undoMount') undoMount(model,g,c,index+2,snapshots.get(key(c.bikeId,c.id)));
+    if (c.kind==='planV1') {
+      keys(c,['kind','bikeId','planId','revision','planRevision','mount','component','from','catalogue','rule','confirmed']);
+      acceptPlan(model,g,c,index+2);
+    } else if (c.kind==='reconcilePlansV1') {
+      keys(c,['kind','revision','issues','confirmed']);
+      reconcilePlans(model,g,c,index+2,JSON.parse(seed.data),ops.slice(0,index));
+    } else if (c.kind==='undoMount') undoMount(model,g,c,index+2,snapshots.get(key(c.bikeId,c.id)));
     else apply(model,g,op,index+2);
   }
 }
@@ -607,7 +614,7 @@ export function materialize(profileId,seed,timeZone,ops=[]) {
     }
     model.bikes.push(bike);
   }
-  replay(model,g,ops);
+  replay(model,g,ops,seed);
   for (const bike of model.bikes) {
     bike.projection=projectHistory(bike.history);
     for (const item of bike.plans) {

@@ -1,4 +1,10 @@
 export const labels={
+ planOffer:'Propozycja|Proposal|Vorschlag|Proposition|Proposta|Propuesta|Návrh',
+ planKeep:'Aktywny plan|Active plan|Aktiver Plan|Plan actif|Piano attivo|Plan activo|Aktivní plán',
+ planAccept:'Zastosuj bez resetu cyklu|Apply without resetting cycle|Ohne Zyklusreset übernehmen|Appliquer sans réinitialiser le cycle|Applica senza azzerare il ciclo|Aplicar sin reiniciar el ciclo|Použít bez resetu cyklu',
+ planReview:'Konflikt planu W1/W2|W1/W2 plan conflict|W1/W2-Plankonflikt|Conflit de plan W1/W2|Conflitto piano W1/W2|Conflicto de plan W1/W2|Konflikt plánu W1/W2',
+ planRepair:'Przywróć zgodność z potwierdzoną migracją|Restore confirmed migration rule|Bestätigte Migrationsregel wiederherstellen|Rétablir la règle de migration confirmée|Ripristina regola di migrazione confermata|Restaurar regla de migración confirmada|Obnovit potvrzené pravidlo migrace',
+ planReopen:'Zapisz model i otwórz ponownie, aby wybrać propozycję.|Save model and reopen to select proposal.|Modell speichern und erneut öffnen.|Enregistrer le modèle et rouvrir.|Salva il modello e riapri.|Guarda el modelo y vuelve a abrir.|Uložte model a znovu otevřete.',
  stopImport:'Wycofaj przerwany import|Roll back interrupted import|Unterbrochenen Import zurücknehmen|Annuler l’import interrompu|Annulla importazione interrotta|Revertir importación interrumpida|Vrátit přerušený import',
  interrupted:'Import przerwany. Wznów zapis lub wycofaj import.|Import interrupted. Resume or roll back.|Import unterbrochen. Fortsetzen oder zurücknehmen.|Import interrompu. Reprenez ou annulez.|Importazione interrotta. Riprendi o annulla.|Importación interrumpida. Reanuda o revierte.|Import přerušen. Pokračujte nebo jej vraťte.',
  portable:'Odzyskaj W2 z potwierdzeniem|Recover W2 with receipt|W2 mit Beleg wiederherstellen|Restaurer W2 avec justificatif|Ripristina W2 con ricevuta|Recuperar W2 con comprobante|Obnovit W2 s potvrzením',
