@@ -4189,7 +4189,10 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       };
       navigator.serviceWorker?.addEventListener('controllerchange',()=>checkServiceReminders());
       window.addEventListener('hashchange', openNoticeTarget);
-      window.addEventListener('online', () => checkServiceReminders());
+      window.addEventListener('online', () => {
+        if(cr?.active)noticeWorker?.retry?.().catch(()=>{});
+        checkServiceReminders();
+      });
       window.addEventListener('storage', event => {
         if (event.key === identityKey && noticeIdentity?.epoch !== readNoticeIdentity()?.epoch) {
           noticeIdentity = null;
@@ -4207,6 +4210,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
             owner.epoch===readNoticeIdentity()?.epoch && owner.profile===readNoticeIdentity()?.profile);
           const phases=['noticePhaseSoon','noticePhaseDue','noticePhaseOver'].map(notificationText);
           const monitored=(id,key)=>state.bikes[id] && monitoredServices(state.bikes[id]).some(s=>s.id===key);
+          let scheduled=false;
           cr.notices(owner,{...noticePrefs,system:noticePrefs.system && window.Notification?.permission==='granted'},
             noticeOptions.lead,phases,monitored,async snapshot=>{
               if (!live())return;
@@ -4217,10 +4221,12 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
               document.body.dataset.noticeDue=next==null?'':String(next);
               if(fresh.length)showToast(phases[Math.max(...fresh.map(x=>x.phase))-1]);
               if(noticeAvailable()) {
-                const result=await noticeWorker.core(snapshot,live);
+                const configured=backgroundConfigured() && window.bsPushConfig.localSchedule===true;
+                const result=await noticeWorker.core(snapshot,live,configured?noticeOptions.background:undefined);
+                scheduled=!!(configured && result && live());
                 if(live() && result===false)backgroundStatus('noticeBackgroundUnavailable');
               }
-            }).catch(()=>{if(live())backgroundStatus('noticeBackgroundUnavailable');}).finally(()=>finish?.(false));
+            }).catch(()=>{if(live())backgroundStatus('noticeBackgroundUnavailable');}).finally(()=>finish?.(scheduled));
           return;
         }
         if(localStorage.getItem('bikeservice_recovery_hold:'+(window.bsProfiles.uid?'uid:'+window.bsProfiles.uid:'guest'))!==null){
@@ -4294,7 +4300,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
             if (!active) {
               const code = await bikePrompt(notificationText('noticePairCode'), '');
               if (owner !== noticeIdentity) return;
-              options.background = Boolean(code?.trim() && await noticeWorker.pair(owner.profile, code.trim()));
+              options.background = Boolean(code?.trim() && await (cr?.active ? noticeWorker.pairCore(code.trim()) : noticeWorker.pair(owner.profile, code.trim())));
             }
           } catch {
             noticePairFailed = true;

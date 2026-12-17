@@ -116,7 +116,11 @@ test('E05 '+version+' worker -> historical API -> SQLite',async t=>{
     return api(new Request(url,{...options,headers:{...options.headers,Origin:p.origin}}),env);
   };
   const context={importScripts(){},self,URL,crypto,atob,AbortSignal,
-    fetch:mock,enqueue:fn=>fn(),store:async(k,...v)=>v.length?slots.set(k,v[0]):slots.get(k)};
+    fetch:mock,enqueue:fn=>fn(),store:async(k,...v)=>{
+      if(!v.length)return slots.get(k);
+      slots.set(k,v[0]);
+      for(const [key,value] of Object.entries(v[1]??{}))slots.set(key,value);
+    }};
   runInNewContext(read(root+'reminder-plan.js'),context);
   runInNewContext(worker.replace(source,''),context);
   async function message(data){

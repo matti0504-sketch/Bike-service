@@ -20,6 +20,8 @@ async function store(key, ...values) {
     const transaction = database.transaction('notice', writing ? 'readwrite' : 'readonly');
     const records = transaction.objectStore('notice');
     const result = writing ? records.put(values[0], key) : records.get(key);
+    // Commit the disabled legacy slot and its successor in one IDB transaction.
+    for(const [name,value] of Object.entries(values[1]??{}))records.put(value,name);
     transaction.oncomplete = () => resolve(result.result);
     transaction.onabort = () => reject(transaction.error);
   });
@@ -29,10 +31,12 @@ function pushKey(value) {
   return Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 }
 
-async function remote(device, due, enrollment = '') {
+async function remote(device, due, enrollment = '', send=fetch, force=false) {
   const signature = JSON.stringify([device.endpoint, due]);
-  if (!enrollment && signature === device.last) return;
-  const response = await fetch(device.url, {
+  if (!force && !enrollment && signature === device.last) return;
+  // A timeout can mean the PUT committed. Never deduplicate against an earlier ACK.
+  if(device.last)await store('device',{...device,last:null});
+  const response = await send(device.url, {
     method: 'PUT',
     headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + device.token},
     body: JSON.stringify({id: device.id, endpoint: device.endpoint, due, enrollment}),
@@ -43,14 +47,27 @@ async function remote(device, due, enrollment = '') {
   await store('device', device);
 }
 
-async function reschedule(snapshot) {
+// DEV-04E-R: only a worker-side loopback harness can supply this adapter.
+// No message can install a transport. W2 never falls back to global fetch.
+function scheduler(url) {
+  const local=self.bsLocalScheduler;
+  return local && local.url===url && typeof local.send==='function' &&
+    new URL(self.registration.scope).hostname==='127.0.0.1' &&
+    self.Notification?.permission==='granted' ? local : null;
+}
+
+async function reschedule(snapshot,force=false,adapter=null) {
   const device = await store('device');
-  if (!device) return false;
-  const subscription = await self.registration.pushManager.getSubscription();
+  if (!device || (device.localOnly && !adapter)) return false;
+  if(adapter && (adapter.url!==device.url || device.owner!==snapshot.profile))return false;
+  const subscription = await (adapter??self.registration.pushManager).getSubscription();
+  if(adapter && subscription && subscription.endpoint!==device.endpoint)return false;
   if (snapshot?.background && snapshot.enabled && !subscription) return false;
   const due = snapshot?.background && snapshot.enabled
     ? bsReminderPlan.next(snapshot.items, Date.now()) : null;
-  await remote(device, due);
+  if(adapter && scheduler(device.url)!==adapter)return false;
+  await remote(device,due,'',adapter?adapter.send:fetch,force);
+  if(adapter)return true;
   return Boolean(snapshot?.background && snapshot.enabled);
 }
 
@@ -104,14 +121,27 @@ async function show(snapshot) {
 }
 
 // The old worker reads only 'snapshot'. Keep that slot disabled throughout W2.
-async function localUpdate(s) {
+async function scheduleLocal(record,force=false) {
+  const adapter=scheduler(record.url);
+  if(!adapter || !record.projection)return false;
+  try {
+    if(!await reschedule(record.projection,force,adapter))return false;
+    await store('localVersion',{...record,pending:false});
+    return true;
+  } catch {
+    // IDB already holds the newest intent, including cancellation.
+    return false;
+  }
+}
+
+async function localUpdate(s,handoff) {
   const prior=await store('snapshot');
   if(!Number.isSafeInteger(s?.epoch) || s.epoch<1 || s.epoch<(prior?.epoch??0) ||
      !s.profile || typeof s.profile!=='string' || (prior?.epoch===s.epoch && prior.profile!==s.profile))return false;
   const previous=await store('localVersion');
   const same=previous?.epoch===s.epoch && previous.profile===s.profile;
   const valid=s.schema===2 && s.engine===1 && s.background===false && typeof s.enabled==='boolean' &&
-    typeof s.generation==='string' && Number.isSafeInteger(s.revision) && s.revision>0 &&
+    typeof s.generation==='string' && s.generation.length>0 && Number.isSafeInteger(s.revision) && s.revision>0 &&
     Number.isSafeInteger(s.sequence) && s.sequence>0 &&
     Array.isArray(s.phases) && s.phases.length===3 && s.phases.every(x=>typeof x==='string') &&
     Array.isArray(s.items) && s.items.every(item=>item && typeof item.cycle==='string' &&
@@ -119,17 +149,32 @@ async function localUpdate(s) {
       Array.isArray(item.allowed) && item.allowed.length===3 && item.allowed.every(x=>typeof x==='boolean') &&
       Array.isArray(item.timeline) && item.timeline.length>0 && item.timeline.every((step,i,a)=>
         Number.isSafeInteger(step?.at) && (!i || step.at>a[i-1].at) && [0,1,2,3].includes(step.phase)));
-  if(valid && same && (s.sequence<=previous.sequence ||
+  if(same && (s.sequence<=previous.sequence || previous.retired?.includes(s.generation) ||
      (s.generation===previous.generation && s.revision<previous.revision)))return false;
-  await store('snapshot',{epoch:s.epoch,profile:s.profile,enabled:false,background:false,items:[]});
+  const disabled={epoch:s.epoch,profile:s.profile,enabled:false,background:false,items:[]};
   const seed=!valid || !same || previous.generation!==s.generation;
-  if(seed || !s.enabled){
-    await store('links',{});
-    for(const notice of await self.registration.getNotifications())notice.close();
-  }
   if(!valid){
-    if(previous)await store('localVersion',{...previous,enabled:false});
+    await store('snapshot',disabled,{localVersion:previous?{...previous,enabled:false,projection:null,pending:false}:null,links:{}});
+    for(const notice of await self.registration.getNotifications())notice.close();
     return false;
+  }
+  const retired=same?[...(previous.retired??[])]:[];
+  if(same && seed)retired.push(previous.generation);
+  const allow=handoff?.version===1 && handoff.hold===false &&
+    typeof handoff.background==='boolean' && !!scheduler(handoff.url);
+  const record={epoch:s.epoch,profile:s.profile,generation:s.generation,retired,
+    revision:s.revision,sequence:s.sequence,enabled:s.enabled,
+    url:allow?handoff.url:null,pending:allow,
+    projection:allow?{...s,background:handoff.background}:null};
+  const device=await store('device');
+  const inherit=allow && prior?.profile===s.profile && prior.epoch===s.epoch &&
+    prior.enabled && prior.background && device?.url===record.url && !device.owner;
+  await store('snapshot',disabled,{localVersion:record,
+    ...(seed || !allow || !s.enabled?{pairIntent:null}:{}),
+    ...(inherit?{device:{...device,owner:s.profile}}:{}),
+    ...(seed || !s.enabled?{links:{}}:{})});
+  if(seed || !s.enabled){
+    for(const notice of await self.registration.getNotifications())notice.close();
   }
   if(seed){
     const seen=await store('seen')||{};
@@ -140,10 +185,13 @@ async function localUpdate(s) {
     }
     await store('seen',seen);
   }
-  await store('localVersion',{epoch:s.epoch,profile:s.profile,generation:s.generation,
-    revision:s.revision,sequence:s.sequence,enabled:s.enabled});
-  if(!seed)await show(s);
-  return true;
+  let scheduled=false;
+  try {
+    if(!seed)await show(s);
+  } finally {
+    if(allow)scheduled=await scheduleLocal(record,seed || previous.pending || !previous.projection);
+  }
+  return handoff ? scheduled : true;
 }
 
 async function update(snapshot) {
@@ -151,11 +199,11 @@ async function update(snapshot) {
   if (!Number.isSafeInteger(snapshot?.epoch) || snapshot.epoch < (previous?.epoch || 0) ||
       snapshot.epoch === previous?.epoch && snapshot.profile !== previous.profile) return false;
   const local=await store('localVersion');
-  if(local?.epoch===snapshot.epoch && snapshot.enabled)return false;
+  if(local?.epoch===snapshot.epoch)return false;
   // W1 has no schema tag. Never interpret an unknown payload as W1.
   if ('schema' in snapshot || 'schemaVersion' in snapshot) {
-    if(local)await store('localVersion',{...local,enabled:false});
-    await store('snapshot', {epoch:snapshot.epoch, profile:snapshot.profile, enabled:false});
+    await store('snapshot',{epoch:snapshot.epoch,profile:snapshot.profile,enabled:false},
+      {localVersion:null,links:{}});
     for (const notice of await self.registration.getNotifications()) notice.close();
     return false;
   }
@@ -166,10 +214,10 @@ async function update(snapshot) {
     await store('links',{});
     for (const notice of await self.registration.getNotifications()) notice.close();
   }
-  await store('localVersion',null);
-  await store('snapshot', snapshot);
+  await store('snapshot',snapshot,{localVersion:null,pairIntent:null});
+  if(local && !snapshot.enabled)return false;
   await show(snapshot);
-  return reschedule(snapshot);
+  return reschedule(snapshot,!!local);
 }
 
 // Local catalogue only. A worker's own fetch bypasses its fetch event.
@@ -216,32 +264,54 @@ self.addEventListener('message', event => {
       await store('rbClients',(await clients.matchAll({includeUncontrolled:true})).map(c=>c.id));
       const prior=await store('snapshot');
       await store('snapshot',{epoch:prior?.epoch||0,profile:prior?.profile,enabled:false,background:false,items:[]});
-      await store('localVersion',null);
+      await store('localVersion',null,{pairIntent:null});
       await store('links',{});
       return true;
     }
     if(loopback && (await store('rollback') || (await store('rbClients'))?.includes(event.source.id)))return false;
-    if(type==='notice-local')return localUpdate(snapshot);
+    if(type==='notice-schedule-version')return self.bsLocalScheduler ? 1 : false;
+    if(type==='notice-local')return localUpdate(snapshot,event.data.handoff);
     if (type === 'update') return update(snapshot);
-    const active = await store('snapshot');
+    const legacy = await store('snapshot');
+    const version=await store('localVersion');
+    if(version && (legacy?.enabled || legacy?.epoch!==version.epoch || legacy.profile!==version.profile))return false;
+    const active=version?.projection??legacy;
     if (type === 'target') {
       const target = (await store('links') || {})[ticket];
-      const local=await store('localVersion');
-      const available=active?.enabled || (local?.enabled && active?.profile===local.profile && active.epoch===local.epoch);
-      return available && (target?.generation??null)===(local?.generation??null) && target?.profile === active.profile && target.epoch===active.epoch ? target : null;
+      const available=version?version.enabled:active?.enabled;
+      return available && (target?.generation??null)===(version?.generation??null) && target?.profile === active.profile && target.epoch===active.epoch ? target : null;
+    }
+    if(type==='notice-retry'){
+      if(!version?.pending || !version.projection || version.profile!==profile ||
+         version.epoch!==event.data.epoch || version.sequence!==event.data.sequence ||
+         version.generation!==event.data.generation)return false;
+      return scheduleLocal(version,true);
     }
     if (type !== 'pair' || !active?.enabled || active.profile !== profile) return false;
+    const adapter=version && scheduler(version.url);
+    if(version && (!adapter || !active.background || config.url!==version.url ||
+       event.data.epoch!==version.epoch || event.data.sequence!==version.sequence ||
+       event.data.generation!==version.generation))return false;
     const url = new URL(config.url);
     if (url.protocol !== 'https:' || !config.publicKey) throw Error('push');
     const existing = await store('device');
-    if (existing && existing.url !== url.href) throw Error('push');
-    const subscription = await self.registration.pushManager.subscribe({
+    if (existing && (existing.url !== url.href || (existing.localOnly && !adapter))) throw Error('push');
+    const subscription = adapter ? await adapter.subscribe() : await self.registration.pushManager.subscribe({
       userVisibleOnly: true, applicationServerKey: pushKey(config.publicKey)
     });
-    const device = {...(existing || {id: crypto.randomUUID(), token: crypto.randomUUID() + crypto.randomUUID()}),
-      url: url.href, endpoint: subscription.endpoint};
+    const pending=adapter && await store('pairIntent');
+    const reuse=pending && pending.owner===profile && pending.url===url.href &&
+      pending.epoch===version.epoch && pending.generation===version.generation &&
+      pending.endpoint===subscription.endpoint;
+    const device = {...(existing || (reuse && pending) ||
+      {id:crypto.randomUUID(),token:crypto.randomUUID()+crypto.randomUUID()}),
+      owner:profile,url:url.href,endpoint:subscription.endpoint,
+      ...(adapter?{localOnly:true,epoch:version.epoch,generation:version.generation}:{})};
     const due = bsReminderPlan.next(active.items, Date.now());
-    await remote(device, due, code);
+    if(adapter && scheduler(version.url)!==adapter)return false;
+    if(adapter && !existing)await store('pairIntent',device);
+    await remote(device,due,code,adapter?adapter.send:fetch,true);
+    if(adapter)await store('localVersion',{...version,pending:false},{pairIntent:null});
     return true;
   });
   event.waitUntil(job.then(
@@ -253,9 +323,22 @@ self.addEventListener('message', event => {
 self.addEventListener('push', event => event.waitUntil(enqueue(async () => {
   const snapshot = await store('snapshot');
   if (await store('rollback'))return;
+  const version=await store('localVersion');
+  if(version){
+    const s=version.projection;
+    if(!s || !scheduler(version.url) || snapshot?.enabled || snapshot?.epoch!==s.epoch ||
+       snapshot.profile!==s.profile || version.generation!==s.generation)return;
+    const pending={...version,pending:true};
+    await store('localVersion',pending);
+    try {
+      if(s.enabled && s.background)await show(s);
+    } finally {
+      await scheduleLocal(pending,true);
+    }
+    return;
+  }
   if (!snapshot?.background || !snapshot.enabled) return;
-  await show(snapshot);
-  await reschedule(snapshot);
+  try { await show(snapshot); } finally { await reschedule(snapshot,true); }
 })));
 
 self.addEventListener('notificationclick', event => {

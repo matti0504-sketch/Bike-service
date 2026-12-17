@@ -52,7 +52,20 @@
     return fresh;
   }
 
-  async function core(snapshot,live) {
+  let binding;
+  function held(){
+    const uid=window.bsProfiles?.uid;
+    return localStorage.getItem('bikeservice_recovery_hold:'+(uid?'uid:'+uid:'guest'))!==null;
+  }
+  async function bound(type,fields={}) {
+    const b=binding;
+    if(!b || !b.live() || held() || b.worker!==navigator.serviceWorker.controller ||
+       b.worker!==b.reg.active || window.bsRollbackBlocked?.() || !settings().localSchedule ||
+       b.url!==settings().url || !settings().publicKey)return false;
+    return request(b.worker,{type,...fields,...b.identity});
+  }
+  async function core(snapshot,live,background) {
+    binding=null;
     const reg=await navigator.serviceWorker.getRegistration('./');
     const worker=reg?.active;
     if(!worker || !live())return false;
@@ -64,10 +77,25 @@
         enabled:false,background:false,items:[]}});
       return false;
     }
-    return request(worker,{type:'notice-local',snapshot});
+    const config=settings();
+    let handoff;
+    if(config.localSchedule===true && config.publicKey && config.url &&
+       typeof background==='boolean' && location.hostname==='127.0.0.1' &&
+       worker===navigator.serviceWorker.controller &&
+       await request(worker,{type:'notice-schedule-version'})===1){
+      if(!live() || worker!==reg.active || worker!==navigator.serviceWorker.controller ||
+         window.bsRollbackBlocked?.())return false;
+      handoff={version:1,url:config.url,hold:held(),background};
+      const {epoch,sequence,generation,profile}=snapshot;
+      if(!handoff.hold)binding={worker,reg,live,url:config.url,identity:{epoch,sequence,generation,profile}};
+    }
+    const accepted=await request(worker,{type:'notice-local',snapshot,handoff});
+    return background===undefined || handoff ? accepted : false;
   }
   window.bsServiceNotices = Object.freeze({
     core,local,
+    retry:()=>bound('notice-retry'),
+    pairCore:code=>bound('pair',{code,config:settings()}),
     update: snapshot => send({type: 'update', snapshot}),
     pair: (profile, code) => send({type: 'pair', profile, code, config: settings()}),
     // Reading a ticket must not try to register a worker under worker-src 'none'.
