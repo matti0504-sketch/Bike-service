@@ -1,0 +1,17 @@
+{
+  "local": {
+    "uid": "synthetic-04e",
+    "bike": "bike-04e",
+    "subscription": "https://fcm.googleapis.com/synthetic-dev04e",
+    "origin": "http://127.0.0.1:39104",
+    "scheduler": "https://scheduler.invalid/schedule",
+    "transport": "in-memory"
+  },
+  "future": {
+    "enabled": false,
+    "killSwitch": true,
+    "allowedOrigins": [],
+    "schedulerOrigins": [],
+    "w2Background": false
+  }
+}
