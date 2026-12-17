@@ -1,3 +1,7 @@
+# DEV-03 • WIP
+
+[Macierz](DEV-03-macierz-testow.csv), dowody evidence/dev03, testowany kod 7b09e3740b454e17ff868bdbbfc648ecd288ee59. Instrukcja w README.md. W pierwszej próbie edycji FOX po ZEB kontrola zgodności przyszłego progu z dotychczasowym modelem zgłaszała revisionConflict podczas rysowania formularza. Przeniesiono ją do currentBinding pod blokadą zapisu. Ponowiono edycję i zapis w d1_browser oraz d1_storage. Wyniki starszych etapów poniżej.
+
 # C-R.4B • wyniki końcowego przebiegu
 
 Kod 1a65f279ae2b9f9c697d22895e7d2dda7fe15ef6. [Macierz](matrix.csv) zawiera środowiska, procedury, kryteria, obserwacje i dowody. [Weryfikacja](evidence/verify.log), [kompilacja](evidence/build.log), [bezpieczeństwo](evidence/security.log), [poprzedni przebieg](evidence/cr4a/). Dane syntetyczne na Linuxie.

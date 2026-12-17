@@ -1,0 +1,13 @@
+curl -LsS --max-time 12 (public URLs from issue-worklist)
+000 CONNECT tunnel failed, response 403 https://support.sram.com/hc/en-us/articles/5928711817755-When-should-I-replace-my-SRAM-Eagle-chain
+000 CONNECT tunnel failed, response 403 https://tech.ridefox.com/bike/parts-drawings/1126/36mm-part-information
+000 CONNECT tunnel failed, response 403 https://www.bafang-e.com/Uploaded/Labels/BAFANG%20Workbook%20OEM%202025_EN.pdf#page=30
+000 CONNECT tunnel failed, response 403 https://www.bafang-e.com/en/oem-area/components/component/hmi/dp-c241can
+000 CONNECT tunnel failed, response 403 https://www.bafang-e.com/en/oem-area/components/component/hmi/dp-c271can
+000 CONNECT tunnel failed, response 403 https://www.bafang-e.com/uploaded/manual/BF-DM-C-BT%20F014-EN.pdf#page=3
+000 CONNECT tunnel failed, response 403 https://www.bafang-e.com/uploaded/manual/BF-DM-C-MM%20G522-EN.pdf#page=10
+000 CONNECT tunnel failed, response 403 https://www.bafang-e.com/uploaded/manual/BF-DM-C-SR%20SD021-EN.pdf#page=4
+000 CONNECT tunnel failed, response 403 https://www.bafang-e.com/uploaded/manual/BF-UM-C-BT%20C01-EN.pdf#page=8
+000 CONNECT tunnel failed, response 403 https://www.sram.com/globalassets/document-hierarchy/service-manuals/rockshox/front-suspension/2021-2022-zeb-service-manual.pdf#page=8
+000 CONNECT tunnel failed, response 403 https://www.sram.com/globalassets/document-hierarchy/service-manuals/sramrockshox-service-interval-counter-mat.pdf#page=1
+000 CONNECT tunnel failed, response 403 https://www.sram.com/globalassets/document-hierarchy/spare-parts/spare-parts-catalog-archive/2018-rockshox-spare-part-catalog.pdf#page=143

@@ -1,3 +1,7 @@
+# DEV-03 • otwarte
+
+Właściciel danych dostarcza materiały z DEV-03-brakujace-materialy.md, słowniki tire/battery, słownik generacji, dokumenty i próby pozytywne oraz ujemne. Kontrola jakości rozstrzyga osobno 21 spraw i wadliwe odsyłacze FOX. PM-00 zatwierdza mapę i politykę wydania. Bez aktywacji badań. Poniżej archiwum.
+
 # Po C-R.4B
 
 - Niezależnie sprawdzić buildy, RB01–20 i ograniczenia lokalnego profilu gościa.

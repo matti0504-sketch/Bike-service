@@ -1,3 +1,26 @@
+# DEV-03 WIP • BikeService 139.1 C-R
+
+[Raport](DEV-03-raport-koncowy.md) · [Katalog](DEV-03-raport-jakosci-katalogu.md) · [Kontrakt](DEV-03-kontrakt-integracji.md) · [Wydanie](RELEASE_MANIFEST.md) · [Rollback](rollback/README.md)
+
+W rozpakowanym pakiecie uruchom z katalogu głównego poniższe polecenia. Wymagane są Python 3, Node 24, Chromium i Python Playwright. Użyj świeżego profilu bez rzeczywistych danych. Weryfikacja manifestów przed uruchomieniem.
+
+```bash
+sha256sum -c --quiet SHA256SUMS
+cd candidate/dev-01c
+sha256sum -c --quiet SHA256SUMS.DEV03
+python3 catalogue/build.py
+D=$(mktemp -d)
+python3 build_local_139_1.py "$D/app.zip"
+cmp "$D/app.zip" ../../build/BikeService-DEV-03-WIP.zip
+python3 -m zipfile -e "$D/app.zip" "$D/app"
+python3 -m zipfile -e ../../build/BikeService-138-RB1.zip "$D/rb"
+export CR_BUILD="$D/app" RB_BUILD="$D/rb" D1_OLD_ZIP="$PWD/../../fixtures/57adb3b.zip"
+OUT="$D/results" bash tests/dev03.sh
+python3 -m http.server 8765 --bind 127.0.0.1 --directory "$D/app"
+```
+
+Otwórz http://127.0.0.1:8765 w osobnym profilu. W edycji wyposażenia wybierz producenta, filtruj modele po nazwie lub kodzie i zapisz. Ewentualna akceptacja planu po ponownym otwarciu jest osobną decyzją. Procedura wycofania w rollback/README.md ma własne wymagania dotyczące kontrolera i kopii. Poniżej historyczne instrukcje.
+
 # DEV-02B-R • lokalny kandydat do odbioru
 
 [Raport, uruchomienie i procedury](DEV-02-raport-koncowy.md) · [Macierz D1-R](DEV-02-D1-R.csv) · [15 wymagań](DEV-02-macierz-15.csv) · [DEV-02C](DEV-02C.md). Bieżący manifest SHA256SUMS.DEV02BR. Opisy i wyniki poniżej są archiwalne.

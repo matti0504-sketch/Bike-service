@@ -1,0 +1,12 @@
+156.0.8078.79
+C2 PASS release 2 without rule, stale tab refused, unchanged W1/W2
+C3 PASS second page commits D1 fallback, first conflicts, replay on release 1 unchanged
+C4 PASS explicit Shimano variant ID and code in both projections
+E1 {'ms': 17.399999999906868, 'hits': 2000}
+E2 pl 320/430 PASS
+E2 en 320/430 PASS
+E2 de 320/430 PASS
+E2 fr 320/430 PASS
+E2 it 320/430 PASS
+E2 es 320/430 PASS
+E2 cs 320/430 PASS

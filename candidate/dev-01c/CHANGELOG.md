@@ -1,3 +1,7 @@
+# DEV-03 • WIP
+
+Odzyskano cztery treści słownika, wyodrębniono Quality A, dodano ledger, kompilator, filtr, zapis ID po wyborze, kontrolę edycji i testy dwóch kart. Ograniczono dostępność wygasłych i wycofanych dowodów. Lista plików w CHANGES.DEV03.txt.
+
 # C-R.4B • ADR-002
 
 Dodano odrębną pochodną 138.0-RB1, kontrolę aktywnego odbiorcy, blokadę nieaktualnych kart, kopię gościa i powrót z obsługą M08. Generator lokalny usuwa odwołania do zewnętrznych fontów zablokowanych już przez CSP. Zachowano oryginalny kod 138.0 i historyczne FAIL. [Lista zmian](CHANGES.CR4B.txt) · [Procedura](rollback/README.md).

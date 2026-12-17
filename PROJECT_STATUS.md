@@ -1,3 +1,7 @@
+# DEV-03 • WIP
+
+[Stan do niezależnego odbioru](candidate/dev-01c/DEV-03-raport-koncowy.md). DEV-02 zakończony. DEV-03 autoryzowany, odbiór źródeł i zasad identyfikacji otwarty. P07 pozostaje FAIL z zatwierdzonym odstępstwem. DEV-04, merge, deploy i pilotaż bez zgody.
+
 # DEV-01C • C-R.4B • do odbioru technicznego
 
 PM-00 przyjął zakres napraw C-R.4A, zatwierdził ADR-002 i dopuścił C-R.4B. [Raport](candidate/dev-01c/CR4.md) • 65 PASS, 1 FAIL P0 (P07), 21 BLOCKED. Osobno P07-R PASS lokalnie. [Projekt odstępstwa](candidate/dev-01c/ADR-002.md) wymaga decyzji PM-00. C-R.4 i DEV-01C pozostają otwarte. DEV-02 odrębne. Bez zgody na merge, wdrożenie i pilotaż.

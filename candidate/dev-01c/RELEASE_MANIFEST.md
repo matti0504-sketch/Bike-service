@@ -1,0 +1,10 @@
+# DEV-03 WIP • wydanie do niezależnego odbioru
+
+Gałąź feature/dev-03-component-database, baza 360b4e4dbb2e795f9f6815b11670d0c3908a427e, testowany kod 7b09e3740b454e17ff868bdbbfc648ecd288ee59. CHECKPOINT.txt jest dodawany po zapisie dokumentacji. SHA256SUMS w katalogu głównym ZIP obejmuje wszystkie pliki poza sobą. SHA256SUMS.DEV03 w candidate/dev-01c obejmuje bieżący katalog kandydata poza samym manifestem. Starsze manifesty i RELEASE.json dotyczą poprzednich wydań.
+
+| Obiekt | Pliki | Bajty | SHA-256 |
+|---|---:|---:|---|
+| build/BikeService-DEV-03-WIP.zip | 33 | 3586415 | 6706d6cab0d7660b7bd9da95f080998b3e3b7e93f1490f23eda902c58b842721 |
+| build/BikeService-138-RB1.zip | 17 | 3354811 | d2b4fdbf56ce4f84b26e523ce967cd28f7a85f69d291eeaa32ff1f8cc1bd915e |
+
+Dwa osobne katalogi z git archive testowanego commita, w każdym python3 build_local_139_1.py oraz python3 rollback/build.py z nowymi ścieżkami wyjściowymi. Porównanie cmp obu par i z RB1 DEV-02. Kod historyczny 138.0 do testów i generatora RB1, Quality A do kompilacji katalogu, fixtures/57adb3b.zip wyłącznie do odtworzenia dawnych niespójności D1. Bez wdrożenia. Podmiana na historyczny worker 138.0 niewspierana.

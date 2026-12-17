@@ -1,0 +1,14 @@
+D1-R14 PASS migration 200 h
+D1-R01 PASS W1=W2=200
+D1-R03 PASS restart
+D1-R10 PASS dirty interval invalidates proposal
+D1-R05 PASS cancel
+D1-R04 PASS separate consent 125 h
+D1-R18 PASS garage/schedule due
+D1-R19 PASS real local snapshot current -> due; same cycle, no h prediction
+D1-R06 D1-R20 PASS anchors, revisions, original entries and costs
+D1-R17 PASS fresh context ADR-001 full model with planV1
+D1-R02 PASS reverse 125 h
+D1-R08 PASS physical replacement new mount and cycle, 11 PLN
+D1-R09 PASS saved 200 vs supplied 125, ordinary W1/W2 saves keep plan
+D1-R07 PASS custom 40 h takes precedence
