@@ -47,3 +47,20 @@ test('B1 blocked overlay never feeds proposals, generation and user labels canno
   assert.equal(estimate(part,'cfg-fork-small'),null);
   assert.throws(()=>{data.estimates[0].status='approved'});
 });
+import {provenInterval,evidenceFor} from '../public/service-core/evidence.mjs';
+import {binding} from '../public/service-core/catalogue.mjs';
+test('B2 expiry, withdrawal and trust boundary independent from approved values',()=>{
+  const conditions=[{unit:'h',interval:'1250'}];
+  const proof={approved:true,conditions,documentId:'fixture',revision:'1',section:'x',url:'https://example.org/'};
+  const item={interval:proof};
+  assert.equal(provenInterval(item,conditions,'ANY'),proof);
+  for(const flag of [{withdrawn:true},{validUntil:'2000-01-01'},{status:'pending'},{revoked:true}]){
+    assert.equal(provenInterval({interval:{...proof,...flag}},conditions,'ANY'),null);
+  }
+  assert.equal(evidenceFor({equipment:{fork:{model:'FOX 36',...item}}},'cfg-fork-full'),null);
+  assert.equal(conditions[0].interval,'1250');
+});
+test('C1 binding changes with profile, epoch, rule and scope',()=>{
+  const bind=(p,e,h=125,s='full')=>binding('cfg-fork-'+s,{model:'FOX 36 2024',type:'Amortyzowany'},{hours:h},p,e);
+  assert.equal(new Set([bind('guest'),bind('uid:a'),bind('guest','2'),bind('guest',null,126),bind('guest',null,125,'small')]).size,5);
+});

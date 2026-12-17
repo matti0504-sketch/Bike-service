@@ -4,6 +4,9 @@ export const APPROVED_EVIDENCE = Object.freeze([]);
 const LOCALES = ['pl', 'en', 'de', 'fr', 'it', 'es', 'cs'];
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
 function validSection(evidence) {
+  if (evidence?.withdrawn || evidence?.expired || evidence?.revoked ||
+      (evidence?.status!=null && evidence.status!=='approved') ||
+      (evidence?.validUntil!=null && !(Date.parse(evidence.validUntil)>Date.now()))) return false;
   if (evidence?.approved !== true || ![evidence.documentId, evidence.revision, evidence.section].every(hasText)) return false;
   try {
     const url = new URL(evidence.url);

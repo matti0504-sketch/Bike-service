@@ -1,9 +1,10 @@
 import {adaptLegacyService} from './legacy-138.mjs';
+import {binding} from './catalogue.mjs';
 import {evaluate} from './evaluate.mjs';
 
 // Immutable semantics for planV1. Advance this on any template release.
 // Only live acceptance depends on the current release, never historical replay.
-export const templateRevision='B-heuristics-1';
+export {templateRevision} from './catalogue.mjs';
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const requirePlan=ok=>{if(!ok)throw Error('planConflict');};
 const custom=s=>s.customInterval!=null || s.source==='Własny';
@@ -27,7 +28,7 @@ function assign(s,rule) {
 }
 
 // A proposal is tied to one saved garage, plan and installed instance.
-export function proposal(b,p,template,revision) {
+export function proposal(b,p,template,revision,profileId='guest',epoch) {
   const id=p.planId;
   const s=b.services.find(x=>x.id===id);
   if(!s || id!=='cfg-'+template.k || custom(s) || p.override ||
@@ -36,7 +37,7 @@ export function proposal(b,p,template,revision) {
   validateRule(rule);
   return {kind:'planV1',bikeId:b.id,planId:id,revision,planRevision:p.revision,
     mount:p.mountId??null,component:structuredClone(component(b,id)),from:ruleOf(s),
-    catalogue:templateRevision,rule};
+    catalogue:binding(id,component(b,id),rule,profileId,epoch),rule};
 }
 
 export function acceptPlan(model,g,c,revision){

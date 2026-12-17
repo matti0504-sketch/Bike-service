@@ -1758,6 +1758,10 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
 <script>
 (() => {
   const catalog = {
+    "dbFilter": {"pl": "Filtruj modele i kody", "en": "Filter models and codes", "de": "Modelle und Codes filtern", "fr": "Filtrer les modèles et codes", "it": "Filtra modelli e codici", "es": "Filtrar modelos y códigos", "cs": "Filtrovat modely a kódy"},
+    "dbUnknown": {"pl": "Wariant nieustalony", "en": "Unknown variant", "de": "Variante unbekannt", "fr": "Variante inconnue", "it": "Variante sconosciuta", "es": "Variante desconocida", "cs": "Neznámá varianta"},
+    "dbEstimate": {"pl": "Szacunek lokalny", "en": "Local estimate", "de": "Lokale Schätzung", "fr": "Estimation locale", "it": "Stima locale", "es": "Estimación local", "cs": "Místní odhad"},
+
     "scUnavailable": {"pl": "Ocena niedostępna", "en": "Assessment unavailable", "de": "Bewertung nicht verfügbar", "fr": "Évaluation indisponible", "it": "Valutazione non disponibile", "es": "Evaluación no disponible", "cs": "Vyhodnocení nedostupné"},
     "scStatusUnknown": {"pl": "Brak danych do oceny", "en": "Not enough data to assess", "de": "Daten für die Bewertung fehlen", "fr": "Données insuffisantes pour évaluer", "it": "Dati insufficienti per la valutazione", "es": "Datos insuficientes para evaluar", "cs": "Chybí údaje pro vyhodnocení"},
     "scAtLeast": {"pl": "Co najmniej {status}", "en": "At least {status}", "de": "Mindestens {status}", "fr": "Au minimum {status}", "it": "Almeno {status}", "es": "Como mínimo {status}", "cs": "Přinejmenším {status}"},
@@ -4941,10 +4945,45 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       const el = id => document.getElementById(id);
       const componentCatalog = {"fork": {"RockShox": "Judy|Recon|Reba|SID|SID SL|35|Pike|Lyrik|ZEB|Domain|BoXXer|Yari|Revelation|Sektor|Bluto", "FOX": "32|34|34 Step-Cast|36|38|40", "Marzocchi": "Bomber Z1|Bomber Z1 Coil|Bomber Z2|Bomber 58|Bomber DJ|Super Z|Bomber Z", "Öhlins": "RXF34|RXF36|RXF38|DH38", "SR Suntour": "XCR|Raidon|Epixon|Axon|Aion|Auron|Durolux|Rux", "DVO": "Diamond|Onyx|Sapphire", "Manitou": "Markhor|Machete|R7|Mattoc|Mezzer|Dorado", "Formula": "Selva|Selva R|Selva S|Selva C|Nero|ThirtyFive"}, "shock": {"RockShox": "Deluxe|Super Deluxe|Super Deluxe Coil|Vivid|Vivid Coil|SIDLuxe|Monarch|Monarch Plus", "FOX": "FLOAT|FLOAT SL|FLOAT DPS|FLOAT X|FLOAT X2|FLOAT DPX2|DHX|DHX2", "Marzocchi": "Bomber Air|Bomber CR|Bomber Inline", "Öhlins": "TTX Air|TTX1 Air|TTX2 Air|TTX22M", "DVO": "Topaz|Jade|Jade X", "Manitou": "Mara|Mara Pro|McLeod", "SR Suntour": "Edge|TriAir", "Formula": "MOD|Nebbia"}, "motor": {"Bosch": "Active Line|Active Line Plus|Performance Line|Performance Line CX|Performance Line CX Race|Performance Line SX", "Shimano": "E6000|E6100|E7000|E8000|EP6 (DU-EP600)|EP8 (DU-EP800)|EP8 (DU-EP801)", "Yamaha": "PW-ST|PW-X2|PW-X3|PW-S2|PW-XM", "Giant": "SyncDrive Sport|SyncDrive Core|SyncDrive Pro", "Bafang": "M400|M420|M500|M510|M560|M600|M620|M820", "Brose": "Drive S|Drive S Mag|Drive T", "Specialized": "1.2|1.3|2.1|2.2|SL 1.1|SL 1.2", "Avinox": "M1", "Fazua": "Ride 50|Ride 60", "TQ": "HPR50|HPR60"}, "brake": {"Shimano": "MT200|MT400|MT420|Deore|SLX|XT|XTR|Saint|Zee", "SRAM": "Level|Guide|G2|Code|Maven|DB8", "Magura": "MT4|MT5|MT7|MT8|MT Trail", "Hope": "Tech 3 E4|Tech 3 V4|Tech 4 E4|Tech 4 V4|Tech 4 X2", "TRP": "Slate|Trail EVO|DH-R EVO", "Tektro": "HD-M275|HD-M285|Orion"}, "drive": {"Shimano": "Altus|Acera|Alivio|CUES|Deore|SLX|XT|XTR|Saint|Zee|XT Di2|XTR Di2|CUES Di2", "SRAM": "SX Eagle|NX Eagle|GX Eagle|X01 Eagle|XX1 Eagle|GX Eagle Transmission|X0 Eagle Transmission|XX Eagle Transmission|XX SL Eagle Transmission|GX Eagle AXS|X01 Eagle AXS|XX1 Eagle AXS", "microSHIFT": "ADVENT|ADVENT X|Acolyte", "Gates": "CDX|CDC|CDN", "Pinion": "C-Line|P-Line|M-Line"}, "post": {"RockShox": "Reverb|Reverb Stealth|Reverb AXS", "FOX": "Transfer|Transfer SL|Transfer Neo", "OneUp": "V2|V3", "BikeYoke": "Revive|Divine", "Brand-X": "Ascend|Ascend II", "KS": "LEV|Rage-i|ETEN", "PNW": "Loam|Rainier|Bachelor", "TranzX": "JD-YSP|Kitsuma", "PRO": "Koryak", "X-Fusion": "Manic"}};
 
+      let directory;
+      function installDirectory(db){
+        directory=db;
+        for(const k of Object.keys(componentCatalog)){
+          const brand=el('brand_'+k),family=el('family_'+k);
+          const input=document.createElement('input'),note=document.createElement('small');
+          input.type='search';
+          input.id='filter_'+k;
+          input.placeholder=window.bsI18n.text('dbFilter');
+          input.setAttribute('aria-label',input.placeholder);
+          input.style.cssText='max-width:100%;min-width:0;width:100%';
+          note.className='hint';
+          note.id='variant_'+k;
+          family.before(input);
+          family.after(note);
+          input.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();});
+          input.addEventListener('input',()=>{
+            const selected=family.value;
+            catalogModels(k,selected);
+          });
+          brand.addEventListener('change',()=>{input.value='';catalogModels(k);catalogSync(k);});
+          family.addEventListener('change',()=>{family.dataset.chosen='1';});
+          catalogModels(k,family.value);
+        }
+      }
       function catalogModels(k, selected='') {
         const b=el('brand_'+k).value, f=el('family_'+k);
         f.replaceChildren(new Option('Wybierz model',''));
-        for(const m of (componentCatalog[k][b]||'').split('|').filter(Boolean)) f.add(new Option(m,m));
+        if(directory){
+          const filter=el('filter_'+k).value;
+          const matches=new Set(directory.search(k,filter,b).map(r=>r.id));
+          if(b)for(const r of directory.search(k,'',b)){
+            if(matches.has(r.id)||r.name===selected){
+              const option=new Option(r.name,r.name);
+              option.dataset.modelId=r.id;
+              f.add(option);
+            }
+          }
+        }else for(const m of (componentCatalog[k][b]||'').split('|').filter(Boolean)) f.add(new Option(m,m));
         f.add(new Option('Inny model','__other')); f.value=selected;
       }
       function catalogSync(k){
@@ -4953,8 +4992,14 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         m.hidden=!custom; m.style.display=custom?'':'none';
         el('family_'+k).disabled=!b||b==='__other'; d.disabled=!b||custom;
         if(!custom)m.value=b&&f?[b,f,d.value.trim()].filter(Boolean).join(' '):'';
+        if(directory){
+          const prior=(draftBike||activeBike())?.equipment?.[k];
+          const row=custom?null:directory.identify(k,prior?.model===m.value?prior:{model:m.value});
+          el('variant_'+k).textContent=row?.variant?.code||window.bsI18n.text('dbUnknown');
+        }
       }
       function catalogFill(k,value){
+        if(directory){el('filter_'+k).value='';delete el('family_'+k).dataset.chosen;}
         const b=el('brand_'+k),d=el('detail_'+k),m=el('model_'+k);
         b.value='';d.value='';catalogModels(k);
         for(const brand of Object.keys(componentCatalog[k])){
@@ -5104,7 +5149,17 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
             }
           }
         }
-        for (const t of list) t.name = cleanServiceName(t.name);
+        for (const t of list) {
+          t.name = cleanServiceName(t.name);
+          const prior=(draftBike||activeBike())?.equipment?.fork;
+          const part=prior?.model===e.fork.model && prior.type===e.fork.type?prior:e.fork;
+          const entry=directory?.estimate(part,'cfg-'+t.k);
+          if(entry && t.hours*10===Number(entry.conditions[0].interval)){
+            t.hours=Number(entry.conditions[0].interval)/10;
+            t.catalogueRule=entry.id;
+            t.source='Orientacyjny';
+          }
+        }
         return list;
       }
       function autoIntervalHint(template) {
@@ -5113,7 +5168,7 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
         const label = template.annual || template.calendarMonths
           ? text('calendarInterval', {hours: interval, months: unit(template.calendarMonths || 12, 'month')})
           : interval;
-        return text('scSourceEstimate') + ' · ' + label;
+        return (template.catalogueRule?text('dbEstimate')+' '+template.catalogueRule:text('scSourceEstimate')) + ' · ' + label;
       }
 
       let intervalDraft = {}, bikeDraftChanged=false;
@@ -5380,6 +5435,14 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
           const prior=oldEquipment?.[k];
           if(!replacements.includes(k) && prior?.model===value.model && prior?.type===value.type)
             bike.equipment[k]={...prior,...value};
+          if(directory && el('family_'+k)?.dataset.chosen && el('model_'+k).hidden){
+            const part=bike.equipment[k];
+            const row=directory.identify(k,part);
+            if(row && row.id===el('family_'+k).selectedOptions[0]?.dataset.modelId){
+              part.catalogModel=row.id;
+              if(row.variant){part.catalogVariant=row.variant.id;part.modelCode=row.variant.code;}
+            }
+          }
         }
         if(replacementMode) for(const k of eqKeys) if(!replacements.includes(k)&&oldEquipment?.[k]) bike.equipment[k]=oldEquipment[k];
         const previous=bike.services;
@@ -5673,7 +5736,9 @@ body:has(.modal-bg.open, #bikeDialog[open]) { overflow: hidden; }
       });
 
 
-      Promise.all([import('./service-core/local.mjs'),import('./service-core/editor.mjs')]).then(async ([module,ui]) => {
+      Promise.all([import('./service-core/local.mjs'),import('./service-core/editor.mjs'),import('./service-core/catalogue.mjs')]).then(async ([module,ui,db]) => {
+        if(!await db.intact())throw Error('catalogue');
+        installDirectory(db);
         localCore = module;
         cr=ui.editor({render,toast,confirm:bikeConfirm,validate:validateBackup,writeDistance:writeDistanceInput,
           method:selectServiceMethod,amount:expenseAmount,id:makeId,open:openServiceModal,

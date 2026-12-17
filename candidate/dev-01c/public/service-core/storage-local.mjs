@@ -1,6 +1,7 @@
 /** C-R.2 local only. A Web Lock covers all cooperating tabs. The intent
  * bridges the two independent transaction domains (W1 and IndexedDB). */
-import {templateRevision,reviewPlans} from './plan-change.mjs';
+import {currentBinding} from './catalogue.mjs';
+import {reviewPlans} from './plan-change.mjs';
 import {check, checkJSON, materialize, validateImport, priorMount} from './migration-local.mjs';
 import {decodeBackup,serializeExport,validateData} from './portable.mjs';
 import {isTimeZone} from './units-calendar.mjs';
@@ -593,7 +594,7 @@ export function localStore(uid,currentUid,verifyOwner=async()=>false) {
         }
         check(id!==head.firstId && expectedRevision===head.revision,'revisionConflict');
         const source=await sourceFor(db);
-        if(change.kind==='planV1')check(change.catalogue===templateRevision,'revisionConflict');
+        if(change.kind==='planV1')check(await currentBinding(change,profileId,input.epoch),'revisionConflict');
         if(change.kind!=='reconcilePlansV1')check(!review(head,source).length,'planConflict');
         const next=assemble(source,head.zone,[...head.ops,{id,change}],head.firstId);
         check(!review(next,source).length,'planConflict');

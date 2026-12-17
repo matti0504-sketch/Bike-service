@@ -431,7 +431,7 @@ export function editor(host) {
       hint.textContent=text+' · '+hint.textContent;
       const p=plan(b.id,id)?.plan;
       if(!head || !p){hint.append(' · W2');return;}
-      const offer=proposal(b,p,template,head.revision);
+      const offer=proposal(b,p,template,head.revision,head.profileId,head.epoch);
       if(!offer)return;
       const saved=head,owner=session;
       const current=()=>input.isConnected && saved===head && owner===session && !blocked &&
