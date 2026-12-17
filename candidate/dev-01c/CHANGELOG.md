@@ -1,3 +1,7 @@
+# DEV-04 • WIP
+
+Odczyt biletu przez aktywny kontroler po otwarciu magazynu. Kontrola generacji, epoki i profilu. Unieważnianie nieaktualnych odnośników. Bez zmiany CSP i transportu. Wpisy poniżej są historyczne.
+
 # DEV-03R2 • WIP
 
 [Raport DEV-03R2](DEV-03R2-raport.md). Kontroler lokalny może potwierdzić wydanie przez MessageChannel. Ostatnia kontrola następuje przed dziennikiem W2. Wcześniejsze wpisy poniżej.

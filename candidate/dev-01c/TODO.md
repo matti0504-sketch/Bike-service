@@ -1,3 +1,7 @@
+# DEV-04 • WIP
+
+Do decyzji PM-00 pozostają odczyty DEV-04B, izolowane środowisko usług oraz fizyczne próby dostawy i wygaszenia ekranu. Zachować ograniczenie P08. Wpisy poniżej są historyczne.
+
 # DEV-03R2 • WIP
 
 [Raport DEV-03R2](DEV-03R2-raport.md). Nadzór powinien potwierdzić kryterium QA-03-05. Nadal otwarte 11 braków i 21 spraw Quality A. Wcześniejsze wpisy poniżej.

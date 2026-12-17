@@ -1,3 +1,7 @@
+# DEV-04 • WIP
+
+[Raport DEV-04](candidate/dev-01c/DEV-04-raport.md). Poprawiono odnośniki lokalne. DEV-04A/B otwarte. Brak autoryzacji usług i urządzeń. Wpisy poniżej są historyczne.
+
 # DEV-03R2 • WIP
 
 [Raport DEV-03R2](candidate/dev-01c/DEV-03R2-raport.md). Zakres lokalny do niezależnego odbioru. Bez zgody na DEV-04 lub wdrożenie. Wcześniejsze wpisy poniżej.

@@ -1,0 +1,4 @@
+DEV-04-supervision.md / DEV-04B / Pakiet Codex
+04 BLOCKED. Brak autoryzacji PM-00 na test fizyczny. Bez urządzenia, subskrypcji i aktywnej bramki.
+01–20 remote/physical BLOCKED. No provider, production reads, scheduler deployment, key provisioning or live sends.
+Firebase CLI and Wrangler absent on PATH. SQLite test adapter only. No Firebase emulator result.

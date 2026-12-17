@@ -1,3 +1,7 @@
+# DEV-04 • WIP
+
+Kod 8958ec286a9956855d6b971df2e4a8bbc4e50c98, test po korekcie oczekiwania 901525db936f517d29986108e2874a3294e06761. SHA256SUMS.DEV04 obejmuje śledzone pliki kandydata poza sobą. CHECKPOINT.txt i SHA256SUMS w ZIP obejmują końcową rewizję i pakiet. [Buildy](evidence/dev04/check.log). Wpisy poniżej są historyczne.
+
 # DEV-03R2 • WIP
 
 [Raport DEV-03R2](DEV-03R2-raport.md). BikeService-DEV-03R2-WIP.zip, SHA256SUMS.DEV03R2 w katalogu kandydata, SHA256SUMS i CHECKPOINT.txt w katalogu głównym ZIP. Parametry obu buildów w raporcie. Wcześniejsze wpisy poniżej.

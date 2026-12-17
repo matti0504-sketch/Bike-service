@@ -1,3 +1,7 @@
+# DEV-04 • WIP
+
+[Instrukcja, zakres i dowody](DEV-04-raport.md). Do prób tylko lokalny build offline i syntetyczne profile. Nie rejestruj subskrypcji. Wpisy poniżej są historyczne.
+
 # DEV-03R2 WIP • BikeService 139.1 C-R
 
 [Raport](DEV-03R2-raport.md) · [Katalog](DEV-03R-jakosc.md) · [Kontrakt](DEV-03-kontrakt-integracji.md) · [Wydanie](RELEASE_MANIFEST.md) · [Rollback](rollback/README.md)

@@ -1,0 +1,26 @@
+T01 bytes, separate download, unique ID PASS
+T04 local receipt PASS
+T12 cancel PASS
+T02 T03 T15 T19 empty guest, double restore, exact history and projection PASS
+T05 rejected PASS
+T06 rejected PASS
+T07 rejected PASS
+T07 rejected PASS
+T08 rejected PASS
+T09 rejected PASS
+T17 stale destination + invalid projections PASS
+T11 guest denied account PASS
+T10 wrong UID or SDK subject denied PASS (simulation)
+T16 switched account PASS (simulation)
+T18 W1 cloud hold PASS (simulation)
+removed
+hash
+rehashed
+other
+schema
+M06 full + rejection x5 + restore newer archive PASS
+M05 real 138.0 import PASS
+M07 overlap + archive PASS
+M08 confirm, abort, reload, replay, further ride PASS
+ambiguous legacy correction locked PASS
+stale consent refused, W1 expense confirmed PASS

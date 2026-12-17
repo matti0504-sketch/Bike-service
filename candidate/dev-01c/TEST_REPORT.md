@@ -1,3 +1,7 @@
+# DEV-04 • WIP
+
+[20 scenariuszy](DEV-04-macierz.csv) i [logi](evidence/dev04). 19 lokalnych PASS, 04 BLOCKED. Node 89/89, RB1 20/20. P07 FAIL i ograniczenie P08 pozostają. Wpisy poniżej są historyczne.
+
 # DEV-03R2 • WIP
 
 [Raport DEV-03R2](DEV-03R2-raport.md). Procedura w README.md, dowody w evidence/dev03r2 i DEV-03R2-macierz-testow.csv. Wcześniejsze wpisy poniżej.

@@ -1,0 +1,27 @@
+RB01 PASS 138.0-RB1
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36
+RB10 PASS historical controller, no grant
+RB09 PASS installed waiting -> activated, active === controller, challenge OK
+RB13 PASS W1 garage exact
+RB12 PASS all W2 keys + values equal backup
+RB02 PASS W1 disabled revision 10
+rejected 3 {'schema': 999}
+rejected 4 {'engine': 'old'}
+rejected 5 {'revision': 9}
+rejected 6 {'epoch': 0}
+rejected 7 {'items': [{}]}
+rejected 8 {'profile': 'foreign'}
+RB03 PASS direct, high water unchanged
+RB04 PASS direct, high water unchanged
+RB05 PASS direct, high water unchanged
+RB06 PASS direct, high water unchanged
+RB07 PASS direct, high water unchanged
+RB08 PASS guest only and previous client rejected
+RB11 PASS stale CR and RB tabs denied
+RB14 PASS M08 blocked -> explicit consent +20km, 20 PLN retained
+RB16 PASS verified candidate receiver, W2 reopened
+RB15 PASS persistent Chromium restart after waiting
+RB17 PASS two returns incl. restart
+RB19 PASS exact model incl. revisions, anchors, instances, counters, projection
+RB18 PASS hold retained, no external requests or writes
+RB20 PASS 138.0 byte hashes unchanged across test

@@ -1,0 +1,10 @@
+156.0.8078.79
+QA06 legacy refused W1/W2 unchanged PASS
+QA06 old refused W1/W2 unchanged PASS
+QA06 cached refused W1/W2 unchanged PASS
+QA06 down refused W1/W2 unchanged PASS
+QA06 drop refused W1/W2 unchanged PASS
+QA06 timeout refused W1/W2 unchanged PASS
+QA06 update refused W1/W2 unchanged PASS
+QA06 ok accepted PASS
+QA06 PASS reconnect, regenerated offer, controller active, W2 persisted after reload

@@ -1,0 +1,11 @@
+156.0.8078.79
+13 proposal cancelled: no marker, no display, W1/W2 unchanged
+01/13 accepted local estimate 125h from 200h: one new phase after consent
+12 worker target a, application target a
+12 deep link opened correct bike and service in built CSP
+05/12 fresh page opened service from ticket
+Traceback (most recent call last):
+  File "/workspace/dev-04/candidate/dev-01c/tests/dev04_browser.py", line 104, in <module>
+    assert not ev("async()=> (await store('localVersion')).enabled")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
