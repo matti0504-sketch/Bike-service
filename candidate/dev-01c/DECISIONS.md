@@ -1,3 +1,7 @@
+## DEV-04E.3B-LAB • WIP
+
+PRE-02-F-R przyjęty lokalnie, ADR-004 przyjęty z ograniczeniami. RH jest propozycją, bez wdrożenia. REMOTE STOP.
+
 ## DEV-04E.3B-FINAL-PREP
 
 PRE accepted with limitations – local preparation. R09 odebrany lokalnie. R2-10-R odebrany lokalnie z ograniczeniami. R2-10 BLOCKED. ADR-004 zatwierdzony wyłącznie lokalnie. ADR-001–003 bez zmian.

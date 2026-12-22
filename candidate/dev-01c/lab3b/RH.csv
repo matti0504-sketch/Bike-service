@@ -1,0 +1,19 @@
+ID,Próba,Warunek odbioru,Wynik
+RH01,Brak lub uszkodzenie wpisu,Odmowa w API i planowaniu,NOT RUN
+RH02,Poprawny bearer i hold=false bez zgody,Brak dopuszczenia,NOT RUN
+RH03,Zmiana UID albo gościa,Stary profil odcięty i brak dziedziczenia,NOT RUN
+RH04,Równoczesne karty i konflikt CAS,Jedno przejście i odrzucenie drugiego,NOT RUN
+RH05,Duplikat i zmieniony skrót,Idempotencja oraz konflikt bez zmiany,NOT RUN
+RH06,Utrata ACK i restart,HELD do odczytu aktualnego state,NOT RUN
+RH07,Przerwany import ADR-001,Dwie kopie oraz brak synchronizacji i dostaw,NOT RUN
+RH08,Odłączenie przed blokadą,Zmierzyć okno starej zgody i zatrzymać właściwy import w trybie ścisłym,NOT RUN
+RH09,Offline po HELD,Brak zwolnienia nawet po restarcie,NOT RUN
+RH10,Stara karta odnawia zgodę,Brak uprawnienia spoza właściwego przejścia,NOT RUN
+RH11,W1 po przejęciu,Odmowa zmiany chronionego planu,NOT RUN
+RH12,W2 do RB1 i powrót,Trwały null oraz ACK i state potem nowa epoka bez utraty subskrypcji,NOT RUN
+RH13,M08 lub brak niezależnego dowodu,REVIEW bez otwarcia,NOT RUN
+RH14,Wygaśnięcie w trakcie claim,Brak nowego dopuszczenia i rozliczenie rozpoczętych prób,NOT RUN
+RH15,STOP i retry oraz ręczna próba,Żadnej ścieżki obejścia,NOT RUN
+RH16,Stary ACK po zwolnieniu,Bez cofania numeru i bez odnowienia zgody,NOT RUN
+RH17,Jawne zwolnienie i ponowne użycie decyzji,Tylko jedna nowa zgoda bez zwolnienia blokady Firebase,NOT RUN
+RH18,Zmiana odcisku subskrypcji,Brak automatycznego podstawienia odbiorcy,NOT RUN

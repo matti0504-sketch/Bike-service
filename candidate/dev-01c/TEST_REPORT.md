@@ -1,3 +1,7 @@
+## DEV-04E.3B-LAB • WIP
+
+Nowy lokalny harness LAB i walidacja offline PASS. Dowody lab3b/logs, lab3b/STOP-GO.csv. Brak prób zdalnych. RH NOT RUN.
+
 ## DEV-04E.3B-FINAL-PREP
 
 Wykonawca lokalnie zaliczył PRE-02-F-R, A01–18, S01–03 i M1–3. Pierwotne PRE-02-F FAIL. Ograniczenia i nieudane próby w fp/Raport.md, fp/macierz.csv i evidence/fp. Android NOT RUN.

@@ -1,0 +1,16 @@
+ID,Zdalnie,Lokalnie,Dowód i warunek dalszych prac
+LAB-00,BLOCKED,PASS kontrola odmów,logs/gate.log • plan i wolny limit oraz 0 USD i prywatne wywołanie wymagają dowodu
+LAB-01,BLOCKED,PASS Git,logs/before.refs • brak aktualnego odczytu konta
+LAB-02,NOT RUN,PASS lokalny znacznik,logs/local.log L02 • brak potwierdzonego rzeczywistego wiązania
+LAB-03,NOT RUN,PASS,logs/local.log L03 • trzy syntetyczne rekordy
+LAB-04,NOT RUN,PASS,logs/local.log L04 • pięć niezależnych błędów
+LAB-05,NOT RUN,PASS,logs/local.log L05 • wszystkie początkowe wartości
+LAB-06,NOT RUN,PASS symulacja,logs/local.log L06 • pominięcie wyniku po commit
+LAB-07,NOT RUN,PASS,logs/local.log L07 • cztery odmowy
+LAB-08,NOT RUN,PASS,logs/local.log L08 • indeksy i wartości domyślne
+LAB-09,NOT RUN,PASS tylko kopia logiczna,logs/device.json • PRE-07-PRAGMA BLOCKED
+LAB-10,NOT RUN,PASS symulacja,logs/local.log L10 • bariery lokalne bez Cron
+LAB-11,NOT RUN,Przygotowano kontrolę dowodów,Brak zdalnego eksportu i zasobów do usunięcia
+LAB-12,BLOCKED,PASS porównanie Git,Brak porównania bieżącego Cloudflare i billingu
+PRE-06,BLOCKED,Odczyt częściowy,logs/pre06.log i Wlasciciel.md
+RH,NOT RUN,Projekt,Decyzja PM-00 przed implementacją

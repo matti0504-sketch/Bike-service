@@ -1,3 +1,7 @@
+## DEV-04E.3B-LAB • WIP
+
+FINAL-PREP przyjęty z ograniczeniami lokalnymi. LAB WIP, LAB-00 i PRE-06 BLOCKED. Raport candidate/dev-01c/lab3b/Raport.md.
+
 ## DEV-04E.3B-FINAL-PREP
 
 PM-00 przyjął PRE z ograniczeniami lokalnymi. Zakończono lokalne przygotowanie FINAL-PREP do niezależnego odbioru. REMOTE STOP. Raport w candidate/dev-01c/fp/Raport.md.

@@ -1,3 +1,7 @@
+## DEV-04E.3B-LAB • WIP
+
+Pakiet LAB-Evidence WIP. Zmiany tylko lab3b i dokumentacja. Bez buildu. Wykaz lab3b/Zmiany.txt. CHECKPOINT.txt i SHA256SUMS.txt w ZIP.
+
 ## DEV-04E.3B-FINAL-PREP
 
 Wyłącznie dowody, zależności laboratoryjne i pochodna fp/worker-lab.mjs (SHA-256 w evidence/fp/runtime.log), fp/worker.diff i fp/Zmiany.txt. Bez nowego buildu aplikacji. CHECKPOINT.txt i SHA256SUMS tworzone po zapisie GitHub.

@@ -1,3 +1,7 @@
+## DEV-04E.3B-LAB • WIP
+
+Odczyty lab3b/Wlasciciel.md, potwierdzenie kosztów, izolacji, prywatnego wywołania i sprzątania przed LAB. Decyzja PM-00 o RH.
+
 ## DEV-04E.3B-FINAL-PREP
 
 REMOTE STOP. Właściciel uzupełnia fp/Wlasciciel.md. Nadzór odtwarza fp/Operator.md. PM-00 decyduje osobno o syntetycznej D1. Ryzyka i warunki w fp/STOP-GO.csv.

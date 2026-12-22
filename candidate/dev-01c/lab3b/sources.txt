@@ -1,0 +1,7 @@
+0b7f8a972b2345f7349678001a447496de72c5a7  https://github.com/cloudflare/cloudflare-docs/blob/production/src/content/docs/workers/platform/pricing.mdx  https://developers.cloudflare.com/workers/platform/pricing/
+1f90a01105aec69232b9e6ce8918955da4aef961  https://github.com/cloudflare/cloudflare-docs/blob/production/src/content/docs/d1/platform/pricing.mdx  https://developers.cloudflare.com/d1/platform/pricing/
+c9b73d588c4b3dea4a694b267599b9fa640d7a16  https://github.com/cloudflare/cloudflare-docs/blob/production/src/content/partials/workers/d1-pricing.mdx  https://developers.cloudflare.com/d1/platform/pricing/
+a359387fae3eaa7f728f9d620ecfba1dd949765b  https://github.com/cloudflare/cloudflare-docs/blob/production/src/content/docs/d1/platform/limits.mdx  https://developers.cloudflare.com/d1/platform/limits/
+c49ba9c210a2bce7a91562e642f3fa39784dc5ed  https://github.com/cloudflare/cloudflare-docs/blob/production/src/content/docs/workers/configuration/routing/workers-dev.mdx  https://developers.cloudflare.com/workers/configuration/routing/workers-dev/
+ff0137ed64cb6823c043e01b92f0886766fe7b51  https://github.com/cloudflare/cloudflare-docs/blob/production/src/content/docs/workers/runtime-apis/bindings/service-bindings/index.mdx  https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/
+4ae08e339bbe57703724c51c24da9f6a82612be6  https://github.com/cloudflare/cloudflare-docs/blob/production/src/content/docs/d1/worker-api/d1-database.mdx  https://developers.cloudflare.com/d1/worker-api/d1-database/

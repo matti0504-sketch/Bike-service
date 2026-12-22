@@ -1,0 +1,12 @@
+# PRE-06 • jedna karta odczytu właściciela
+
+Jeden przegląd istniejących metadanych i zapisanych artefaktów. Korzystaj z posiadanych uprawnień odczytu i już otwartej sesji diagnostycznej. Nie otwieraj aplikacji w celu generowania ruchu, nie odświeżaj SW, nie udzielaj zgód i nie wykonuj prób zapisu. Brak bezpiecznej drogi oznacz BLOCKED. Bez ponawiania 3A.
+
+1. W Vercel otwórz projekt → Deployments → wdrożenie z aliasem bike-service-olive.vercel.app. Porównaj alias, docelową domenę, identyfikator wdrożenia, commit i SHA-256 pobranego wcześniej artefaktu. Zapisz wersję i zgodność. Sam commit nie potwierdza wygenerowanego HTML.
+2. W tym samym artefakcie i już zapisanym widoku Network sprawdź bikeServiceFirebaseConfig, ewentualne init.json, sameOriginAuthDomain, konfigurację dynamiczną i końcowy projekt instancji SDK. Porównaj z bikeservice-test i bikeservice-a9794. Odnotuj tylko nazwę projektu, domenę i źródło rozstrzygnięcia. Drugi projekt nie ma przypisanej roli produkcyjnej.
+3. W istniejącej karcie DevTools → Application → Service Workers sprawdź scope i wersję active oraz faktyczny navigator.serviceWorker.controller.scriptURL. Porównaj z artefaktem i kontrolerem oczekiwanym dla tego originu. Sama rejestracja nie wystarcza.
+4. W metadanych Workers i D1 sprawdź odwrotną listę bindingów do bikeservice-test-reminders, wszystkie wersje i trasy zapisujące, proxy, starsze wdrożenia, inne wyzwalacze i uprawnione narzędzia. Porównaj faktyczny cel /schedule z bikeservice-push-test i NOTICE_DB. Oczekiwany pełny wykaz bez obcego pisarza. Nie czytaj tabel urządzeń.
+5. Z istniejących dowodów przypisań i reguł Auth, Firestore, Storage, OAuth oraz zakresu odbiorców ustal, czy inne konto, gość lub aplikacja mogą wpłynąć na testowy plan albo odebrać alert. Oczekiwana potwierdzona wyłączność, nie sama odrębność projektów. Bez odczytu cudzych kont lub rekordów.
+6. Lokalnie porównaj bajty publicznego wzorca VAPID, wartości rzeczywiście załadowanej z push-config i już dostępnego subscription.options.applicationServerKey. Dla base64url zamień - i _ na + i /, uzupełnij padding do wielokrotności czterech i zdekoduj. Dla ArrayBuffer użyj samych bajtów. W każdym przypadku wymagane 65 bajtów, pierwszy 04 hex i identyczny SHA-256. Brak dowolnego elementu oznacza BLOCKED. Nie twórz nowej subskrypcji.
+
+Oddaj jeden zestaw sześciu wyników z UTC, nazwą źródła, zgodnością i powodem ewentualnego braku. Bez kluczy, tokenów, adresów urządzeń, danych profili, rekordów D1, surowych śladów lub plików HAR.
