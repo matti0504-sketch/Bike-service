@@ -1,0 +1,15 @@
+L02 isolated ephemeral local D1 + mismatched marker rejection PASS
+L03 initial 5659c3d524b2fdb61e209961d6c90dac8016f5e5a0edcfefaf9a4b7f4946ce28 PASS
+L04 rollback after 1 unchanged DDL/indexes/rows PASS
+L04 rollback after 2 unchanged DDL/indexes/rows PASS
+L04 rollback after 3 unchanged DDL/indexes/rows PASS
+L04 rollback after 4 unchanged DDL/indexes/rows PASS
+L04 rollback after 5 unchanged DDL/indexes/rows PASS
+L07 refused drift ALTER TABLE device ADD COLUMN stale PASS
+L07 refused drift ALTER TABLE device ADD COLUMN epoch PASS
+L07 refused drift CREATE INDEX drift ON device(due) PASS
+L07 refused drift CREATE TRIGGER drift AFTER UPDATE ON PASS
+L05 L06 L08 migrated, simulated lost ACK, replay and defaults PASS
+L09 logical device export and SQLite integrity PASS 2d23e273417145105ea7c7019c54b541e30f3331c5866c985c0b39bc698db637
+L10 delayed dispatch, committed-before-stop, delayed client ACK, concurrent refusal, in-batch barrier PASS
+local observations only {"calls":16,"reads":512,"writes":55,"bytes":32768,"ms":2581} partial metadata, excludes failed statements and internal checks

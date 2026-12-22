@@ -1,0 +1,43 @@
+offline receipt create-db PASS
+offline receipt create-worker PASS
+offline receipt run PASS
+offline receipt remove-worker PASS
+offline receipt remove-db PASS
+offline receipt revoke PASS
+reject stop PASS
+reject plan PASS
+reject costUSD PASS
+reject observed PASS
+reject start PASS
+reject privateInvocation PASS
+reject permissionsChecked PASS
+reject cleanup PASS
+reject planVerified PASS
+reject independentReview PASS
+reject noOtherTraffic PASS
+reject bindings PASS
+reject database PASS
+reject marker PASS
+reject receipt PASS
+reject workerReceipt PASS
+reject public PASS
+reject preview PASS
+reject cron PASS
+reject routes PASS
+reject secrets PASS
+reject otherBindings PASS
+reject existingNames PASS
+reject version PASS
+reject permissions PASS
+reject over records PASS
+reject over reads PASS
+reject over writes PASS
+reject over calls PASS
+reject over bytes PASS
+reject cleanup drained PASS
+reject cleanup workerAbsent PASS
+reject cleanup evidenceVerified PASS
+reject cleanup exportVerified PASS
+reject name only, wrong action and detect route drift PASS
+offline lifecycle receipts PASS
+missing or foreign receipt chain rejected PASS

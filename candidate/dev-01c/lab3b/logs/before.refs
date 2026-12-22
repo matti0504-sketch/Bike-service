@@ -1,0 +1,8 @@
+c19ad864fd4a9e264cc2de44f92909efa7b1b3cc	refs/heads/feature/central-i18n
+f734efe51ca22f74caeb77ba6aa18c0d165f88d1	refs/heads/feature/dev-01c-reconstruction
+360b4e4dbb2e795f9f6815b11670d0c3908a427e	refs/heads/feature/dev-02-service-engine
+b7ddd9fbe5c4db03bd5c4b290f9421fd4ce7734b	refs/heads/feature/dev-03-component-database
+a185f2ed67314db498d307a963433d865f1dc50b	refs/heads/feature/dev-04-push-notifications
+7acc4d8337bf16b26ddbe38406de2b5dff6bdad4	refs/heads/main
+7acc4d8337bf16b26ddbe38406de2b5dff6bdad4	refs/heads/r49-catalog-integration
+88209f70fe2075e09d3e255c5612ac458d8705ac	refs/heads/recovery/dev-01b
