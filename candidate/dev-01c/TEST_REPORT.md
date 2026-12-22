@@ -1,3 +1,7 @@
+## DEV-04E.3B-FINAL-PREP
+
+Wykonawca lokalnie zaliczył PRE-02-F-R, A01–18, S01–03 i M1–3. Pierwotne PRE-02-F FAIL. Ograniczenia i nieudane próby w fp/Raport.md, fp/macierz.csv i evidence/fp. Android NOT RUN.
+
 # DEV-04E.3B-PRE • WIP • STOP dla usług
 
 PM-00 przyjął DEV-04E.3A jako ACCEPTED WITH LIMITATIONS – READ-ONLY INFRASTRUCTURE VERIFICATION. R2-10-R PASS lokalnie, R2-10 BLOCKED. Zestaw dowodów bez zmian aplikacji i bez nowego buildu. Do rozliczenia flaga, izolacja, kontrola tras i Cron, atomowość ścieżki zdalnej, zgoda na pojedynczy odbiornik i odbiór niezależny.

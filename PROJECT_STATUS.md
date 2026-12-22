@@ -1,3 +1,7 @@
+## DEV-04E.3B-FINAL-PREP
+
+PM-00 przyjął PRE z ograniczeniami lokalnymi. Zakończono lokalne przygotowanie FINAL-PREP do niezależnego odbioru. REMOTE STOP. Raport w candidate/dev-01c/fp/Raport.md.
+
 # DEV-04E.3B-PRE • WIP • STOP dla usług
 
 PM-00 przyjął DEV-04E.3A jako ACCEPTED WITH LIMITATIONS – READ-ONLY INFRASTRUCTURE VERIFICATION. R2-10-R PASS lokalnie, R2-10 BLOCKED. Zestaw dowodów bez zmian aplikacji i bez nowego buildu. Do rozliczenia flaga, izolacja, kontrola tras i Cron, atomowość ścieżki zdalnej, zgoda na pojedynczy odbiornik i odbiór niezależny.

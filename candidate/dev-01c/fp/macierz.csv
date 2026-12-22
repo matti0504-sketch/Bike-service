@@ -1,0 +1,55 @@
+ID,Stan,Obserwacja,Procedura,Dowód w evidence/fp,Rewizja testu,Środowisko
+A01,PASS,A01 PASS pair and default delivery off,node fp/test.mjs,test.log#L1,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A02,PASS,"A02 PASS foreign device, redirect of endpoint and legacy rejected",node fp/test.mjs,test.log#L2,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A03,PASS,A03 PASS ID without paired credential denied,node fp/test.mjs,test.log#L3,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A07,PASS,A07 PASS no HTTP delivery route,node fp/test.mjs,test.log#L4,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A18,PASS,A18 PASS hold denies writes and delivery,node fp/test.mjs,test.log#L5,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A08,PASS,"A08/A09 PASS concurrent Cron, only paired row claimed",node fp/test.mjs,test.log#L6,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A09,PASS,"A08/A09 PASS concurrent Cron, only paired row claimed",node fp/test.mjs,test.log#L6,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A12,PASS,"A12 PASS 503 retry only after lease, charged",node fp/test.mjs,test.log#L7,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A13,PASS,"A13/A16 PASS R09 late request, conflict and exact replay",node fp/test.mjs,test.log#L8,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A16,PASS,"A13/A16 PASS R09 late request, conflict and exact replay",node fp/test.mjs,test.log#L8,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+S01,PASS,"S01 PASS in-flight attempt completed after STOP, owned ACK drained",node fp/test.mjs,test.log#L9,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A10,PASS,"A10 PASS fourth attempt refused, no eviction",node fp/test.mjs,test.log#L10,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A14,PASS,"A14 PASS profile, hold, M08, generation",node fp/test.mjs,test.log#L11,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A15,PASS,"A15/A17 PASS subscriptions, protected null, ADR-003 rotation, quota survives rotation",node fp/test.mjs,test.log#L12,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A17,PASS,"A15/A17 PASS subscriptions, protected null, ADR-003 rotation, quota survives rotation",node fp/test.mjs,test.log#L12,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A04,PASS,A04 PASS closed with otherwise valid D1,node fp/test.mjs,test.log#L13,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A05,PASS,A05 PASS closed with otherwise valid D1,node fp/test.mjs,test.log#L14,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A05b,PASS,A05b PASS closed with otherwise valid D1,node fp/test.mjs,test.log#L15,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A06,PASS,A06 PASS closed with otherwise valid D1,node fp/test.mjs,test.log#L16,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A11,PASS,A11 PASS closed with otherwise valid D1,node fp/test.mjs,test.log#L17,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A11b,PASS,A11b PASS closed with otherwise valid D1,node fp/test.mjs,test.log#L18,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+A14b,PASS,A14b PASS closed with otherwise valid D1,node fp/test.mjs,test.log#L19,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+S02,PASS,"S02 PASS precommit stopped, old tab and legacy denied",node fp/test.mjs,test.log#L20,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+S03,PASS,S03 PASS late ACK after STOP,node fp/test.mjs,test.log#L21,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+D1-01,PASS,M1 batch failure after statement 1 rollback schema + row PASS,node fp/migration.mjs,migration.log#L1,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+D1-02,PASS,M1 batch failure after statement 2 rollback schema + row PASS,node fp/migration.mjs,migration.log#L2,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+D1-03,PASS,M1 batch failure after statement 3 rollback schema + row PASS,node fp/migration.mjs,migration.log#L3,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+D1-04,PASS,M1 batch failure after statement 4 rollback schema + row PASS,node fp/migration.mjs,migration.log#L4,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+D1-05,PASS,M1 batch failure after statement 5 rollback schema + row PASS,node fp/migration.mjs,migration.log#L5,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+D1-06,PASS,"M2 lost ACK, retry, defaults, indexes and logical SQLite copy integrity PASS",node fp/migration.mjs,migration.log#L6,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+D1-07,PASS,M3 reject drift 1 PASS,node fp/migration.mjs,migration.log#L7,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+D1-08,PASS,M3 reject drift 2 PASS,node fp/migration.mjs,migration.log#L8,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+D1-09,PASS,M3 reject drift 3 PASS,node fp/migration.mjs,migration.log#L9,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+D1-10,PASS,M3 reject drift 4 PASS,node fp/migration.mjs,migration.log#L10,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-01,PASS,workerd 1.20261210.1 Miniflare 5.20261210.1 2026-03-01 fetch_redirect_error started,node fp/redirect.mjs,redirect.log#L1,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-02,PASS,200 200 target hits 0 leaks 0 ack cleared PASS,node fp/redirect.mjs,redirect.log#L2,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-03,PASS,201 201 target hits 0 leaks 0 ack cleared PASS,node fp/redirect.mjs,redirect.log#L3,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-04,PASS,204 204 target hits 0 leaks 0 ack cleared PASS,node fp/redirect.mjs,redirect.log#L4,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-05,PASS,301 TypeError target hits 0 leaks 0 retry leased PASS,node fp/redirect.mjs,redirect.log#L5,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-06,PASS,302 TypeError target hits 0 leaks 0 retry leased PASS,node fp/redirect.mjs,redirect.log#L6,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-07,PASS,303 TypeError target hits 0 leaks 0 retry leased PASS,node fp/redirect.mjs,redirect.log#L7,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-08,PASS,307 TypeError target hits 0 leaks 0 retry leased PASS,node fp/redirect.mjs,redirect.log#L8,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-09,PASS,308 TypeError target hits 0 leaks 0 retry leased PASS,node fp/redirect.mjs,redirect.log#L9,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-10,PASS,timeout TimeoutError target hits 0 leaks 0 retry leased PASS,node fp/redirect.mjs,redirect.log#L10,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-11,PASS,404 404 target hits 0 leaks 0 expired protected PASS,node fp/redirect.mjs,redirect.log#L11,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-12,PASS,410 410 target hits 0 leaks 0 expired protected PASS,node fp/redirect.mjs,redirect.log#L12,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+F-13,PASS,503 503 target hits 0 leaks 0 retry leased PASS,node fp/redirect.mjs,redirect.log#L13,abc043511dff14285b2633c8361120be6e9866b8,Codex lokalnie syntetyczne Node i Miniflare wg runtime.log
+PRE-06,BLOCKED,Izolacja,fp/Raport.md,public.log,—,poza testami lokalnymi FP
+SQLITE_AUTH,BLOCKED,PRAGMA integrity_check przez binding,fp/Raport.md,pragma-failed.log,—,poza testami lokalnymi FP
+D1-REMOTE,BLOCKED,Oddzielna próba wymaga zgody,fp/Raport.md,fp/Operator.md,—,poza testami lokalnymi FP
+ANDROID,NOT RUN,20 scenariuszy i 16 grup,fp/Raport.md,fp/Android.csv,—,poza testami lokalnymi FP
+PRE-02-F,FAIL,Historyczny wynik,fp/Raport.md,PRE,—,poza testami lokalnymi FP
+R2-10,BLOCKED,Pierwotne kryterium,fp/Raport.md,R2.1,—,poza testami lokalnymi FP
+P07,FAIL,Historyczne odstępstwo,fp/Raport.md,DEV-01C,—,poza testami lokalnymi FP

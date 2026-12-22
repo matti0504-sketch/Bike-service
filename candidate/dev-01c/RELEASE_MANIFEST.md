@@ -1,3 +1,7 @@
+## DEV-04E.3B-FINAL-PREP
+
+Wyłącznie dowody, zależności laboratoryjne i pochodna fp/worker-lab.mjs (SHA-256 w evidence/fp/runtime.log), fp/worker.diff i fp/Zmiany.txt. Bez nowego buildu aplikacji. CHECKPOINT.txt i SHA256SUMS tworzone po zapisie GitHub.
+
 # DEV-04E.3B-PRE • WIP • STOP dla usług
 
 PM-00 przyjął DEV-04E.3A jako ACCEPTED WITH LIMITATIONS – READ-ONLY INFRASTRUCTURE VERIFICATION. R2-10-R PASS lokalnie, R2-10 BLOCKED. Zestaw dowodów bez zmian aplikacji i bez nowego buildu. Do rozliczenia flaga, izolacja, kontrola tras i Cron, atomowość ścieżki zdalnej, zgoda na pojedynczy odbiornik i odbiór niezależny.

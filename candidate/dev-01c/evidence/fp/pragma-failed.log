@@ -1,0 +1,21 @@
+M1 batch failure after statement 1 rollback schema + row PASS
+M1 batch failure after statement 2 rollback schema + row PASS
+M1 batch failure after statement 3 rollback schema + row PASS
+M1 batch failure after statement 4 rollback schema + row PASS
+M1 batch failure after statement 5 rollback schema + row PASS
+node:internal/process/task_queues:104
+    runMicrotasks();
+    ^
+
+Error: D1_ERROR: not authorized: SQLITE_AUTH
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async rows (file:///workspace/dev-04/candidate/dev-01c/fp/migration.mjs:7:23)
+    at async file:///workspace/dev-04/candidate/dev-01c/fp/migration.mjs:27:16 {
+  [cause]: Error: not authorized: SQLITE_AUTH
+      at D1DatabaseSessionAlwaysPrimary._sendOrThrow (cloudflare-internal:d1-api:192:24)
+      at async cloudflare-internal:d1-api:470:19 {
+    [cause]: undefined
+  }
+}
+
+Node.js v24.22.3

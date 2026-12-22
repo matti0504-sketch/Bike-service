@@ -1,0 +1,28 @@
+✔ Input DDL vs historical 137.0: columns, constraints, two user and two automatic indexes (15.845853ms)
+✔ SQLite: synthetic snapshot and restoration into a new database (12.93491ms)
+✖ Miniflare D1: synthetic baseline, failed batch rollback, copy to separate binding (668.794402ms)
+ℹ Miniflare 5.20261210.1
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 784.893362
+
+✖ failing tests:
+
+test at ../../../dev-04/candidate/dev-01c/dev04er2/preflight.mjs:41:34
+✖ Miniflare D1: synthetic baseline, failed batch rollback, copy to separate binding (668.794402ms)
+  MiniflareCoreError [ERR_VALIDATION]: Unexpected options passed to `new Miniflare()` constructor:
+  ✖ Unrecognized keys: "modules", "compatibilityDate", "compatibilityFlags", "script", "d1Databases", "d1Persist"
+  ✖ Invalid input: expected array, received undefined
+    → at workers
+      at validateOptions (/workspace/scratch/fp/lab/node_modules/miniflare/dist/src/index.js:122589:23)
+      at new _Miniflare (/workspace/scratch/fp/lab/node_modules/miniflare/dist/src/index.js:123042:38)
+      ... 6 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'ERR_VALIDATION',
+    cause: [Getter]
+  }

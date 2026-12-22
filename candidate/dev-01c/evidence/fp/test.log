@@ -1,0 +1,21 @@
+A01 PASS pair and default delivery off
+A02 PASS foreign device, redirect of endpoint and legacy rejected
+A03 PASS ID without paired credential denied
+A07 PASS no HTTP delivery route
+A18 PASS hold denies writes and delivery
+A08/A09 PASS concurrent Cron, only paired row claimed
+A12 PASS 503 retry only after lease, charged
+A13/A16 PASS R09 late request, conflict and exact replay
+S01 PASS in-flight attempt completed after STOP, owned ACK drained
+A10 PASS fourth attempt refused, no eviction
+A14 PASS profile, hold, M08, generation
+A15/A17 PASS subscriptions, protected null, ADR-003 rotation, quota survives rotation
+A04 PASS closed with otherwise valid D1
+A05 PASS closed with otherwise valid D1
+A05b PASS closed with otherwise valid D1
+A06 PASS closed with otherwise valid D1
+A11 PASS closed with otherwise valid D1
+A11b PASS closed with otherwise valid D1
+A14b PASS closed with otherwise valid D1
+S02 PASS precommit stopped, old tab and legacy denied
+S03 PASS late ACK after STOP

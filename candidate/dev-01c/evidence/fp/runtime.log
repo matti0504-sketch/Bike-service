@@ -1,0 +1,17 @@
+Linux x86_64
+v24.22.3
+11.19.1
+lab@ /workspace/scratch/fp/lab
+├─┬ miniflare@5.20261210.1
+│ └── workerd@1.20261210.1 deduped
+└── workerd@1.20261210.1
+
+workerd 2026-12-10
+v8 16.0.141.12
+ADR004 9844 4d38da1d3ec30e7702e0dc787f6f50c81672f8ad9a2f341ad9787155a65cdccc
+ADR004 9844 4d38da1d3ec30e7702e0dc787f6f50c81672f8ad9a2f341ad9787155a65cdccc
+af6f605c0501a2ff0a1fa22d2d8c28cc3d408215c4fffdd1f05423045b9b20d1  fp/package-lock.json
+4d38da1d3ec30e7702e0dc787f6f50c81672f8ad9a2f341ad9787155a65cdccc  fp/worker-lab.mjs
+8eef4af83f421dc542d67d96767cc8091dea03888f0025fdb8a3c32ec88f490f  fp/worker.diff
+dfa6225696f780c2ef4473ee9dd61f33d89b7764465f4b4d0d45bbad625337fe  dev04er2/worker.mjs
+e18aca5a208662f645127a313d6fe887a63909d6fc8173b5e276e21c17ebe4f5  dev04er2/migration.sql

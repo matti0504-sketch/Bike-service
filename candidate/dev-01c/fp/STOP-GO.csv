@@ -1,0 +1,9 @@
+Zakres,Stan,Ryzyko,Odpowiedzialność,Warunek przejścia
+Laboratorium,GO lokalnie,Błąd wykonawcy,Nadzór,Niezależnie odtworzyć fp/run.sh i porównać diff
+PRE-06,STOP,Wspólny odbiorca lub błędny projekt,Właściciel,Komplet zgodnych odczytów Wlasciciel.md
+Hold i profile,STOP,Brak serwerowego dowodu z przeglądarki,PM-00 i nadzór,Zaufane powiązanie stanu i test odmowy bez aktywacji W2
+D1,STOP,Niezweryfikowana ścieżka zdalna,PM-00 i operator,Osobna zgoda i zaliczona próba syntetyczna M1–M3
+Odcięcie,STOP,Opóźniony ACK lub dostawa,Operator,Potwierdzić brak innych pisarzy i rozliczyć operacje oraz TTL
+Przywrócenie,STOP,Utrata późniejszej rewizji,Operator i nadzór,Świeża kopia i bookmark oraz plan C z wiarygodnym stanem
+Dostawy,STOP,Obcy odbiorca lub nadmiar prób,PM-00,Oddzielny odbiór rzeczywistego adaptera oraz okna i budżetu
+Android,NOT RUN,Brak dowodu wyświetlenia,Właściciel,Oddzielna autoryzacja po bramkach i dowód systemowy

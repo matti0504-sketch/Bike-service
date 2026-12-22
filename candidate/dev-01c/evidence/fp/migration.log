@@ -1,0 +1,10 @@
+M1 batch failure after statement 1 rollback schema + row PASS
+M1 batch failure after statement 2 rollback schema + row PASS
+M1 batch failure after statement 3 rollback schema + row PASS
+M1 batch failure after statement 4 rollback schema + row PASS
+M1 batch failure after statement 5 rollback schema + row PASS
+M2 lost ACK, retry, defaults, indexes and logical SQLite copy integrity PASS
+M3 reject drift 1 PASS
+M3 reject drift 2 PASS
+M3 reject drift 3 PASS
+M3 reject drift 4 PASS

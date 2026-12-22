@@ -1,0 +1,9 @@
+/workspace/scratch/fp/lab/node_modules/miniflare/dist/src/index.js:122589
+      const error62 = new MiniflareCoreError(
+                      ^
+
+MiniflareCoreError [ERR_VALIDATION]: Unexpected options passed to `new Miniflare()` constructor:
+✖ Unrecognized keys: "name", "modules", "script", "compatibilityDate", "compatibilityFlags", "d1Databases", "bindings", "outboundService"
+  → at workers[0]
+✖ Invalid input: expected object, received undefined
+  → at workers[0].config

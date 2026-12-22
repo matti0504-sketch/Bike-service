@@ -1,0 +1,13 @@
+workerd 1.20261210.1 Miniflare 5.20261210.1 2026-03-01 fetch_redirect_error started
+200 200 target hits 0 leaks 0 ack cleared PASS
+201 201 target hits 0 leaks 0 ack cleared PASS
+204 204 target hits 0 leaks 0 ack cleared PASS
+301 TypeError target hits 0 leaks 0 retry leased PASS
+302 TypeError target hits 0 leaks 0 retry leased PASS
+303 TypeError target hits 0 leaks 0 retry leased PASS
+307 TypeError target hits 0 leaks 0 retry leased PASS
+308 TypeError target hits 0 leaks 0 retry leased PASS
+timeout TimeoutError target hits 0 leaks 0 retry leased PASS
+404 404 target hits 0 leaks 0 expired protected PASS
+410 410 target hits 0 leaks 0 expired protected PASS
+503 503 target hits 0 leaks 0 retry leased PASS
